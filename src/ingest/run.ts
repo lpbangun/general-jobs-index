@@ -98,7 +98,7 @@ export type ResolvedManifest = {
 };
 
 export type ResolveManifestOptions = {
-  /** In-memory entries (tests / embedding) — wins over any path. */
+  /** In-memory entries (tests / caller-supplied) — wins over any path. */
   manifestEntries?: ManifestBoard[];
   /** Explicit `--manifest` path; null/undefined means "resolve the default". */
   manifestPath?: string | null;

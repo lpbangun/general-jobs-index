@@ -1,0 +1,15 @@
+# general-jobs-index timer — CHECKED IN, NEVER ENABLED (documentation only).
+#
+# See deploy/systemd/README.md. Nothing in this repository enables or starts
+# this timer; it exists so the intended schedule is reviewable in-tree.
+[Unit]
+Description=general-jobs-index — schedule the ingest cycle (documentation only; NOT enabled)
+
+[Timer]
+OnCalendar=*-*-* 06,18:00:00 UTC
+Persistent=true
+AccuracySec=1min
+Unit=general-jobs-index.service
+
+[Install]
+WantedBy=timers.target

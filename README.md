@@ -45,6 +45,40 @@ PATH=/home/logani/.nvm/versions/node/v22.23.2/bin:$PATH pnpm install
 | `pnpm publish:snapshot` | build/verify/rename publish of `exports/` |
 | `pnpm manifest:validate` | manifest schema + permission-receipt checks |
 
+## Run
+
+```sh
+export PATH=/home/logani/.nvm/versions/node/v22.23.2/bin:$PATH
+
+pnpm dev:serve                        # read API on http://localhost:8787 (Ctrl-C to stop)
+curl -s "http://localhost:8787/api/v1/search?limit=1" | jq
+
+pnpm ingest -- --run-key "cycle-$(date -u +%Y%m%dT%H%M%SZ)" --fixtures   # one cycle, offline fixtures
+pnpm manifest:validate                # manifest schema + permission receipts
+pnpm publish:snapshot                 # build -> verify -> rename exports/
+```
+
+Every cycle takes a run key matching `/^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/`;
+re-running the same key replays the stored response instead of fetching again.
+
+## Tests and lint
+
+`pnpm test` runs the whole offline suite (the fetch-thrower jail is installed
+for the run — nothing touches the network), and
+`pnpm exec tsx --test evals/*.test.ts` runs the eval gate's `node:test` leg
+(the same frozen queries and invariant pins). `pnpm lint` enforces four repo
+invariants: the exact ported header line on every `src/lib/*.ts`, the
+forbidden-host literal only in `tests/fixtures/forbidden-hosts.json`, no
+forbidden-tech tokens under `src/`, and no secret patterns. Repo-local rules
+for contributors live in `AGENTS.md`.
+
+## Scheduling
+
+`deploy/systemd/general-jobs-index.{service,timer}` are checked in **as
+documentation and are never enabled** — see `deploy/systemd/README.md`. Real
+cycles are run explicitly by an operator; this repository never installs,
+enables or starts a timer.
+
 ## Licensing
 
 - `LICENSE` — MIT for this repository's code, copied verbatim from the ported upstream project
@@ -59,4 +93,6 @@ PATH=/home/logani/.nvm/versions/node/v22.23.2/bin:$PATH pnpm install
 - Offline by default: tests, evals and builds run without network access; fixture data only.
 - Never auto-ingest a `pending` or `retired` manifest board.
 - No secrets in code, fixtures, logs, or commits.
-- Never force-push or rewrite published history.
+- Never force-push or rewrite published history: history stays linear on `main`,
+  corrections are new commits. This is a written process rule only — there is no
+  monitoring subsystem enforcing it.

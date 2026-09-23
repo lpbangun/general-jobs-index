@@ -88,7 +88,7 @@ export function loadForbiddenHosts(path = FORBIDDEN_HOSTS_PATH): ForbiddenHosts 
  * Forbidden hosts among recorded calls (an empty array is the only pass).
  *
  * A call is a hit when its hostname equals a listed host or is a subdomain of
- * one, so `jobs.ohshi.work` cannot slip past a `ohshi.work` entry.
+ * one, so a subdomain of a listed host cannot slip past a bare-host entry.
  */
 export function forbiddenHostHits(
   calls: readonly string[],

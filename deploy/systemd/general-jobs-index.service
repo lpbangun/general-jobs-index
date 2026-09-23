@@ -1,0 +1,28 @@
+# general-jobs-index scheduled ingest cycle — CHECKED IN, NEVER ENABLED.
+#
+# Documentation only (see deploy/systemd/README.md): this repository never
+# enables or starts this unit on any host. Real cycles are run explicitly by an
+# operator with `pnpm ingest -- --run-key <key>`. Enabling a timer is an
+# operator decision taken outside this build.
+#
+# One cycle = manifest -> approved-only fetch -> completeness gate ->
+# MASS_DELETION_GUARD plan -> canonical-refresh-store -> run receipts.
+[Unit]
+Description=general-jobs-index — one scheduled ingest cycle (documentation only; NOT enabled)
+Documentation=file:///home/logani/projects/general-jobs-index/deploy/systemd/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/logani/projects/general-jobs-index
+Environment=PATH=/home/logani/.nvm/versions/node/v22.23.2/bin:/usr/local/bin:/usr/bin:/bin
+Environment=WRANGLER_SEND_METRICS=false
+# `%%` is a literal `%` for systemd; the key satisfies the run-key gate
+# /^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/ and makes a re-run a no-op replay.
+ExecStart=/usr/bin/env sh -c 'cd /home/logani/projects/general-jobs-index && pnpm ingest -- --run-key "cycle-$(date -u +%%Y%%m%%dT%%H%%M%%SZ)"'
+TimeoutStartSec=45min
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
