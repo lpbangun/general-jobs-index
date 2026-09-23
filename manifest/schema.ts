@@ -69,6 +69,63 @@ export const REDISTRIBUTION_SCOPES = ["attribution", "metadata_only"] as const;
 export type RedistributionScope = (typeof REDISTRIBUTION_SCOPES)[number];
 
 /**
+ * The 8 provider buckets a manifest entry may declare (decision #36): the seven
+ * ATS families the ported detection resolves plus `structured` (first-party
+ * JSON-LD / semantic career pages). `manual` is deliberately NOT a manifest
+ * provider — the validator never coerces an unknown provider to `structured`
+ * (VAL-MAN-025), and the runner never fetches a manual source.
+ */
+export const MANIFEST_PROVIDERS = [
+  "ashby",
+  "greenhouse",
+  "lever",
+  "workable",
+  "recruitee",
+  "personio",
+  "smartrecruiters",
+  "structured",
+] as const;
+
+export type ManifestProvider = (typeof MANIFEST_PROVIDERS)[number];
+
+/**
+ * The honest US-eligibility label every manifest entry carries (VAL-MAN-021).
+ * Never "remote-only", never a work-authorization claim: the label states what
+ * the index actually keeps (US-eligible postings) and names the global /
+ * unspecified-remote caveat instead of hiding it.
+ */
+export const GEOGRAPHY_LABEL = "US-eligible postings, including global/unspecified remote";
+
+/**
+ * The conservative rate limit written on an entry whose board-specific limit
+ * has not been reviewed yet: slow, and always honoring `Retry-After`. A
+ * reviewer may tighten or raise it with a receipt; the validator only enforces
+ * the shape (`max_rps` positive number, `honor_retry_after` boolean).
+ */
+export const DEFAULT_RATE_LIMIT = { max_rps: 0.5, honor_retry_after: true } as const;
+
+/**
+ * The conservative redistribution scope written on an entry nobody has
+ * reviewed for republishing yet. `metadata_only` is the NARROWER scope: no
+ * third-party description is ever emitted. It is never derived from fetch
+ * success or public readability (VAL-MAN-018) — it is the explicit reviewed
+ * value the writer commits, and a reviewer widens it to `attribution` only by
+ * editing the entry.
+ */
+export const CONSERVATIVE_REDISTRIBUTION: RedistributionScope = "metadata_only";
+
+/**
+ * How an entry's `sector` was decided — the provenance of the reviewed claim
+ * (VAL-MAN-020 is enforced on the value; this records the basis):
+ * `source_stated` = the discovery source states the sector for the employer;
+ * `source_hint` = the pipeline's recorded occupation hint agreed across ALL of
+ * the entry's hiring signals (never a free-text bucket, never "other");
+ * `reviewed` = a reviewer assigned/confirmed the sector for an approved entry.
+ */
+export const SECTOR_BASES = ["source_stated", "source_hint", "reviewed"] as const;
+export type SectorBasis = (typeof SECTOR_BASES)[number];
+
+/**
  * Global board-id sanitizer, VERBATIM from the ported detection
  * (`src/lib/ats-adapters.ts` `safeBoard`, decision #30).
  */
@@ -114,6 +171,57 @@ export function isReviewStatus(value: unknown): value is ReviewStatus {
 
 export function boardIdIsValid(value: unknown): value is string {
   return typeof value === "string" && BOARD_ID_PATTERN.test(value);
+}
+
+export function isManifestProvider(value: unknown): value is ManifestProvider {
+  return typeof value === "string" && (MANIFEST_PROVIDERS as readonly string[]).includes(value);
+}
+
+export function isSectorBasis(value: unknown): value is SectorBasis {
+  return typeof value === "string" && (SECTOR_BASES as readonly string[]).includes(value);
+}
+
+/**
+ * The permission-block fields an `approved` entry must carry non-null
+ * (VAL-MAN-017/023/036). Mirrors the validator's rule so the writer and the
+ * tests can ask the same question without re-implementing it.
+ */
+export function permissionGaps(permission: unknown): string[] {
+  const block = (permission && typeof permission === "object" ? permission : {}) as Record<
+    string,
+    unknown
+  >;
+  const gaps: string[] = [];
+  for (const field of RECEIPT_FIELDS) {
+    const value = block[field];
+    if (value === null || value === undefined || (typeof value === "string" && !value.trim())) {
+      gaps.push(`permission.${field}`);
+    }
+  }
+  if (!isAccessMode(block.access_mode) && !gaps.includes("permission.access_mode")) {
+    gaps.push("permission.access_mode");
+  }
+  return gaps;
+}
+
+/**
+ * The stable identity of a manifest entry, used to merge a regenerated entry
+ * set with reviewer edits instead of clobbering them: a resolved board is
+ * identified by `provider:board_id`, everything else by its apex domain, else
+ * by the normalized employer name.
+ */
+export function manifestEntryIdentity(entry: {
+  provider?: string | null;
+  board_id?: string | null;
+  domain?: string | null;
+  employer?: string | null;
+}): string {
+  const board = (entry.board_id ?? "").trim().toLowerCase();
+  const provider = (entry.provider ?? "").trim().toLowerCase();
+  if (provider && board) return `board:${provider}:${board}`;
+  const domain = (entry.domain ?? "").trim().toLowerCase();
+  if (domain) return `domain:${domain}`;
+  return `employer:${(entry.employer ?? "").trim().toLowerCase()}`;
 }
 
 /**

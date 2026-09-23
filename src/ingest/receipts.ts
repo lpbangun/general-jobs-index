@@ -58,6 +58,14 @@ export async function registerBoardSource(
   entry: ManifestBoard,
   now: string,
 ): Promise<string> {
+  // Called for APPROVED boards only (the runner's selection path); a pending
+  // entry carries no committed resolution and must never be registered.
+  if (!entry.provider || !entry.board_id) {
+    throw new Error(
+      `registerBoardSource requires an approved board with a committed provider/board_id ` +
+        `(got provider=${JSON.stringify(entry.provider)}, board_id=${JSON.stringify(entry.board_id)}).`,
+    );
+  }
   const id = boardSourceId(entry.provider, entry.board_id);
   await driver.run(
     `INSERT INTO board_sources (

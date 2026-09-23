@@ -39,11 +39,26 @@ what a formula would like.
 (≈0.20 min/employer). Bulk curation of the 48-entry cohort is NOT in this number —
 it belongs to the cohort feature's own review log.
 
+## Per-board review (board resolution + approval receipts, `board-resolution-manifest-validator`)
+
+| work item | count | minutes | method |
+|---|---|---|---|
+| Board binding + employer-domain verification | 9 candidate boards | 22 | fetched each candidate's board payload/page (greenhouse `boards-api … /v1/boards/<id>`, ashby `api.ashbyhq.com/posting-api/job-board/<id>`, lever/recruitee/workable equivalents) and the employer's own site title, to prove the board really belongs to that employer |
+| ATS-host policy review (robots + terms) | 4 hosts (ashby, greenhouse, lever, recruitee) | 12 | read each host's `robots.txt` and terms page; recorded `robots_url`/`terms_url` per approved entry; decided the conservative `redistribution` scope (no republication right stated) |
+| US-eligible yield review | 9 candidate boards | 8 | read the posting locations: `rai` is Zurich-only (no US-eligible yield → left pending, not approved), `seeq` had no committable sector evidence, the other 7 carry US/remote rows |
+| Approval-record write-up | 7 approved boards | 10 | wrote `manifest/reviews.json` (permission block, redistribution, rate_limit, sector + basis, evidence[], notes) and re-ran the build/validate loop |
+
+**Board review subtotal: 52 minutes** over 9 candidate boards (≈5.8 min/board,
+7 approvals). ≈45 HTTP GETs for the pass (board payload, board page, employer
+site, robots, terms per candidate) — all single-page, paced, robots-checked.
+
 ## Totals
 
 - Source permission review: **31 min** (12 sources).
 - Employer/lead review: **21 min** (103 reviewed rows of 438 collected employers).
+- Board review: **52 min** (9 candidate boards, 7 approvals).
 - Pipeline implementation + verification time is engineering time, not review
   time, and is excluded from the cost-per-employer figure.
 - Requests: 10 HTTP GETs for the cycle (6 cleared sources; 4 gated sources were
-  never fetched). Requests-per-reviewed-employer ≈ 0.10.
+  never fetched). Requests-per-reviewed-employer ≈ 0.10. The board-review pass
+  adds ≈45 GETs for 9 boards (≈5 per board).

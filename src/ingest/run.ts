@@ -49,6 +49,7 @@ import {
   selectApprovedBoards,
   writeManifest,
   type BoardRunStatus,
+  type ApprovedManifestBoard,
   type ManifestBoard,
   type SkippedBoard,
 } from "./manifest";
@@ -219,7 +220,7 @@ type CycleContext = {
   runKey: string;
   storageKey: string;
   entries: ManifestBoard[];
-  approved: ManifestBoard[];
+  approved: ApprovedManifestBoard[];
   skipped: SkippedBoard[];
   manifestPath: string | null;
   manifestSource: ManifestSource;
@@ -291,13 +292,34 @@ function stepIdentity(
 }
 
 /**
+ * The fetch identity of one board.
+ *
+ * For the seven ATS families the board token IS the endpoint token, so this is
+ * the source itself. A `structured` board is the one exception: the ported
+ * convention stores a structured source's INDEX URL as its `boardId`, while the
+ * manifest keeps a sanitizer-clean `board_id` (the employer's domain) and the
+ * reviewed page in `careers_url` (VAL-MAN-015/016). The crawl entry is
+ * therefore the reviewed `careers_url`; the board's IDENTITY (what `jobs` and
+ * the receipts record) stays the manifest `board_id`.
+ */
+function fetchSourceFor(
+  entry: ApprovedManifestBoard,
+  source: CanonicalBoardSource,
+): { provider: CanonicalBoardSource["provider"]; boardId: string } {
+  if (entry.provider === "structured") {
+    return { provider: source.provider, boardId: entry.careers_url };
+  }
+  return { provider: source.provider, boardId: source.boardId };
+}
+
+/**
  * Walk one board's refresh steps: fetch (pace + retry) → completeness gate →
  * dedupe → ingestion-core plan → persist. Counters accumulate across steps; the
  * returned result is the LAST step's (a real cycle has exactly one).
  */
 async function runBoardSteps(
   context: CycleContext,
-  entry: ManifestBoard,
+  entry: ApprovedManifestBoard,
   source: CanonicalBoardSource,
   counters: FetchCounters,
   now: string,
@@ -316,7 +338,7 @@ async function runBoardSteps(
     if (entry.provider === "workable" && fetchImpl === fetch) {
       await paceCanonicalProviderRequest(entry.provider, fetch);
     }
-    const complete = await retryCanonicalFetch(source, measured);
+    const complete = await retryCanonicalFetch(fetchSourceFor(entry, source), measured);
     // The ported adapters already dedupe their own output; the explicit second
     // pass documents the pipeline order and is a no-op on deduped rows.
     const jobs = dedupeNormalizedJobs(complete.jobs);
@@ -342,7 +364,10 @@ async function runBoardSteps(
  * that cannot itself be written propagates (the cycle must not silently lose
  * one).
  */
-async function refreshBoard(context: CycleContext, entry: ManifestBoard): Promise<BoardRunReceipt> {
+async function refreshBoard(
+  context: CycleContext,
+  entry: ApprovedManifestBoard,
+): Promise<BoardRunReceipt> {
   const { driver, runKey, clock } = context;
   const now = clock();
   const counters: FetchCounters = { requests: 0, bytes: 0 };

@@ -1,0 +1,219 @@
+[
+  {
+    "provider": "greenhouse",
+    "board_id": "relativity",
+    "employer": "Relativity Space",
+    "domain": "relativityspace.com",
+    "sector": "manufacturing",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://boards-api.greenhouse.io/v1/boards/relativity -> HTTP 200 {\"name\":\"Relativity Space\"} (employer binding verified by the board's own metadata)",
+      "board jobs https://boards-api.greenhouse.io/v1/boards/relativity/jobs?content=true -> HTTP 200, 339 posting(s)",
+      "board page https://job-boards.greenhouse.io/relativity -> HTTP 200 (200612 bytes)",
+      "employer site https://relativityspace.com/ -> HTTP 200, title \"Relativity Space\" (domain verified)",
+      "robots https://job-boards.greenhouse.io/robots.txt -> HTTP 200: every Disallow line is commented out (the board path is allowed); https://boards-api.greenhouse.io/robots.txt disallows only /embed/",
+      "terms https://www.greenhouse.com/legal -> HTTP 200 \"Greenhouse | Terms of service\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as manufacturing: aerospace launch-vehicle manufacturer (Long Beach, CA)"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only (the terms grant no republication right for posting content). Board yields 339 postings; US-eligible rows are kept by the ported isUsEligible gate at ingest."
+  },
+  {
+    "provider": "ashby",
+    "board_id": "aiuc",
+    "employer": "Artificial Intelligence Underwriting Company",
+    "domain": "aiuc-1.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.ashbyhq.com/posting-api/job-board/aiuc -> HTTP 200, 13 posting(s)",
+      "board page https://jobs.ashbyhq.com/aiuc -> HTTP 200, title \"Artificial Intelligence Underwriting Company Jobs\" (employer binding verified)",
+      "employer site https://aiuc-1.com/ -> HTTP 200, title \"AIUC-1 Standard\" (domain verified)",
+      "robots https://jobs.ashbyhq.com/robots.txt -> HTTP 200: User-Agent: * / Disallow: /meeting/ / Disallow: /b/ / Disallow: /api/ (the board path is allowed)",
+      "terms https://www.ashbyhq.com/resources/terms -> HTTP 200 \"Ashby Customer Terms of Service\" (read; no clause restricts reading public job postings)",
+      "13/13 postings carry US locations (San Francisco) — US-eligible value confirmed",
+      "sector reviewed as finance: AI underwriting / insurance risk"
+    ],
+    "notes": "api.ashbyhq.com publishes no robots policy (its robots.txt answers HTTP 401); the board's own host policy is the one reviewed and it allows the board path. redistribution metadata_only (no republication right in the terms)."
+  },
+  {
+    "provider": "ashby",
+    "board_id": "middesk",
+    "employer": "Middesk",
+    "domain": "middesk.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.ashbyhq.com/posting-api/job-board/middesk -> HTTP 200, 18 posting(s), payload mentions \"middesk\"",
+      "board page https://jobs.ashbyhq.com/middesk -> HTTP 200, title \"Middesk Jobs\" (employer binding verified)",
+      "employer site https://middesk.com/ -> HTTP 200, title \"Business Identity & KYB Platform\" (Middesk, domain verified)",
+      "robots https://jobs.ashbyhq.com/robots.txt -> HTTP 200 (board path allowed)",
+      "terms https://www.ashbyhq.com/resources/terms -> HTTP 200 (read)",
+      "18/18 postings carry US locations (San Francisco, New York) — US-eligible value confirmed",
+      "sector reviewed as finance: business identity verification / KYB for lenders"
+    ],
+    "notes": "redistribution metadata_only (no republication right in the terms)."
+  },
+  {
+    "provider": "ashby",
+    "board_id": "oscilar",
+    "employer": "Oscilar",
+    "domain": "oscilar.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.ashbyhq.com/posting-api/job-board/oscilar -> HTTP 200, 21 posting(s), payload mentions \"oscilar\"",
+      "board page https://jobs.ashbyhq.com/oscilar -> HTTP 200, title \"Oscilar Jobs\" (employer binding verified)",
+      "employer site https://oscilar.com/ -> HTTP 200, title \"AI Risk Decisioning Platform for Fintechs & Banks - Oscilar\" (domain verified)",
+      "robots https://jobs.ashbyhq.com/robots.txt -> HTTP 200 (board path allowed)",
+      "terms https://www.ashbyhq.com/resources/terms -> HTTP 200 (read)",
+      "20/21 postings carry US locations (New York, Palo Alto, Remote) — US-eligible value confirmed",
+      "sector reviewed as finance: AI risk decisioning for fintechs and banks"
+    ],
+    "notes": "redistribution metadata_only (no republication right in the terms)."
+  },
+  {
+    "provider": "ashby",
+    "board_id": "LatchBio",
+    "employer": "LatchBio",
+    "domain": "latch.bio",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.ashbyhq.com/posting-api/job-board/LatchBio -> HTTP 200, 16 posting(s), payload mentions \"latchbio\"",
+      "board page https://jobs.ashbyhq.com/LatchBio -> HTTP 200, title \"LatchBio Jobs\" (employer binding verified)",
+      "employer site https://latch.bio/ -> HTTP 200, title \"LatchBio\", og:site_name \"LatchBio\" (domain verified)",
+      "robots https://jobs.ashbyhq.com/robots.txt -> HTTP 200 (board path allowed)",
+      "terms https://www.ashbyhq.com/resources/terms -> HTTP 200 (read)",
+      "16/16 postings carry US locations (San Francisco, Remote) — US-eligible value confirmed",
+      "sector reviewed as healthcare: biotech data platform for life-science R&D"
+    ],
+    "notes": "redistribution metadata_only (no republication right in the terms)."
+  },
+  {
+    "provider": "ashby",
+    "board_id": "turquoise-health",
+    "employer": "Turquoise Health",
+    "domain": "turquoise.health",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.ashbyhq.com/posting-api/job-board/turquoise-health -> HTTP 200, 17 posting(s), payload mentions \"turquoise\"",
+      "board page https://jobs.ashbyhq.com/turquoise-health -> HTTP 200, title \"Turquoise Jobs\" (employer binding verified)",
+      "employer site https://turquoise.health/ -> HTTP 200, title \"Turquoise Health | Tomorrow's way to get healthcare paid\" (domain verified)",
+      "robots https://jobs.ashbyhq.com/robots.txt -> HTTP 200 (board path allowed)",
+      "terms https://www.ashbyhq.com/resources/terms -> HTTP 200 (read)",
+      "17/17 postings are Remote — kept under the honest US-eligible label (global/unspecified remote)",
+      "sector reviewed as healthcare: healthcare price transparency / payments"
+    ],
+    "notes": "redistribution metadata_only (no republication right in the terms). Remote-only postings are exactly the case the honest geography label names."
+  },
+  {
+    "provider": "ashby",
+    "board_id": "reframesystems",
+    "employer": "Reframe Systems",
+    "domain": "reframesystems.com",
+    "sector": "manufacturing",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.ashbyhq.com/posting-api/job-board/reframesystems -> HTTP 200, 33 posting(s), payload mentions \"reframe\"",
+      "board page https://jobs.ashbyhq.com/reframesystems -> HTTP 200, title \"Reframe Systems Jobs\" (employer binding verified)",
+      "employer site https://reframesystems.com/ -> HTTP 302 to https://www.reframe.systems/, title \"Reframe Systems | Home Builders\" (domain verified)",
+      "robots https://jobs.ashbyhq.com/robots.txt -> HTTP 200 (board path allowed)",
+      "terms https://www.ashbyhq.com/resources/terms -> HTTP 200 (read)",
+      "3/33 postings carry US locations (Andover MA, Boston) — the board's US-eligible yield is small but real",
+      "sector reviewed as manufacturing: robotic home-building manufacturer"
+    ],
+    "notes": "The employer's site redirects reframesystems.com -> reframe.systems; the source-stated domain is kept and the redirect recorded here. redistribution metadata_only."
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "employer": "Acme Labs",
+    "domain": "acme-labs.test",
+    "sector": "manufacturing",
+    "careers_url": "https://jobs.ashbyhq.com/acme-labs",
+    "provider": "ashby",
+    "board_id": "https://jobs.ashbyhq.com/acme-labs",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/terms",
+      "reviewed_by": "fixture-reviewer",
+      "reviewed_at": "2026-09-20T00:00:00.000Z"
+    },
+    "redistribution": "attribution",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://example.test/cleared-index/acme-labs"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  }
+]

@@ -75,6 +75,14 @@ export function fixtureSteps(entry: ManifestBoard, runKey: string): FixtureStep[
   if (payloads?.length) {
     return payloads.map((path) => ({ kind: "payload", path }));
   }
+  // Only approved boards are ever refreshed, and an approved entry always
+  // commits its provider; a fixture declaration without payloads needs it to
+  // serve the provider's default fixture payload.
+  if (!entry.provider) {
+    throw new FixtureModeError(
+      `fixture board "${entry.employer}" has no provider — fixture boards are approved boards.`,
+    );
+  }
   return [{ kind: "provider-default", provider: entry.provider }];
 }
 

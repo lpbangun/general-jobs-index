@@ -66,14 +66,20 @@ export type ManifestBoard = {
   domain: string;
   sector: string;
   careers_url: string;
-  provider: AtsProvider;
-  board_id: string;
+  /**
+   * The board's ATS family — `null` while the entry is `pending` and carries no
+   * committed resolution (VAL-MAN-014: a pending entry is never a guessed
+   * provider). An `approved`/`retired` entry always has one.
+   */
+  provider: AtsProvider | null;
+  /** The board token — `null` exactly while `provider` is (see above). */
+  board_id: string | null;
   geography?: string;
   permission?: Record<string, unknown>;
   redistribution?: string;
   rate_limit?: { max_rps?: number; honor_retry_after?: boolean };
   review_status: BoardReviewStatus;
-  discovery?: { kind: string; evidence_url: string };
+  discovery?: { kind: string; evidence_url: string; source_id?: string };
   /** Fixture-jail payload source (fixtures only; absent on real boards). */
   fixture?: FixtureDeclaration;
   /** Written back by the runner after each cycle (decision #54). */
@@ -81,8 +87,19 @@ export type ManifestBoard = {
   last_status?: string | null;
 };
 
+/**
+ * An entry the runner may actually fetch: `approved` with a committed
+ * provider + board id. `selectApprovedBoards` narrows to this type, so the
+ * fetch path never handles a null resolution.
+ */
+export type ApprovedManifestBoard = ManifestBoard & {
+  provider: AtsProvider;
+  board_id: string;
+};
+
 /** A board the cycle deliberately did not fetch, with its reason recorded. */
 export type SkippedBoard = {
+  /** Board id when the entry has one; else the domain/employer that names it. */
   board_id: string;
   employer: string;
   review_status: BoardReviewStatus;
@@ -91,7 +108,7 @@ export type SkippedBoard = {
 };
 
 export type ManifestSelection = {
-  approved: ManifestBoard[];
+  approved: ApprovedManifestBoard[];
   skipped: SkippedBoard[];
 };
 
@@ -107,6 +124,8 @@ function record(value: unknown): Record<string, unknown> {
     ? (value as Record<string, unknown>)
     : {};
 }
+
+const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 
 function requireText(entry: Record<string, unknown>, field: string, index: number): string {
   const value = entry[field];
@@ -210,29 +229,52 @@ function parseFixtureDeclaration(value: unknown, index: number): FixtureDeclarat
  * receipts); only the fields the runner depends on are checked, and a broken
  * entry is a hard error rather than a silent skip — an unreadable manifest must
  * never look like "nothing to fetch".
+ *
+ * A `pending` entry legitimately carries NO committed resolution (provider and
+ * board_id both null — VAL-MAN-014), so the provider is required only where the
+ * runner would fetch it: `approved`. A provider that IS present must be one of
+ * the fetchable families; an unknown provider is a hard error either way.
  */
 export function parseManifest(raw: unknown): ManifestBoard[] {
   if (!Array.isArray(raw)) throw new ManifestError("Manifest must be a JSON array of boards.");
   return raw.map((value, index) => {
     const entry = record(value);
-    const provider = requireText(entry, "provider", index);
-    if (!FETCHABLE_PROVIDERS.includes(provider as AtsProvider)) {
-      throw new ManifestError(`Manifest entry ${index} has an unusable provider "${provider}".`);
-    }
     const reviewStatus = requireText(entry, "review_status", index);
     if (reviewStatus !== "approved" && reviewStatus !== "pending" && reviewStatus !== "retired") {
       throw new ManifestError(
         `Manifest entry ${index} has an unknown review_status "${reviewStatus}".`,
       );
     }
+    const rawProvider = entry.provider;
+    const provider = rawProvider === null || rawProvider === undefined ? null : requireText(entry, "provider", index);
+    if (provider !== null && !FETCHABLE_PROVIDERS.includes(provider as AtsProvider)) {
+      throw new ManifestError(`Manifest entry ${index} has an unusable provider "${provider}".`);
+    }
+    const rawBoardId = entry.board_id;
+    const boardId = rawBoardId === null || rawBoardId === undefined ? null : requireText(entry, "board_id", index);
+    if (reviewStatus === "approved" && (provider === null || boardId === null)) {
+      throw new ManifestError(
+        `Manifest entry ${index} is approved without a committed provider/board_id ` +
+          `(provider=${JSON.stringify(rawProvider)}, board_id=${JSON.stringify(rawBoardId)}).`,
+      );
+    }
+    if ((provider === null) !== (boardId === null)) {
+      throw new ManifestError(
+        `Manifest entry ${index} sets only one of provider/board_id — they are committed together.`,
+      );
+    }
+    // A pending entry whose employer domain the discovery source never stated is
+    // legitimate (the board link is on the ATS host); an approved one always
+    // names the employer's own domain.
+    const domain = reviewStatus === "approved" ? requireText(entry, "domain", index) : text(entry.domain);
     return {
       ...(entry as unknown as ManifestBoard),
       employer: requireText(entry, "employer", index),
-      domain: requireText(entry, "domain", index),
+      domain,
       sector: requireText(entry, "sector", index),
       careers_url: requireText(entry, "careers_url", index),
-      provider: provider as AtsProvider,
-      board_id: requireText(entry, "board_id", index),
+      provider: provider as AtsProvider | null,
+      board_id: boardId,
       review_status: reviewStatus,
       fixture: parseFixtureDeclaration(entry.fixture, index),
     };
@@ -257,16 +299,29 @@ export function loadManifest(path: string): ManifestBoard[] {
  * This is the only selection path the runner uses: a board that is not
  * `approved` is recorded as `skipped`/`not_approved` and is never fetched, never
  * receipted in `board_runs`, and never written to the database.
+ *
+ * The approved branch narrows the type: an approved entry always carries its
+ * committed provider + board_id (`parseManifest` refuses one that does not), so
+ * the fetch path never sees a null resolution.
  */
-export function selectApprovedBoards(entries: ManifestBoard[]): ManifestSelection {
-  const approved: ManifestBoard[] = [];
+export function selectApprovedBoards(entries: ManifestBoard[]): {
+  approved: ApprovedManifestBoard[];
+  skipped: SkippedBoard[];
+} {
+  const approved: ApprovedManifestBoard[] = [];
   const skipped: SkippedBoard[] = [];
   for (const entry of entries) {
-    if (entry.review_status === "approved") {
-      approved.push(entry);
+    if (
+      entry.review_status === "approved" &&
+      entry.provider !== null &&
+      entry.board_id !== null
+    ) {
+      approved.push(entry as ApprovedManifestBoard);
     } else {
       skipped.push({
-        board_id: entry.board_id,
+        // A pending entry may carry no board_id yet; the receipt names it by its
+        // domain (else employer) instead of inventing an id.
+        board_id: entry.board_id ?? entry.domain ?? entry.employer,
         employer: entry.employer,
         review_status: entry.review_status,
         status: "skipped",
@@ -290,7 +345,9 @@ export function applyManifestWriteBack(
   outcomes: ReadonlyMap<string, { last_fetched_at: string; last_status: BoardRunStatus }>,
 ): ManifestBoard[] {
   return entries.map((entry) => {
-    const outcome = outcomes.get(entry.board_id);
+    // Only a committed board id can match an attempted board; a pending entry
+    // was never attempted and keeps its (null) bookkeeping untouched.
+    const outcome = entry.board_id ? outcomes.get(entry.board_id) : undefined;
     if (!outcome) return entry;
     return {
       ...entry,

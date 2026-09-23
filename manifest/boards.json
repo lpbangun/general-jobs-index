@@ -1,0 +1,2882 @@
+[
+  {
+    "employer": "Artificial Intelligence Underwriting Company",
+    "domain": "aiuc-1.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.ashbyhq.com/aiuc",
+    "provider": "ashby",
+    "board_id": "aiuc",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49527452",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Amplify Renewables",
+    "domain": "amplifyrenewables.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://amplifyrenewables.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49526311",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Apex Space",
+    "domain": "apexspace.com",
+    "sector": "logistics",
+    "sector_basis": "source_hint",
+    "careers_url": "https://www.apexspace.com/careers",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49524350",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Vistulo",
+    "domain": "ats.vistulo.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://ats.vistulo.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49523978",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Balerion AI",
+    "domain": "balerion.ai",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://balerion.ai/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525600",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Biobase",
+    "domain": "biobase.ai",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://biobase.ai/careers",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49528044",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Boom Supersonic",
+    "domain": "boomsupersonic.com",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://boomsupersonic.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49526396",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Brilliant.org",
+    "domain": "brilliant.org",
+    "sector": "education",
+    "sector_basis": "source_hint",
+    "careers_url": "https://brilliant.org/careers",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49526361",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Cardog",
+    "domain": "cardog.app",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://cardog.app/careers",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49530464",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Operations1",
+    "domain": "career.operations1.com",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://career.operations1.com/jobs",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49528234",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Confido Legal",
+    "domain": "careers.confidolegal.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://careers.confidolegal.com/careers/sr-engineer",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49552564",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "DAT",
+    "domain": "careers.dat.com",
+    "sector": "logistics",
+    "sector_basis": "source_hint",
+    "careers_url": "https://careers.dat.com/jobs/?gh_jid=6139594004",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525544",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Catalyst·Wayfare AI",
+    "domain": "catalystwayfare.ai",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://catalystwayfare.ai/careers",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49650855",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Child Mind Institute",
+    "domain": "childmind.org",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://childmind.org/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49526149",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Constructor",
+    "domain": "constructor.io",
+    "sector": "education",
+    "sector_basis": "source_hint",
+    "careers_url": "https://constructor.io/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://www.arbeitnow.co.uk/jobs/companies/constructor/remote-machine-learning-engineer-personalization-118356",
+      "source_id": "arbeitnow-job-board"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "CoVar",
+    "domain": "covar.com",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://covar.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49524691",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "exe.dev",
+    "domain": "crawshaw.io",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://crawshaw.io/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49526601",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Deya",
+    "domain": "deya.health",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://deya.health/careers/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49528637",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Enrollment123",
+    "domain": "e123insurtech.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://e123insurtech.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49524406",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "figma",
+    "domain": "eeoc.gov",
+    "sector": "education",
+    "sector_basis": "source_hint",
+    "careers_url": "https://eeoc.gov/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://www.arbeitnow.co.uk/jobs/companies/figma/software-engineer-machine-learning-london-united-kingdom-482291",
+      "source_id": "arbeitnow-job-board"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Harmonic",
+    "domain": "egmn.fa.us2.oraclecloud.com",
+    "sector": "hospitality",
+    "sector_basis": "source_hint",
+    "careers_url": "https://egmn.fa.us2.oraclecloud.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49564322",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Devin ( https://experiencedevin.com/ )",
+    "domain": "experiencedevin.com",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://experiencedevin.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49524287",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Factory",
+    "domain": "factory.ai",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://factory.ai/careers/software-engineer-security",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525399",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "fanaticscollectibles",
+    "domain": "fanaticsinc.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://fanaticsinc.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://www.arbeitnow.co.uk/jobs/companies/fanaticscollectibles/chief-of-staff-to-the-president-international-fanatics-collectibles-london-454404",
+      "source_id": "arbeitnow-job-board"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "FlixTrain",
+    "domain": "flix.careers",
+    "sector": "hospitality",
+    "sector_basis": "source_hint",
+    "careers_url": "https://flix.careers/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49529015",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Freeform ( http://freeform.co )",
+    "domain": "freeform.co",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://freeform.co/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49635387",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Furtim Modus",
+    "domain": "furtimmodus.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://furtimmodus.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525483",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Starlight",
+    "domain": "get-starlight.notion.site",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://get-starlight.notion.site/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49534647",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "ODK",
+    "domain": "getodk.org",
+    "sector": "logistics",
+    "sector_basis": "source_hint",
+    "careers_url": "https://getodk.org/about/jobs/senior-product-manager",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49524080",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "AREO",
+    "domain": "goareo.com",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://goareo.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49527344",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "G-Research",
+    "domain": "gresearch.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://gresearch.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49523740",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "InfoHawk",
+    "domain": "infohawk.com",
+    "sector": "retail",
+    "sector_basis": "source_hint",
+    "careers_url": "https://infohawk.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49524880",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Jawa.gg",
+    "domain": "jawagg.notion.site",
+    "sector": "retail",
+    "sector_basis": "source_hint",
+    "careers_url": "https://jawagg.notion.site/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49527374",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Jobgether",
+    "domain": "jobgether.com",
+    "sector": "education",
+    "sector_basis": "source_hint",
+    "careers_url": "https://jobgether.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://www.arbeitnow.fr/jobs/companies/jobgether/ai-science-writer-nebius-academy-contract-france-119042",
+      "source_id": "arbeitnow-job-board"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "AiMi",
+    "domain": "join.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://join.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49552714",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Liqid Lam",
+    "domain": "lgt.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://lgt.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://www.arbeitnow.com/jobs/companies/liqid-lam/junior-relationship-manager-investments-berlin-407146",
+      "source_id": "arbeitnow-job-board"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "LILT (Production)",
+    "domain": "lilt.com",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://lilt.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://www.arbeitnow.com/jobs/companies/lilt-production/linguist-japanese-remote-79710",
+      "source_id": "arbeitnow-job-board"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Deepl",
+    "domain": "linkedin.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://linkedin.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://www.arbeitnow.co.uk/jobs/companies/deepl/engineering-manager-inference-london-310572",
+      "source_id": "arbeitnow-job-board"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Flow Traders",
+    "domain": "lnkd.in",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://lnkd.in/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49559854",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Lumen Labs",
+    "domain": "lumenresearch.co",
+    "sector": "education",
+    "sector_basis": "source_hint",
+    "careers_url": "https://lumenresearch.co/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49667711",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Matterhaul",
+    "domain": "matterhaul.com",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://matterhaul.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49613617",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Mattermost",
+    "domain": "mattermost.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://job-boards.greenhouse.io/mattermost",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49530116",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Miltenyi Biotec",
+    "domain": "miltenyibiotec.com",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://www.miltenyibiotec.com/DE-en/about-us/careers/open-positions/job-details/show/5ce6c1a9-fae0-4428-9d12-3b98b77bc347_xx",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49532122",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Mingla",
+    "domain": "mingla.com",
+    "sector": "retail",
+    "sector_basis": "source_hint",
+    "careers_url": "https://mingla.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525053",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "MONUMENTAL",
+    "domain": "monumental.co",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://www.monumental.co/jobs",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525651",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Monumint (YC W24)",
+    "domain": "monumint.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://monumint.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49523716",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "motan",
+    "domain": "motan-group.com",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://www.motan-group.com/en/news/career/jobs/detail/softwareentwickler-c-mwd/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49523666",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Muris",
+    "domain": "muris.ai",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://muris.ai/careers",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49529054",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Natera",
+    "domain": "natera.com",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://natera.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49553119",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Neon Commerce",
+    "domain": "neonpay.com",
+    "sector": "retail",
+    "sector_basis": "source_hint",
+    "careers_url": "https://jobs.ashbyhq.com/Neon",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49537373",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Newton's Tree",
+    "domain": "newtonstree.ai",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://newtonstree.ai/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49608356",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Obi9",
+    "domain": "obi9.ai",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://obi9.ai/jobs/full-stack-engineer",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49661611",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Ohr",
+    "domain": "ohr.xyz",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://ohr.xyz/careers/5f2b1267-f692-4be6-b796-bd7e8cf53ee3",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525116",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Open Education Applications / Neon",
+    "domain": "openeducation.foundation",
+    "sector": "education",
+    "sector_basis": "source_hint",
+    "careers_url": "https://openeducation.foundation/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49522929",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Pagelove",
+    "domain": "pagelove.com",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://pagelove.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49529763",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Pathos AI",
+    "domain": "pathos.com",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://pathos.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49527113",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Pleo",
+    "domain": "pleo.io",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://pleo.io/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://www.arbeitnow.co.uk/jobs/companies/pleo/senior-backend-engineer-payments-united-kingdom-29458",
+      "source_id": "arbeitnow-job-board"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Paul Scherrer Institut (PSI), Switzerland",
+    "domain": "psi.ch",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://psi.ch/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49527388",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Quill",
+    "domain": "quill.co",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://quill.co/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49522912",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Relativity Space",
+    "domain": "relativityspace.com",
+    "sector": "manufacturing",
+    "sector_basis": "reviewed",
+    "careers_url": "https://job-boards.greenhouse.io/relativity",
+    "provider": "greenhouse",
+    "board_id": "relativity",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49528132",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Relevant Healthcare",
+    "domain": "relevant.healthcare",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://relevant.healthcare/jobs/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525147",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Rerun",
+    "domain": "rerun.io",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://rerun.io/careers",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49533651",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "RINSE",
+    "domain": "rinse.com",
+    "sector": "logistics",
+    "sector_basis": "source_hint",
+    "careers_url": "https://rinse.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525548",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Seeq",
+    "domain": "seeq.com",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://apply.workable.com/seeq/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49530381",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Shepherd (Series B)",
+    "domain": "shepherdinsurance.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://shepherdinsurance.com/careers",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49523289",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Silkline",
+    "domain": "silkline.ai",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://silkline.ai/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49526894",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Smarkets ( https://www.smarkets.com )",
+    "domain": "smarkets.com",
+    "sector": "logistics",
+    "sector_basis": "source_hint",
+    "careers_url": "https://jobs.ashbyhq.com/smarkets",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49523018",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Snout https://snout.com/",
+    "domain": "snout.com",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://snout.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49522989",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Solveintelligence",
+    "domain": "solveintelligence.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://solveintelligence.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://www.arbeitnow.co.uk/jobs/companies/solveintelligence/events-lead-london-76905",
+      "source_id": "arbeitnow-job-board"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "sonyinteractiveentertainmentglobal",
+    "domain": "sonyinteractive.com",
+    "sector": "education",
+    "sector_basis": "source_hint",
+    "careers_url": "https://sonyinteractive.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://www.arbeitnow.co.uk/jobs/companies/sonyinteractiveentertainmentglobal/staff-machine-learning-engineer-london-49577",
+      "source_id": "arbeitnow-job-board"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Spade",
+    "domain": "spade.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://spade.com/careers/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49523956",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Springcraft",
+    "domain": "springcraft.ai",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://www.springcraft.ai/careers/?role=manufacturing-engineer",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49555479",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Stand",
+    "domain": "standinsurance.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://www.standinsurance.com/careers/259bb94f-1dfd-458f-88f8-5d1f61c56847/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49527354",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "St. Jude Children's Research Hospital",
+    "domain": "stjude.org",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://talent.stjude.org/careers/JobDetail/Senior-Staff-Principal-Software-Engineer-Rust-Genomics-Infrastructure-JR6999/4886",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49530430",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Strobe Power",
+    "domain": "strobepower.com",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://strobepower.com/careers",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49534764",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Pascal",
+    "domain": "teampascal.com",
+    "sector": "retail",
+    "sector_basis": "source_hint",
+    "careers_url": "https://teampascal.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525463",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Qonto",
+    "domain": "trustpilot.com",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://trustpilot.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://www.arbeitnow.fr/jobs/companies/qonto/customer-care-france-accounting-paris-214310",
+      "source_id": "arbeitnow-job-board"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Cologne, Germany",
+    "domain": "umh.app",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://www.umh.app/careers/product-engineer-f-m-d-55-85k-eur-cologne",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49549234",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Uncountable",
+    "domain": "uncountable.com",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://www.uncountable.com/hiring/hn",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49526742",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Valstad Shipworks",
+    "domain": "valstad.com",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://valstad.com/careers/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49528413",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "vCluster Labs",
+    "domain": "vcluster.com",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://www.vcluster.com/careers",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49555567",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Whistle Robotics",
+    "domain": "whistlerobotics.com",
+    "sector": "manufacturing",
+    "sector_basis": "source_hint",
+    "careers_url": "https://whistlerobotics.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49611044",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Anterior",
+    "domain": "xn--xp5a.anterior.app",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://xn--xp5a.anterior.app/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49527193",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Carwow",
+    "domain": "youtube.com",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://jobs.ashbyhq.com/anterior",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49649994",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Artificial Analysis",
+    "domain": "",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://jobs.ashbyhq.com/artificialanalysis",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49532154",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Attendi",
+    "domain": "",
+    "sector": "healthcare",
+    "sector_basis": "source_hint",
+    "careers_url": "https://attendi.recruitee.com/",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49523228",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Comity Inc",
+    "domain": "",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://jobs.ashbyhq.com/comity",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525078",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Deeter Analytics",
+    "domain": "",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://jobs.ashbyhq.com/deeter-analytics",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49571280",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "LatchBio",
+    "domain": "latch.bio",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.ashbyhq.com/LatchBio",
+    "provider": "ashby",
+    "board_id": "LatchBio",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49530558",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Middesk",
+    "domain": "middesk.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.ashbyhq.com/middesk",
+    "provider": "ashby",
+    "board_id": "middesk",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525141",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Odyssey",
+    "domain": "",
+    "sector": "finance",
+    "sector_basis": "source_hint",
+    "careers_url": "https://jobs.ashbyhq.com/odyssey",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49527181",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Oscilar",
+    "domain": "oscilar.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.ashbyhq.com/oscilar",
+    "provider": "ashby",
+    "board_id": "oscilar",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49539823",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Reframe Systems",
+    "domain": "reframesystems.com",
+    "sector": "manufacturing",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.ashbyhq.com/reframesystems",
+    "provider": "ashby",
+    "board_id": "reframesystems",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49534270",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Robotics and AI Institute",
+    "domain": "",
+    "sector": "education",
+    "sector_basis": "source_hint",
+    "careers_url": "https://jobs.lever.co/rai",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49533419",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Turquoise Health",
+    "domain": "turquoise.health",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.ashbyhq.com/turquoise-health",
+    "provider": "ashby",
+    "board_id": "turquoise-health",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 session 87cced03)",
+      "reviewed_at": "2026-09-23T23:11:40Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49612508",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Wikimedia Foundation",
+    "domain": "",
+    "sector": "logistics",
+    "sector_basis": "source_hint",
+    "careers_url": "https://job-boards.greenhouse.io/wikimedia",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://news.ycombinator.com/item?id=49524580",
+      "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  }
+]

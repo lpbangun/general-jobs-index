@@ -1,0 +1,92 @@
+[
+  {
+    "employer": "Acme Health",
+    "domain": "acme-health.test",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "careers_url": "https://job-boards.greenhouse.io/acme-health",
+    "provider": "greenhouse",
+    "board_id": "acme-health",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.io/terms",
+      "reviewed_by": "fixture-reviewer",
+      "reviewed_at": "2026-09-20T00:00:00.000Z"
+    },
+    "redistribution": "attribution",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://example.test/cleared-index/acme-health",
+      "source_id": "fixture-cleared-index"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Acme Logistics",
+    "domain": "acme-logistics.test",
+    "sector": "logistics",
+    "sector_basis": "source_hint",
+    "careers_url": "https://acme-logistics.test/careers",
+    "provider": null,
+    "board_id": null,
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": null,
+      "robots_url": null,
+      "terms_url": null,
+      "reviewed_by": null,
+      "reviewed_at": null
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "sector_directory",
+      "evidence_url": "https://example.test/sector-directory/acme-logistics",
+      "source_id": "fixture-sector-directory"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Acme Retired",
+    "domain": "acme-retired.test",
+    "sector": "retail",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.lever.co/acme-retired",
+    "provider": "lever",
+    "board_id": "acme-retired",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "awaiting_permission",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms",
+      "reviewed_by": "fixture-reviewer",
+      "reviewed_at": "2026-09-21T00:00:00.000Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "retired",
+    "discovery": {
+      "kind": "open_dataset",
+      "evidence_url": "https://example.test/open-dataset/acme-retired",
+      "source_id": "fixture-open-dataset"
+    },
+    "last_fetched_at": "2026-09-21T00:00:00.000Z",
+    "last_status": "ok"
+  }
+]
