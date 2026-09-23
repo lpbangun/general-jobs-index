@@ -1,0 +1,35 @@
+{
+  "jobs": [
+    {
+      "id": 7001,
+      "title": "Staff Site Reliability Engineer",
+      "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/7001",
+      "location": { "name": "Austin, TX" },
+      "departments": [{ "name": "Engineering" }],
+      "content": "<p>Keep the lights on.</p>",
+      "metadata": [{ "name": "Employment Type", "value": "Full-time" }],
+      "pay_input_ranges": { "formatted_pay_range": "$200,000 - $240,000" },
+      "updated_at": "2026-08-03T12:00:00.000Z"
+    },
+    {
+      "id": 7002,
+      "title": "K-12 Teacher",
+      "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/7002",
+      "location": { "name": "Remote" },
+      "departments": [],
+      "content": "Teach mathematics to grades 6-8.",
+      "metadata": [],
+      "updated_at": "2026-08-04T12:00:00.000Z"
+    },
+    {
+      "id": 7003,
+      "title": "Field Service Technician",
+      "absolute_url": "https://job-boards.greenhouse.io/acme/jobs/7003",
+      "location": { "name": "Toronto, Canada" },
+      "departments": [{ "name": "Operations" }],
+      "content": "Service equipment on site.",
+      "metadata": [],
+      "updated_at": "2026-08-04T15:00:00.000Z"
+    }
+  ]
+}

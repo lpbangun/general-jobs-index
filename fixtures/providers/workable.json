@@ -1,0 +1,37 @@
+{
+  "jobs": [
+    {
+      "shortcode": "WK1",
+      "id": "wk-id-1",
+      "title": "Retail Associate",
+      "state": "published",
+      "url": "https://apply.workable.com/acme/j/WK1/",
+      "application_url": "https://apply.workable.com/acme/j/WK1/apply/",
+      "published_on": "2026-08-05",
+      "description": "<p>Front of store, customer service.</p>",
+      "location": {
+        "city": "Miami",
+        "region": "FL",
+        "country": "United States",
+        "countryCode": "US",
+        "location_str": "Miami, FL, United States"
+      },
+      "remote": false,
+      "telecommuting": false,
+      "department": "Retail",
+      "employment_type": "Full-time"
+    },
+    {
+      "shortcode": "WK2",
+      "title": "Night Stock Clerk",
+      "state": "published",
+      "url": "https://apply.workable.com/acme/j/WK2/",
+      "application_url": "https://apply.workable.com/acme/j/WK2/apply/",
+      "published_on": "2026-08-05",
+      "description": "<p>Stock shelves overnight.</p>",
+      "locations": [{ "country": "Germany", "countryCode": "DE", "location_str": "Berlin, Germany" }],
+      "remote": false,
+      "telecommuting": false
+    }
+  ]
+}

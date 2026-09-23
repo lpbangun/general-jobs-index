@@ -4,6 +4,13 @@
 import type { D1Database } from "@cloudflare/workers-types";
 
 declare global {
+  /**
+   * Git SHA of the built Worker, injected by the bundler (`define`) — see the
+   * `[define]` block in `wrangler.toml` and `deploy/systemd/README.md`.
+   * `refresh-contract.deployedSha()` reads it and requires a full 40-hex value.
+   */
+  const __DEPLOYED_SHA__: string;
+
   namespace Cloudflare {
     interface Env {
       /** D1 database holding jobs, changes, coverage source rows, and run receipts. */

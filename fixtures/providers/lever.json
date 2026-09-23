@@ -1,0 +1,36 @@
+[
+  {
+    "id": "lever-1",
+    "text": "Maintenance Technician",
+    "hostedUrl": "https://jobs.lever.co/acme/lever-1",
+    "categories": { "location": "Chicago, IL", "team": "Operations", "commitment": "Full-time" },
+    "workplaceType": "on-site",
+    "createdAt": 1750000000000,
+    "descriptionPlain": "Keep production lines running."
+  },
+  {
+    "id": "lever-2",
+    "text": "Forklift Operator",
+    "applyUrl": "https://jobs.lever.co/acme/lever-2/apply",
+    "categories": { "location": "Remote/global", "department": "Logistics", "commitment": "Contract" },
+    "workplaceType": "remote",
+    "createdAt": "2026-07-01T00:00:00.000Z",
+    "descriptionPlain": "Move pallets through the yard."
+  },
+  {
+    "id": "lever-3",
+    "text": "Paris Sales Lead",
+    "hostedUrl": "https://jobs.lever.co/acme/lever-3",
+    "categories": { "location": "Paris, France", "department": "Sales" },
+    "workplaceType": "on-site",
+    "descriptionPlain": "Own the French market."
+  },
+  {
+    "id": "lever-4",
+    "text": "Distributed Support Engineer",
+    "hostedUrl": "https://jobs.lever.co/acme/lever-4",
+    "categories": { "location": "Remote - worldwide", "department": "Support" },
+    "workplaceType": "remote",
+    "descriptionPlain": "Support distributed systems from anywhere."
+  }
+]

@@ -10,3 +10,12 @@ compatibility_date = "2026-09-01"
 binding = "DB"
 database_name = "general-jobs-index"
 database_id = "00000000-0000-0000-0000-000000000000"
+
+# Build identity for `refresh-contract.deployedSha()` (declared in cloudflare-env.d.ts).
+# Define values are raw JS source, so a string constant needs escaped quotes.
+# Real deploys must carry the built commit, e.g.
+#   wrangler deploy --define __DEPLOYED_SHA__:"\"$(git rev-parse HEAD)\""
+# The placeholder below keeps `wrangler dev` / `--dry-run` bundles self-describing
+# locally; it is not a build identity and is never what the live worker reports.
+[define]
+__DEPLOYED_SHA__ = "\"0000000000000000000000000000000000000000\""

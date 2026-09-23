@@ -1,0 +1,45 @@
+{
+  "jobs": [
+    {
+      "id": "ashby-1",
+      "title": "Senior Backend Engineer",
+      "department": "Engineering",
+      "location": "New York, NY",
+      "isRemote": false,
+      "workplaceType": "On-site",
+      "employmentType": "Full-time",
+      "compensation": { "compensationTierSummary": "$180K - $220K" },
+      "jobUrl": "https://jobs.ashbyhq.com/acme/ashby-1",
+      "publishedAt": "2026-08-01T00:00:00.000Z",
+      "descriptionPlain": "Build the ingestion platform. Ship fast.",
+      "isListed": true
+    },
+    {
+      "id": "ashby-2",
+      "title": "Registered Nurse",
+      "department": "Clinical",
+      "location": "Remote (US)",
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "employmentType": "Full-time",
+      "jobUrl": "https://jobs.ashbyhq.com/acme/ashby-2",
+      "publishedAt": "2026-08-02T00:00:00.000Z",
+      "descriptionPlain": "Coordinate patient care across clinics."
+    },
+    {
+      "id": "ashby-3",
+      "title": "Unlisted Role",
+      "location": "Boston, MA",
+      "jobUrl": "https://jobs.ashbyhq.com/acme/ashby-3",
+      "isListed": false
+    },
+    {
+      "id": "ashby-4",
+      "title": "Warehouse Associate",
+      "location": "Berlin, Germany",
+      "isRemote": false,
+      "jobUrl": "https://jobs.ashbyhq.com/acme/ashby-4",
+      "descriptionPlain": "Night shift logistics work."
+    }
+  ]
+}
