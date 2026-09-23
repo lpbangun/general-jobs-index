@@ -1,0 +1,152 @@
+[
+  {
+    "id": "golden-nurse-title",
+    "query": "nurse",
+    "expected_row_ids": ["job_corpus_health_0001", "job_corpus_health_0004", "job_corpus_health_0006"],
+    "note": "Non-tech archetype nurse: three Registered Nurse rows on the corpus-health fixture board."
+  },
+  {
+    "id": "golden-nursing-stemming",
+    "query": "nursing",
+    "expected_row_ids": ["job_corpus_health_0001", "job_corpus_health_0007"],
+    "note": "Porter stemming case (VAL-EVAL-005): the inflected query 'nursing' must reach 'Nurse' rows whose indexed text never spells 'nursing'."
+  },
+  {
+    "id": "golden-nursing-assistant-phrase",
+    "query": "\"nursing assistant\"",
+    "expected_row_ids": ["job_corpus_health_0013", "job_corpus_health_0014"],
+    "note": "Quoted phrase form: the two adjacent tokens sit in the title of both Nursing Assistant rows."
+  },
+  {
+    "id": "golden-welder-title",
+    "query": "welder",
+    "expected_row_ids": ["job_corpus_trades_0001", "job_corpus_trades_0004"],
+    "note": "Non-tech archetype welder: fabrication and pipe welder rows on the corpus-trades fixture board."
+  },
+  {
+    "id": "golden-welders-stemming",
+    "query": "welders",
+    "expected_row_ids": ["job_corpus_trades_0002"],
+    "note": "Plural stemming: 'welders' reaches the 'Welder' title token through the porter tokenizer."
+  },
+  {
+    "id": "golden-teacher-title",
+    "query": "teacher",
+    "expected_row_ids": ["job_corpus_schools_0001", "job_corpus_schools_0005", "job_corpus_schools_0008"],
+    "note": "Non-tech archetype teacher: K-12, substitute and special education rows on the corpus-schools fixture board."
+  },
+  {
+    "id": "golden-substitute-teacher-phrase",
+    "query": "\"substitute teacher\"",
+    "expected_row_ids": ["job_corpus_schools_0005", "job_corpus_schools_0006"],
+    "note": "Quoted phrase over the education fixture board."
+  },
+  {
+    "id": "golden-sous-chef-phrase",
+    "query": "\"sous chef\"",
+    "expected_row_ids": ["job_corpus_hospitality_0001", "job_corpus_hospitality_0004"],
+    "note": "Non-tech archetype sous chef as a contiguous phrase."
+  },
+  {
+    "id": "golden-forklift-title",
+    "query": "forklift",
+    "expected_row_ids": ["job_corpus_logistics_0001", "job_corpus_logistics_0005"],
+    "note": "Non-tech archetype forklift: operator rows on the corpus-logistics fixture board."
+  },
+  {
+    "id": "golden-retail-associate-phrase",
+    "query": "\"retail associate\"",
+    "expected_row_ids": ["job_corpus_retail_0001", "job_corpus_retail_0006"],
+    "note": "Non-tech archetype retail associate as a contiguous phrase."
+  },
+  {
+    "id": "golden-cashier",
+    "query": "cashier",
+    "expected_row_ids": ["job_corpus_retail_0007", "job_corpus_retail_0010"],
+    "note": "Retail role family beyond the archetype titles."
+  },
+  {
+    "id": "golden-housekeeper",
+    "query": "housekeeper",
+    "expected_row_ids": ["job_corpus_hospitality_0012", "job_corpus_hospitality_0013"],
+    "note": "Hospitality role family."
+  },
+  {
+    "id": "golden-dispatcher",
+    "query": "dispatcher",
+    "expected_row_ids": ["job_corpus_logistics_0013", "job_corpus_logistics_0015"],
+    "note": "Logistics role family."
+  },
+  {
+    "id": "golden-electrician",
+    "query": "electrician",
+    "expected_row_ids": ["job_corpus_trades_0011", "job_corpus_trades_0012"],
+    "note": "Trades role family."
+  },
+  {
+    "id": "golden-pipefitter",
+    "query": "pipefitter",
+    "expected_row_ids": ["job_corpus_trades_0013", "job_corpus_trades_0014"],
+    "note": "Trades role family."
+  },
+  {
+    "id": "golden-machinist",
+    "query": "machinist",
+    "expected_row_ids": ["job_corpus_trades_0005", "job_corpus_trades_0007"],
+    "note": "Trades role family (CNC Machinist)."
+  },
+  {
+    "id": "golden-radiologic",
+    "query": "radiologic",
+    "expected_row_ids": ["job_corpus_health_0019", "job_corpus_health_0020"],
+    "note": "Clinical support role (Radiologic Technologist), not a nurse title."
+  },
+  {
+    "id": "golden-counselor",
+    "query": "counselor",
+    "expected_row_ids": ["job_corpus_schools_0011", "job_corpus_schools_0012"],
+    "note": "Education role family (School Counselor)."
+  },
+  {
+    "id": "golden-closed-retained",
+    "query": "\"patient services coordinator\"",
+    "expected_row_ids": ["job_corpus_health_0021", "job_corpus_health_0022"],
+    "note": "A confirmed-closed row stays searchable when status=all: row job_corpus_health_0021 carries closed_at and must still be hit."
+  },
+  {
+    "id": "golden-boolean-or",
+    "query": "nurse OR welder",
+    "expected_row_ids": ["job_corpus_health_0001", "job_corpus_trades_0001"],
+    "note": "FTS5 boolean OR unions two role families in one query."
+  },
+  {
+    "id": "golden-boolean-and",
+    "query": "nurse AND emergency",
+    "expected_row_ids": ["job_corpus_health_0004", "job_corpus_health_0005"],
+    "note": "FTS5 boolean AND intersects the two query terms."
+  },
+  {
+    "id": "golden-boolean-not",
+    "query": "retail NOT associate",
+    "expected_row_ids": ["job_corpus_retail_0019"],
+    "note": "FTS5 boolean NOT excludes the associate rows, leaving the Retail Buyer row."
+  },
+  {
+    "id": "golden-prefix",
+    "query": "forkl*",
+    "expected_row_ids": ["job_corpus_logistics_0003"],
+    "note": "Prefix form: forkl* reaches the Forklift tokens."
+  },
+  {
+    "id": "golden-location-column",
+    "query": "Portland",
+    "expected_row_ids": ["job_corpus_aboutyou_0005"],
+    "note": "The location column is indexed: 'Portland' appears only in that row's location, never in its title or summary."
+  },
+  {
+    "id": "golden-summary-column",
+    "query": "rolling",
+    "expected_row_ids": ["job_corpus_health_0003"],
+    "note": "The summary column is indexed: 'rolling' appears in summaries only, in no title and no location."
+  }
+]

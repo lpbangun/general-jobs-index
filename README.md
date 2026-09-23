@@ -15,7 +15,7 @@ src/serve/      Cloudflare Worker read API (search, job detail, changes, coverag
 src/publish/    atomic export publisher (exports/jobs.jsonl, exports/changes.json)
 manifest/       employer registry (boards.json) + receipts/ for prove-or-retire decisions
 fixtures/       offline fixture data (fetch jail: tests never touch the network)
-evals/          golden-query evaluation gate (pnpm eval)
+evals/          golden-query evaluation gate (pnpm eval): evals/golden-queries.json + evals/run.ts
 exports/        generated published snapshots
 reports/        cycle evidence (reports/cycle-<N>/)
 deploy/systemd/ checked-in scheduled-unit documentation (never enabled by this repo)
