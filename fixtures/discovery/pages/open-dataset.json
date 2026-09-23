@@ -1,0 +1,13 @@
+{
+  "rows": [
+    {
+      "employer": "Cedar Freight Co",
+      "domain": "cedar-freight.example",
+      "sector": "logistics",
+      "title": "Forklift Operator — Night Shift",
+      "location": "Memphis, TN",
+      "evidence_url": "https://fixture.example/datasets/cedar-freight/forklift-operator",
+      "links": ["https://fixture.example/datasets/cedar-freight"]
+    }
+  ]
+}

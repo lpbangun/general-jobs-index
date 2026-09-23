@@ -1,0 +1,233 @@
+{
+  "collected_at": "2026-09-23T21:59:31.788Z",
+  "sector_coverage": {
+    "healthcare": [
+      "apprenticeship-gov-active-programs",
+      "arbeitnow-job-board",
+      "cambridge-lca-perm-open-data",
+      "dol-oflc-lca-disclosure",
+      "himalayas-remote-jobs",
+      "hn-who-is-hiring",
+      "nyc-jobs-postings",
+      "remoteok-api",
+      "remotive-remote-jobs",
+      "uscis-h1b-employer-data-hub",
+      "workintexas-job-bank"
+    ],
+    "finance": [
+      "cambridge-lca-perm-open-data",
+      "dol-oflc-lca-disclosure",
+      "himalayas-remote-jobs",
+      "hn-who-is-hiring",
+      "nyc-jobs-postings",
+      "remoteok-api",
+      "remotive-remote-jobs",
+      "uscis-h1b-employer-data-hub",
+      "workintexas-job-bank"
+    ],
+    "education": [
+      "apprenticeship-gov-active-programs",
+      "cambridge-lca-perm-open-data",
+      "dol-oflc-lca-disclosure",
+      "higheredjobs-education-board",
+      "himalayas-remote-jobs",
+      "hn-who-is-hiring",
+      "nyc-jobs-postings",
+      "remoteok-api",
+      "remotive-remote-jobs",
+      "uscis-h1b-employer-data-hub",
+      "workintexas-job-bank"
+    ],
+    "manufacturing": [
+      "apprenticeship-gov-active-programs",
+      "arbeitnow-job-board",
+      "cambridge-lca-perm-open-data",
+      "dol-oflc-lca-disclosure",
+      "hn-who-is-hiring",
+      "uscis-h1b-employer-data-hub",
+      "workintexas-job-bank"
+    ],
+    "retail": [
+      "arbeitnow-job-board",
+      "cambridge-lca-perm-open-data",
+      "dol-oflc-lca-disclosure",
+      "himalayas-remote-jobs",
+      "hn-who-is-hiring",
+      "remoteok-api",
+      "remotive-remote-jobs",
+      "uscis-h1b-employer-data-hub",
+      "workintexas-job-bank"
+    ],
+    "logistics": [
+      "apprenticeship-gov-active-programs",
+      "arbeitnow-job-board",
+      "cambridge-lca-perm-open-data",
+      "dol-oflc-lca-disclosure",
+      "himalayas-remote-jobs",
+      "hn-who-is-hiring",
+      "nyc-jobs-postings",
+      "remoteok-api",
+      "uscis-h1b-employer-data-hub",
+      "workintexas-job-bank"
+    ],
+    "hospitality": [
+      "arbeitnow-job-board",
+      "cambridge-lca-perm-open-data",
+      "dol-oflc-lca-disclosure",
+      "uscis-h1b-employer-data-hub",
+      "workintexas-job-bank"
+    ]
+  },
+  "outcomes": [
+    {
+      "source_id": "apprenticeship-gov-active-programs",
+      "kind": "open_dataset",
+      "access_mode": "manual_import",
+      "gate": "skip",
+      "gate_reason": "manual_import",
+      "fetched": false,
+      "leads_admitted": 0,
+      "leads_rejected": 0,
+      "notes": "\"apprenticeship-gov-active-programs\" is manual_import — never auto-fetched"
+    },
+    {
+      "source_id": "arbeitnow-job-board",
+      "kind": "cleared_index",
+      "access_mode": "public_page",
+      "gate": "collect",
+      "gate_reason": "public_page",
+      "fetched": true,
+      "leads_admitted": 250,
+      "leads_rejected": 0,
+      "notes": "250 lead(s) admitted from 250 source row(s)"
+    },
+    {
+      "source_id": "cambridge-lca-perm-open-data",
+      "kind": "lca_filing",
+      "access_mode": "public_page",
+      "gate": "collect",
+      "gate_reason": "public_page",
+      "fetched": true,
+      "leads_admitted": 0,
+      "leads_rejected": 0,
+      "notes": "0 lead(s) admitted from 0 source row(s)"
+    },
+    {
+      "source_id": "dol-oflc-lca-disclosure",
+      "kind": "lca_filing",
+      "access_mode": "awaiting_permission",
+      "gate": "skip",
+      "gate_reason": "awaiting_permission",
+      "fetched": false,
+      "leads_admitted": 0,
+      "leads_rejected": 0,
+      "notes": "\"dol-oflc-lca-disclosure\" is awaiting permission — reported only, never fetched"
+    },
+    {
+      "source_id": "higheredjobs-education-board",
+      "kind": "sector_directory",
+      "access_mode": "awaiting_permission",
+      "gate": "skip",
+      "gate_reason": "awaiting_permission",
+      "fetched": false,
+      "leads_admitted": 0,
+      "leads_rejected": 0,
+      "notes": "\"higheredjobs-education-board\" is awaiting permission — reported only, never fetched"
+    },
+    {
+      "source_id": "himalayas-remote-jobs",
+      "kind": "cleared_index",
+      "access_mode": "public_page",
+      "gate": "collect",
+      "gate_reason": "public_page",
+      "fetched": true,
+      "leads_admitted": 20,
+      "leads_rejected": 0,
+      "notes": "20 lead(s) admitted from 20 source row(s)"
+    },
+    {
+      "source_id": "hn-who-is-hiring",
+      "kind": "cleared_index",
+      "access_mode": "public_page",
+      "gate": "collect",
+      "gate_reason": "public_page",
+      "fetched": true,
+      "leads_admitted": 207,
+      "leads_rejected": 0,
+      "notes": "207 lead(s) admitted from 207 source row(s)"
+    },
+    {
+      "source_id": "nyc-jobs-postings",
+      "kind": "open_dataset",
+      "access_mode": "public_page",
+      "gate": "collect",
+      "gate_reason": "public_page",
+      "fetched": true,
+      "leads_admitted": 200,
+      "leads_rejected": 0,
+      "notes": "200 lead(s) admitted from 200 source row(s)"
+    },
+    {
+      "source_id": "remoteok-api",
+      "kind": "cleared_index",
+      "access_mode": "public_page",
+      "gate": "collect",
+      "gate_reason": "public_page",
+      "fetched": true,
+      "leads_admitted": 99,
+      "leads_rejected": 0,
+      "notes": "99 lead(s) admitted from 99 source row(s)"
+    },
+    {
+      "source_id": "remotive-remote-jobs",
+      "kind": "cleared_index",
+      "access_mode": "awaiting_permission",
+      "gate": "skip",
+      "gate_reason": "awaiting_permission",
+      "fetched": false,
+      "leads_admitted": 0,
+      "leads_rejected": 0,
+      "notes": "\"remotive-remote-jobs\" is awaiting permission — reported only, never fetched"
+    },
+    {
+      "source_id": "uscis-h1b-employer-data-hub",
+      "kind": "lca_filing",
+      "access_mode": "awaiting_permission",
+      "gate": "skip",
+      "gate_reason": "awaiting_permission",
+      "fetched": false,
+      "leads_admitted": 0,
+      "leads_rejected": 0,
+      "notes": "\"uscis-h1b-employer-data-hub\" is awaiting permission — reported only, never fetched"
+    },
+    {
+      "source_id": "workintexas-job-bank",
+      "kind": "sector_directory",
+      "access_mode": "awaiting_permission",
+      "gate": "skip",
+      "gate_reason": "awaiting_permission",
+      "fetched": false,
+      "leads_admitted": 0,
+      "leads_rejected": 0,
+      "notes": "\"workintexas-job-bank\" is awaiting permission — reported only, never fetched"
+    }
+  ],
+  "rejected_leads": [],
+  "fetches": [
+    "https://www.arbeitnow.com/api/job-board-api",
+    "https://data.cambridgema.gov/resource/fmbp-nphb.json?$limit=100",
+    "https://himalayas.app/jobs/api?limit=100",
+    "https://hn.algolia.com/api/v1/search_by_date?query=%22Ask%20HN%3A%20Who%20is%20hiring%22&tags=story&hitsPerPage=3",
+    "https://hn.algolia.com/api/v1/search_by_date?tags=comment,story_49522897&hitsPerPage=100&page=0",
+    "https://hn.algolia.com/api/v1/search_by_date?tags=comment,story_49522897&hitsPerPage=100&page=1",
+    "https://hn.algolia.com/api/v1/search_by_date?tags=comment,story_49522897&hitsPerPage=100&page=2",
+    "https://hn.algolia.com/api/v1/search_by_date?tags=comment,story_49522897&hitsPerPage=100&page=3",
+    "https://data.cityofnewyork.us/resource/kpav-sd4t.json?$limit=200&$order=posting_updated%20DESC",
+    "https://remoteok.com/api"
+  ],
+  "persisted": {
+    "inserted": 0,
+    "skipped": 776
+  },
+  "signals_in_database": 693
+}

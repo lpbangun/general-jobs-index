@@ -19,3 +19,8 @@ dist/
 snapshot/
 exports/jobs.jsonl
 exports/changes.json
+
+# discovery collection dumps (regenerable: pnpm discovery:collect; the reviewed
+# digest reports/discovery/sources-report.json is committed instead)
+reports/discovery/leads.json
+reports/discovery/employers.json

@@ -1,0 +1,23 @@
+[
+  {
+    "legal": "API Terms of Service: Please link back to the URL on Remote OK and mention Remote OK as a source."
+  },
+  {
+    "id": "1130001",
+    "company": "Cedar Freight Co",
+    "position": "Forklift Operator — Night Shift",
+    "tags": ["logistics", "warehouse"],
+    "location": "Memphis, TN",
+    "url": "https://remoteok.com/remote-jobs/1130001",
+    "apply_url": "https://apply.workable.com/cedarfreight/j/AB12CD34EF/"
+  },
+  {
+    "id": "1130002",
+    "company": "Riverside Resort Group",
+    "position": "Front Desk Supervisor",
+    "tags": ["hospitality", "travel"],
+    "location": "Myrtle Beach, SC",
+    "url": "https://remoteok.com/remote-jobs/1130002",
+    "apply_url": "https://apply.workable.com/riversideresort/j/FF99EE88DD/"
+  }
+]

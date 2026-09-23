@@ -16,6 +16,7 @@
     "lint": "node scripts/check-invariants.mjs",
     "dev:serve": "wrangler dev --port 8787",
     "ingest": "tsx src/ingest/run.ts",
+    "discovery:collect": "tsx src/discovery/run.ts",
     "publish:snapshot": "tsx src/publish/snapshot.ts",
     "manifest:validate": "node manifest/validate.mjs"
   },

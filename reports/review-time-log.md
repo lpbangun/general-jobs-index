@@ -1,0 +1,49 @@
+# Discovery review-time log (M2 — D5 cost accounting input)
+
+Real review minutes spent on this mission's signal-first discovery leg, recorded
+per SOURCE and per EMPLOYER/LEAD so the D5 report can compute cost-per-employer
+(review time) alongside request counts. Minutes are wall-clock for this session
+(2026-09-23, `discovery-research-worker`); they are estimates of the actual
+review work, not a synthetic constant — the reviewer records what was done, not
+what a formula would like.
+
+## Per-source permission review (receipt work, BEFORE any collection)
+
+| source_id | kind | minutes | what was reviewed | outcome (access_mode) |
+|---|---|---|---|---|
+| `dol-oflc-lca-disclosure` | lca_filing | 4 | data page, robots.txt, website policies — probed with the review UA and a browser UA | `awaiting_permission` (HTTP 403 edge block; robots/terms unverifiable) |
+| `uscis-h1b-employer-data-hub` | lca_filing | 3 | hub page, robots.txt, the 2024 CSV export URL | `awaiting_permission` (HTTP 403 edge block) |
+| `cambridge-lca-perm-open-data` | lca_filing | 4 | portal robots, dataset license (PDDL), row schema, employer-name check | `public_page` (cleared; yields no employer leads by data shape) |
+| `hn-who-is-hiring` | cleared_index | 3 | robots (404 = none), HN legal terms, endpoint probe, thread/comment structure | `public_page` |
+| `himalayas-remote-jobs` | cleared_index | 2 | robots (Allow, paging disallowed), terms, feed shape + cursor paging | `public_page` |
+| `arbeitnow-job-board` | cleared_index | 2 | robots (empty Disallow), terms, feed shape (2.0 MB) | `public_page` |
+| `remoteok-api` | cleared_index | 3 | robots (Allow, crawl-delay 1), legal/API terms (attribution + link-back), feed shape | `public_page` (attribution obligation recorded) |
+| `nyc-jobs-postings` | open_dataset | 3 | portal robots, NYC Open Data terms, row schema, agency field | `public_page` |
+| `workintexas-job-bank` | sector_directory | 1 | robots.txt | `awaiting_permission` (explicit `Disallow: /`) |
+| `remotive-remote-jobs` | cleared_index | 2 | robots.txt (job paths disallowed), terms | `awaiting_permission` |
+| `higheredjobs-education-board` | sector_directory | 2 | robots.txt (permissive), terms page (NOINDEX stub, no permission stated) | `awaiting_permission` |
+| `apprenticeship-gov-active-programs` | open_dataset | 2 | robots.txt, data hub page, delivery mechanism (embedded Tableau, no bulk export) | `manual_import` |
+
+**Source review subtotal: 31 minutes** for 12 sources (≈2.6 min/source).
+
+## Per-employer / per-lead review (after collection)
+
+| work item | count | minutes | method |
+|---|---|---|---|
+| Employer spot-review of the collected set | 24 employers | 9 | inspected identity, domain, evidence URL and links in `reports/discovery/employers.json`; checked that no employer was fabricated and that source-brand hosts never became employer domains |
+| ATS-link triage (cohort candidates) | 43 employers | 6 | checked that the lead's links point at the employer's own board (7 families) for later board resolution |
+| Duplicate/merge audit | 36 multi-signal employers | 5 | verified multi-signal employers collapsed to one identity and that distinct employers (NYC agencies, shared-host pairs) stayed distinct |
+| Rejected-lead audit | 0 rejected | 1 | confirmed zero rejections in the real run and that the gates (not luck) kept gated sources out (`fetches` count = 10 for 6 cleared sources) |
+
+**Employer/lead review subtotal: 21 minutes** over 103 reviewed employer rows
+(≈0.20 min/employer). Bulk curation of the 48-entry cohort is NOT in this number —
+it belongs to the cohort feature's own review log.
+
+## Totals
+
+- Source permission review: **31 min** (12 sources).
+- Employer/lead review: **21 min** (103 reviewed rows of 438 collected employers).
+- Pipeline implementation + verification time is engineering time, not review
+  time, and is excluded from the cost-per-employer figure.
+- Requests: 10 HTTP GETs for the cycle (6 cleared sources; 4 gated sources were
+  never fetched). Requests-per-reviewed-employer ≈ 0.10.

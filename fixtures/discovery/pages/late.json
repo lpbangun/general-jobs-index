@@ -1,0 +1,14 @@
+{
+  "rows": [
+    {
+      "employer": "Late Receipt Retail",
+      "domain": "late-receipt-retail.example",
+      "sector": "retail",
+      "title": "Store Manager",
+      "location": "Akron, OH",
+      "collected_at": "2026-09-05T00:00:00Z",
+      "evidence_url": "https://fixture.example/late/store-manager",
+      "links": ["https://fixture.example/late/store-manager"]
+    }
+  ]
+}

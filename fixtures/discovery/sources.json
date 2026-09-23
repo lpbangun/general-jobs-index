@@ -1,0 +1,97 @@
+[
+  {
+    "source_id": "fixture-cleared-index",
+    "kind": "cleared_index",
+    "url": "https://fixture.example/cleared-index.json",
+    "robots_url": "https://fixture.example/robots.txt",
+    "terms_url": "https://fixture.example/terms",
+    "access_mode": "public_page",
+    "reviewed_by": "fixture-reviewer",
+    "reviewed_at": "2026-08-01T00:00:00Z",
+    "sectors": ["healthcare", "finance"],
+    "notes": "Fixture cleared index: robots allow, terms retrieved, reviewed before collection."
+  },
+  {
+    "source_id": "fixture-sector-directory",
+    "kind": "sector_directory",
+    "url": "https://fixture.example/sector-directory.json",
+    "robots_url": "https://fixture.example/robots.txt",
+    "terms_url": "https://fixture.example/terms",
+    "access_mode": "public_page",
+    "reviewed_by": "fixture-reviewer",
+    "reviewed_at": "2026-08-10T00:00:00Z",
+    "sectors": ["healthcare", "education"],
+    "notes": "Fixture sector directory: same employer as the cleared index, different source reviewed later."
+  },
+  {
+    "source_id": "fixture-open-dataset",
+    "kind": "open_dataset",
+    "url": "https://fixture.example/open-dataset.json",
+    "robots_url": "https://fixture.example/robots.txt",
+    "terms_url": "https://fixture.example/terms",
+    "access_mode": "public_page",
+    "reviewed_by": "fixture-reviewer",
+    "reviewed_at": "2026-08-05T00:00:00Z",
+    "sectors": ["logistics"],
+    "notes": "Fixture open dataset (public domain): logistics employer leads."
+  },
+  {
+    "source_id": "fixture-lca-filings",
+    "kind": "lca_filing",
+    "url": "https://fixture.example/lca-filings.json",
+    "robots_url": "https://fixture.example/robots.txt",
+    "terms_url": "https://fixture.example/terms",
+    "access_mode": "public_page",
+    "reviewed_by": "fixture-reviewer",
+    "reviewed_at": "2026-08-03T00:00:00Z",
+    "sectors": ["healthcare", "finance", "education", "manufacturing", "retail", "hospitality", "logistics"],
+    "notes": "Fixture LCA/visa filing extract: employer leads only — never vacancies."
+  },
+  {
+    "source_id": "fixture-public-uncleared",
+    "kind": "cleared_index",
+    "url": "https://fixture.example/uncleared.json",
+    "robots_url": null,
+    "terms_url": null,
+    "access_mode": "public_page",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Publicly reachable (HTTP 200) but NO receipt: publicly reachable is not cleared."
+  },
+  {
+    "source_id": "fixture-awaiting-permission",
+    "kind": "sector_directory",
+    "url": "https://fixture.example/awaiting.json",
+    "robots_url": "https://fixture.example/robots.txt",
+    "terms_url": "https://fixture.example/terms",
+    "access_mode": "awaiting_permission",
+    "reviewed_by": "fixture-reviewer",
+    "reviewed_at": "2026-08-02T00:00:00Z",
+    "sectors": ["hospitality"],
+    "notes": "Reported only: awaiting permission, never fetched."
+  },
+  {
+    "source_id": "fixture-manual-import",
+    "kind": "open_dataset",
+    "url": "https://fixture.example/manual.json",
+    "robots_url": "https://fixture.example/robots.txt",
+    "terms_url": "https://fixture.example/terms",
+    "access_mode": "manual_import",
+    "reviewed_by": "fixture-reviewer",
+    "reviewed_at": "2026-08-04T00:00:00Z",
+    "sectors": ["manufacturing"],
+    "notes": "Manual import only: never auto-fetched."
+  },
+  {
+    "source_id": "fixture-late-receipt",
+    "kind": "lca_filing",
+    "url": "https://fixture.example/late.json",
+    "robots_url": "https://fixture.example/robots.txt",
+    "terms_url": "https://fixture.example/terms",
+    "access_mode": "public_page",
+    "reviewed_by": "fixture-reviewer",
+    "reviewed_at": "2026-09-10T00:00:00Z",
+    "sectors": ["retail"],
+    "notes": "Receipt reviewed AFTER the fixture leads were collected: must not clear them."
+  }
+]

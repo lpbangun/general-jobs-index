@@ -1,0 +1,13 @@
+{
+  "rows": [
+    {
+      "employer": "Ironworks Fabrication",
+      "domain": "ironworks-fabrication.example",
+      "sector": "manufacturing",
+      "title": "CNC Machinist",
+      "location": "Youngstown, OH",
+      "evidence_url": "https://fixture.example/manual/cnc-machinist",
+      "links": ["https://fixture.example/manual/cnc-machinist"]
+    }
+  ]
+}

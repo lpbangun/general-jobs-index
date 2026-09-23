@@ -1,0 +1,13 @@
+{
+  "rows": [
+    {
+      "employer": "Acme Health, Inc.",
+      "domain": "www.acme-health.com",
+      "sector": "healthcare",
+      "title": "Clinical Operations Manager",
+      "location": "Dublin, OH",
+      "evidence_url": "https://fixture.example/directory/acme-health/clinical-operations-manager",
+      "links": ["https://job-boards.greenhouse.io/acmehealth"]
+    }
+  ]
+}

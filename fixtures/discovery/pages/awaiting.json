@@ -1,0 +1,13 @@
+{
+  "rows": [
+    {
+      "employer": "Riverside Resort Group",
+      "domain": "riverside-resort.example",
+      "sector": "hospitality",
+      "title": "Front Desk Supervisor",
+      "location": "Myrtle Beach, SC",
+      "evidence_url": "https://fixture.example/awaiting/front-desk-supervisor",
+      "links": ["https://fixture.example/awaiting/front-desk-supervisor"]
+    }
+  ]
+}

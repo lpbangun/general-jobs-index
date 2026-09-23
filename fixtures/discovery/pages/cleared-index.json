@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "employer": "Acme Health",
+      "domain": "acme-health.com",
+      "sector": "healthcare",
+      "title": "Registered Nurse — Med/Surg",
+      "location": "Columbus, OH",
+      "evidence_url": "https://job-boards.greenhouse.io/acmehealth/jobs/4001",
+      "links": [
+        "https://job-boards.greenhouse.io/acmehealth/jobs/4001",
+        "https://www.acme-health.com/careers"
+      ]
+    },
+    {
+      "employer": "Northwind Bank",
+      "domain": "northwindbank.com",
+      "sector": "finance",
+      "title": "Credit Analyst II",
+      "location": "Charlotte, NC",
+      "evidence_url": "https://jobs.lever.co/northwindbank/8f21c0aa-11de-4c22-9f33-2b7a51c0ffee",
+      "links": [
+        "https://jobs.lever.co/northwindbank/8f21c0aa-11de-4c22-9f33-2b7a51c0ffee",
+        "https://northwindbank.com/careers"
+      ]
+    }
+  ]
+}

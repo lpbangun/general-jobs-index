@@ -1,0 +1,24 @@
+{
+  "hits": [
+    {
+      "objectID": "44991301",
+      "parent_id": "44991234",
+      "comment_text": "<p>Acme Health | Registered Nurse, Clinical Ops | Columbus, OH | Onsite | <a href=\"https://job-boards.greenhouse.io/acmehealth/jobs/4001\" rel=\"nofollow\">Apply</a> or see <a href=\"https://www.acme-health.com/careers\">careers</a></p>"
+    },
+    {
+      "objectID": "44991302",
+      "parent_id": "44991234",
+      "comment_text": "<p>Northwind Bank | Credit Analyst | Charlotte, NC | Remote (US) | https://jobs.lever.co/northwindbank/8f21c0aa-11de-4c22-9f33-2b7a51c0ffee</p>"
+    },
+    {
+      "objectID": "44991303",
+      "parent_id": "44991234",
+      "comment_text": "<p>Riverside Resort Group | Front Desk Supervisor | Myrtle Beach, SC | <a href=\"https://fixture.example/awaiting/front-desk-supervisor\">details</a></p>"
+    },
+    {
+      "objectID": "44991304",
+      "parent_id": "44991301",
+      "comment_text": "<p>This is \"Who is hiring\"... you're not hiring. <a href=\"https://fixture.example/reply/noise\">link</a></p>"
+    }
+  ]
+}

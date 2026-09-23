@@ -1,0 +1,22 @@
+{
+  "jobs": [
+    {
+      "title": "Registered Nurse — Telehealth",
+      "companyName": "Harborview Medical Center",
+      "companySlug": "harborview-medical-center",
+      "applicationLink": "https://jobs.ashbyhq.com/harborviewmed/1a2b3c4d",
+      "guid": "https://himalayas.app/companies/harborview-medical-center/jobs/registered-nurse-telehealth",
+      "description": "Telehealth nursing for a hospital network.",
+      "locationRestrictions": ["United States"]
+    },
+    {
+      "title": "Logistics Analyst",
+      "companyName": "Summit Logistics LLC",
+      "companySlug": "summit-logistics-llc",
+      "applicationLink": "https://jobs.lever.co/summitlogistics/9c8b7a65-4321-4def-8abc-112233445566",
+      "guid": "https://himalayas.app/companies/summit-logistics-llc/jobs/logistics-analyst",
+      "description": "Freight analytics and dispatch planning.",
+      "locationRestrictions": ["United States", "Canada"]
+    }
+  ]
+}

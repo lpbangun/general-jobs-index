@@ -1,0 +1,13 @@
+{
+  "rows": [
+    {
+      "employer": "Acme Health",
+      "domain": "",
+      "sector": "healthcare",
+      "title": "Physical Therapist (H-1B)",
+      "location": "Columbus, OH",
+      "evidence_url": "https://fixture.example/oflc/LCA_Disclosure_Data_FY2026_Q1.xlsx#row=4211",
+      "links": []
+    }
+  ]
+}

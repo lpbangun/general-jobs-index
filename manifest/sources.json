@@ -1,0 +1,228 @@
+[
+  {
+    "source_id": "hn-who-is-hiring",
+    "kind": "cleared_index",
+    "url": "https://hn.algolia.com/api/v1/search?query=%22Ask%20HN%3A%20Who%20is%20hiring%22&tags=story",
+    "robots_url": "https://hn.algolia.com/robots.txt",
+    "terms_url": "https://www.ycombinator.com/legal",
+    "access_mode": "public_page",
+    "reviewed_by": "discovery-research-worker (Droid agent, M2 session c0b2ca32)",
+    "reviewed_at": "2026-09-23T21:31:00Z",
+    "sectors": [
+      "healthcare",
+      "finance",
+      "education",
+      "manufacturing",
+      "retail",
+      "logistics"
+    ],
+    "notes": "Public Algolia search API over Hacker News 'Ask HN: Who is hiring?' threads. The hiring post is the evidence; the links inside the post carry the employer's own careers/ATS board. No robots policy is published for the API host (HTTP 404), and the API is documented as free public search access."
+  },
+  {
+    "source_id": "himalayas-remote-jobs",
+    "kind": "cleared_index",
+    "url": "https://himalayas.app/jobs/api",
+    "robots_url": "https://himalayas.app/robots.txt",
+    "terms_url": "https://himalayas.app/terms",
+    "access_mode": "public_page",
+    "reviewed_by": "discovery-research-worker (Droid agent, M2 session c0b2ca32)",
+    "reviewed_at": "2026-09-23T21:34:00Z",
+    "sectors": [
+      "healthcare",
+      "finance",
+      "education",
+      "retail",
+      "logistics"
+    ],
+    "notes": "Documented public jobs feed with cursor pagination. robots.txt allows crawling except pagination/apply paths; the API is the sanctioned machine-readable surface, so collection uses the API only and never the /jobs?page= listing paths."
+  },
+  {
+    "source_id": "arbeitnow-job-board",
+    "kind": "cleared_index",
+    "url": "https://www.arbeitnow.com/api/job-board-api",
+    "robots_url": "https://www.arbeitnow.com/robots.txt",
+    "terms_url": "https://www.arbeitnow.com/terms",
+    "access_mode": "public_page",
+    "reviewed_by": "discovery-research-worker (Droid agent, M2 session c0b2ca32)",
+    "reviewed_at": "2026-09-23T21:36:00Z",
+    "sectors": [
+      "hospitality",
+      "retail",
+      "manufacturing",
+      "logistics",
+      "healthcare"
+    ],
+    "notes": "Public job-board API published for third-party job boards. robots.txt carries an empty Disallow (all paths allowed). Descriptions often embed the employer's original posting link, which is what the lead keeps as a resolution link."
+  },
+  {
+    "source_id": "remoteok-api",
+    "kind": "cleared_index",
+    "url": "https://remoteok.com/api",
+    "robots_url": "https://remoteok.com/robots.txt",
+    "terms_url": "https://remoteok.com/legal",
+    "access_mode": "public_page",
+    "reviewed_by": "discovery-research-worker (Droid agent, M2 session c0b2ca32)",
+    "reviewed_at": "2026-09-23T21:38:00Z",
+    "sectors": [
+      "healthcare",
+      "finance",
+      "education",
+      "retail",
+      "logistics"
+    ],
+    "notes": "Public jobs API. robots.txt allows crawling with Crawl-delay: 1 (the collector paces at 1 request/second per host). The API terms require a link back to the posting URL and a Remote OK source mention wherever its data is republished; this project stores only employer identity + the posting URL as a LEAD, and any republished material from this source carries the attribution requirement on the manifest entry's redistribution field."
+  },
+  {
+    "source_id": "nyc-jobs-postings",
+    "kind": "open_dataset",
+    "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json",
+    "robots_url": "https://data.cityofnewyork.us/robots.txt",
+    "terms_url": "https://opendata.cityofnewyork.us/overview/#termsofuse",
+    "access_mode": "public_page",
+    "reviewed_by": "discovery-research-worker (Droid agent, M2 session c0b2ca32)",
+    "reviewed_at": "2026-09-23T21:41:00Z",
+    "sectors": [
+      "healthcare",
+      "education",
+      "finance",
+      "logistics"
+    ],
+    "notes": "NYC Open Data 'Jobs NYC Postings' (Socrata). The employer is the CITY AGENCY that posts the opening, so many postings collapse to one employer identity — the dataset contributes sector-labeled employer leads (healthcare/education/finance/logistics agencies), not a broad employer set. Rows carry titles, categories and locations; descriptions are NOT copied into lead payloads (metadata only)."
+  },
+  {
+    "source_id": "cambridge-lca-perm-open-data",
+    "kind": "lca_filing",
+    "url": "https://data.cambridgema.gov/resource/fmbp-nphb.json",
+    "robots_url": "https://data.cambridgema.gov/robots.txt",
+    "terms_url": "https://data.cambridgema.gov/d/fmbp-nphb",
+    "access_mode": "public_page",
+    "reviewed_by": "discovery-research-worker (Droid agent, M2 session c0b2ca32)",
+    "reviewed_at": "2026-09-23T21:43:00Z",
+    "sectors": [
+      "healthcare",
+      "finance",
+      "education",
+      "manufacturing",
+      "retail",
+      "hospitality",
+      "logistics"
+    ],
+    "notes": "US DOL OFLC PERM/LCA disclosure extract (H-1B/H-1B1/E-3) republished by the City of Cambridge under the Open Data Commons Public Domain Dedication and License. IMPORTANT LIMIT: the city-level aggregation publishes program/NAICS/SOC/wage detail but NO employer name, so this cleared source can never yield an employer lead — it is registered as cleared, contributes zero leads by data shape, and its LCA rows are never turned into vacancies. Employer-named OFLC disclosure data lives on dol.gov (blocked from this environment, see dol-oflc-lca-disclosure)."
+  },
+  {
+    "source_id": "dol-oflc-lca-disclosure",
+    "kind": "lca_filing",
+    "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+    "robots_url": "https://www.dol.gov/robots.txt",
+    "terms_url": "https://www.dol.gov/general/aboutdol/website-policies",
+    "access_mode": "awaiting_permission",
+    "reviewed_by": "discovery-research-worker (Droid agent, M2 session c0b2ca32) — re-verified at M2 close",
+    "reviewed_at": "2026-09-23T22:17:32.450Z",
+    "sectors": [
+      "healthcare",
+      "finance",
+      "education",
+      "manufacturing",
+      "retail",
+      "hospitality",
+      "logistics"
+    ],
+    "notes": "Re-verified 2026-09-24: https://www.dol.gov/robots.txt and the OFLC performance data page still answer HTTP 403 to both the review UA and a browser UA (edge block), so robots/terms remain unverifiable from here and the source stays awaiting_permission — reported only, never fetched. flag.dol.gov/robots.txt answers 200 but serves no disclosure data.",
+    "review_history": [
+      {
+        "reviewed_by": "discovery-research-worker (Droid agent, M2 session c0b2ca32)",
+        "reviewed_at": "2026-09-23T21:45:00Z",
+        "access_mode": "awaiting_permission",
+        "note": "The OFLC disclosure-data home (LCA/PERM/H-2B quarterly files with employer names). Every request from this environment — including robots.txt itself — is answered HTTP 403 by the edge (Akamai bot protection), so neither the robots policy nor the terms can be verified and no automated collection is possible. Cleared status is therefore NOT established: awaiting a human access decision (public-domain US-government data, but the site blocks scripted clients). This source is reported and never fetched."
+      }
+    ]
+  },
+  {
+    "source_id": "uscis-h1b-employer-data-hub",
+    "kind": "lca_filing",
+    "url": "https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub",
+    "robots_url": "https://www.uscis.gov/robots.txt",
+    "terms_url": "https://www.uscis.gov/website-policies",
+    "access_mode": "awaiting_permission",
+    "reviewed_by": "discovery-research-worker (Droid agent, M2 session c0b2ca32)",
+    "reviewed_at": "2026-09-23T21:46:00Z",
+    "sectors": [
+      "healthcare",
+      "finance",
+      "education",
+      "manufacturing",
+      "retail",
+      "hospitality",
+      "logistics"
+    ],
+    "notes": "USCIS H-1B Employer Data Hub (per-employer petition counts, CSV exports). Same edge block as dol.gov: HTTP 403 for the hub page, its CSV files, and robots.txt itself from this environment. No automated collection is possible and the terms are unverifiable — awaiting a human access decision. Reported and never fetched."
+  },
+  {
+    "source_id": "workintexas-job-bank",
+    "kind": "sector_directory",
+    "url": "https://www.workintexas.com/vosnet/Default.aspx",
+    "robots_url": "https://www.workintexas.com/robots.txt",
+    "terms_url": "https://www.workintexas.com/vosnet/Default.aspx",
+    "access_mode": "awaiting_permission",
+    "reviewed_by": "discovery-research-worker (Droid agent, M2 session c0b2ca32)",
+    "reviewed_at": "2026-09-23T21:47:00Z",
+    "sectors": [
+      "healthcare",
+      "finance",
+      "education",
+      "manufacturing",
+      "retail",
+      "hospitality",
+      "logistics"
+    ],
+    "notes": "State job bank covering every sector. robots.txt answers 'User-agent: * / Disallow: /' — the site explicitly disallows crawling, so it is publicly reachable but NOT cleared. Reported and never fetched (decision #31: 'publicly reachable' is not 'cleared')."
+  },
+  {
+    "source_id": "remotive-remote-jobs",
+    "kind": "cleared_index",
+    "url": "https://remotive.com/api/remote-jobs",
+    "robots_url": "https://remotive.com/robots.txt",
+    "terms_url": "https://remotive.com/terms-and-conditions",
+    "access_mode": "awaiting_permission",
+    "reviewed_by": "discovery-research-worker (Droid agent, M2 session c0b2ca32)",
+    "reviewed_at": "2026-09-23T21:48:00Z",
+    "sectors": [
+      "healthcare",
+      "finance",
+      "education",
+      "retail"
+    ],
+    "notes": "Public remote-jobs API, but robots.txt disallows the job listing paths (/jobs/*, /job/detail/*) and the site's terms could not be confirmed to permit bulk collection. Reachable, not cleared: awaiting_permission. Reported and never fetched."
+  },
+  {
+    "source_id": "higheredjobs-education-board",
+    "kind": "sector_directory",
+    "url": "https://www.higheredjobs.com/",
+    "robots_url": "https://www.higheredjobs.com/robots.txt",
+    "terms_url": "https://www.higheredjobs.com/terms.cfm",
+    "access_mode": "awaiting_permission",
+    "reviewed_by": "discovery-research-worker (Droid agent, M2 session c0b2ca32)",
+    "reviewed_at": "2026-09-23T21:49:00Z",
+    "sectors": [
+      "education"
+    ],
+    "notes": "Education sector job directory. robots.txt permits the listing paths, but the terms-of-use page answers with a NOINDEX stub (~900 bytes) that does not state collection permission — permission is NOT established, so this publicly reachable directory stays awaiting_permission and is never fetched. (Real example of the rule that reachability ≠ clearance.)"
+  },
+  {
+    "source_id": "apprenticeship-gov-active-programs",
+    "kind": "open_dataset",
+    "url": "https://www.apprenticeship.gov/data-and-statistics/active-programs",
+    "robots_url": "https://www.apprenticeship.gov/robots.txt",
+    "terms_url": "https://www.apprenticeship.gov/data-and-statistics",
+    "access_mode": "manual_import",
+    "reviewed_by": "discovery-research-worker (Droid agent, M2 session c0b2ca32)",
+    "reviewed_at": "2026-09-23T21:50:00Z",
+    "sectors": [
+      "manufacturing",
+      "healthcare",
+      "logistics",
+      "education"
+    ],
+    "notes": "DOL Registered Apprenticeship active-program (sponsor) data — employer sponsors across manufacturing/healthcare/logistics/trades. The registry is published only through an embedded Tableau dashboard with no bulk export or API, so the mode is manual_import: a reviewer imports sponsor rows by hand. This source is never auto-fetched."
+  }
+]

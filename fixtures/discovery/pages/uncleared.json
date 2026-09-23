@@ -1,0 +1,13 @@
+{
+  "rows": [
+    {
+      "employer": "Uncleared Widgets",
+      "domain": "uncleared-widgets.example",
+      "sector": "manufacturing",
+      "title": "Line Operator",
+      "location": "Toledo, OH",
+      "evidence_url": "https://fixture.example/uncleared/line-operator",
+      "links": ["https://fixture.example/uncleared/line-operator"]
+    }
+  ]
+}

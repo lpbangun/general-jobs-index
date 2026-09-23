@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "slug": "teilzeitkraft-kuche-munich-492007",
+      "company_name": "Munich Electrification",
+      "title": "Teilzeitkraft Küche (f/m/d)",
+      "description": "<p>Wir suchen Unterstützung in der Küche.</p><p>Original: <a href=\"https://jobs.example-munich.example/kitchen-helper\">Bewerben</a></p>",
+      "url": "https://www.arbeitnow.com/jobs/companies/munich-electrification/teilzeitkraft-kuche-munich-492007",
+      "tags": ["kitchen", "hospitality"],
+      "location": "Munich"
+    },
+    {
+      "slug": "cnc-machinist-youngstown-492008",
+      "company_name": "Ironworks Fabrication",
+      "title": "CNC Machinist",
+      "description": "<p>Machining role in a fabrication shop.</p>",
+      "url": "https://www.arbeitnow.com/jobs/companies/ironworks-fabrication/cnc-machinist-youngstown-492008",
+      "tags": ["manufacturing"],
+      "location": "Youngstown"
+    }
+  ],
+  "links": { "next": null },
+  "meta": { "current_page": 1 }
+}

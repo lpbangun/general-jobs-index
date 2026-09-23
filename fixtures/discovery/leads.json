@@ -1,0 +1,111 @@
+{
+  "domain_only": [
+    {
+      "source_id": "fixture-cleared-index",
+      "employer": "Domain Only Co",
+      "domain": "domain-only.example",
+      "sector": "retail",
+      "title": "Store Associate",
+      "evidence_url": "https://domain-only.example/",
+      "links": []
+    }
+  ],
+  "missing_evidence": [
+    {
+      "source_id": "fixture-cleared-index",
+      "employer": "No Evidence Co",
+      "domain": "no-evidence.example",
+      "sector": "retail",
+      "evidence_url": "",
+      "links": []
+    }
+  ],
+  "lca_filing": [
+    {
+      "source_id": "fixture-lca-filings",
+      "employer": "Cascade Manufacturing",
+      "domain": "",
+      "sector": "manufacturing",
+      "title": "Welder (H-1B)",
+      "location": "Portland, OR",
+      "evidence_url": "https://fixture.example/oflc/LCA_Disclosure_Data_FY2026_Q1.xlsx#row=9001",
+      "links": []
+    }
+  ],
+  "conflicting_identity": [
+    {
+      "source_id": "fixture-cleared-index",
+      "employer": "Beta Health",
+      "domain": "beta-health.example",
+      "sector": "healthcare",
+      "title": "Staff Nurse",
+      "evidence_url": "https://fixture.example/conflict/beta-health-nurse",
+      "links": []
+    },
+    {
+      "source_id": "fixture-sector-directory",
+      "employer": "Beta Health Group",
+      "domain": "www.beta-health.example",
+      "sector": "retail",
+      "title": "District Manager",
+      "evidence_url": "https://fixture.example/conflict/beta-health-group",
+      "links": []
+    }
+  ],
+  "distinct_same_host": [
+    {
+      "source_id": "fixture-cleared-index",
+      "employer": "Alpha Clinics",
+      "domain": "alpha-clinics.example",
+      "sector": "healthcare",
+      "evidence_url": "https://job-boards.greenhouse.io/alphaclinics/jobs/11",
+      "links": ["https://job-boards.greenhouse.io/alphaclinics/jobs/11"]
+    },
+    {
+      "source_id": "fixture-cleared-index",
+      "employer": "Beta Clinics",
+      "domain": "beta-clinics.example",
+      "sector": "healthcare",
+      "evidence_url": "https://job-boards.greenhouse.io/betaclinics/jobs/11",
+      "links": ["https://job-boards.greenhouse.io/betaclinics/jobs/11"]
+    }
+  ],
+  "similar_names": [
+    {
+      "source_id": "fixture-cleared-index",
+      "employer": "Acme Health",
+      "domain": "acme-health.example",
+      "sector": "healthcare",
+      "evidence_url": "https://fixture.example/similar/acme-health",
+      "links": []
+    },
+    {
+      "source_id": "fixture-cleared-index",
+      "employer": "Acme Health Partners",
+      "domain": "acme-health-partners.example",
+      "sector": "healthcare",
+      "evidence_url": "https://fixture.example/similar/acme-health-partners",
+      "links": []
+    }
+  ],
+  "lca_employer_leads": [
+    {
+      "source_id": "fixture-lca-filings",
+      "employer": "Harborview Medical Center",
+      "domain": "",
+      "sector": "healthcare",
+      "title": "Registered Nurse (H-1B)",
+      "evidence_url": "https://fixture.example/oflc/LCA_Disclosure_Data_FY2026_Q1.xlsx#row=1201",
+      "links": []
+    },
+    {
+      "source_id": "fixture-lca-filings",
+      "employer": "Summit Logistics LLC",
+      "domain": "",
+      "sector": "logistics",
+      "title": "Logistics Analyst (H-1B)",
+      "evidence_url": "https://fixture.example/oflc/LCA_Disclosure_Data_FY2026_Q1.xlsx#row=1307",
+      "links": []
+    }
+  ]
+}
