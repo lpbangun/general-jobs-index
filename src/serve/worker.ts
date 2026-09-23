@@ -7,10 +7,10 @@
 // (VAL-INV-010 — the sweep and the fetch-thrower test both enforce it).
 //
 // Type note: tsconfig enables `types: ["node"]`, so the ambient `Request`/
-// `Response` are Node's (undici) shapes and Cloudflare runtime types are imported
-// explicitly where needed. The default export is typed structurally instead of
-// with `ExportedHandler`, whose handler type expects workerd's own `Response`
-// class.
+// `Response` types are Node's own shapes and Cloudflare runtime types are
+// imported explicitly where needed. The default export is typed structurally
+// instead of with `ExportedHandler`, whose handler type expects workerd's own
+// `Response` class.
 import { createWorkerDb } from "./db";
 import { respondWithEnvelope, respondWithError, successEnvelope } from "./envelope";
 import {
