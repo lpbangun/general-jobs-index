@@ -1,0 +1,10 @@
+{
+  "note": "Fixture jail: hosts that must never be fetched by this repository. This file is the ONLY allowed location of these literals (decision #66) - the code+data sweep (VAL-INV-011) requires src/, manifest/, fixtures/, exports/ and docs/ to stay free of them. The offline suite runs under the fetch-thrower jail, and the golden eval asserts that the calls its jail recorded never target a host listed here. Job data for tests comes from the checked-in fixtures only.",
+  "hosts": [
+    "ohshi.work",
+    "linkedin.com",
+    "glassdoor.com",
+    "twitter.com",
+    "x.com"
+  ]
+}

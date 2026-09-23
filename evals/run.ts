@@ -3,7 +3,9 @@
 // This file is the eval BOOTSTRAP and the eval SUITE at once:
 //
 //   * it arms the fetch-thrower jail before anything else runs, so a green run
-//     is proof that no eval code path touched the network (VAL-EVAL-006);
+//     is proof that no eval code path touched the network (VAL-EVAL-006): the
+//     first case proves the jail bites, the last one proves the recorded calls
+//     never target a host listed in `tests/fixtures/forbidden-hosts.json`;
 //   * it seeds the checked-in fixtures into a miniflare D1 (the fixture
 //     lifecycle cycle + `fixtures/corpus/search-corpus.json`) through the same
 //     helper the offline read-API tests use — `tests/helpers/serve.ts` — and
@@ -28,7 +30,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { installFetchThrower } from "../tests/helpers/fetch-jail";
+import { forbiddenHostHits, installFetchThrower, loadForbiddenHosts } from "../tests/helpers/fetch-jail";
 import { createServeFixture, type SearchPage, type ServeFixture } from "../tests/helpers/serve";
 
 /** Frozen query set (decision #17): `{id, query, expected_row_ids[], note}`. */
@@ -283,5 +285,13 @@ test("eval ran offline: the only fetch attempt was the jail probe", () => {
     jail.calls,
     [JAIL_PROBE_URL],
     `unexpected outbound requests: ${jail.calls.join(", ")}`,
+  );
+  // The fixture jail's forbidden-host list is load-bearing, not decoration: the
+  // fixture must list hosts, and nothing the eval recorded may target one.
+  assert.ok(loadForbiddenHosts().hosts.length > 0, "the forbidden-host fixture lists no hosts");
+  assert.deepEqual(
+    forbiddenHostHits(jail.calls),
+    [],
+    `a forbidden host was targeted: ${forbiddenHostHits(jail.calls).join(", ")}`,
   );
 });
