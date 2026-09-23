@@ -1,0 +1,329 @@
+// DB seam (architecture.md §4.2): every database access in this repo goes through
+// a `D1Driver`.
+//
+//   * `MiniflareD1Driver` — offline tests/dev: a miniflare 5-alpha simulated D1
+//     (the classic `new Miniflare({...})` constructor throws; options MUST be
+//     wrapped with `convertV4MiniflareOptions()`).
+//   * `WranglerRemoteDriver` — real cycles: batched `wrangler d1 execute
+//     general-jobs-index --remote` calls (≈5.5 s per invocation, so one call per
+//     batch, never one per statement). The spawned process is injectable, which
+//     keeps the command construction and output parsing testable offline.
+//
+// The driver is typed structurally on purpose: the ambient globals in this repo
+// are Node's, and the binding only has to expose `prepare().bind().all()/.run()`
+// plus `batch()`.
+import { spawn as nodeSpawn } from "node:child_process";
+import { Miniflare, convertV4MiniflareOptions } from "miniflare";
+
+export type D1Statement = { sql: string; params?: readonly unknown[] };
+export type D1RunResult = { changes: number };
+export type D1QueryResult<T> = { results: T[]; changes: number };
+
+/** Driver seam: reads (`query`), writes (`run`) and batched writes (`batch`). */
+export type D1Driver = {
+  query<T = Record<string, unknown>>(
+    sql: string,
+    params?: readonly unknown[],
+  ): Promise<T[]>;
+  run(sql: string, params?: readonly unknown[]): Promise<D1RunResult>;
+  batch(statements: readonly D1Statement[]): Promise<D1RunResult[]>;
+};
+
+/** Minimal shape of a D1 binding (`env.DB`, or miniflare's simulated one). */
+export type D1ResultLike<T> = { results?: T[]; meta?: { changes?: number } };
+export type D1PreparedStatementLike = {
+  bind(...values: unknown[]): D1PreparedStatementLike;
+  all<T = Record<string, unknown>>(): Promise<D1ResultLike<T>>;
+  run<T = Record<string, unknown>>(): Promise<D1ResultLike<T>>;
+};
+export type D1BindingLike = {
+  prepare(sql: string): D1PreparedStatementLike;
+  batch(statements: D1PreparedStatementLike[]): Promise<D1ResultLike<unknown>[]>;
+};
+
+/** Error raised for a SQL failure reported by the remote `wrangler` invocation. */
+export class D1SqlError extends Error {
+  readonly text: string;
+
+  constructor(text: string) {
+    super(text);
+    this.name = "D1SqlError";
+    this.text = text;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// MiniflareD1Driver
+// ---------------------------------------------------------------------------
+
+/** The simulated worker script: miniflare needs a worker, the driver only uses its D1 binding. */
+const SIMULATED_SCRIPT = "export default { fetch() { return new Response('ok') } }";
+
+export type MiniflareD1Options = {
+  /** D1 binding name inside the simulated worker (default `DB`). */
+  binding?: string;
+  /** Logical database name (default `general-jobs-index`). */
+  databaseName?: string;
+  /** Persist simulated state under this root instead of an in-memory instance. */
+  persistTo?: string;
+};
+
+export class MiniflareD1Driver implements D1Driver {
+  private constructor(
+    private readonly db: D1BindingLike,
+    private readonly miniflare: Miniflare | null,
+  ) {}
+
+  /** Boot a simulated worker and take its D1 binding. */
+  static async create(options: MiniflareD1Options = {}): Promise<MiniflareD1Driver> {
+    const binding = options.binding ?? "DB";
+    const miniflare = new Miniflare(
+      convertV4MiniflareOptions({
+        modules: true,
+        script: SIMULATED_SCRIPT,
+        d1Databases: { [binding]: options.databaseName ?? "general-jobs-index" },
+        ...(options.persistTo ? { resourcePersistencePath: options.persistTo } : {}),
+      }),
+    );
+    const db = (await miniflare.getD1Database(binding)) as unknown as D1BindingLike;
+    return new MiniflareD1Driver(db, miniflare);
+  }
+
+  /** Wrap an existing binding (e.g. a Worker `env.DB`) without owning its lifecycle. */
+  static fromBinding(db: D1BindingLike): MiniflareD1Driver {
+    return new MiniflareD1Driver(db, null);
+  }
+
+  async query<T = Record<string, unknown>>(
+    sql: string,
+    params: readonly unknown[] = [],
+  ): Promise<T[]> {
+    const result = await this.db.prepare(sql).bind(...params).all<T>();
+    return result.results ?? [];
+  }
+
+  async run(sql: string, params: readonly unknown[] = []): Promise<D1RunResult> {
+    const result = await this.db.prepare(sql).bind(...params).run();
+    return { changes: Number(result.meta?.changes ?? 0) };
+  }
+
+  async batch(statements: readonly D1Statement[]): Promise<D1RunResult[]> {
+    if (statements.length === 0) return [];
+    const prepared = statements.map((statement) =>
+      this.db.prepare(statement.sql).bind(...(statement.params ?? [])),
+    );
+    const results = await this.db.batch(prepared);
+    return results.map((result) => ({ changes: Number(result.meta?.changes ?? 0) }));
+  }
+
+  /** Shut the simulated worker down (no-op for a wrapped binding). */
+  async dispose(): Promise<void> {
+    await this.miniflare?.dispose();
+  }
+}
+
+// ---------------------------------------------------------------------------
+// WranglerRemoteDriver
+// ---------------------------------------------------------------------------
+
+export type WranglerCommandResult = { code: number; stdout: string; stderr: string };
+export type WranglerSpawn = (args: readonly string[]) => Promise<WranglerCommandResult>;
+
+export type WranglerRemoteOptions = {
+  /** Database name as known to wrangler (default `general-jobs-index`). */
+  database?: string;
+  /** Executable to run (default `wrangler`, resolved from PATH). */
+  binary?: string;
+  /** Working directory for the invocation (default: this process's cwd). */
+  cwd?: string;
+  /** Injectable process runner (offline tests supply a fake). */
+  spawn?: WranglerSpawn;
+};
+
+export type WranglerStatementResult = { results: unknown[]; changes: number };
+
+/**
+ * Render a SQL string with `?` placeholders replaced by literals.
+ *
+ * The CLI cannot bind parameters, so values are inlined. Placeholders inside
+ * string literals and comments are left alone, and string values are escaped by
+ * doubling quotes — a value never terminates the statement it belongs to.
+ */
+export function inlineSqlParams(sql: string, params: readonly unknown[]): string {
+  let out = "";
+  let next = 0;
+  let quoteEnd: string | null = null;
+  let inLineComment = false;
+  for (let index = 0; index < sql.length; index += 1) {
+    const char = sql[index];
+    const following = sql[index + 1];
+    if (quoteEnd) {
+      out += char;
+      if (char === quoteEnd) {
+        if (following === quoteEnd) {
+          out += following;
+          index += 1;
+        } else {
+          quoteEnd = null;
+        }
+      }
+      continue;
+    }
+    if (inLineComment) {
+      out += char;
+      if (char === "\n") inLineComment = false;
+      continue;
+    }
+    if (char === "-" && following === "-") {
+      inLineComment = true;
+      out += char;
+      continue;
+    }
+    if (char === "'" || char === '"' || char === "`") {
+      quoteEnd = char;
+      out += char;
+      continue;
+    }
+    if (char === "?") {
+      if (next >= params.length) throw new Error("SQL placeholder count exceeds bound parameters.");
+      out += sqlLiteral(params[next]);
+      next += 1;
+      continue;
+    }
+    out += char;
+  }
+  if (next !== params.length) {
+    throw new Error("Bound parameter count exceeds SQL placeholders.");
+  }
+  return out;
+}
+
+function sqlLiteral(value: unknown): string {
+  if (value === null || value === undefined) return "NULL";
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) throw new Error("Cannot bind a non-finite number.");
+    return String(value);
+  }
+  if (typeof value === "boolean") return value ? "1" : "0";
+  if (typeof value === "string") return `'${value.replaceAll("'", "''")}'`;
+  throw new Error(`Cannot bind a ${typeof value} value to SQL.`);
+}
+
+/** Parse the JSON payload of a `wrangler d1 execute --json` invocation. */
+export function parseWranglerOutput(stdout: string): unknown {
+  const lines = stdout.split("\n");
+  const start = lines.findIndex((line) => line.trimStart().startsWith("["));
+  if (start >= 0) {
+    const payload = lines.slice(start).join("\n").trim();
+    try {
+      return JSON.parse(payload);
+    } catch {
+      // fall through to the error-object path below
+    }
+  }
+  const objectStart = lines.findIndex((line) => line.trimStart().startsWith("{"));
+  if (objectStart >= 0) {
+    const payload = lines.slice(objectStart).join("\n").trim();
+    try {
+      const parsed = JSON.parse(payload) as { error?: { text?: string; message?: string } };
+      if (parsed.error) {
+        throw new D1SqlError(parsed.error.text ?? parsed.error.message ?? "D1 statement failed.");
+      }
+    } catch (error) {
+      if (error instanceof D1SqlError) throw error;
+    }
+  }
+  throw new Error(`Unexpected wrangler d1 output: ${stdout.trim().slice(0, 400)}`);
+}
+
+export class WranglerRemoteDriver implements D1Driver {
+  private readonly database: string;
+  private readonly binary: string;
+  private readonly cwd: string | undefined;
+  private readonly spawn: WranglerSpawn;
+
+  constructor(options: WranglerRemoteOptions = {}) {
+    this.database = options.database ?? "general-jobs-index";
+    this.binary = options.binary ?? "wrangler";
+    this.cwd = options.cwd;
+    this.spawn = options.spawn ?? this.defaultSpawn;
+  }
+
+  private defaultSpawn: WranglerSpawn = (args) =>
+    new Promise((resolve, reject) => {
+      const child = nodeSpawn(this.binary, [...args], { cwd: this.cwd });
+      let stdout = "";
+      let stderr = "";
+      child.stdout?.on("data", (chunk) => {
+        stdout += String(chunk);
+      });
+      child.stderr?.on("data", (chunk) => {
+        stderr += String(chunk);
+      });
+      child.on("error", reject);
+      child.on("close", (code) => resolve({ code: code ?? 1, stdout, stderr }));
+    });
+
+  async query<T = Record<string, unknown>>(
+    sql: string,
+    params: readonly unknown[] = [],
+  ): Promise<T[]> {
+    const [result] = await this.execute([{ sql, params }]);
+    return result.results as T[];
+  }
+
+  async run(sql: string, params: readonly unknown[] = []): Promise<D1RunResult> {
+    const [result] = await this.execute([{ sql, params }]);
+    return { changes: result.changes };
+  }
+
+  async batch(statements: readonly D1Statement[]): Promise<D1RunResult[]> {
+    if (statements.length === 0) return [];
+    const results = await this.execute(statements);
+    return results.map((result) => ({ changes: result.changes }));
+  }
+
+  /** One `wrangler d1 execute --remote` invocation for the whole batch. */
+  private async execute(statements: readonly D1Statement[]): Promise<WranglerStatementResult[]> {
+    const command = statements
+      .map((statement) => inlineSqlParams(statement.sql.trim().replace(/;+$/, ""), statement.params ?? []))
+      .join(";\n");
+    const args = [
+      "d1",
+      "execute",
+      this.database,
+      "--remote",
+      "--json",
+      "-y",
+      "--command",
+      command,
+    ];
+    const { code, stdout, stderr } = await this.spawn(args);
+    if (code !== 0) {
+      throw new Error(
+        `wrangler d1 execute failed (exit ${code}): ${(stderr || stdout).trim().slice(0, 400)}`,
+      );
+    }
+    const parsed = parseWranglerOutput(stdout);
+    if (!Array.isArray(parsed)) {
+      throw new Error(`wrangler d1 execute returned no result array: ${stdout.trim().slice(0, 400)}`);
+    }
+    if (parsed.length !== statements.length) {
+      throw new Error(
+        `wrangler d1 execute returned ${parsed.length} results for ${statements.length} statements.`,
+      );
+    }
+    return parsed.map((entry) => {
+      const record = (entry ?? {}) as {
+        results?: unknown[];
+        meta?: { changes?: number };
+        error?: { text?: string };
+      };
+      if (record.error) throw new D1SqlError(record.error.text ?? "D1 statement failed.");
+      return {
+        results: Array.isArray(record.results) ? record.results : [],
+        changes: Number(record.meta?.changes ?? 0),
+      };
+    });
+  }
+}
