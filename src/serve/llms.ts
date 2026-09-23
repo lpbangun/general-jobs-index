@@ -1,0 +1,14 @@
+// Served `/llms.txt` body (architecture.md §8; VAL-READ-032…036).
+//
+// The checked-in `llms.txt` at the repository root is the source of truth: the
+// contract diffs the served body against that file, and the licensing prose in
+// DATA-LICENSE and the docs points at it. A Worker bundle cannot read the
+// repository at request time (and the offline test runner has no text-module
+// loader), so this module carries the byte-identical body. It is GENERATED —
+// edit `llms.txt` and regenerate instead of hand-editing this file:
+//
+//   PATH=/home/logani/.nvm/versions/node/v22.23.2/bin:$PATH pnpm exec tsx scripts/sync-llms.ts
+//
+// `tests/serve-llms.test.ts` compares the served body with `llms.txt`, so a
+// stale copy fails the suite instead of drifting silently.
+export const LLMS_TXT = "# general-jobs-index\n\nHiring-signal-first index of US-eligible job postings, served as a read-only JSON API on\nCloudflare Workers with D1 as the single store.\n\nDataset label: \"US-eligible postings, including global/unspecified remote\".\n\n## Endpoints\n\n- `GET /api/v1/search`: full-text search with facets `q, limit, cursor, role_family, sector,\n  remote_status, employment_type, provider, board_id, status, new_since, location, fields`.\n  Any other query parameter is rejected with 400.\n- `GET /api/v1/jobs/{id}`: one job posting with its provenance fields.\n- `GET /api/v1/changes`: change feed (`job_opened | job_closed | job_updated`) with exclusive\n  cursors; expired checkpoints answer 410.\n- `GET /api/v1/coverage`: coverage counts (distinct boards, boards by review status, jobs by sector\n  and provider) plus the geography label.\n- `GET /llms.txt`: this document.\n\nResponses carry the envelope\n`{\"data\": ..., \"page\": {\"next_cursor\": ..., \"total\": ..., \"generated_at\": ...}, \"schema_version\": \"gji.v1\"}`;\nerrors use `{\"error\": {\"code\": ..., \"message\": ...}, \"schema_version\": \"gji.v1\"}`. Every 200\nresponse carries a strong ETag, and a matching `If-None-Match` answers 304.\n\n## Scope\n\nBoards are ingested in full, only for sources whose permission review allows it. Each row carries\nprovenance (`provider`, `board_id`, `canonical_url`, `evidence_url`, `last_verified_at`). Postings\nare stored once and updated by ingest cycles; searches are answered from the index, with no\nquery-time crawling behind this API.\n\n## Licensing and rights\n\nProject-owned material is offered under CC BY 4.0. CC BY 4.0 applies only to project-owned material; source rights remain with their owners.\n\nThird-party job descriptions and other source material are NOT relicensed by this project; those rights remain with their respective owners.\nPublic readability of this API does not grant redistribution or republishing permission.\nEach board's manifest entry carries the only grant we rely on, and descriptions from metadata-only boards are withheld from published exports.\n";

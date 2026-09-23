@@ -2,7 +2,9 @@
 //
 // This file is the router and the route handlers; the parameter allowlist lives
 // in `params.ts`, the envelope/ETag rules in `envelope.ts`, the row projection in
-// `rows.ts` and the SQL in `search.ts`. Nothing here (or anywhere under
+// `rows.ts`, the search SQL in `search.ts`, the change feed in `changes.ts`, the
+// coverage aggregates in `coverage.ts` and the `/llms.txt` body in `llms.ts`.
+// Nothing here (or anywhere under
 // `src/serve/`) reaches the network: every byte served comes from the D1 binding
 // (VAL-INV-010 — the sweep and the fetch-thrower test both enforce it).
 //
@@ -12,7 +14,11 @@
 // instead of with `ExportedHandler`, whose handler type expects workerd's own
 // `Response` class.
 import { createWorkerDb } from "./db";
-import { respondWithEnvelope, respondWithError, successEnvelope } from "./envelope";
+import { respondWithEnvelope, respondWithError, respondWithText, successEnvelope } from "./envelope";
+import { ChangeFeedError } from "../lib/change-feed";
+import { LLMS_TXT } from "./llms";
+import { mapChangeFeedError, readChanges } from "./changes";
+import { readCoverage } from "./coverage";
 import {
   facetValueAllowed,
   OPEN_VOCABULARY_PARAMS,
@@ -129,10 +135,88 @@ async function handleJobDetail(
   );
 }
 
+/**
+ * First query parameter outside `allowed` (a repeated name counts), or null.
+ *
+ * The allowlist is strict on every route: an unrecognized parameter is a 400,
+ * never a silently ignored filter (decision #7).
+ */
+function unknownQueryParam(url: URL, allowed: readonly string[]): string | null {
+  const seen = new Set<string>();
+  for (const key of url.searchParams.keys()) {
+    if (!allowed.includes(key) || seen.has(key)) return key;
+    seen.add(key);
+  }
+  return null;
+}
+
+function rejectUnknownParam(url: URL, allowed: readonly string[]): Response | null {
+  const unknown = unknownQueryParam(url, allowed);
+  if (!unknown) return null;
+  return respondWithError(400, "unknown_parameter", `Unknown query parameter "${unknown}".`);
+}
+
+/**
+ * `GET /api/v1/changes` — the ported change feed (decision #4).
+ *
+ * The ported reader owns the cursor, the exclusive `(occurred_at, id)`
+ * predicate, the limit bounds and the 410 `checkpoint_expired` throw; the only
+ * thing this route decides is how a `ChangeFeedError` becomes an HTTP response.
+ */
+async function handleChanges(request: Request, url: URL, env: Cloudflare.Env): Promise<Response> {
+  if (!methodAllowed(request)) return methodNotAllowed();
+  const db = createWorkerDb(env.DB);
+  try {
+    const result = await readChanges(db, url.searchParams);
+    return respondWithEnvelope(
+      request,
+      successEnvelope(result.rows, {
+        next_cursor: result.nextCursor,
+        total: result.total,
+        generated_at: result.generatedAt,
+      }),
+    );
+  } catch (error) {
+    if (error instanceof ChangeFeedError) {
+      const failure = mapChangeFeedError(error);
+      return respondWithError(failure.status, failure.code, failure.message);
+    }
+    throw error;
+  }
+}
+
+/** `GET /api/v1/coverage` — the index's coverage counts (decision #16). */
+async function handleCoverage(request: Request, url: URL, env: Cloudflare.Env): Promise<Response> {
+  if (!methodAllowed(request)) return methodNotAllowed();
+  const rejected = rejectUnknownParam(url, []);
+  if (rejected) return rejected;
+  const db = createWorkerDb(env.DB);
+  const result = await readCoverage(db, await readWatermark(db));
+  return respondWithEnvelope(
+    request,
+    successEnvelope(result.coverage, {
+      next_cursor: null,
+      total: result.total,
+      generated_at: result.generatedAt,
+    }),
+  );
+}
+
+/** `GET /llms.txt` — the checked-in dataset document, as plain text. */
+async function handleLlms(request: Request, url: URL): Promise<Response> {
+  if (!methodAllowed(request)) return methodNotAllowed();
+  const rejected = rejectUnknownParam(url, []);
+  if (rejected) return rejected;
+  return respondWithText(request, LLMS_TXT);
+}
+
 const handler = async (request: Request, env: Cloudflare.Env): Promise<Response> => {
   const url = new URL(request.url);
   const path = normalizePath(url.pathname);
   if (path === "/api/v1/search") return handleSearch(request, url, env);
+  if (path === "/api/v1/changes") return handleChanges(request, url, env);
+  if (path === "/api/v1/coverage") return handleCoverage(request, url, env);
+  if (path === "/llms.txt") return handleLlms(request, url);
   if (path.startsWith("/api/v1/jobs/")) {
     const raw = path.slice("/api/v1/jobs/".length);
     let jobId = raw;

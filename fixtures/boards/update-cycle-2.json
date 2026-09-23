@@ -1,0 +1,24 @@
+{
+  "jobs": [
+    {
+      "id": 92001,
+      "title": "Grocery Night Stocker (Lead)",
+      "absolute_url": "https://job-boards.greenhouse.io/acme-update/jobs/92001",
+      "location": { "name": "Denver, CO" },
+      "departments": [{ "name": "Store Operations" }],
+      "content": "<p>Stock the night aisles and rotate dated goods.</p>",
+      "metadata": [{ "name": "Employment Type", "value": "Full-time" }],
+      "updated_at": "2026-09-02T00:00:00.000Z"
+    },
+    {
+      "id": 92002,
+      "title": "Deli Counter Associate",
+      "absolute_url": "https://job-boards.greenhouse.io/acme-update/jobs/92002",
+      "location": { "name": "Remote" },
+      "departments": [],
+      "content": "Serve the deli counter and keep the case clean.",
+      "metadata": [],
+      "updated_at": "2026-09-01T00:00:00.000Z"
+    }
+  ]
+}

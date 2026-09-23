@@ -20,6 +20,20 @@ export const FIXTURE_LIFECYCLE_TIME = "2026-09-20T10:00:00.000Z";
 /** Corpus seed timestamp — newer than the lifecycle, as the seed command does. */
 export const FIXTURE_CORPUS_TIME = "2026-09-20T11:00:00.000Z";
 export const FIXTURE_RUN_KEY = "seed:2026-09-20:1";
+/**
+ * Second cycle (the read surfaces' `test-run-2` scenarios: the recovery
+ * checkpoint, the new-identity window). Newer than both seeds above.
+ */
+export const FIXTURE_SECOND_CYCLE_TIME = "2026-09-20T12:00:00.000Z";
+export const FIXTURE_SECOND_RUN_KEY = "test-run-2";
+/**
+ * Build identity the fixture serves as `deployed_sha`.
+ *
+ * The Worker reads `__DEPLOYED_SHA__`, which the bundler define supplies on a
+ * real deploy; a test bundle has none, so the fixture installs one (and the
+ * coverage suite also pins the honest `null` when it is absent).
+ */
+export const FIXTURE_DEPLOYED_SHA = "0123456789abcdef0123456789abcdef01234567";
 
 export type ServeCall = {
   status: number;
@@ -32,6 +46,8 @@ export type ServeFixture = {
   driver: MiniflareD1Driver;
   env: Cloudflare.Env;
   call(path: string, init?: RequestInit): Promise<ServeCall>;
+  /** Run one more fixture cycle (a later run key / clock) against the same DB. */
+  runCycle(options?: { runKey?: string; at?: string }): Promise<void>;
   dispose(): Promise<void>;
 };
 
@@ -54,16 +70,21 @@ export async function createServeFixture(options: ServeFixtureOptions = {}): Pro
   const binding = (await miniflare.getD1Database("DB")) as unknown as D1BindingLike;
   const driver = MiniflareD1Driver.fromBinding(binding);
   await applySchema(driver);
-  if (options.lifecycle !== false) {
+  // Stand in for the bundler define (`wrangler.toml [define]`): the coverage
+  // surface reports the build identity the bundle carries, and a test bundle
+  // would otherwise carry none.
+  (globalThis as unknown as Record<string, unknown>).__DEPLOYED_SHA__ = FIXTURE_DEPLOYED_SHA;
+  const runCycle = async (cycle: { runKey?: string; at?: string } = {}) => {
     await runIngestCycle({
       driver,
-      runKey: FIXTURE_RUN_KEY,
+      runKey: cycle.runKey ?? FIXTURE_RUN_KEY,
       manifestPath: FIXTURE_LIFECYCLE_MANIFEST_PATH,
       fixtures: true,
-      clock: () => FIXTURE_LIFECYCLE_TIME,
+      clock: () => cycle.at ?? FIXTURE_LIFECYCLE_TIME,
       logger: () => undefined,
     });
-  }
+  };
+  if (options.lifecycle !== false) await runCycle();
   if (options.corpus !== false) {
     await seedSearchCorpus(driver, { now: FIXTURE_CORPUS_TIME });
   }
@@ -72,6 +93,7 @@ export async function createServeFixture(options: ServeFixtureOptions = {}): Pro
   return {
     driver,
     env,
+    runCycle,
     async call(path: string, init?: RequestInit): Promise<ServeCall> {
       const request = new Request(`http://read-api.test${path}`, init);
       const response = await worker.fetch(request, env);

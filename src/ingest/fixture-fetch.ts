@@ -55,6 +55,12 @@ export type FixtureStep =
  * transport is a permanent failure instead of a payload — the fixture-jail
  * expression of the contract's `test:fail:*` freshness-hold scenario, where the
  * board under test must NOT be refreshed successfully.
+ *
+ * `payloads_by_run` (first matching prefix wins, same rule) selects a different
+ * history for a later cycle: the fixture lifecycle uses it to serve a board its
+ * CURRENT state instead of replaying the baseline payloads, which is what keeps
+ * a second cycle from reopening what the first one closed and lets another
+ * board's later payload open a genuinely new posting.
  */
 export function fixtureSteps(entry: ManifestBoard, runKey: string): FixtureStep[] {
   const declaration = entry.fixture;
@@ -62,8 +68,12 @@ export function fixtureSteps(entry: ManifestBoard, runKey: string): FixtureStep[
     return [{ kind: "status", status: 404 }];
   }
   if (declaration?.status !== undefined) return [{ kind: "status", status: declaration.status }];
-  if (declaration?.payloads?.length) {
-    return declaration.payloads.map((path) => ({ kind: "payload", path }));
+  const scoped = declaration?.payloads_by_run
+    ? Object.entries(declaration.payloads_by_run).find(([prefix]) => runKey.startsWith(prefix))?.[1]
+    : undefined;
+  const payloads = scoped ?? declaration?.payloads;
+  if (payloads?.length) {
+    return payloads.map((path) => ({ kind: "payload", path }));
   }
   return [{ kind: "provider-default", provider: entry.provider }];
 }

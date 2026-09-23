@@ -1,0 +1,43 @@
+{
+  "jobs": [
+    {
+      "id": "ashby-1",
+      "title": "Senior Backend Engineer",
+      "department": "Engineering",
+      "location": "New York, NY",
+      "isRemote": false,
+      "workplaceType": "On-site",
+      "employmentType": "Full-time",
+      "compensation": { "compensationTierSummary": "$180K - $220K" },
+      "jobUrl": "https://jobs.ashbyhq.com/acme/ashby-1",
+      "publishedAt": "2026-08-01T00:00:00.000Z",
+      "descriptionPlain": "Build the ingestion platform. Ship fast.",
+      "isListed": true
+    },
+    {
+      "id": "ashby-2",
+      "title": "Registered Nurse",
+      "department": "Clinical",
+      "location": "Remote (US)",
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "employmentType": "Full-time",
+      "jobUrl": "https://jobs.ashbyhq.com/acme/ashby-2",
+      "publishedAt": "2026-08-02T00:00:00.000Z",
+      "descriptionPlain": "Coordinate patient care across clinics."
+    },
+    {
+      "id": "ashby-5",
+      "title": "Community Health Worker",
+      "department": "Clinical",
+      "location": "Chicago, IL",
+      "isRemote": false,
+      "workplaceType": "On-site",
+      "employmentType": "Part-time",
+      "jobUrl": "https://jobs.ashbyhq.com/acme/ashby-5",
+      "publishedAt": "2026-09-10T00:00:00.000Z",
+      "descriptionPlain": "Support patients between clinic visits.",
+      "isListed": true
+    }
+  ]
+}

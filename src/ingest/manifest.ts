@@ -45,9 +45,18 @@ const FETCHABLE_PROVIDERS: readonly AtsProvider[] = [
  * starts with one of the prefixes (the contract's `test:fail:*` freshness-hold
  * scenario: the board under test must not be refreshed successfully in that
  * cycle). Real boards never carry this key.
+ *
+ * `payloads_by_run` selects a DIFFERENT history for cycles whose run key starts
+ * with one of its keys (first match wins, the same prefix rule as
+ * `fail_run_key_prefixes`); it is how the fixture lifecycle serves a later
+ * cycle the board's current state instead of replaying the whole history (the
+ * read surfaces' second-cycle scenarios: a board that must not reopen what it
+ * closed, and a board whose payload adds a new posting). A run key that matches
+ * no entry replays `payloads`.
  */
 export type FixtureDeclaration = {
   payloads?: string[];
+  payloads_by_run?: Record<string, string[]>;
   status?: number;
   fail_run_key_prefixes?: string[];
 };
@@ -107,14 +116,27 @@ function requireText(entry: Record<string, unknown>, field: string, index: numbe
   return value.trim();
 }
 
+/** Validate one `payloads_by_run` entry list (same shape as `payloads`). */
+function parsePayloadList(value: unknown, index: number, field: string): string[] {
+  if (
+    !Array.isArray(value) ||
+    !value.length ||
+    value.some((item) => typeof item !== "string" || !item.trim())
+  ) {
+    throw new ManifestError(`Manifest entry ${index} has an empty or malformed fixture ${field}.`);
+  }
+  return value.map((item) => (item as string).trim());
+}
+
 /** Validate an entry's fixture-jail declaration (absent on real boards). */
 function parseFixtureDeclaration(value: unknown, index: number): FixtureDeclaration | undefined {
   if (value === undefined || value === null) return undefined;
   const declaration = record(value);
   const status = declaration.status;
   const payloads = declaration.payloads;
+  const payloadsByRun = declaration.payloads_by_run;
   const failPrefixes = declaration.fail_run_key_prefixes;
-  if (status !== undefined && payloads !== undefined) {
+  if (status !== undefined && (payloads !== undefined || payloadsByRun !== undefined)) {
     throw new ManifestError(
       `Manifest entry ${index} declares both fixture status and fixture payloads.`,
     );
@@ -132,6 +154,34 @@ function parseFixtureDeclaration(value: unknown, index: number): FixtureDeclarat
     }
     return failPrefixes.map((item) => (item as string).trim());
   })();
+  const runScopedPayloads = (() => {
+    if (payloadsByRun === undefined) return undefined;
+    if (
+      typeof payloadsByRun !== "object" ||
+      payloadsByRun === null ||
+      Array.isArray(payloadsByRun)
+    ) {
+      throw new ManifestError(
+        `Manifest entry ${index} has a malformed fixture payloads_by_run declaration.`,
+      );
+    }
+    const entries = Object.entries(payloadsByRun as Record<string, unknown>);
+    if (!entries.length) {
+      throw new ManifestError(
+        `Manifest entry ${index} has an empty fixture payloads_by_run declaration.`,
+      );
+    }
+    const scoped: Record<string, string[]> = {};
+    for (const [prefix, list] of entries) {
+      if (!prefix.trim()) {
+        throw new ManifestError(
+          `Manifest entry ${index} has an empty run-key prefix in payloads_by_run.`,
+        );
+      }
+      scoped[prefix.trim()] = parsePayloadList(list, index, `payloads_by_run["${prefix.trim()}"]`);
+    }
+    return scoped;
+  })();
   if (status !== undefined) {
     if (!Number.isInteger(status) || (status as number) < 400 || (status as number) > 599) {
       throw new ManifestError(
@@ -140,18 +190,12 @@ function parseFixtureDeclaration(value: unknown, index: number): FixtureDeclarat
     }
     return { status: status as number, ...(prefixes ? { fail_run_key_prefixes: prefixes } : {}) };
   }
-  if (payloads !== undefined) {
-    if (
-      !Array.isArray(payloads) ||
-      !payloads.length ||
-      payloads.some((item) => typeof item !== "string" || !item.trim())
-    ) {
-      throw new ManifestError(
-        `Manifest entry ${index} has an empty or malformed fixture payload list.`,
-      );
-    }
+  if (payloads !== undefined || runScopedPayloads !== undefined) {
     return {
-      payloads: payloads.map((item) => (item as string).trim()),
+      ...(payloads !== undefined
+        ? { payloads: parsePayloadList(payloads, index, "payload list") }
+        : {}),
+      ...(runScopedPayloads !== undefined ? { payloads_by_run: runScopedPayloads } : {}),
       ...(prefixes ? { fail_run_key_prefixes: prefixes } : {}),
     };
   }

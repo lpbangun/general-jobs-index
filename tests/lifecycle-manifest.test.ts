@@ -221,10 +221,12 @@ test("the fixture lifecycle seeds the read-surface state in one cycle", async ()
     assert.equal(summary.manifest_source, "arguments");
     assert.equal(summary.fixture_mode, true);
 
-    // 22 postings opened, then the smaller payload closed exactly two of them.
-    assert.equal(summary.boards.approved, 4);
+    // 22 postings opened, then the smaller payload closed exactly two of them;
+    // the update board opens its two rows one baseline step earlier and drifts
+    // one title at the cycle instant (the read surfaces' `job_updated` case).
+    assert.equal(summary.boards.approved, 5);
     assert.equal(summary.boards.skipped, 2);
-    assert.equal(await countRows(driver, "jobs", "status='open'"), 24);
+    assert.equal(await countRows(driver, "jobs", "status='open'"), 26);
     const closed = await rows<{ id: string; closedAt: string; lastVerifiedAt: string }>(
       driver,
       `SELECT id, closed_at AS closedAt, last_verified_at AS lastVerifiedAt FROM jobs
@@ -242,8 +244,8 @@ test("the fixture lifecycle seeds the read-surface state in one cycle", async ()
     assert.ok(closed.every((row) => row.lastVerifiedAt === "2026-09-23T10:00:00.000Z"));
 
     // The tied-timestamp case: two job_closed events share ONE occurred_at, and
-    // the lifecycle board's 22 opens sit one baseline step earlier (the other
-    // boards refresh once, in the cycle's own instant).
+    // the lifecycle boards' baseline opens sit one baseline step earlier (the
+    // other boards refresh once, in the cycle's own instant).
     const closes = await rows<{ occurredAt: string; events: number }>(
       driver,
       `SELECT occurred_at AS occurredAt, COUNT(*) AS events FROM changes
@@ -256,9 +258,15 @@ test("the fixture lifecycle seeds the read-surface state in one cycle", async ()
         WHERE change_type='job_opened' GROUP BY occurred_at ORDER BY occurred_at`,
     );
     assert.deepEqual(opens, [
-      { occurredAt: "2026-09-23T09:59:58.000Z", events: 22 },
+      { occurredAt: "2026-09-23T09:59:58.000Z", events: 24 },
       { occurredAt: "2026-09-23T10:00:00.000Z", events: 4 },
     ]);
+    const updates = await rows<{ occurredAt: string; events: number }>(
+      driver,
+      `SELECT occurred_at AS occurredAt, COUNT(*) AS events FROM changes
+        WHERE change_type='job_updated' GROUP BY occurred_at ORDER BY occurred_at`,
+    );
+    assert.deepEqual(updates, [{ occurredAt: "2026-09-23T10:00:00.000Z", events: 1 }]);
 
     // Receipts: one per attempted board; the failing board reports the failure and
     // the pending/retired boards have no receipt at all.
@@ -274,6 +282,7 @@ test("the fixture lifecycle seeds the read-surface state in one cycle", async ()
         ["acme-health", "ok"],
         ["acme-labs", "ok"],
         ["acme-mass", "ok"],
+        ["acme-update", "ok"],
       ],
     );
     const mass = receipts.find((row) => row.boardId === "acme-mass");
@@ -344,6 +353,7 @@ test("a test:fail cycle leaves the board under test unrefreshed, then recovers",
         ["acme-health", "ok"],
         ["acme-labs", "ok"],
         ["acme-mass", "failed"],
+        ["acme-update", "ok"],
       ],
       "failure isolation: one board's failure does not stop the cycle",
     );

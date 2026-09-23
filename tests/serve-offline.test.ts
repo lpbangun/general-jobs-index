@@ -49,3 +49,48 @@ test("serve offline: job detail served with fetch-thrower installed (0 throws)",
   assert.equal(missing.status, 404);
   assert.deepEqual(jail.calls, [], `outbound requests attempted: ${jail.calls.join(", ")}`);
 });
+
+test("serve offline: change feed served with fetch-thrower installed (0 throws)", async () => {
+  const first = await fixture.call("/api/v1/changes?limit=2");
+  assert.equal(first.status, 200);
+  const page = first.json<{ data: unknown[]; page: { next_cursor: string | null } }>();
+  assert.ok(page.data.length >= 1);
+  assert.ok(page.page.next_cursor);
+  const second = await fixture.call(
+    `/api/v1/changes?limit=2&cursor=${encodeURIComponent(page.page.next_cursor as string)}`,
+  );
+  assert.equal(second.status, 200);
+  const malformed = await fixture.call("/api/v1/changes?cursor=v1.not-base64!");
+  assert.equal(malformed.status, 400);
+  const etag = first.headers.get("etag") as string;
+  const conditional = await fixture.call("/api/v1/changes?limit=2", {
+    headers: { "if-none-match": etag },
+  });
+  assert.equal(conditional.status, 304);
+  assert.deepEqual(jail.calls, [], `outbound requests attempted: ${jail.calls.join(", ")}`);
+});
+
+test("serve offline: coverage served with fetch-thrower installed (0 throws)", async () => {
+  const call = await fixture.call("/api/v1/coverage");
+  assert.equal(call.status, 200);
+  const payload = call.json<{ data: { distinct_boards: number; deployed_sha: string } }>().data;
+  assert.ok(payload.distinct_boards >= 1);
+  assert.match(payload.deployed_sha, /^[0-9a-f]{40}$/);
+  const etag = call.headers.get("etag") as string;
+  const conditional = await fixture.call("/api/v1/coverage", {
+    headers: { "if-none-match": etag },
+  });
+  assert.equal(conditional.status, 304);
+  assert.deepEqual(jail.calls, [], `outbound requests attempted: ${jail.calls.join(", ")}`);
+});
+
+test("serve offline: llms.txt served with fetch-thrower installed (0 throws)", async () => {
+  const call = await fixture.call("/llms.txt");
+  assert.equal(call.status, 200);
+  assert.match(call.headers.get("content-type") as string, /^text\/plain/i);
+  assert.ok(call.body.includes("# general-jobs-index"));
+  const etag = call.headers.get("etag") as string;
+  const conditional = await fixture.call("/llms.txt", { headers: { "if-none-match": etag } });
+  assert.equal(conditional.status, 304);
+  assert.deepEqual(jail.calls, [], `outbound requests attempted: ${jail.calls.join(", ")}`);
+});

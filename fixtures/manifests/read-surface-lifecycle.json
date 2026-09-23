@@ -29,6 +29,11 @@
         "fixtures/boards/mass-guard-cycle-1.json",
         "fixtures/boards/mass-guard-cycle-3.json"
       ],
+      "payloads_by_run": {
+        "test-run-2": [
+          "fixtures/boards/mass-guard-cycle-3.json"
+        ]
+      },
       "fail_run_key_prefixes": [
         "test:fail"
       ]
@@ -88,6 +93,55 @@
     "discovery": {
       "kind": "cleared_index",
       "evidence_url": "https://example.test/cleared-index/acme-labs"
+    },
+    "fixture": {
+      "payloads_by_run": {
+        "test-run-2": [
+          "fixtures/boards/labs-cycle-2.json"
+        ]
+      }
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Acme Update Works",
+    "domain": "acme-update.test",
+    "sector": "Food & Commerce",
+    "careers_url": "https://job-boards.greenhouse.io/acme-update",
+    "provider": "greenhouse",
+    "board_id": "acme-update",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/acme-update/robots.txt",
+      "terms_url": "https://www.greenhouse.io/terms",
+      "reviewed_by": "fixture-reviewer",
+      "reviewed_at": "2026-09-20T00:00:00.000Z"
+    },
+    "redistribution": "attribution",
+    "rate_limit": {
+      "max_rps": 1,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://example.test/cleared-index/acme-update"
+    },
+    "fixture": {
+      "payloads": [
+        "fixtures/boards/update-cycle-1.json",
+        "fixtures/boards/update-cycle-2.json"
+      ],
+      "payloads_by_run": {
+        "test-run-2": [
+          "fixtures/boards/update-cycle-2.json"
+        ],
+        "test:fail": [
+          "fixtures/boards/update-cycle-2.json"
+        ]
+      }
     },
     "last_fetched_at": null,
     "last_status": null
