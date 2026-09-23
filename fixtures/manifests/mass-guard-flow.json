@@ -1,0 +1,30 @@
+[
+  {
+    "employer": "Acme Mass Health",
+    "domain": "acme-mass.test",
+    "sector": "Healthcare",
+    "careers_url": "https://job-boards.greenhouse.io/acme-mass",
+    "provider": "greenhouse",
+    "board_id": "acme-mass",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/acme-mass/robots.txt",
+      "terms_url": "https://www.greenhouse.io/terms",
+      "reviewed_by": "fixture-reviewer",
+      "reviewed_at": "2026-09-20T00:00:00.000Z"
+    },
+    "redistribution": "attribution",
+    "rate_limit": {
+      "max_rps": 1,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://example.test/cleared-index/acme-mass"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  }
+]

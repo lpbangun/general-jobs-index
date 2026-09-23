@@ -1,0 +1,148 @@
+// Run receipts (decision #25/#26, architecture.md §4.1):
+//
+//   * `ingestion_runs` — one row per cycle (run-level receipt: `run_key`,
+//     `started_at`, `completed_at`, `status`, `metrics_json`).
+//   * `board_runs` — one row per ATTEMPTED board with the request/byte counters
+//     and the observed/missing counts. Skipped (`pending`/`retired`) boards get
+//     NO row here; they are listed in the run receipt only (VAL-LIFE-050/053).
+//
+// Both tables are keyed by `run_key` (the CLI run key, form `ingest:<date>:<n>`),
+// so a cycle's receipts are reconstructable with one join (VAL-CYC-007/008).
+import type { D1Driver } from "../db/d1-driver";
+import type { AtsProvider } from "../lib/provider-types";
+import type { BoardRunStatus, ManifestBoard } from "./manifest";
+
+/** A per-board receipt row plus the ported per-result fields (VAL-LIFE-053). */
+export type BoardRunReceipt = {
+  run_key: string;
+  board_id: string;
+  board_source_id: string;
+  provider: AtsProvider;
+  employer: string;
+  status: BoardRunStatus;
+  requests: number;
+  bytes: number;
+  observed_open_count: number;
+  missing_count: number;
+  error: string | null;
+  completed_at: string;
+  /** Ported `SourceRefreshResult` counters (persisted with the receipt JSON). */
+  verified: number;
+  opened: number;
+  closed: number;
+  observed: number;
+  snapshot_id: string | null;
+  quarantine_reason: string | null;
+};
+
+/**
+ * `board_sources.id` for a manifest board: deterministic, unique per
+ * (provider, board_id), and stable across cycles — the persistence layer only
+ * ever UPDATEs a `board_sources` row, so the runner must register it first.
+ */
+export function boardSourceId(provider: AtsProvider, boardId: string): string {
+  const safe = `${provider}:${boardId}`.replace(/[^A-Za-z0-9._:-]+/g, "_").slice(0, 180);
+  return `source_${safe}`;
+}
+
+/**
+ * Register (or re-register) the `board_sources` row for an approved board.
+ *
+ * Manifest fields are refreshed from the entry; freshness columns
+ * (`last_attempted_at`, `last_successful_at`, `last_error`,
+ * `consecutive_failures`, the quarantine pointers) belong to the persistence
+ * layer and are never touched here.
+ */
+export async function registerBoardSource(
+  driver: D1Driver,
+  entry: ManifestBoard,
+  now: string,
+): Promise<string> {
+  const id = boardSourceId(entry.provider, entry.board_id);
+  await driver.run(
+    `INSERT INTO board_sources (
+      id, board_id, provider, employer, domain, careers_url, sector,
+      review_status, enabled, discovery_status, first_discovered_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, 'active', ?)
+    ON CONFLICT DO UPDATE SET
+      board_id=excluded.board_id, provider=excluded.provider,
+      employer=excluded.employer, domain=excluded.domain,
+      careers_url=excluded.careers_url, sector=excluded.sector,
+      review_status=excluded.review_status, enabled=1`,
+    [
+      id,
+      entry.board_id,
+      entry.provider,
+      entry.employer,
+      entry.domain,
+      entry.careers_url,
+      entry.sector,
+      entry.review_status,
+      now,
+    ],
+  );
+  return id;
+}
+
+/**
+ * Persist one board receipt. Upsert on `(run_key, board_id)` so a re-run of the
+ * same cycle key cannot double-receipt a board.
+ */
+export async function writeBoardRunReceipt(
+  driver: D1Driver,
+  receipt: BoardRunReceipt,
+): Promise<void> {
+  await driver.run(
+    `INSERT INTO board_runs (
+      run_key, board_id, status, requests, bytes, observed_open_count,
+      missing_count, error, completed_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(run_key, board_id) DO UPDATE SET
+      status=excluded.status, requests=excluded.requests, bytes=excluded.bytes,
+      observed_open_count=excluded.observed_open_count,
+      missing_count=excluded.missing_count, error=excluded.error,
+      completed_at=excluded.completed_at`,
+    [
+      receipt.run_key,
+      receipt.board_id,
+      receipt.status,
+      receipt.requests,
+      receipt.bytes,
+      receipt.observed_open_count,
+      receipt.missing_count,
+      receipt.error,
+      receipt.completed_at,
+    ],
+  );
+}
+
+/** Open the run-level receipt. `status` stays `running` until the cycle ends. */
+export async function startIngestionRun(
+  driver: D1Driver,
+  runKey: string,
+  startedAt: string,
+): Promise<void> {
+  await driver.run(
+    `INSERT INTO ingestion_runs (run_key, started_at, completed_at, status, metrics_json)
+      VALUES (?, ?, NULL, 'running', '{}')
+      ON CONFLICT(run_key) DO UPDATE SET
+        started_at=excluded.started_at, completed_at=NULL, status='running',
+        metrics_json='{}'`,
+    [runKey, startedAt],
+  );
+}
+
+/** Close the run-level receipt with the cycle's reconciled totals. */
+export async function completeIngestionRun(
+  driver: D1Driver,
+  runKey: string,
+  status: string,
+  metrics: Record<string, unknown>,
+  completedAt: string,
+): Promise<void> {
+  await driver.run(
+    `UPDATE ingestion_runs SET completed_at=?, status=?, metrics_json=?
+      WHERE run_key=?`,
+    [completedAt, status, JSON.stringify(metrics), runKey],
+  );
+}

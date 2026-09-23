@@ -129,6 +129,9 @@ export class MiniflareD1Driver implements D1Driver {
 export type WranglerCommandResult = { code: number; stdout: string; stderr: string };
 export type WranglerSpawn = (args: readonly string[]) => Promise<WranglerCommandResult>;
 
+/** `--remote` (real cycles, the default) or `--local` (wrangler dev's D1 state). */
+export type WranglerDriverMode = "remote" | "local";
+
 export type WranglerRemoteOptions = {
   /** Database name as known to wrangler (default `general-jobs-index`). */
   database?: string;
@@ -138,6 +141,13 @@ export type WranglerRemoteOptions = {
   cwd?: string;
   /** Injectable process runner (offline tests supply a fake). */
   spawn?: WranglerSpawn;
+  /** Target database (default `remote` — real cycles never write local by accident). */
+  mode?: WranglerDriverMode;
+  /**
+   * Local persist root (`--persist-to`). Only meaningful with `mode: "local"`;
+   * share it with `wrangler dev` so both see the same local D1 state.
+   */
+  persistTo?: string;
 };
 
 export type WranglerStatementResult = { results: unknown[]; changes: number };
@@ -241,12 +251,21 @@ export class WranglerRemoteDriver implements D1Driver {
   private readonly binary: string;
   private readonly cwd: string | undefined;
   private readonly spawn: WranglerSpawn;
+  private readonly mode: WranglerDriverMode;
+  private readonly persistTo: string | undefined;
 
   constructor(options: WranglerRemoteOptions = {}) {
     this.database = options.database ?? "general-jobs-index";
     this.binary = options.binary ?? "wrangler";
     this.cwd = options.cwd;
     this.spawn = options.spawn ?? this.defaultSpawn;
+    this.mode = options.mode ?? "remote";
+    this.persistTo = options.persistTo;
+  }
+
+  /** Which D1 this driver writes: the live database or wrangler's local state. */
+  get target(): WranglerDriverMode {
+    return this.mode;
   }
 
   private defaultSpawn: WranglerSpawn = (args) =>
@@ -273,6 +292,14 @@ export class WranglerRemoteDriver implements D1Driver {
   }
 
   async run(sql: string, params: readonly unknown[] = []): Promise<D1RunResult> {
+    if (this.mode === "local") {
+      // `wrangler d1 execute --local` reports only `duration` in `meta`, so the
+      // affected-row count is read back from SQLite itself: `changes()` runs in
+      // the same session and therefore sees exactly the statement above.
+      const results = await this.execute([{ sql, params }, { sql: "SELECT changes() AS changes" }]);
+      const row = results[1]?.results[0] as { changes?: number } | undefined;
+      return { changes: Number(row?.changes ?? 0) };
+    }
     const [result] = await this.execute([{ sql, params }]);
     return { changes: result.changes };
   }
@@ -283,7 +310,7 @@ export class WranglerRemoteDriver implements D1Driver {
     return results.map((result) => ({ changes: result.changes }));
   }
 
-  /** One `wrangler d1 execute --remote` invocation for the whole batch. */
+  /** One `wrangler d1 execute --remote|--local` invocation for the whole batch. */
   private async execute(statements: readonly D1Statement[]): Promise<WranglerStatementResult[]> {
     const command = statements
       .map((statement) => inlineSqlParams(statement.sql.trim().replace(/;+$/, ""), statement.params ?? []))
@@ -292,9 +319,10 @@ export class WranglerRemoteDriver implements D1Driver {
       "d1",
       "execute",
       this.database,
-      "--remote",
+      this.mode === "local" ? "--local" : "--remote",
       "--json",
       "-y",
+      ...(this.persistTo ? ["--persist-to", this.persistTo] : []),
       "--command",
       command,
     ];

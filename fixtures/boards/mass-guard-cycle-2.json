@@ -1,0 +1,130 @@
+{
+  "jobs": [
+    {
+      "id": 91001,
+      "title": "Clinical Nurse 91001",
+      "absolute_url": "https://job-boards.greenhouse.io/acme-mass/jobs/91001",
+      "location": {
+        "name": "Denver, CO"
+      },
+      "departments": [
+        {
+          "name": "Clinical"
+        }
+      ],
+      "content": "<p>Cycle fixture body for posting 91001.</p>",
+      "metadata": [
+        {
+          "name": "Employment Type",
+          "value": "Full-time"
+        }
+      ],
+      "updated_at": "2026-09-01T00:00:00.000Z"
+    },
+    {
+      "id": 91002,
+      "title": "Clinical Nurse 91002",
+      "absolute_url": "https://job-boards.greenhouse.io/acme-mass/jobs/91002",
+      "location": {
+        "name": "Denver, CO"
+      },
+      "departments": [
+        {
+          "name": "Clinical"
+        }
+      ],
+      "content": "<p>Cycle fixture body for posting 91002.</p>",
+      "metadata": [
+        {
+          "name": "Employment Type",
+          "value": "Full-time"
+        }
+      ],
+      "updated_at": "2026-09-01T00:00:00.000Z"
+    },
+    {
+      "id": 91003,
+      "title": "Clinical Nurse 91003",
+      "absolute_url": "https://job-boards.greenhouse.io/acme-mass/jobs/91003",
+      "location": {
+        "name": "Denver, CO"
+      },
+      "departments": [
+        {
+          "name": "Clinical"
+        }
+      ],
+      "content": "<p>Cycle fixture body for posting 91003.</p>",
+      "metadata": [
+        {
+          "name": "Employment Type",
+          "value": "Full-time"
+        }
+      ],
+      "updated_at": "2026-09-01T00:00:00.000Z"
+    },
+    {
+      "id": 91004,
+      "title": "Clinical Nurse 91004",
+      "absolute_url": "https://job-boards.greenhouse.io/acme-mass/jobs/91004",
+      "location": {
+        "name": "Denver, CO"
+      },
+      "departments": [
+        {
+          "name": "Clinical"
+        }
+      ],
+      "content": "<p>Cycle fixture body for posting 91004.</p>",
+      "metadata": [
+        {
+          "name": "Employment Type",
+          "value": "Full-time"
+        }
+      ],
+      "updated_at": "2026-09-01T00:00:00.000Z"
+    },
+    {
+      "id": 91005,
+      "title": "Clinical Nurse 91005",
+      "absolute_url": "https://job-boards.greenhouse.io/acme-mass/jobs/91005",
+      "location": {
+        "name": "Denver, CO"
+      },
+      "departments": [
+        {
+          "name": "Clinical"
+        }
+      ],
+      "content": "<p>Cycle fixture body for posting 91005.</p>",
+      "metadata": [
+        {
+          "name": "Employment Type",
+          "value": "Full-time"
+        }
+      ],
+      "updated_at": "2026-09-01T00:00:00.000Z"
+    },
+    {
+      "id": 91006,
+      "title": "Clinical Nurse 91006",
+      "absolute_url": "https://job-boards.greenhouse.io/acme-mass/jobs/91006",
+      "location": {
+        "name": "Denver, CO"
+      },
+      "departments": [
+        {
+          "name": "Clinical"
+        }
+      ],
+      "content": "<p>Cycle fixture body for posting 91006.</p>",
+      "metadata": [
+        {
+          "name": "Employment Type",
+          "value": "Full-time"
+        }
+      ],
+      "updated_at": "2026-09-01T00:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "employer": "Acme Mass Health",
+    "domain": "acme-mass.test",
+    "sector": "Healthcare",
+    "careers_url": "https://job-boards.greenhouse.io/acme-mass",
+    "provider": "greenhouse",
+    "board_id": "acme-mass",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/acme-mass/robots.txt",
+      "terms_url": "https://www.greenhouse.io/terms",
+      "reviewed_by": "fixture-reviewer",
+      "reviewed_at": "2026-09-20T00:00:00.000Z"
+    },
+    "redistribution": "attribution",
+    "rate_limit": {
+      "max_rps": 1,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://example.test/cleared-index/acme-mass"
+    },
+    "fixture": {
+      "payloads": [
+        "fixtures/boards/mass-guard-cycle-1.json",
+        "fixtures/boards/mass-guard-cycle-3.json"
+      ],
+      "fail_run_key_prefixes": [
+        "test:fail"
+      ]
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Acme Health",
+    "domain": "acme-health.test",
+    "sector": "Healthcare",
+    "careers_url": "https://job-boards.greenhouse.io/acme-health",
+    "provider": "greenhouse",
+    "board_id": "acme-health",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/acme-health/robots.txt",
+      "terms_url": "https://www.greenhouse.io/terms",
+      "reviewed_by": "fixture-reviewer",
+      "reviewed_at": "2026-09-20T00:00:00.000Z"
+    },
+    "redistribution": "attribution",
+    "rate_limit": {
+      "max_rps": 1,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://example.test/cleared-index/acme-health"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Acme Labs",
+    "domain": "acme-labs.test",
+    "sector": "Enterprise Software",
+    "careers_url": "https://jobs.ashbyhq.com/acme-labs",
+    "provider": "ashby",
+    "board_id": "acme-labs",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/terms",
+      "reviewed_by": "fixture-reviewer",
+      "reviewed_at": "2026-09-20T00:00:00.000Z"
+    },
+    "redistribution": "attribution",
+    "rate_limit": {
+      "max_rps": 1,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://example.test/cleared-index/acme-labs"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Acme Failing Board",
+    "domain": "acme-fail.test",
+    "sector": "Logistics & Mobility",
+    "careers_url": "https://jobs.lever.co/acme-fail",
+    "provider": "lever",
+    "board_id": "acme-fail",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms",
+      "reviewed_by": "fixture-reviewer",
+      "reviewed_at": "2026-09-20T00:00:00.000Z"
+    },
+    "redistribution": "attribution",
+    "rate_limit": {
+      "max_rps": 1,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "cleared_index",
+      "evidence_url": "https://example.test/cleared-index/acme-fail"
+    },
+    "fixture": {
+      "status": 404
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Acme Logistics",
+    "domain": "acme-logistics.test",
+    "sector": "Logistics & Mobility",
+    "careers_url": "https://jobs.lever.co/acme-logistics",
+    "provider": "lever",
+    "board_id": "acme-logistics",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms",
+      "reviewed_by": "fixture-reviewer",
+      "reviewed_at": "2026-09-20T00:00:00.000Z"
+    },
+    "redistribution": "attribution",
+    "rate_limit": {
+      "max_rps": 1,
+      "honor_retry_after": true
+    },
+    "review_status": "pending",
+    "discovery": {
+      "kind": "lca_filing",
+      "evidence_url": "https://example.test/lca/2026/acme-logistics"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Acme Retail",
+    "domain": "acme-retail.test",
+    "sector": "Food & Commerce",
+    "careers_url": "https://apply.workable.com/acme-retail/",
+    "provider": "workable",
+    "board_id": "acme-retail",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://apply.workable.com/robots.txt",
+      "terms_url": "https://www.workable.com/terms",
+      "reviewed_by": "fixture-reviewer",
+      "reviewed_at": "2026-09-20T00:00:00.000Z"
+    },
+    "redistribution": "attribution",
+    "rate_limit": {
+      "max_rps": 1,
+      "honor_retry_after": true
+    },
+    "review_status": "retired",
+    "discovery": {
+      "kind": "sector_directory",
+      "evidence_url": "https://example.test/sector-directory/acme-retail"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  }
+]
