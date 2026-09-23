@@ -10,6 +10,10 @@
 // the eventual transitions — closures after recovery, strictly none inside the
 // quarantine window.
 //
+// VAL-CROSS-005 (appended): the same job read through search, detail and the
+// published exports carries identical identity/status/provenance/freshness
+// fields — for an open row and for a confirmed-closed row after a close+publish.
+//
 // Subtests are named as the contract's evidence lines name them.
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -18,6 +22,7 @@ import { readChangeFeed } from "../src/lib/change-feed";
 import { planCanonicalClosures } from "../src/lib/ingestion-core";
 import { createTestDatabase } from "../tests/helpers/d1";
 import { readFixtureJson } from "../tests/helpers/fixtures";
+import { createPublishFixture } from "../tests/helpers/publish";
 import {
   clockAt,
   countRows,
@@ -274,5 +279,89 @@ test("VAL-CROSS-004 quarantine then recovery", async (t) => {
     );
   } finally {
     await dispose();
+  }
+});
+
+// ---------------------------------------------------------------------------
+// VAL-CROSS-005: identity consistency across search, detail, and exports
+// ---------------------------------------------------------------------------
+
+type CrossRow = Record<string, unknown>;
+
+const CROSS_FIELDS = [
+  "id",
+  "provider",
+  "board_id",
+  "canonical_url",
+  "evidence_url",
+  "parser_version",
+  "snapshot_run_id",
+  "last_verified_at",
+  "status",
+  "closed_at",
+] as const;
+
+function crossProjection(row: CrossRow): CrossRow {
+  const picked: CrossRow = {};
+  for (const field of CROSS_FIELDS) picked[field] = row[field] ?? null;
+  return picked;
+}
+
+test("VAL-CROSS-005 identity consistency across search, detail, and exports", async (t) => {
+  const fixture = await createPublishFixture();
+  try {
+    await fixture.publish();
+    const exported = new Map<string, CrossRow>();
+    for (const line of (await fixture.readText(fixture.paths.jobsExport)).split("\n")) {
+      if (!line) continue;
+      const row = JSON.parse(line) as CrossRow;
+      exported.set(String(row.id), row);
+    }
+
+    // Walk the search surface to exhaustion, exactly like a client would.
+    const searchRows = new Map<string, CrossRow>();
+    let cursor: string | null = null;
+    for (let page = 0; page < 20; page += 1) {
+      const query = `/api/v1/search?status=all&limit=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`;
+      const response = await fixture.call(query);
+      assert.equal(response.status, 200);
+      const body = response.json<{ data: CrossRow[]; page: { next_cursor: string | null } }>();
+      for (const row of body.data) searchRows.set(String(row.id), row);
+      cursor = body.page.next_cursor;
+      if (!cursor) break;
+    }
+    assert.deepEqual([...searchRows.keys()].sort(), [...exported.keys()].sort());
+
+    await t.test("identity fields identical across search/detail/exports (open)", async () => {
+      const id = [...exported.keys()].find((candidate) => exported.get(candidate)?.status === "open");
+      assert.ok(id, "no open row to compare");
+      const search = crossProjection(searchRows.get(id) as CrossRow);
+      const detail = crossProjection(
+        (await fixture.call(`/api/v1/jobs/${encodeURIComponent(id)}`)).json<{ data: CrossRow }>().data,
+      );
+      const file = crossProjection(exported.get(id) as CrossRow);
+      assert.deepEqual(detail, search, `detail drifted from search for ${id}`);
+      assert.deepEqual(file, search, `the export drifted from search for ${id}`);
+      assert.ok(String(file.provider).length > 0);
+      assert.ok(String(file.board_id).length > 0);
+      assert.ok(String(file.snapshot_run_id).length > 0);
+      assert.ok(String(file.last_verified_at).length > 0);
+    });
+
+    await t.test("identity fields identical across search/detail/exports (closed after close+publish)", async () => {
+      const id = [...exported.keys()].find((candidate) => exported.get(candidate)?.status === "closed");
+      assert.ok(id, "the fixture lifecycle must have confirmed a close");
+      const search = crossProjection(searchRows.get(id) as CrossRow);
+      const detail = crossProjection(
+        (await fixture.call(`/api/v1/jobs/${encodeURIComponent(id)}`)).json<{ data: CrossRow }>().data,
+      );
+      const file = crossProjection(exported.get(id) as CrossRow);
+      assert.equal(search.status, "closed");
+      assert.notEqual(search.closed_at, null);
+      assert.deepEqual(detail, search, `detail drifted from search for ${id}`);
+      assert.deepEqual(file, search, `the export drifted from search for ${id}`);
+    });
+  } finally {
+    await fixture.dispose();
   }
 });

@@ -146,3 +146,40 @@ export async function completeIngestionRun(
     [completedAt, status, JSON.stringify(metrics), runKey],
   );
 }
+
+/**
+ * Record one FIXTURE BASELINE refresh as a run-bookkeeping row.
+ *
+ * The M1 fixture lifecycle replays a board's earlier payloads inside one cycle,
+ * each under a derived run id (`<cycle>:baseline<n>`, §6). Those steps produce
+ * job rows, so their run ids must be walkable from the exports exactly like a
+ * cycle's own run id (VAL-PUB-004: every export row's `snapshot_run_id` resolves
+ * to a receipt row). The row is marked `kind: "fixture_baseline"` so it can never
+ * be mistaken for a cycle — real cycles have exactly one step and therefore write
+ * no baseline row at all.
+ *
+ * The derived id carries the STEP index, not a board, so every board whose
+ * fixture history is at least that long shares it: the receipt names the cycle
+ * and the step, never a single board.
+ */
+export async function recordBaselineRun(
+  driver: D1Driver,
+  runId: string,
+  at: string,
+  cycleRunKey: string,
+  step: number,
+): Promise<void> {
+  await driver.run(
+    `INSERT INTO ingestion_runs (run_key, started_at, completed_at, status, metrics_json)
+      VALUES (?, ?, ?, 'baseline', ?)
+      ON CONFLICT(run_key) DO UPDATE SET
+        started_at=excluded.started_at, completed_at=excluded.completed_at,
+        status='baseline', metrics_json=excluded.metrics_json`,
+    [
+      runId,
+      at,
+      at,
+      JSON.stringify({ kind: "fixture_baseline", cycle_run_key: cycleRunKey, step }),
+    ],
+  );
+}

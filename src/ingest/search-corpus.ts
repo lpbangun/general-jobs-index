@@ -267,7 +267,7 @@ export async function seedSearchCorpus(
   });
   await batchInChunks(driver, statements);
 
-  return {
+  const summary: CorpusSeedSummary = {
     seeded_at: now,
     boards: corpus.boards.length,
     rows: corpus.rows.length,
@@ -275,4 +275,41 @@ export async function seedSearchCorpus(
     closed_rows: corpus.rows.filter((row) => row.status === "closed").length,
     broad_terms: corpus.broad_terms,
   };
+  await recordCorpusRun(driver, summary);
+  return summary;
+}
+
+/**
+ * Record the seed as a RUN receipt (`ingestion_runs`).
+ *
+ * Corpus rows carry `snapshot_run_id = CORPUS_RUN_ID`, and every export row must
+ * be walkable back to the run that produced it (VAL-PUB-004). Without this row
+ * the corpus rows would name a run that no receipt table knows about; with it,
+ * `SELECT run_key FROM ingestion_runs WHERE run_key = <row.snapshot_run_id>`
+ * answers for every row the fixture world publishes. `metrics_json.kind` marks
+ * the row as a seed receipt rather than an ingest cycle.
+ */
+export async function recordCorpusRun(
+  driver: D1Driver,
+  summary: CorpusSeedSummary,
+): Promise<void> {
+  await driver.run(
+    `INSERT INTO ingestion_runs (run_key, started_at, completed_at, status, metrics_json)
+      VALUES (?, ?, ?, 'seeded', ?)
+      ON CONFLICT(run_key) DO UPDATE SET
+        started_at=excluded.started_at, completed_at=excluded.completed_at,
+        status='seeded', metrics_json=excluded.metrics_json`,
+    [
+      CORPUS_RUN_ID,
+      summary.seeded_at,
+      summary.seeded_at,
+      JSON.stringify({
+        kind: "corpus_seed",
+        boards: summary.boards,
+        rows: summary.rows,
+        open_rows: summary.open_rows,
+        closed_rows: summary.closed_rows,
+      }),
+    ],
+  );
 }

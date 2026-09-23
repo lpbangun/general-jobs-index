@@ -13,3 +13,9 @@ dist/
 
 # typescript incremental state
 *.tsbuildinfo
+
+# generated publish artifacts (regenerable from D1: pnpm publish:snapshot)
+# the live snapshot + its staging sibling, and the published export files
+snapshot/
+exports/jobs.jsonl
+exports/changes.json

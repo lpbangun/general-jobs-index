@@ -61,6 +61,30 @@ pnpm publish:snapshot                 # build -> verify -> rename exports/
 Every cycle takes a run key matching `/^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/`;
 re-running the same key replays the stored response instead of fetching again.
 
+## Published exports
+
+`pnpm publish:snapshot` builds `snapshot/jobs.next.json` from D1, verifies row
+counts and the content fingerprint, renames it to `snapshot/jobs.json` (the only
+atomic step), and regenerates both export files from that live snapshot. A
+verification failure aborts before the rename, so the previous exports keep
+serving byte-identically.
+
+- `exports/jobs.jsonl` — pure NDJSON, one job per line, 0 lines when the index is
+  empty. Rows carry the provenance sextet (`provider`, `board_id`,
+  `canonical_url`, `evidence_url`, `parser_version`, `snapshot_run_id`) plus
+  `last_verified_at` and, for confirmed closes, `status`/`closed_at`. Rows from
+  `redistribution: "metadata_only"` boards omit `description` entirely; public
+  JSON is not redistribution permission.
+- `exports/changes.json` — `{meta, changes}` where
+  `meta = {generated_at, snapshot_run_id, snapshot_fingerprint, counts, license}`
+  and `changes` is ordered `(occurred_at, id)`. `meta.license.scope` carries the
+  DATA-LICENSE line verbatim.
+- Re-publishing with no intervening ingest keeps counts, fingerprint and both
+  files byte-identical apart from `meta.generated_at` / `snapshot_run_id`.
+
+Publishing is offline and read-only against D1 (the one write is its own
+`ingestion_runs` receipt row); it never fetches and never crawls.
+
 ## Tests and lint
 
 `pnpm test` runs the whole offline suite (the fetch-thrower jail is installed

@@ -55,6 +55,7 @@ import {
 import {
   boardSourceId,
   completeIngestionRun,
+  recordBaselineRun,
   registerBoardSource,
   startIngestionRun,
   writeBoardRunReceipt,
@@ -321,6 +322,12 @@ async function runBoardSteps(
     const jobs = dedupeNormalizedJobs(complete.jobs);
     const identity = stepIdentity(context, steps.length, index, now);
     last = await persistCanonicalSource(context.driver, source, jobs, identity.at, identity.runId);
+    // A baseline step's derived run id produced rows too, so it gets its own
+    // run-bookkeeping row: every exported row's `snapshot_run_id` must resolve to
+    // a receipt (VAL-PUB-004). Real cycles have one step and write none.
+    if (index < steps.length - 1) {
+      await recordBaselineRun(context.driver, identity.runId, identity.at, context.runKey, index + 1);
+    }
   }
   if (!last) throw new FixtureModeError(`board ${entry.board_id} declared no refresh step.`);
   return last;

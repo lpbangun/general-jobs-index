@@ -1,0 +1,22 @@
+{
+  "note": "M1 fixture scope source for `pnpm publish:snapshot` (decision #40). It stands in for manifest/boards.json while that registry does not exist yet: the publisher resolves each exported board's redistribution grant from the registry when present, otherwise from this file. `metadata_only` boards have their description withheld from exports/jobs.jsonl; a board named by neither source is withheld too (public JSON is not a redistribution grant). aboutYou is the withheld fixture board (its corpus rows carry long third-party-shaped descriptions, so the withholding is observable); every other fixture board is attribution.",
+  "boards": [
+    { "board_id": "aboutYou", "redistribution": "metadata_only" },
+    { "board_id": "workday", "redistribution": "attribution" },
+    { "board_id": "corpus-health", "redistribution": "attribution" },
+    { "board_id": "corpus-trades", "redistribution": "attribution" },
+    { "board_id": "corpus-schools", "redistribution": "attribution" },
+    { "board_id": "corpus-hospitality", "redistribution": "attribution" },
+    { "board_id": "corpus-logistics", "redistribution": "attribution" },
+    { "board_id": "corpus-retail", "redistribution": "attribution" },
+    { "board_id": "corpus-tech", "redistribution": "attribution" },
+    { "board_id": "acme-mass", "redistribution": "attribution" },
+    { "board_id": "acme-health", "redistribution": "attribution" },
+    { "board_id": "acme-labs", "redistribution": "attribution" },
+    { "board_id": "acme-update", "redistribution": "attribution" },
+    { "board_id": "acme-fail", "redistribution": "attribution" },
+    { "board_id": "acme-flaky", "redistribution": "attribution" },
+    { "board_id": "acme-logistics", "redistribution": "attribution" },
+    { "board_id": "acme-retail", "redistribution": "attribution" }
+  ]
+}
