@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# build output (pnpm build = wrangler deploy --dry-run --outdir dist)
+dist/
+
+# wrangler / miniflare local state (local D1 data, caches)
+.wrangler/
+.wrangler/cache/
+
+# local secret files — never commit
+.dev.vars
+
+# typescript incremental state
+*.tsbuildinfo

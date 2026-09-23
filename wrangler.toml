@@ -1,0 +1,12 @@
+# Cloudflare Worker: the read-only jobs API. It serves from D1 only — never crawls at query time.
+name = "general-jobs-index"
+main = "src/serve/worker.ts"
+compatibility_date = "2026-09-01"
+
+# Remote D1 lives in the same account as the Worker. The real database_id is recorded when the
+# database is created (`wrangler d1 create general-jobs-index`); until then this placeholder keeps
+# the config valid for `wrangler dev` / `wrangler deploy --dry-run`.
+[[d1_databases]]
+binding = "DB"
+database_name = "general-jobs-index"
+database_id = "00000000-0000-0000-0000-000000000000"

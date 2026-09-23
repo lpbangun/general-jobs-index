@@ -1,0 +1,21 @@
+# Data license
+
+Project-owned material — the documentation we author, the index metadata we assemble, and the
+factual exports we generate from it — is offered under Creative Commons Attribution 4.0
+International (CC BY 4.0).
+
+CC BY 4.0 applies only to project-owned material; source rights remain with their owners.
+
+Suggested attribution: "general-jobs-index — hiring-signal-first jobs index, by Logani Paguh Bangun."
+
+## Third-party material is not relicensed
+
+Third-party material is NOT relicensed by this project. Upstream job descriptions, titles,
+employer names, brand assets, and logos remain the property of their respective owners; this
+project claims no rights over them and grants none. Canonical source URLs are included for
+verification and attribution only.
+
+`permission` and `redistribution` blocks in `manifest/boards.json` record what each board's owner
+allows. Where a board is recorded as `metadata_only`, its free-text descriptions are withheld from
+published exports. Public readability of the JSON API is not a redistribution grant, and nothing
+here implies republishing rights.

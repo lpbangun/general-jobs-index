@@ -1,0 +1,30 @@
+{
+  "name": "general-jobs-index",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hiring-signal-first jobs index: full-board ingest into D1, offline-tested guards, and a read-only Cloudflare Worker API.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "eval": "tsx evals/run.ts",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "test": "tsx --test --test-concurrency=2 \"tests/**/*.test.ts\"",
+    "lint": "node scripts/check-invariants.mjs",
+    "dev:serve": "wrangler dev --port 8787",
+    "ingest": "tsx src/ingest/run.ts",
+    "publish:snapshot": "tsx src/publish/snapshot.ts",
+    "manifest:validate": "node manifest/validate.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260923.1",
+    "@types/node": "^22.20.4",
+    "miniflare": "5.20260921.0-alpha",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.136.3"
+  }
+}
