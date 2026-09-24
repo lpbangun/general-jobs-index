@@ -129,10 +129,13 @@ test("VAL-READ-026/029 boards_by_review_status covers the whole registry with ho
     payload.boards_by_review_status.retired;
   assert.equal(sum, Number(total?.n), "every registry entry belongs to exactly one bucket");
   // The seeded pending/retired entries are visible, never hidden to flatter the
-  // numbers (VAL-READ-029): one pending board, plus the two retired entries (the
-  // prove-or-retire cohort's rr-gamma and coverage-retired).
-  assert.equal(payload.boards_by_review_status.pending, 1);
-  assert.equal(payload.boards_by_review_status.retired, 2);
+  // numbers (VAL-READ-029): the two registry rows this suite seeds PLUS the two
+  // non-approved entries of the fixture lifecycle the cycle registered
+  // (acme-logistics pending, acme-retail retired) — every manifest entry is in
+  // exactly one bucket, so the sum above is the whole manifest (the M2
+  // registry-completeness rule, VAL-READ-026/028/029).
+  assert.equal(payload.boards_by_review_status.pending, 2);
+  assert.equal(payload.boards_by_review_status.retired, 3);
 });
 
 test("VAL-READ-024 jobs_by_sector equals the DB grouping over ALL rows", async () => {

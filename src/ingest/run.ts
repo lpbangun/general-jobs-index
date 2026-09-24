@@ -37,6 +37,7 @@ import { WranglerRemoteDriver } from "../db/d1-driver";
 import { D1RefreshRunStore } from "../db/refresh-run-store";
 import { applySchema } from "../db/schema-loader";
 import { measureFetch, type FetchCounters } from "./counters";
+import type { GeographyRejectionCounter } from "../lib/job-normalization";
 import {
   FixtureModeError,
   fixtureStepFetcher,
@@ -58,6 +59,7 @@ import {
   completeIngestionRun,
   recordBaselineRun,
   registerBoardSource,
+  registerManifestEntry,
   startIngestionRun,
   writeBoardRunReceipt,
   type BoardRunReceipt,
@@ -199,6 +201,12 @@ export type IngestRunSummary = {
   verified: number;
   opened: number;
   closed: number;
+  /**
+   * Postings the ported geography gate refused across the cycle (decision #27,
+   * VAL-LIFE-005 / VAL-CROSS-002 step 9): the total plus the per-board counts
+   * (only boards with a non-zero count are listed).
+   */
+  excluded_non_us: { total: number; by_board: Record<string, number> };
   success_ratio: number;
   required_success_ratio: number;
   skipped_boards: SkippedBoard[];
@@ -322,6 +330,7 @@ async function runBoardSteps(
   entry: ApprovedManifestBoard,
   source: CanonicalBoardSource,
   counters: FetchCounters,
+  geography: GeographyRejectionCounter,
   now: string,
 ): Promise<SourceRefreshResult> {
   const steps = refreshSteps(context, entry);
@@ -338,7 +347,7 @@ async function runBoardSteps(
     if (entry.provider === "workable" && fetchImpl === fetch) {
       await paceCanonicalProviderRequest(entry.provider, fetch);
     }
-    const complete = await retryCanonicalFetch(fetchSourceFor(entry, source), measured);
+    const complete = await retryCanonicalFetch(fetchSourceFor(entry, source), measured, 3, undefined, geography);
     // The ported adapters already dedupe their own output; the explicit second
     // pass documents the pipeline order and is a no-op on deduped rows.
     const jobs = dedupeNormalizedJobs(complete.jobs);
@@ -371,6 +380,11 @@ async function refreshBoard(
   const { driver, runKey, clock } = context;
   const now = clock();
   const counters: FetchCounters = { requests: 0, bytes: 0 };
+  // Geography accounting (decision #27, VAL-CROSS-002 step 9): the ported
+  // `isUsEligible` gate is untouched; this counter rides ALONGSIDE the normalize
+  // call so a non-US posting is receipted (`excluded_non_us`) instead of
+  // silently absent.
+  const geography: GeographyRejectionCounter = { excludedNonUs: 0 };
   const sourceId = await registerBoardSource(driver, entry, now);
   const source: CanonicalBoardSource = {
     id: sourceId,
@@ -381,7 +395,7 @@ async function refreshBoard(
 
   let result: SourceRefreshResult;
   try {
-    result = await runBoardSteps(context, entry, source, counters, now);
+    result = await runBoardSteps(context, entry, source, counters, geography, now);
   } catch (error) {
     try {
       result = await persistCanonicalFailure(driver, source, now, runKey, error);
@@ -421,11 +435,13 @@ async function refreshBoard(
     observed: result.observed,
     snapshot_id: result.snapshotId ?? null,
     quarantine_reason: result.quarantineReason ?? null,
+    excluded_non_us: geography.excludedNonUs,
   };
   await writeBoardRunReceipt(driver, receipt);
   context.logger(
     `board ${entry.board_id} (${entry.provider}) -> ${receipt.status}` +
       ` requests=${receipt.requests} bytes=${receipt.bytes}` +
+      ` excluded_non_us=${receipt.excluded_non_us}` +
       (steps.length > 1 ? ` fixture_steps=${steps.length}` : "") +
       (receipt.error ? ` error=${receipt.error}` : ""),
   );
@@ -439,6 +455,16 @@ async function runCycle(
   const { driver, runKey, storageKey, approved, skipped, entries } = context;
   const startedAt = context.clock();
   await startIngestionRun(driver, runKey, startedAt);
+  // Register EVERY manifest entry in the board registry (the coverage surface
+  // and prove-or-retire read `board_sources`, not the manifest file). A
+  // `pending`/`retired` entry registers `enabled=0`: visible in coverage's
+  // review-status buckets (VAL-READ-026/028/029), never fetched, and never
+  // receipted in `board_runs` (VAL-LIFE-050). Registration happens before the
+  // fetch loop so the buckets are complete even in a cycle whose approved set
+  // is empty.
+  for (const entry of entries) {
+    await registerManifestEntry(driver, entry, startedAt);
+  }
 
   const fallbackReceipts: BoardRunReceipt[] = [];
   const { results } = await processSequentiallyIsolated(
@@ -466,6 +492,7 @@ async function runCycle(
         observed: 0,
         snapshot_id: null,
         quarantine_reason: null,
+        excluded_non_us: 0,
       };
       fallbackReceipts.push(receipt);
       context.logger(`board ${entry.board_id} failed outside persistence: ${receipt.error}`);
@@ -484,6 +511,15 @@ async function runCycle(
   const verified = receipts.reduce((sum, receipt) => sum + receipt.verified, 0);
   const opened = receipts.reduce((sum, receipt) => sum + receipt.opened, 0);
   const closed = receipts.reduce((sum, receipt) => sum + receipt.closed, 0);
+  // Geography accounting per board (decision #27): a posting the ported gate
+  // refused is reported, never silently absent (VAL-LIFE-005 / VAL-CROSS-002
+  // step 9). The counters travel in the receipt JSON (CLI exit summary,
+  // `reports/cycle-<N>/run-receipts.json`) and in the run receipt's metrics.
+  const excludedNonUsByBoard: Record<string, number> = {};
+  for (const receipt of receipts) {
+    if (receipt.excluded_non_us > 0) excludedNonUsByBoard[receipt.board_id] = receipt.excluded_non_us;
+  }
+  const excludedNonUs = receipts.reduce((sum, receipt) => sum + receipt.excluded_non_us, 0);
   const successRatio = receipts.length ? (ok + partial) / receipts.length : 0;
   // Ported run-level status (oh-shi `refreshCanonicalBoards.overall_status`).
   const status: IngestRunSummary["status"] =
@@ -518,6 +554,7 @@ async function runCycle(
     verified,
     opened,
     closed,
+    excluded_non_us: { total: excludedNonUs, by_board: excludedNonUsByBoard },
     success_ratio: successRatio,
     required_success_ratio: MINIMUM_SUCCESS_RATIO,
     skipped_boards: skipped,
@@ -544,6 +581,7 @@ async function runCycle(
       verified,
       opened,
       closed,
+      excluded_non_us: { total: excludedNonUs, by_board: excludedNonUsByBoard },
       success_ratio: successRatio,
       required_success_ratio: MINIMUM_SUCCESS_RATIO,
       overall_status: status,

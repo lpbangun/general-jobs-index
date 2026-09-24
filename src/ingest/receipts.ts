@@ -33,6 +33,16 @@ export type BoardRunReceipt = {
   observed: number;
   snapshot_id: string | null;
   quarantine_reason: string | null;
+  /**
+   * Postings the ported `isUsEligible` gate refused for this board in this
+   * attempt (decision #27, VAL-LIFE-005 / VAL-CROSS-002 step 9): the count is
+   * observed through the additive counter passed ALONGSIDE the normalize call,
+   * so a non-US posting is receipted instead of vanishing. `board_runs` has no
+   * column for it (the schema is pinned by VAL-LIFE-053); the number travels in
+   * the receipt JSON (CLI exit summary, `reports/cycle-<N>/run-receipts.json`)
+   * and in the run receipt's `metrics_json`.
+   */
+  excluded_non_us: number;
 };
 
 /**
@@ -43,6 +53,96 @@ export type BoardRunReceipt = {
 export function boardSourceId(provider: AtsProvider, boardId: string): string {
   const safe = `${provider}:${boardId}`.replace(/[^A-Za-z0-9._:-]+/g, "_").slice(0, 180);
   return `source_${safe}`;
+}
+
+/**
+ * The registry identity of a manifest entry that carries NO committed
+ * resolution (`pending`): its domain, else its employer name. Deterministic and
+ * stable across cycles, so re-registering the entry updates the same row.
+ */
+export function uncommittedSourceId(entry: {
+  domain?: string | null;
+  employer?: string | null;
+}): string {
+  const key = (entry.domain || entry.employer || "").trim().toLowerCase();
+  const safe = `unresolved:${key}`.replace(/[^A-Za-z0-9._:-]+/g, "_").slice(0, 180);
+  return `source_${safe}`;
+}
+
+/**
+ * The `board_sources` identity of ANY manifest entry — the committed
+ * `provider:board_id` pair when the entry has one, else the uncommitted form.
+ */
+export function manifestSourceId(entry: ManifestBoard): string {
+  return entry.provider && entry.board_id
+    ? boardSourceId(entry.provider, entry.board_id)
+    : uncommittedSourceId(entry);
+}
+
+/**
+ * Register EVERY manifest entry in `board_sources` (the registry the coverage
+ * surface and prove-or-retire read — decisions #16/#45).
+ *
+ * The read surfaces compare their three review-status buckets against the whole
+ * manifest (`VAL-READ-026/028/029`), so a `pending` or `retired` entry must be
+ * VISIBLE in the registry, never hidden to flatter coverage:
+ *
+ *   * an `approved` entry registers `enabled=1` (the only fetchable state);
+ *   * a `pending`/`retired` entry registers `enabled=0` with `board_id` NULL
+ *     (no committed resolution) or its committed id (a retired board keeps the
+ *     id its receipt is filed under) — it is never fetched, never receipted in
+ *     `board_runs` (decision #25), and its NULL board_id keeps
+ *     `COUNT(DISTINCT board_id)` = the committed-board count (decision #45).
+ *
+ * Freshness columns (`last_attempted_at`, `last_successful_at`, `last_error`,
+ * `consecutive_failures`, the quarantine pointers) belong to the persistence
+ * layer and are never touched here.
+ */
+export async function registerManifestEntry(
+  driver: D1Driver,
+  entry: ManifestBoard,
+  now: string,
+): Promise<string> {
+  const committed = entry.provider !== null && entry.board_id !== null;
+  const id = manifestSourceId(entry);
+  const approved = entry.review_status === "approved";
+  if (committed && id !== uncommittedSourceId(entry)) {
+    // The entry gained its committed resolution (pending → approved, or a
+    // re-review): drop the uncommitted placeholder row this same entry used to
+    // occupy, so the registry keeps ONE row per manifest entry. The delete is
+    // scoped to the uncommitted form (`board_id IS NULL`) — a committed board
+    // of the same employer is never touched.
+    await driver.run(
+      "DELETE FROM board_sources WHERE id=? AND board_id IS NULL",
+      [uncommittedSourceId(entry)],
+    );
+  }
+  await driver.run(
+    `INSERT INTO board_sources (
+      id, board_id, provider, employer, domain, careers_url, sector,
+      review_status, enabled, discovery_status, first_discovered_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT DO UPDATE SET
+      board_id=excluded.board_id, provider=excluded.provider,
+      employer=excluded.employer, domain=excluded.domain,
+      careers_url=excluded.careers_url, sector=excluded.sector,
+      review_status=excluded.review_status, enabled=excluded.enabled,
+      discovery_status=excluded.discovery_status`,
+    [
+      id,
+      entry.board_id,
+      entry.provider ?? "",
+      entry.employer,
+      entry.domain,
+      entry.careers_url,
+      entry.sector,
+      entry.review_status,
+      approved ? 1 : 0,
+      approved ? "active" : "not_approved",
+      now,
+    ],
+  );
+  return id;
 }
 
 /**
@@ -58,38 +158,13 @@ export async function registerBoardSource(
   entry: ManifestBoard,
   now: string,
 ): Promise<string> {
-  // Called for APPROVED boards only (the runner's selection path); a pending
-  // entry carries no committed resolution and must never be registered.
   if (!entry.provider || !entry.board_id) {
     throw new Error(
       `registerBoardSource requires an approved board with a committed provider/board_id ` +
         `(got provider=${JSON.stringify(entry.provider)}, board_id=${JSON.stringify(entry.board_id)}).`,
     );
   }
-  const id = boardSourceId(entry.provider, entry.board_id);
-  await driver.run(
-    `INSERT INTO board_sources (
-      id, board_id, provider, employer, domain, careers_url, sector,
-      review_status, enabled, discovery_status, first_discovered_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, 'active', ?)
-    ON CONFLICT DO UPDATE SET
-      board_id=excluded.board_id, provider=excluded.provider,
-      employer=excluded.employer, domain=excluded.domain,
-      careers_url=excluded.careers_url, sector=excluded.sector,
-      review_status=excluded.review_status, enabled=1`,
-    [
-      id,
-      entry.board_id,
-      entry.provider,
-      entry.employer,
-      entry.domain,
-      entry.careers_url,
-      entry.sector,
-      entry.review_status,
-      now,
-    ],
-  );
-  return id;
+  return registerManifestEntry(driver, entry, now);
 }
 
 /**

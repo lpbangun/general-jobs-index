@@ -4,6 +4,7 @@ import {
   isUsEligible,
   normalizeCanonicalJobDescription,
   summarizeCanonicalJob,
+  type GeographyRejectionCounter,
 } from "./job-normalization";
 import {
   boundedText,
@@ -161,7 +162,8 @@ function normalizePosting(
   posting: JsonRecord,
   html: string,
   pageUrl: URL,
-  now: string
+  now: string,
+  counters?: GeographyRejectionCounter
 ): NormalizedJob | null {
   const title = text(posting.title);
   const description = plain(posting.description);
@@ -196,7 +198,12 @@ function normalizePosting(
     descriptionPlain: description,
     address: { postalAddress: { addressCountry: location.country } },
   };
-  if (!isUsEligible(jobInput)) return null;
+  if (!isUsEligible(jobInput)) {
+    // Geography accounting (decision #27): the gate's verdict is untouched; a
+    // caller-supplied counter observes the rejection instead of dropping it.
+    if (counters) counters.excludedNonUs += 1;
+    return null;
+  }
   return {
     externalId: stableExternalId(posting, canonicalUrl, html),
     title,
@@ -213,7 +220,11 @@ function normalizePosting(
   };
 }
 
-function semanticPosting(html: string, pageUrl: URL): NormalizedJob | null {
+function semanticPosting(
+  html: string,
+  pageUrl: URL,
+  counters?: GeographyRejectionCounter
+): NormalizedJob | null {
   const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
   const title = plain(heading?.[1]);
   const applyUrl = explicitApplyUrl(html, pageUrl);
@@ -227,7 +238,10 @@ function semanticPosting(html: string, pageUrl: URL): NormalizedJob | null {
   if (!title || !applyUrl || !req || body.length < 250) return null;
   const remote = /\bremote\b/i.test(location);
   const jobInput = { title, location, isRemote: remote, descriptionPlain: body };
-  if (!isUsEligible(jobInput)) return null;
+  if (!isUsEligible(jobInput)) {
+    if (counters) counters.excludedNonUs += 1;
+    return null;
+  }
   return {
     externalId: req[1],
     title,
@@ -248,14 +262,15 @@ function semanticPosting(html: string, pageUrl: URL): NormalizedJob | null {
 export function parseStructuredCareerPage(
   html: string,
   pageUrl: string,
-  now = new Date().toISOString()
+  now = new Date().toISOString(),
+  counters?: GeographyRejectionCounter
 ) {
   const url = new URL(pageUrl);
   const structured = jobPostingNodes(html)
-    .map((posting) => normalizePosting(posting, html, url, now))
+    .map((posting) => normalizePosting(posting, html, url, now, counters))
     .filter((job): job is NormalizedJob => Boolean(job));
   if (structured.length) return structured;
-  const semantic = semanticPosting(html, url);
+  const semantic = semanticPosting(html, url, counters);
   return semantic ? [semantic] : [];
 }
 
@@ -275,7 +290,8 @@ async function crawlStructuredCareerSite(
   fetcher: typeof fetch,
   now: string,
   requireEntry: boolean,
-  options: StructuredCrawlOptions = {}
+  options: StructuredCrawlOptions = {},
+  counters?: GeographyRejectionCounter
 ): Promise<CrawlResult> {
   const site = new URL(websiteUrl);
   if (site.protocol !== "https:") throw new Error("structured source requires HTTPS");
@@ -349,7 +365,7 @@ async function crawlStructuredCareerSite(
     }));
     for (const page of pages) {
       if (!page) continue;
-      const parsedJobs = parseStructuredCareerPage(page.html, page.url, now);
+      const parsedJobs = parseStructuredCareerPage(page.html, page.url, now, counters);
       if (!indexUrl && !parsedJobs.length) indexUrl = page.url;
       for (const job of parsedJobs) jobs.set(job.externalId, job);
       if (page.depth >= maxDepth) continue;
@@ -393,8 +409,9 @@ export async function discoverStructuredCareerSource(
 export async function fetchStructuredCareerSource(
   indexUrl: string,
   fetcher: typeof fetch = fetch,
-  now = new Date().toISOString()
+  now = new Date().toISOString(),
+  counters?: GeographyRejectionCounter
 ) {
-  const result = await crawlStructuredCareerSite(indexUrl, fetcher, now, true);
+  const result = await crawlStructuredCareerSite(indexUrl, fetcher, now, true, {}, counters);
   return { complete: true as const, jobs: result.jobs };
 }

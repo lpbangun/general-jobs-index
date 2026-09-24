@@ -219,10 +219,19 @@ CREATE TABLE IF NOT EXISTS refresh_runs (
 -- `company_sources`; freshness (`last_successful_at` + row `last_verified_at`)
 -- advances ONLY on success, failures touch only
 -- `last_attempted_at`/`last_error`/`consecutive_failures`.
+--
+-- EVERY manifest entry is registered here (the coverage surface and
+-- prove-or-retire read this table, not the manifest file): `approved` entries
+-- with `enabled=1`, `pending`/`retired` entries with `enabled=0` (never
+-- fetched, never receipted in `board_runs`). A `board_id` is NULL exactly while
+-- the entry carries no committed resolution (a `pending` entry — VAL-MAN-014);
+-- NULLs are ignored by `COUNT(DISTINCT board_id)`, so the "distinct DB boards"
+-- metric (decision #45) stays the count of COMMITTED boards while every entry
+-- remains visible in the registry.
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS board_sources (
   id TEXT PRIMARY KEY,
-  board_id TEXT NOT NULL DEFAULT '',
+  board_id TEXT,
   provider TEXT NOT NULL DEFAULT '',
   employer TEXT NOT NULL DEFAULT '',
   domain TEXT NOT NULL DEFAULT '',

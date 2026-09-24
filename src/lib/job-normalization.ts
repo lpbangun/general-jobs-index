@@ -8,6 +8,18 @@ export type CanonicalJobInput = {
   address?: { postalAddress?: { addressCountry?: string } };
 };
 
+/**
+ * Additive geography-accounting seam (decision #27; VAL-LIFE-005 /
+ * VAL-CROSS-002 step 9).
+ *
+ * The ported gate `isUsEligible` is UNTOUCHED — it still decides, and it still
+ * drops. This counter is passed ALONGSIDE a normalize call so the caller (the
+ * ingest runner) can receipt the rejections: a posting the gate refuses is
+ * counted here instead of vanishing silently. It never influences the gate's
+ * verdict, the returned jobs, or any guard.
+ */
+export type GeographyRejectionCounter = { excludedNonUs: number };
+
 export const ROLE_FAMILIES = [
   "People operations",
   "GTM",

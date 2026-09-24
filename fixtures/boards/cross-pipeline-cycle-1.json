@@ -1,0 +1,75 @@
+{
+  "jobs": [
+    {
+      "id": 8101,
+      "title": "Registered Nurse — Night Shift",
+      "absolute_url": "https://job-boards.greenhouse.io/cross-health/jobs/8101",
+      "location": { "name": "New York, NY" },
+      "departments": [{ "name": "Clinical" }],
+      "content": "<p>Deliver bedside nursing care on the night shift across a 24-bed medical-surgical unit: assess and document patient status, administer medication and IV therapy under the supervising physician's orders, escalate deterioration through the rapid-response pathway, coordinate discharge planning with case management, and precept newly licensed nurses through their first ninety days on the unit.</p>",
+      "metadata": [{ "name": "Employment Type", "value": "Full-time" }],
+      "pay_input_ranges": { "formatted_pay_range": "$95,000 - $118,000" },
+      "updated_at": "2026-09-24T08:00:00.000Z"
+    },
+    {
+      "id": 8102,
+      "title": "Nurse Practitioner",
+      "absolute_url": "https://job-boards.greenhouse.io/cross-health/jobs/8102",
+      "location": { "name": "Austin, TX" },
+      "departments": [{ "name": "Clinical" }],
+      "content": "Run outpatient chronic-care clinics under a collaborating physician.",
+      "metadata": [{ "name": "Employment Type", "value": "Full-time" }],
+      "updated_at": "2026-09-24T08:05:00.000Z"
+    },
+    {
+      "id": 8103,
+      "title": "Physical Therapist",
+      "absolute_url": "https://job-boards.greenhouse.io/cross-health/jobs/8103",
+      "location": { "name": "Remote (US)" },
+      "departments": [{ "name": "Clinical" }],
+      "content": "Telehealth rehabilitation plans for post-surgical patients.",
+      "metadata": [{ "name": "Employment Type", "value": "Full-time" }],
+      "updated_at": "2026-09-24T08:10:00.000Z"
+    },
+    {
+      "id": 8104,
+      "title": "Clinical Data Analyst",
+      "absolute_url": "https://job-boards.greenhouse.io/cross-health/jobs/8104",
+      "location": { "name": "Remote" },
+      "departments": [{ "name": "Data and research" }],
+      "content": "Clinical outcomes reporting across the network's service lines.",
+      "metadata": [{ "name": "Employment Type", "value": "Full-time" }],
+      "updated_at": "2026-09-24T08:15:00.000Z"
+    },
+    {
+      "id": 8105,
+      "title": "Ward Clerk",
+      "absolute_url": "https://job-boards.greenhouse.io/cross-health/jobs/8105",
+      "location": { "name": "Chicago, IL" },
+      "departments": [{ "name": "Operations" }],
+      "content": "Unit reception, order entry and bed-board coordination.",
+      "metadata": [{ "name": "Employment Type", "value": "Part-time" }],
+      "updated_at": "2026-09-24T08:20:00.000Z"
+    },
+    {
+      "id": 8106,
+      "title": "Registered Nurse — Berlin",
+      "absolute_url": "https://job-boards.greenhouse.io/cross-health/jobs/8106",
+      "location": { "name": "Berlin, Germany" },
+      "departments": [{ "name": "Clinical" }],
+      "content": "Night shift nursing for the Berlin partner hospital.",
+      "metadata": [{ "name": "Employment Type", "value": "Full-time" }],
+      "updated_at": "2026-09-24T08:25:00.000Z"
+    },
+    {
+      "id": 8107,
+      "title": "Care Coordinator",
+      "absolute_url": "https://job-boards.greenhouse.io/cross-health/jobs/8107",
+      "location": { "name": "Toronto, Canada" },
+      "departments": [{ "name": "Operations" }],
+      "content": "Care coordination for the Toronto clinic network.",
+      "metadata": [{ "name": "Employment Type", "value": "Full-time" }],
+      "updated_at": "2026-09-24T08:30:00.000Z"
+    }
+  ]
+}

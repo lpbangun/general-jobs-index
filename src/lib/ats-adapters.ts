@@ -4,6 +4,7 @@ import {
   isUsEligible,
   normalizeCanonicalJobDescription,
   summarizeCanonicalJob,
+  type GeographyRejectionCounter,
 } from "./job-normalization";
 import { parsePersonioPositions } from "./personio-xml";
 import { boundedText, discardResponseBody } from "./public-web";
@@ -170,7 +171,7 @@ function normalized(input: {
   externalId: unknown; title: unknown; department?: unknown; location?: unknown;
   remote?: boolean | null; workplace?: unknown; employmentType?: unknown;
   compensation?: unknown; url: unknown; publishedAt?: unknown; description?: unknown;
-}): NormalizedJob | null {
+}, counters?: GeographyRejectionCounter): NormalizedJob | null {
   const title = text(input.title);
   const externalId = String(input.externalId ?? "").trim();
   const canonicalUrl = text(input.url);
@@ -183,7 +184,13 @@ function normalized(input: {
     isRemote: input.remote,
     descriptionPlain: plain(input.description),
   };
-  if (!isUsEligible(jobInput)) return null;
+  if (!isUsEligible(jobInput)) {
+    // Geography accounting (decision #27): the gate's verdict is unchanged — a
+    // caller-supplied counter observes the rejection so the run receipt can
+    // account for every opening instead of dropping it silently.
+    if (counters) counters.excludedNonUs += 1;
+    return null;
+  }
   return {
     externalId,
     title,
@@ -215,7 +222,10 @@ export function dedupeNormalizedJobs(rows: NormalizedJob[]) {
   return unique;
 }
 
-export function normalizeAshby(payload: unknown): NormalizedJob[] {
+export function normalizeAshby(
+  payload: unknown,
+  counters?: GeographyRejectionCounter
+): NormalizedJob[] {
   return dedupeNormalizedJobs(array(object(payload).jobs).flatMap((raw) => {
     const job = object(raw);
     if (job.isListed === false) return [];
@@ -225,12 +235,15 @@ export function normalizeAshby(payload: unknown): NormalizedJob[] {
       workplace: job.workplaceType, employmentType: job.employmentType,
       compensation: object(job.compensation).compensationTierSummary,
       url: job.jobUrl, publishedAt: job.publishedAt, description: job.descriptionPlain,
-    });
+    }, counters);
     return result ? [result] : [];
   }));
 }
 
-export function normalizeGreenhouse(payload: unknown): NormalizedJob[] {
+export function normalizeGreenhouse(
+  payload: unknown,
+  counters?: GeographyRejectionCounter
+): NormalizedJob[] {
   return dedupeNormalizedJobs(array(object(payload).jobs).flatMap((raw) => {
     const job = object(raw);
     const metadata = array(job.metadata).map(object);
@@ -242,12 +255,15 @@ export function normalizeGreenhouse(payload: unknown): NormalizedJob[] {
       employmentType: text(metadata.find((item) => /employment.?type/i.test(text(item.name)))?.value),
       compensation: text(object(job.pay_input_ranges).formatted_pay_range),
       url: job.absolute_url, publishedAt: job.updated_at, description: job.content,
-    });
+    }, counters);
     return result ? [result] : [];
   }));
 }
 
-export function normalizeLever(payload: unknown): NormalizedJob[] {
+export function normalizeLever(
+  payload: unknown,
+  counters?: GeographyRejectionCounter
+): NormalizedJob[] {
   return dedupeNormalizedJobs(array(payload).flatMap((raw) => {
     const job = object(raw);
     const categories = object(job.categories);
@@ -260,7 +276,7 @@ export function normalizeLever(payload: unknown): NormalizedJob[] {
         : "",
       url: job.hostedUrl || job.applyUrl, publishedAt: job.createdAt,
       description: job.descriptionPlain || job.description,
-    });
+    }, counters);
     return result ? [result] : [];
   }));
 }
@@ -345,7 +361,10 @@ function workableUrlMatches(value: unknown, externalId: string, application: boo
   }
 }
 
-export function normalizeWorkable(payload: unknown): NormalizedJob[] {
+export function normalizeWorkable(
+  payload: unknown,
+  counters?: GeographyRejectionCounter
+): NormalizedJob[] {
   const groups = new Map<string, JsonRecord[]>();
   for (const raw of workableRecords(payload)) {
     const job = object(raw);
@@ -380,7 +399,7 @@ export function normalizeWorkable(payload: unknown): NormalizedJob[] {
       url: job.url || job.shortlink,
       publishedAt: job.published_on || job.created_at,
       description,
-    });
+    }, counters);
     return result ? [result] : [];
   });
 }
@@ -413,7 +432,10 @@ function recruiteeSalary(job: JsonRecord) {
   return `${text(salary.currency)} ${String(min)}–${String(max)}`.trim();
 }
 
-export function normalizeRecruitee(payload: unknown): NormalizedJob[] {
+export function normalizeRecruitee(
+  payload: unknown,
+  counters?: GeographyRejectionCounter
+): NormalizedJob[] {
   return dedupeNormalizedJobs(array(object(payload).offers).flatMap((raw) => {
     const job = object(raw);
     const description = plain(`${text(job.description)} ${text(job.requirements)}`);
@@ -434,7 +456,7 @@ export function normalizeRecruitee(payload: unknown): NormalizedJob[] {
       url: job.careers_url,
       publishedAt: job.published_at || job.created_at,
       description,
-    });
+    }, counters);
     return result ? [result] : [];
   }));
 }
@@ -456,7 +478,11 @@ function personioSalary(salary: ReturnType<typeof parsePersonioPositions>[number
   return `${currency} ${minimum}–${maximum}${period}`.trim();
 }
 
-export function normalizePersonio(payload: unknown, boardId: string): NormalizedJob[] {
+export function normalizePersonio(
+  payload: unknown,
+  boardId: string,
+  counters?: GeographyRejectionCounter
+): NormalizedJob[] {
   if (typeof payload !== "string") return [];
   const host = personioHost(boardId);
   return dedupeNormalizedJobs(parsePersonioPositions(payload).flatMap((job) => {
@@ -477,7 +503,7 @@ export function normalizePersonio(payload: unknown, boardId: string): Normalized
       url: `https://${host}/job/${encodeURIComponent(job.id)}?language=en`,
       publishedAt: job.createdAt,
       description,
-    });
+    }, counters);
     return result ? [result] : [];
   }));
 }
@@ -526,7 +552,10 @@ function isApplicationPool(title: string, description: string) {
       .test(plain(description));
 }
 
-export function normalizeSmartRecruiters(payload: unknown): NormalizedJob[] {
+export function normalizeSmartRecruiters(
+  payload: unknown,
+  counters?: GeographyRejectionCounter
+): NormalizedJob[] {
   return dedupeNormalizedJobs(array(payload).flatMap((raw) => {
     const job = object(raw);
     const description = smartRecruitersDescription(job);
@@ -545,7 +574,7 @@ export function normalizeSmartRecruiters(payload: unknown): NormalizedJob[] {
       url: job.postingUrl,
       publishedAt: job.releasedDate,
       description,
-    });
+    }, counters);
     return result ? [result] : [];
   }));
 }
@@ -571,14 +600,19 @@ export function canonicalEndpoint(provider: AtsProvider, boardId: string) {
   throw new Error("Manual sources do not have a canonical endpoint.");
 }
 
-export function normalizeProvider(provider: AtsProvider, payload: unknown, boardId = "") {
-  if (provider === "ashby") return normalizeAshby(payload);
-  if (provider === "greenhouse") return normalizeGreenhouse(payload);
-  if (provider === "lever") return normalizeLever(payload);
-  if (provider === "workable") return normalizeWorkable(payload);
-  if (provider === "recruitee") return normalizeRecruitee(payload);
-  if (provider === "personio") return normalizePersonio(payload, boardId);
-  if (provider === "smartrecruiters") return normalizeSmartRecruiters(payload);
+export function normalizeProvider(
+  provider: AtsProvider,
+  payload: unknown,
+  boardId = "",
+  counters?: GeographyRejectionCounter
+) {
+  if (provider === "ashby") return normalizeAshby(payload, counters);
+  if (provider === "greenhouse") return normalizeGreenhouse(payload, counters);
+  if (provider === "lever") return normalizeLever(payload, counters);
+  if (provider === "workable") return normalizeWorkable(payload, counters);
+  if (provider === "recruitee") return normalizeRecruitee(payload, counters);
+  if (provider === "personio") return normalizePersonio(payload, boardId, counters);
+  if (provider === "smartrecruiters") return normalizeSmartRecruiters(payload, counters);
   return [];
 }
 
@@ -845,7 +879,8 @@ async function mapSmartRecruitersDetails<T, R>(
 async function fetchSmartRecruitersBoard(
   boardIdInput: string,
   fetcher: typeof fetch,
-  timeoutMs: number
+  timeoutMs: number,
+  counters?: GeographyRejectionCounter
 ): Promise<CanonicalFetch> {
   const boardId = smartRecruitersBoardId(boardIdInput);
   const base = `https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(boardId)}/postings`;
@@ -963,7 +998,7 @@ async function fetchSmartRecruitersBoard(
     );
     return validateSmartRecruitersDetail(payload, boardId, item);
   });
-  return { complete: true, jobs: normalizeSmartRecruiters(details) };
+  return { complete: true, jobs: normalizeSmartRecruiters(details, counters) };
 }
 
 let workableRequestQueue = Promise.resolve();
@@ -995,13 +1030,14 @@ export async function fetchCanonicalBoard(
   provider: AtsProvider,
   boardId: string,
   fetcher: typeof fetch = fetch,
-  timeoutMs = 15_000
+  timeoutMs = 15_000,
+  counters?: GeographyRejectionCounter
 ): Promise<CanonicalFetch> {
   if (provider === "structured") {
-    return fetchStructuredCareerSource(boardId, fetcher);
+    return fetchStructuredCareerSource(boardId, fetcher, new Date().toISOString(), counters);
   }
   if (provider === "smartrecruiters") {
-    return fetchSmartRecruitersBoard(boardId, fetcher, timeoutMs);
+    return fetchSmartRecruitersBoard(boardId, fetcher, timeoutMs, counters);
   }
   await paceCanonicalProviderRequest(provider, fetcher);
   const response = await fetcher(canonicalEndpoint(provider, boardId), {
@@ -1054,7 +1090,7 @@ export async function fetchCanonicalBoard(
   }
   return {
     complete: true,
-    jobs: normalizeProvider(provider, payload, boardId),
+    jobs: normalizeProvider(provider, payload, boardId, counters),
     observedJobs: observedProviderJobs(provider, payload, boardId),
   };
 }

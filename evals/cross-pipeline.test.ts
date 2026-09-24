@@ -16,11 +16,29 @@
 //
 // Subtests are named as the contract's evidence lines name them.
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { DEFAULT_RATE_LIMIT, GEOGRAPHY_LABEL, permissionGaps } from "../manifest/schema";
+import { admitLead } from "../src/discovery/leads";
+import {
+  applyReviewRecords,
+  emptyPermissionBlock,
+  type ManifestEntry,
+  type ReviewRecord,
+} from "../src/discovery/manifest";
+import { promoteSignal } from "../src/discovery/promotions";
+import { indexSourceReceipts } from "../src/discovery/sources";
+import { persistPromotions, persistSignals } from "../src/discovery/signals-store";
 import { runIngestCycle } from "../src/ingest/run";
 import { readChangeFeed } from "../src/lib/change-feed";
 import { planCanonicalClosures } from "../src/lib/ingestion-core";
+import { REPO_ROOT } from "../src/publish/paths";
 import { createTestDatabase } from "../tests/helpers/d1";
+import { loadFixtureSources } from "../tests/helpers/discovery";
 import { readFixtureJson } from "../tests/helpers/fixtures";
 import { createPublishFixture } from "../tests/helpers/publish";
 import {
@@ -32,6 +50,7 @@ import {
   rows,
 } from "../tests/helpers/ingest";
 import { assertZeroJobMutation, dumpJobState } from "../tests/helpers/lifecycle";
+import type { SearchPage } from "../tests/helpers/serve";
 
 const FIRST_AT = "2026-09-23T10:00:00.000Z";
 const QUARANTINE_AT = "2026-09-23T10:10:00.000Z";
@@ -360,6 +379,540 @@ test("VAL-CROSS-005 identity consistency across search, detail, and exports", as
       assert.notEqual(search.closed_at, null);
       assert.deepEqual(detail, search, `detail drifted from search for ${id}`);
       assert.deepEqual(file, search, `the export drifted from search for ${id}`);
+    });
+  } finally {
+    await fixture.dispose();
+  }
+});
+
+// ---------------------------------------------------------------------------
+// VAL-CROSS-002: the full pipeline on one fixture cohort —
+// hiring-evidence lead → permission receipt → approved manifest entry →
+// FULL-board ingest → FTS search → /api/v1/changes → publish → exports with
+// provenance, plus the step-9 geography accounting (`excluded_non_us`).
+//
+// VAL-CROSS-003 (appended): a PENDING board is accounted for in the manifest
+// and in /coverage, is never fetched, is never receipted and is never
+// searchable.
+// ---------------------------------------------------------------------------
+
+const CROSS_BOARD = "cross-health";
+const CROSS_EMPLOYER = "Cross Health";
+const CROSS_DOMAIN = "cross-health.test";
+/** The cleared fixture source whose receipt the lead is admitted through. */
+const CROSS_SOURCE_ID = "fixture-cleared-index";
+const CROSS_RUN_KEY = "cross:2026-09-24:1";
+const CROSS_AT = "2026-09-24T09:00:00.000Z";
+const CROSS_REVIEWED_AT = "2026-09-22T00:00:00.000Z";
+const CROSS_PAYLOAD = "boards/cross-pipeline-cycle-1.json";
+const REFERRED_URL = `https://job-boards.greenhouse.io/${CROSS_BOARD}/jobs/8101`;
+const CROSS_VALIDATOR = fileURLToPath(new URL("../manifest/validate.mjs", import.meta.url));
+
+/** The PENDING entry the lead pool produced: no committed resolution (VAL-MAN-014). */
+function pendingCrossEntry(): ManifestEntry {
+  return {
+    employer: CROSS_EMPLOYER,
+    domain: CROSS_DOMAIN,
+    sector: "healthcare",
+    sector_basis: "reviewed",
+    careers_url: `https://job-boards.greenhouse.io/${CROSS_BOARD}`,
+    provider: null,
+    board_id: null,
+    geography: GEOGRAPHY_LABEL,
+    permission: emptyPermissionBlock(),
+    redistribution: "metadata_only",
+    rate_limit: { ...DEFAULT_RATE_LIMIT },
+    review_status: "pending",
+    discovery: { kind: "cleared_index", evidence_url: REFERRED_URL, source_id: CROSS_SOURCE_ID },
+    last_fetched_at: null,
+    last_status: null,
+  };
+}
+
+/** The reviewer's entry-level receipt that moves the entry pending → approved. */
+function crossReviewRecord(): ReviewRecord {
+  return {
+    provider: "greenhouse",
+    board_id: CROSS_BOARD,
+    employer: CROSS_EMPLOYER,
+    domain: CROSS_DOMAIN,
+    sector: "healthcare",
+    sector_basis: "reviewed",
+    permission: {
+      access_mode: "public_page",
+      robots_url: "https://boards-api.greenhouse.io/robots.txt",
+      terms_url: "https://www.greenhouse.io/terms",
+      reviewed_by: "cohort-reviewer",
+      reviewed_at: CROSS_REVIEWED_AT,
+    },
+    redistribution: "attribution",
+    rate_limit: { ...DEFAULT_RATE_LIMIT },
+    review_status: "approved",
+    evidence: [
+      "GET https://boards-api.greenhouse.io/v1/boards/cross-health/jobs?content=true → 200 application/json (public board API, no login)",
+      "GET https://job-boards.greenhouse.io/cross-health → 200 (public job board)",
+      "robots.txt reviewed: no restriction on the public board API path",
+    ],
+    notes: "Fixture cohort review for the cross-flow (cross-pipeline cycle 1).",
+  };
+}
+
+type CrossJobRow = {
+  id: string;
+  externalId: string;
+  canonicalUrl: string;
+  evidenceUrl: string;
+  provider: string;
+  boardId: string;
+  parserVersion: string;
+  snapshotRunId: string;
+  geographyStatus: string;
+  sector: string;
+  status: string;
+  lastVerifiedAt: string;
+  summary: string;
+  description: string | null;
+};
+
+test("VAL-CROSS-002 full pipeline (lead → receipt → approved → ingest → search → changes → publish → exports)", async (t) => {
+  const fixture = await createPublishFixture({ lifecycle: false, corpus: false });
+  const scratch = mkdtempSync(join(tmpdir(), "gji-cross-manifest-"));
+  const receiptsDir = join(scratch, "receipts");
+  mkdirSync(receiptsDir, { recursive: true });
+  const pendingPath = join(scratch, "pending.json");
+  const approvedPath = join(scratch, "approved.json");
+  const validate = (args: readonly string[]) =>
+    spawnSync(process.execPath, [CROSS_VALIDATOR, "--receipts", receiptsDir, ...args], {
+      cwd: REPO_ROOT,
+      encoding: "utf8",
+    });
+
+  let entry: ManifestEntry | undefined;
+  let summary: Awaited<ReturnType<typeof runIngestCycle>>["summary"];
+  let jobRows: CrossJobRow[] = [];
+
+  try {
+    await t.test("1. hiring-evidence lead (a lead, never a vacancy)", async () => {
+      const lead = admitLead(
+        {
+          source_id: CROSS_SOURCE_ID,
+          employer: CROSS_EMPLOYER,
+          domain: CROSS_DOMAIN,
+          sector: "healthcare",
+          evidence_url: REFERRED_URL,
+          links: [REFERRED_URL, `https://job-boards.greenhouse.io/${CROSS_BOARD}`],
+          collected_at: CROSS_AT,
+        },
+        indexSourceReceipts(loadFixtureSources()),
+        { collectedAt: CROSS_AT },
+      );
+      assert.equal(lead.evidence_url, REFERRED_URL);
+      assert.equal(lead.domain, CROSS_DOMAIN);
+      assert.equal((await persistSignals(fixture.driver, [lead])).inserted, 1);
+      assert.equal(await countRows(fixture.driver, "signals"), 1);
+      assert.equal(await countRows(fixture.driver, "jobs"), 0, "a lead is never a job row");
+
+      // lead → board promotion: a separate reviewed act with an EXACT canonical
+      // role-URL match (VAL-MAN-009).
+      const promotion = promoteSignal({
+        lead,
+        provider: "greenhouse",
+        board_id: CROSS_BOARD,
+        canonical_url: REFERRED_URL,
+        decision: "approved",
+        decided_at: CROSS_AT,
+      });
+      assert.equal(await persistPromotions(fixture.driver, [promotion]), 1);
+      assert.equal(await countRows(fixture.driver, "promotions", "board_id=?", [CROSS_BOARD]), 1);
+      assert.equal(await countRows(fixture.driver, "promotions", "signal_id=?", [lead.lead_id]), 1);
+    });
+
+    await t.test("2. permission receipt (complete, non-null, evidence recorded)", async () => {
+      const pending = pendingCrossEntry();
+      assert.equal(pending.review_status, "pending");
+      assert.ok(
+        permissionGaps(pending.permission).length > 0,
+        "a pending entry must not carry a receipt yet",
+      );
+      writeFileSync(pendingPath, `${JSON.stringify([pending], null, 2)}\n`);
+      // A pending entry is a valid manifest entry on its own (VAL-MAN-014).
+      const check = validate(["--manifest", pendingPath]);
+      assert.equal(check.status, 0, check.stderr || check.stdout);
+
+      const reviewed = applyReviewRecords([pending], [crossReviewRecord()]);
+      assert.deepEqual(reviewed.applied, [`board:greenhouse:${CROSS_BOARD}`]);
+      assert.deepEqual(reviewed.unmatched, []);
+      entry = reviewed.entries[0];
+      assert.equal(entry.review_status, "approved");
+      assert.deepEqual(permissionGaps(entry.permission), [], "the approval receipt is incomplete");
+      assert.equal(entry.permission.reviewed_by, "cohort-reviewer");
+      assert.equal(entry.permission.reviewed_at, CROSS_REVIEWED_AT);
+      assert.equal(entry.provider, "greenhouse");
+      assert.equal(entry.board_id, CROSS_BOARD);
+    });
+
+    await t.test("3. approved entry validates, and pending → approved is a legal transition", async () => {
+      assert.ok(entry, "step 2 must produce the approved entry first");
+      writeFileSync(approvedPath, `${JSON.stringify([entry], null, 2)}\n`);
+      const check = validate(["--manifest", approvedPath]);
+      assert.equal(check.status, 0, check.stderr || check.stdout);
+      const transition = validate(["--manifest", approvedPath, "--transition", pendingPath]);
+      assert.equal(transition.status, 0, transition.stderr || transition.stdout);
+    });
+
+    await t.test("4. FULL-board ingest (every eligible opening, provenance, labels)", async () => {
+      assert.ok(entry, "step 2 must produce the approved entry first");
+      const stub = createStubFetcher([
+        { match: `v1/boards/${CROSS_BOARD}`, respond: () => fixtureJsonResponse(CROSS_PAYLOAD) },
+      ]);
+      const execution = await runIngestCycle({
+        driver: fixture.driver,
+        runKey: CROSS_RUN_KEY,
+        manifestEntries: [entry],
+        fetcher: stub.fetcher,
+        clock: clockAt(CROSS_AT),
+        logger: () => undefined,
+      });
+      assert.equal(execution.kind, "executed");
+      summary = execution.summary;
+      assert.ok(summary);
+      assert.equal(summary.status, "success");
+      assert.equal(summary.boards.approved, 1);
+      assert.equal(summary.boards.ok, 1);
+      assert.deepEqual(summary.skipped_boards, []);
+      assert.equal(stub.countFor(CROSS_BOARD), 1);
+
+      jobRows = await rows<CrossJobRow>(
+        fixture.driver,
+        `SELECT id, external_id AS externalId, canonical_url AS canonicalUrl,
+          evidence_url AS evidenceUrl, provider, board_id AS boardId,
+          parser_version AS parserVersion, snapshot_run_id AS snapshotRunId,
+          geography_status AS geographyStatus, sector, status,
+          last_verified_at AS lastVerifiedAt, summary, description
+          FROM jobs WHERE board_id=? ORDER BY external_id`,
+        [CROSS_BOARD],
+      );
+      // The FULL board is ingested — the referred opening is not privileged.
+      assert.equal(jobRows.length, 5, "the whole board must be ingested, not only the referral");
+      assert.deepEqual(
+        jobRows.map((row) => row.externalId),
+        ["8101", "8102", "8103", "8104", "8105"],
+      );
+      assert.ok(jobRows.some((row) => row.canonicalUrl === REFERRED_URL));
+      assert.ok(jobRows.every((row) => row.canonicalUrl !== `https://job-boards.greenhouse.io/${CROSS_BOARD}`));
+      assert.ok(jobRows.every((row) => row.provider === "greenhouse" && row.boardId === CROSS_BOARD));
+      assert.ok(jobRows.every((row) => row.sector === "healthcare"));
+      assert.ok(jobRows.every((row) => row.status === "open"));
+      // Provenance: the posting URL is its own evidence, the parser and the run
+      // are stamped, and the row was verified at the cycle instant.
+      assert.ok(jobRows.every((row) => row.evidenceUrl === row.canonicalUrl));
+      assert.ok(jobRows.every((row) => row.parserVersion.length > 0));
+      assert.ok(jobRows.every((row) => row.snapshotRunId === CROSS_RUN_KEY));
+      assert.ok(jobRows.every((row) => row.lastVerifiedAt === CROSS_AT));
+      // Every stored row carries a geography label from the enum.
+      assert.deepEqual(
+        jobRows.map((row) => [row.externalId, row.geographyStatus]),
+        [
+          ["8101", "us_location"],
+          ["8102", "us_location"],
+          ["8103", "remote_us"],
+          ["8104", "remote_unspecified_global"],
+          ["8105", "us_location"],
+        ],
+      );
+    });
+
+    await t.test("5. FTS search hit (stemmed query, compact rows, facets, strict params)", async () => {
+      assert.ok(summary);
+      const search = await fixture.call("/api/v1/search?q=nursing&limit=100");
+      assert.equal(search.status, 200);
+      const page = search.json<SearchPage>();
+      // Porter stemming: "nursing" matches the stored "Nurse" titles, and the
+      // non-US Nurse posting is not in the index at all.
+      assert.equal(page.page.total, 2);
+      assert.deepEqual(
+        page.data.map((row) => String(row.title)).sort(),
+        ["Nurse Practitioner", "Registered Nurse — Night Shift"],
+      );
+      for (const row of page.data) {
+        assert.equal(row.board_id, CROSS_BOARD);
+        assert.equal(row.provider, "greenhouse");
+        assert.ok(!Object.hasOwn(row, "description"), "compact rows carry no description");
+        assert.ok(String(row.summary).length <= 220);
+        assert.equal(row.canonical_url, row.evidence_url);
+      }
+      // The same rows answer the board and sector facets.
+      const byBoard = await fixture.call(`/api/v1/search?board_id=${CROSS_BOARD}&limit=100`);
+      assert.equal(byBoard.json<SearchPage>().page.total, 5);
+      const bySector = await fixture.call("/api/v1/search?sector=healthcare&limit=100");
+      assert.equal(bySector.json<SearchPage>().page.total, 5);
+
+      // The referred opening is an ordinary row: detail serves the same identity.
+      const referred = jobRows.find((row) => row.externalId === "8101");
+      assert.ok(referred);
+      const detail = await fixture.call(`/api/v1/jobs/${encodeURIComponent(referred.id)}`);
+      assert.equal(detail.status, 200);
+      const detailRow = detail.json<{ data: Record<string, unknown> }>().data;
+      assert.equal(detailRow.canonical_url, REFERRED_URL);
+      assert.equal(detailRow.board_id, CROSS_BOARD);
+      assert.ok(!Object.hasOwn(detailRow, "description"), "detail defaults to compact");
+      const full = await fixture.call(
+        `/api/v1/search?q=nursing&limit=100&fields=full`,
+      );
+      assert.ok(
+        full.json<SearchPage>().data.every((row) => Object.hasOwn(row, "description")),
+        "fields=full must serve the stored description",
+      );
+
+      // The strict parameter allowlist still holds on this surface.
+      const bad = await fixture.call("/api/v1/search?q=nursing&bogus=1");
+      assert.equal(bad.status, 400);
+      assert.equal(bad.json<{ error: { code: string } }>().error.code, "unknown_parameter");
+    });
+
+    await t.test("6. /api/v1/changes reflects the ingest", async () => {
+      const call = await fixture.call("/api/v1/changes?limit=100");
+      assert.equal(call.status, 200);
+      const body = call.json<{
+        data: Array<{ id: string; kind: string; job_id: string; occurred_at: string; source_url: string }>;
+        page: { total: number; next_cursor: string | null };
+      }>();
+      assert.equal(body.page.total, 5);
+      assert.equal(body.data.length, 5);
+      assert.ok(body.data.every((event) => event.kind === "job_opened"));
+      assert.ok(body.data.every((event) => event.occurred_at === CROSS_AT));
+      assert.deepEqual(
+        [...body.data.map((event) => event.job_id)].sort(),
+        [...jobRows.map((row) => row.id)].sort(),
+      );
+      const ordered = body.data.map((event) => `${event.occurred_at}\u0000${event.id}`);
+      assert.deepEqual(ordered, [...ordered].sort(), "the feed is not (occurred_at, id) ordered");
+      assert.ok(body.data.every((event) => event.source_url.startsWith("https://job-boards.greenhouse.io/")));
+    });
+
+    await t.test("7. publish (verified counts, atomic snapshot, exports regenerated)", async () => {
+      const result = await fixture.publish();
+      assert.deepEqual(result.counts, { jobs: 5, open: 5, closed: 0, changes: 5 });
+      assert.ok(result.fingerprint.length > 0);
+      assert.deepEqual(await fixture.listSnapshotDir(), ["jobs.json"]);
+      assert.deepEqual(await fixture.listExportsDir(), ["changes.json", "jobs.jsonl"]);
+      assert.deepEqual(await fixture.listExportsDir(), ["changes.json", "jobs.jsonl"]);
+      const meta = JSON.parse(await fixture.readText(fixture.paths.liveSnapshot)) as {
+        meta: { counts: Record<string, number>; snapshot_run_id: string };
+      };
+      assert.deepEqual(meta.meta.counts, result.counts);
+      assert.equal(meta.meta.snapshot_run_id, result.runId);
+    });
+
+    await t.test("8. exports carry provenance (identity, sextet, freshness)", async () => {
+      const exported: Array<Record<string, unknown>> = [];
+      for (const line of (await fixture.readText(fixture.paths.jobsExport)).split("\n")) {
+        if (line) exported.push(JSON.parse(line) as Record<string, unknown>);
+      }
+      assert.equal(exported.length, 5);
+      assert.deepEqual(
+        exported.map((row) => String(row.id)).sort(),
+        [...jobRows.map((row) => row.id)].sort(),
+      );
+      for (const row of exported) {
+        assert.equal(row.provider, "greenhouse");
+        assert.equal(row.board_id, CROSS_BOARD);
+        assert.equal(row.sector, "healthcare");
+        assert.equal(row.status, "open");
+        assert.equal(row.parser_version, jobRows[0].parserVersion);
+        assert.equal(row.snapshot_run_id, CROSS_RUN_KEY);
+        assert.equal(row.last_verified_at, CROSS_AT);
+        assert.ok(String(row.canonical_url).startsWith(`https://job-boards.greenhouse.io/${CROSS_BOARD}/jobs/`));
+        assert.equal(row.evidence_url, row.canonical_url);
+        // No scope source grants this fixture board attribution, so the third-
+        // party description text is withheld from `exports/` (conservative
+        // default) while the row itself and its provenance are published.
+        assert.ok(!Object.hasOwn(row, "description"));
+      }
+      const changes = JSON.parse(await fixture.readText(fixture.paths.changesExport)) as {
+        changes: Array<{ job_id: string; kind: string }>;
+      };
+      assert.equal(changes.changes.length, 5);
+      assert.ok(changes.changes.every((event) => event.kind === "job_opened"));
+      assert.deepEqual(
+        changes.changes.map((event) => event.job_id).sort(),
+        [...jobRows.map((row) => row.id)].sort(),
+      );
+    });
+
+    await t.test("9. geography honesty (stored-with-label or counted excluded, none silent)", async () => {
+      assert.ok(summary);
+      const raw = readFixtureJson(CROSS_PAYLOAD) as { jobs: Array<{ id: number | string }> };
+      const rawIds = raw.jobs.map((job) => String(job.id));
+      assert.equal(rawIds.length, 7);
+      const excluded = summary.excluded_non_us;
+      assert.equal(excluded.total, 2);
+      assert.deepEqual(excluded.by_board, { [CROSS_BOARD]: 2 });
+      const [receipt] = summary.receipts;
+      assert.equal(receipt.excluded_non_us, 2);
+      // The run receipt JSON (ingestion_runs.metrics_json) carries the counter.
+      const [run] = await rows<{ metricsJson: string }>(
+        fixture.driver,
+        "SELECT metrics_json AS metricsJson FROM ingestion_runs WHERE run_key=?",
+        [CROSS_RUN_KEY],
+      );
+      const metrics = JSON.parse(run.metricsJson) as {
+        excluded_non_us: { total: number; by_board: Record<string, number> };
+      };
+      assert.deepEqual(metrics.excluded_non_us, { total: 2, by_board: { [CROSS_BOARD]: 2 } });
+
+      // Every raw opening is either stored (with a geography label) or counted
+      // as excluded — none is silently absent.
+      const storedIds = new Set(jobRows.map((row) => row.externalId));
+      const storedWithLabel = jobRows.filter((row) => row.geographyStatus.length > 0).length;
+      assert.equal(storedIds.size + excluded.total, rawIds.length);
+      assert.equal(storedWithLabel, jobRows.length);
+      assert.ok(rawIds.every((id) => storedIds.has(id) || id === "8106" || id === "8107"));
+      assert.deepEqual(
+        rawIds.filter((id) => !storedIds.has(id)),
+        ["8106", "8107"],
+        "exactly the two non-US openings are absent from the rows — and they are counted",
+      );
+    });
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+    await fixture.dispose();
+  }
+});
+
+// ---------------------------------------------------------------------------
+// VAL-CROSS-003: a PENDING board is accounted for, never ingested, never served
+// ---------------------------------------------------------------------------
+
+const PENDING_BOARD = "cross-pending";
+const PENDING_DOMAIN = "cross-pending.test";
+
+function pendingOnlyEntry(): ManifestEntry {
+  return {
+    employer: "Cross Pending Clinic",
+    domain: PENDING_DOMAIN,
+    sector: "healthcare",
+    sector_basis: "reviewed",
+    careers_url: `https://job-boards.greenhouse.io/${PENDING_BOARD}`,
+    provider: null,
+    board_id: null,
+    geography: GEOGRAPHY_LABEL,
+    permission: emptyPermissionBlock(),
+    redistribution: "metadata_only",
+    rate_limit: { ...DEFAULT_RATE_LIMIT },
+    review_status: "pending",
+    discovery: {
+      kind: "cleared_index",
+      evidence_url: `https://job-boards.greenhouse.io/${PENDING_BOARD}/jobs/9001`,
+      source_id: CROSS_SOURCE_ID,
+    },
+    last_fetched_at: null,
+    last_status: null,
+  };
+}
+
+test("VAL-CROSS-003 pending board: accounted in manifest/coverage, never fetched, never searchable", async (t) => {
+  const fixture = await createPublishFixture({ lifecycle: false, corpus: false });
+  try {
+    const approved = applyReviewRecords([pendingCrossEntry()], [crossReviewRecord()]).entries[0];
+    const pending = pendingOnlyEntry();
+    const stub = createStubFetcher([
+      { match: `v1/boards/${CROSS_BOARD}`, respond: () => fixtureJsonResponse(CROSS_PAYLOAD) },
+    ]);
+    const execution = await runIngestCycle({
+      driver: fixture.driver,
+      runKey: "cross:2026-09-24:2",
+      manifestEntries: [approved, pending],
+      fetcher: stub.fetcher,
+      clock: clockAt(CROSS_AT),
+      logger: () => undefined,
+    });
+    assert.equal(execution.kind, "executed");
+    const summary = execution.summary;
+    assert.ok(summary);
+
+    await t.test("the manifest accounts for the pending entry (skipped, never approved)", () => {
+      assert.equal(summary.boards.approved, 1);
+      assert.equal(summary.boards.skipped, 1);
+      assert.deepEqual(summary.skipped_boards, [
+        {
+          board_id: PENDING_DOMAIN,
+          employer: "Cross Pending Clinic",
+          review_status: "pending",
+          status: "skipped",
+          reason: "not_approved",
+        },
+      ]);
+    });
+
+    await t.test("visible in /coverage and in the registry, with no receipt row", async () => {
+      const call = await fixture.call("/api/v1/coverage");
+      assert.equal(call.status, 200);
+      const body = call.json<{
+        data: { boards_by_review_status: Record<string, number>; distinct_boards: number };
+        page: { total: number };
+      }>();
+      assert.equal(body.data.boards_by_review_status.approved, 1);
+      assert.equal(body.data.boards_by_review_status.pending, 1);
+      assert.equal(body.data.boards_by_review_status.retired, 0);
+      // The three buckets sum to the manifest size — the pending entry is
+      // visible, never hidden to flatter coverage (VAL-READ-026/028/029).
+      assert.equal(body.page.total, 2);
+      // Only the committed board counts as a distinct board (decision #45).
+      assert.equal(body.data.distinct_boards, 1);
+
+      const registry = await rows<{
+        boardId: string | null;
+        enabled: number;
+        reviewStatus: string;
+        discoveryStatus: string;
+      }>(
+        fixture.driver,
+        `SELECT board_id AS boardId, enabled, review_status AS reviewStatus,
+          discovery_status AS discoveryStatus FROM board_sources WHERE employer=?`,
+        ["Cross Pending Clinic"],
+      );
+      assert.equal(registry.length, 1);
+      assert.equal(registry[0].boardId, null);
+      assert.equal(registry[0].enabled, 0);
+      assert.equal(registry[0].reviewStatus, "pending");
+      assert.equal(registry[0].discoveryStatus, "not_approved");
+      // Never receipted: `board_runs` holds the attempted board only.
+      assert.equal(await countRows(fixture.driver, "board_runs"), 1);
+      assert.equal(
+        await countRows(fixture.driver, "board_runs", "board_id=?", [CROSS_BOARD]),
+        1,
+      );
+    });
+
+    await t.test("never fetched (the fetch-stub call log names no pending URL)", () => {
+      assert.equal(stub.countFor(PENDING_BOARD), 0);
+      assert.equal(stub.countFor(PENDING_DOMAIN), 0);
+      assert.equal(stub.calls.length, 1, `unexpected fetches: ${stub.calls.join(", ")}`);
+    });
+
+    await t.test("zero search hits for the pending board (every page)", async () => {
+      const seen: Array<Record<string, unknown>> = [];
+      let cursor: string | null = null;
+      for (let page = 0; page < 20; page += 1) {
+        const query = `/api/v1/search?status=all&limit=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`;
+        const call = await fixture.call(query);
+        assert.equal(call.status, 200);
+        const body = call.json<SearchPage>();
+        seen.push(...body.data);
+        cursor = body.page.next_cursor;
+        if (!cursor) break;
+      }
+      assert.equal(seen.length, 5, "only the approved board's rows are searchable");
+      assert.ok(seen.every((row) => row.board_id === CROSS_BOARD));
+      assert.equal(
+        seen.filter((row) => row.board_id === PENDING_BOARD || row.board_id === PENDING_DOMAIN).length,
+        0,
+      );
+      // An explicit filter for the pending board answers an empty page, never rows.
+      const filtered = await fixture.call(`/api/v1/search?board_id=${PENDING_BOARD}&limit=100`);
+      assert.equal(filtered.status, 200);
+      assert.equal(filtered.json<SearchPage>().page.total, 0);
     });
   } finally {
     await fixture.dispose();

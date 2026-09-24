@@ -86,6 +86,76 @@ export function schemaStatements(sql?: string): string[] {
 const SCHEMA_BATCH_SIZE = 25;
 
 /**
+ * The `board_sources` rebuild (M2 cohort curation, decision #45 + VAL-READ-026).
+ *
+ * Before the cohort feature the registry only ever held APPROVED boards, so
+ * `board_id` was declared `NOT NULL DEFAULT ''`. Every manifest entry is now
+ * registered — a `pending` entry carries NO committed resolution, so its
+ * `board_id` is NULL (exactly like the manifest), and NULLs are ignored by
+ * `COUNT(DISTINCT board_id)` (the "distinct DB boards" metric stays the count of
+ * committed boards).
+ *
+ * `CREATE TABLE IF NOT EXISTS` cannot relax a constraint on an existing table,
+ * so an older table is rebuilt ONCE: rows preserved verbatim, indexes recreated.
+ * Idempotent — the rebuilt definition no longer matches the old shape.
+ */
+async function migrateBoardSources(driver: D1Driver): Promise<boolean> {
+  const [row] = await driver.query<{ sql: string | null }>(
+    "SELECT sql FROM sqlite_master WHERE type='table' AND name='board_sources'",
+  );
+  const ddl = row?.sql ?? null;
+  if (!ddl || !/board_id\s+TEXT\s+NOT\s+NULL/i.test(ddl)) return false;
+  await driver.batch([
+    {
+      sql: `CREATE TABLE board_sources_migrated (
+        id TEXT PRIMARY KEY,
+        board_id TEXT,
+        provider TEXT NOT NULL DEFAULT '',
+        employer TEXT NOT NULL DEFAULT '',
+        domain TEXT NOT NULL DEFAULT '',
+        careers_url TEXT NOT NULL DEFAULT '',
+        sector TEXT NOT NULL DEFAULT 'Other',
+        review_status TEXT NOT NULL DEFAULT 'approved' CHECK (
+          review_status IN ('approved', 'pending', 'retired')
+        ),
+        enabled INTEGER NOT NULL DEFAULT 1,
+        discovery_status TEXT NOT NULL DEFAULT 'active',
+        first_discovered_at TEXT NOT NULL DEFAULT '',
+        last_attempted_at TEXT,
+        last_successful_at TEXT,
+        last_error TEXT,
+        consecutive_failures INTEGER NOT NULL DEFAULT 0,
+        review_notes TEXT NOT NULL DEFAULT '',
+        quarantine_snapshot_id TEXT,
+        quarantine_application_id TEXT
+      )`,
+    },
+    {
+      sql: `INSERT INTO board_sources_migrated (
+        id, board_id, provider, employer, domain, careers_url, sector,
+        review_status, enabled, discovery_status, first_discovered_at,
+        last_attempted_at, last_successful_at, last_error, consecutive_failures,
+        review_notes, quarantine_snapshot_id, quarantine_application_id
+      ) SELECT
+        id, NULLIF(board_id, ''), provider, employer, domain, careers_url, sector,
+        review_status, enabled, discovery_status, first_discovered_at,
+        last_attempted_at, last_successful_at, last_error, consecutive_failures,
+        review_notes, quarantine_snapshot_id, quarantine_application_id
+      FROM board_sources`,
+    },
+    { sql: "DROP TABLE board_sources" },
+    { sql: "ALTER TABLE board_sources_migrated RENAME TO board_sources" },
+    {
+      sql: "CREATE UNIQUE INDEX IF NOT EXISTS board_sources_identity_idx ON board_sources(provider, board_id)",
+    },
+    {
+      sql: "CREATE INDEX IF NOT EXISTS board_sources_review_idx ON board_sources(review_status)",
+    },
+  ]);
+  return true;
+}
+
+/**
  * Apply the canonical schema. Every statement is IF-NOT-EXISTS, so applying it
  * again is a no-op (idempotent re-apply is a frozen check). Returns the number of
  * statements applied.
@@ -96,5 +166,6 @@ export async function applySchema(driver: D1Driver, sql?: string): Promise<numbe
     const chunk = statements.slice(index, index + SCHEMA_BATCH_SIZE);
     await driver.batch(chunk.map((statement) => ({ sql: statement })));
   }
+  await migrateBoardSources(driver);
   return statements.length;
 }
