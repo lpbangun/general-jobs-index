@@ -76,6 +76,16 @@ Immediately after cycle 1, `pnpm ingest -- --run-key cycle1-<UTCstamp> --remote`
   single fetch, decision #52); smartrecruiters 4–865 (pagination + per-posting
   details — the expensive family, disclosed for cost accounting).
 
+## Geography honesty (every receipt carries `excluded_non_us`)
+
+Stored rows carry an explicit `geography_status` label
+(`post-cycle-geography-status.json`): `us_location` 2,089 · `remote_us` 200 ·
+`remote_unspecified_global` 53 = **2,342 rows = the live `jobs` count**. The
+ported `isUsEligible` gate's refusals are counted per board instead of dropped:
+2,281 postings across 21 boards (`excluded_non_us` in the receipts — e.g.
+relativity 156, flexport 121, duolingo 46). Every fetched opening is therefore
+either stored with a label or counted excluded — none silently absent.
+
 ## Failure honesty (VAL-CYC-010 / VAL-MAN-042)
 
 **No real failure occurred in cycle 1** (39/39 `ok`). The failed-attempt behavior
