@@ -1,0 +1,246 @@
+$ tsc --noEmit
+$ tsx evals/run.ts
+# golden-retrieval eval: 25 frozen queries + 2 hardcoded fixture boards (aboutYou, workday), offline under the fetch-thrower jail
+TAP version 13
+# Subtest: eval jail: outbound fetch is blocked (network disabled)
+ok 1 - eval jail: outbound fetch is blocked (network disabled)
+  ---
+  duration_ms: 35547.507921
+  type: 'test'
+  ...
+# Subtest: frozen set: every entry pins a non-empty expectation (>= 25 queries)
+ok 2 - frozen set: every entry pins a non-empty expectation (>= 25 queries)
+  ---
+  duration_ms: 0.43204
+  type: 'test'
+  ...
+# Subtest: golden golden-nurse-title: q="nurse" hits its frozen rows
+ok 3 - golden golden-nurse-title: q="nurse" hits its frozen rows
+  ---
+  duration_ms: 315.841835
+  type: 'test'
+  ...
+# Subtest: golden golden-nursing-stemming: q="nursing" hits its frozen rows
+ok 4 - golden golden-nursing-stemming: q="nursing" hits its frozen rows
+  ---
+  duration_ms: 247.464575
+  type: 'test'
+  ...
+# Subtest: golden golden-nursing-assistant-phrase: q="\\"nursing assistant\\"" hits its frozen rows
+ok 5 - golden golden-nursing-assistant-phrase: q="\\"nursing assistant\\"" hits its frozen rows
+  ---
+  duration_ms: 326.942291
+  type: 'test'
+  ...
+# Subtest: golden golden-welder-title: q="welder" hits its frozen rows
+ok 6 - golden golden-welder-title: q="welder" hits its frozen rows
+  ---
+  duration_ms: 205.276949
+  type: 'test'
+  ...
+# Subtest: golden golden-welders-stemming: q="welders" hits its frozen rows
+ok 7 - golden golden-welders-stemming: q="welders" hits its frozen rows
+  ---
+  duration_ms: 148.490939
+  type: 'test'
+  ...
+# Subtest: golden golden-teacher-title: q="teacher" hits its frozen rows
+ok 8 - golden golden-teacher-title: q="teacher" hits its frozen rows
+  ---
+  duration_ms: 174.789606
+  type: 'test'
+  ...
+# Subtest: golden golden-substitute-teacher-phrase: q="\\"substitute teacher\\"" hits its frozen rows
+ok 9 - golden golden-substitute-teacher-phrase: q="\\"substitute teacher\\"" hits its frozen rows
+  ---
+  duration_ms: 298.058256
+  type: 'test'
+  ...
+# Subtest: golden golden-sous-chef-phrase: q="\\"sous chef\\"" hits its frozen rows
+ok 10 - golden golden-sous-chef-phrase: q="\\"sous chef\\"" hits its frozen rows
+  ---
+  duration_ms: 399.175237
+  type: 'test'
+  ...
+# Subtest: golden golden-forklift-title: q="forklift" hits its frozen rows
+ok 11 - golden golden-forklift-title: q="forklift" hits its frozen rows
+  ---
+  duration_ms: 232.14358
+  type: 'test'
+  ...
+# Subtest: golden golden-retail-associate-phrase: q="\\"retail associate\\"" hits its frozen rows
+ok 12 - golden golden-retail-associate-phrase: q="\\"retail associate\\"" hits its frozen rows
+  ---
+  duration_ms: 154.835507
+  type: 'test'
+  ...
+# Subtest: golden golden-cashier: q="cashier" hits its frozen rows
+ok 13 - golden golden-cashier: q="cashier" hits its frozen rows
+  ---
+  duration_ms: 187.592579
+  type: 'test'
+  ...
+# Subtest: golden golden-housekeeper: q="housekeeper" hits its frozen rows
+ok 14 - golden golden-housekeeper: q="housekeeper" hits its frozen rows
+  ---
+  duration_ms: 394.68716
+  type: 'test'
+  ...
+# Subtest: golden golden-dispatcher: q="dispatcher" hits its frozen rows
+ok 15 - golden golden-dispatcher: q="dispatcher" hits its frozen rows
+  ---
+  duration_ms: 421.86707
+  type: 'test'
+  ...
+# Subtest: golden golden-electrician: q="electrician" hits its frozen rows
+ok 16 - golden golden-electrician: q="electrician" hits its frozen rows
+  ---
+  duration_ms: 186.185406
+  type: 'test'
+  ...
+# Subtest: golden golden-pipefitter: q="pipefitter" hits its frozen rows
+ok 17 - golden golden-pipefitter: q="pipefitter" hits its frozen rows
+  ---
+  duration_ms: 177.310083
+  type: 'test'
+  ...
+# Subtest: golden golden-machinist: q="machinist" hits its frozen rows
+ok 18 - golden golden-machinist: q="machinist" hits its frozen rows
+  ---
+  duration_ms: 205.198905
+  type: 'test'
+  ...
+# Subtest: golden golden-radiologic: q="radiologic" hits its frozen rows
+ok 19 - golden golden-radiologic: q="radiologic" hits its frozen rows
+  ---
+  duration_ms: 132.980023
+  type: 'test'
+  ...
+# Subtest: golden golden-counselor: q="counselor" hits its frozen rows
+ok 20 - golden golden-counselor: q="counselor" hits its frozen rows
+  ---
+  duration_ms: 172.896978
+  type: 'test'
+  ...
+# Subtest: golden golden-closed-retained: q="\\"patient services coordinator\\"" hits its frozen rows
+ok 21 - golden golden-closed-retained: q="\\"patient services coordinator\\"" hits its frozen rows
+  ---
+  duration_ms: 284.554203
+  type: 'test'
+  ...
+# Subtest: golden golden-boolean-or: q="nurse OR welder" hits its frozen rows
+ok 22 - golden golden-boolean-or: q="nurse OR welder" hits its frozen rows
+  ---
+  duration_ms: 321.022896
+  type: 'test'
+  ...
+# Subtest: golden golden-boolean-and: q="nurse AND emergency" hits its frozen rows
+ok 23 - golden golden-boolean-and: q="nurse AND emergency" hits its frozen rows
+  ---
+  duration_ms: 278.492038
+  type: 'test'
+  ...
+# Subtest: golden golden-boolean-not: q="retail NOT associate" hits its frozen rows
+ok 24 - golden golden-boolean-not: q="retail NOT associate" hits its frozen rows
+  ---
+  duration_ms: 323.161313
+  type: 'test'
+  ...
+# Subtest: golden golden-prefix: q="forkl*" hits its frozen rows
+ok 25 - golden golden-prefix: q="forkl*" hits its frozen rows
+  ---
+  duration_ms: 117.168594
+  type: 'test'
+  ...
+# Subtest: golden golden-location-column: q="Portland" hits its frozen rows
+ok 26 - golden golden-location-column: q="Portland" hits its frozen rows
+  ---
+  duration_ms: 263.878743
+  type: 'test'
+  ...
+# Subtest: golden golden-summary-column: q="rolling" hits its frozen rows
+ok 27 - golden golden-summary-column: q="rolling" hits its frozen rows
+  ---
+  duration_ms: 208.998482
+  type: 'test'
+  ...
+# Subtest: board aboutYou: browse matches the hardcoded 5 fixture rows
+ok 28 - board aboutYou: browse matches the hardcoded 5 fixture rows
+  ---
+  duration_ms: 173.891773
+  type: 'test'
+  ...
+# Subtest: board aboutYou: q="warehouse" matches the hardcoded rows
+ok 29 - board aboutYou: q="warehouse" matches the hardcoded rows
+  ---
+  duration_ms: 212.261944
+  type: 'test'
+  ...
+# Subtest: board aboutYou: q="merchandiser" matches the hardcoded rows
+ok 30 - board aboutYou: q="merchandiser" matches the hardcoded rows
+  ---
+  duration_ms: 389.022463
+  type: 'test'
+  ...
+# Subtest: board aboutYou: q="retail associate" matches the hardcoded rows
+ok 31 - board aboutYou: q="retail associate" matches the hardcoded rows
+  ---
+  duration_ms: 332.026812
+  type: 'test'
+  ...
+# Subtest: board workday: browse matches the hardcoded 6 fixture rows
+ok 32 - board workday: browse matches the hardcoded 6 fixture rows
+  ---
+  duration_ms: 358.193985
+  type: 'test'
+  ...
+# Subtest: board workday: q="payroll" matches the hardcoded rows
+ok 33 - board workday: q="payroll" matches the hardcoded rows
+  ---
+  duration_ms: 325.366878
+  type: 'test'
+  ...
+# Subtest: board workday: q="security engineer" matches the hardcoded rows
+ok 34 - board workday: q="security engineer" matches the hardcoded rows
+  ---
+  duration_ms: 359.002401
+  type: 'test'
+  ...
+# Subtest: board workday: q="recruiter" matches the hardcoded rows
+ok 35 - board workday: q="recruiter" matches the hardcoded rows
+  ---
+  duration_ms: 224.218929
+  type: 'test'
+  ...
+# Subtest: retrieval path is the FTS index: description-only text is not searchable
+ok 36 - retrieval path is the FTS index: description-only text is not searchable
+  ---
+  duration_ms: 381.576785
+  type: 'test'
+  ...
+# Subtest: eval ran offline: the only fetch attempt was the jail probe
+ok 37 - eval ran offline: the only fetch attempt was the jail probe
+  ---
+  duration_ms: 11.890192
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 44777.907082
+$ wrangler deploy --dry-run --outdir dist
+
+ ⛅️ wrangler 4.136.3
+────────────────────
+Total Upload: 33.61 KiB / gzip: 9.53 KiB
+Your Worker has access to the following bindings:
+Binding                          Resource         
+env.DB (general-jobs-index)      D1 Database      
+
+--dry-run: exiting now.
+exit=0
