@@ -60,6 +60,22 @@ Immediately after cycle 1, `pnpm ingest -- --run-key cycle1-<UTCstamp> --remote`
   path runs on a replay);
 * `manifest/boards.json` sha256 byte-identical across the replay re-run.
 
+## Rate limits and attempts (VAL-CYC-009)
+
+* **Workable pacing**: all 6 workable boards made exactly **1 request each**
+  (`alexander-dennis`, `carewell`, `fvi-school-of-nursing-and-technology`,
+  `indiancreekschool`, `phoenix-home-care-and-hospice`, `thomascreek`) — the
+  ported gate paces workable request starts 1/second FIFO
+  (`paceCanonicalProviderRequest`, pinned offline by VAL-LIFE-038/039).
+* **No 429/Retry-After event was observed in cycle 1**: every receipt has
+  `error: null` and `status: ok`; the runner retries only transient classes
+  (TypeError / 429 / ≥500 / timeout-ish) with `min(10s, retryAfter ?? 250·2^(n-1))`
+  and at most 3 attempts, so a zero-error cycle carries no retry chain to sample.
+* Request-count spread (per-board aggregate counters, `run-receipts.json`):
+  workable 1 each; recruitee 1 each; ashby/greenhouse/lever 1 each (full-board
+  single fetch, decision #52); smartrecruiters 4–865 (pagination + per-posting
+  details — the expensive family, disclosed for cost accounting).
+
 ## Failure honesty (VAL-CYC-010 / VAL-MAN-042)
 
 **No real failure occurred in cycle 1** (39/39 `ok`). The failed-attempt behavior

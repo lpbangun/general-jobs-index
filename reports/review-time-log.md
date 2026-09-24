@@ -86,3 +86,22 @@ Measured basis if M3 needs a reconstruction: the board-resolution pass measured
 method; a 32-board curation pass at that rate is ≈185 min. Any use of that figure
 in the D5 report must be **disclosed as a reconstruction**, not presented as
 measured operator time.
+
+## M3 real cycles — cycle-1 ops + promotions review (`real-cycle-1`, 2026-09-24)
+
+Real wall-clock operator minutes for the M3 cycle-1 work. Capture method: session
+timestamps (cycle launched 05:55Z, run receipt `completed_at` 06:31Z, evidence
+assembled ~06:50Z); the run was polled for progress, and the promotion-leg
+analysis was prepared during the run, so the two rows below do not double-count.
+
+| work item | minutes | method |
+|---|---|---|
+| Cycle-1 launch + live monitoring (39 boards, remote driver) | 36 | wall-clock of the run (05:55:21Z → 06:31:14Z), polled for progress; promotion-script analysis done inside this window |
+| Receipt verification + replay no-op proof + promotion-leg review + evidence assembly | 19 | 06:31Z → ~06:50Z: remote before/after snapshots, the same-key replay re-runs, the promotion dry run + apply, artifact capture |
+
+**Cycle-1 ops subtotal: 55 minutes** over 39 attempted employers
+(≈1.4 min/employer). This is cycle-level ops time: if the D5 report splits it per
+employer it MUST disclose that the split is uniform, not per-employer stopwatch
+time. Gate runs and commit work are engineering/verification time and stay
+excluded per this log's existing rule. Cycle 2 and the D5 report have their own
+minutes and must be logged live.
