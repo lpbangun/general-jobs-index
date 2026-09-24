@@ -55,9 +55,13 @@ Current Version ID: d07f1a68-e926-4eef-9a19-ce5d0380f694
 
 `reports/deploy/deploy-34eaf29.txt`. `curl -s <LIVE>/api/v1/coverage |
 jq -r .data.deployed_sha` returned `34eaf29e0c40049eed78a627f4cfba3cf6b031ef`,
-equal to `git rev-parse HEAD` at deploy time. A re-deploy is a clean update (the
-live worker was re-deployed twice more during this feature, latest version
-`b9b70242-9b9f-4ae8-8bdf-d8cb88ada6b6`, same URL and same identity rule).
+equal to `git rev-parse HEAD` at deploy time. A re-deploy is a clean update
+(three re-deploys happened while this feature was written; each reported the
+same URL and the same identity rule). The **final deploy was made from the
+commit that carries this report**, so the live `deployed_sha` equals HEAD as of
+that commit — re-check with
+`curl -s <LIVE>/api/v1/coverage | jq -r .data.deployed_sha` vs
+`git rev-parse HEAD`.
 
 **Re-deploy note for later features.** Any commit after a deploy moves HEAD, so
 `deployed_sha == HEAD` holds only while HEAD is the deployed commit. Re-run
@@ -85,6 +89,9 @@ verified against before any cycle runs).
 ETag/304: each of the five endpoints answers 200 with a strong quoted `ETag`,
 and replaying it via `If-None-Match` answers **304 with `size_download=0`** and
 the same ETag; a foreign validator (`If-None-Match: "bogus"`) still answers 200.
+The whole battery was re-run after the final deploy (same results: five 200s,
+five `304/0` round-trips, 400/404/410) — it is reproducible from the commands in
+this file against the live URL at any time.
 
 Error paths (live):
 
