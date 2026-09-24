@@ -1,0 +1,42 @@
+$ tsx src/ingest/run.ts -- --run-key <cycle2> --remote
+ingest: driver=wrangler d1 execute general-jobs-index --remote
+ingest: board aiuc (ashby) -> ok requests=1 bytes=135794 excluded_non_us=0
+ingest: board relativity (greenhouse) -> ok requests=1 bytes=5761401 excluded_non_us=156
+ingest: board anterior (ashby) -> ok requests=1 bytes=68409 excluded_non_us=0
+ingest: board LatchBio (ashby) -> ok requests=1 bytes=145561 excluded_non_us=0
+ingest: board middesk (ashby) -> ok requests=1 bytes=203081 excluded_non_us=0
+ingest: board oscilar (ashby) -> ok requests=1 bytes=319185 excluded_non_us=5
+ingest: board reframesystems (ashby) -> ok requests=1 bytes=416001 excluded_non_us=31
+ingest: board turquoise-health (ashby) -> ok requests=1 bytes=237993 excluded_non_us=0
+ingest: board oklo (greenhouse) -> ok requests=1 bytes=1649070 excluded_non_us=83
+ingest: board careaccess (greenhouse) -> ok requests=1 bytes=637348 excluded_non_us=2
+ingest: board mavenclinic (greenhouse) -> ok requests=1 bytes=465934 excluded_non_us=0
+ingest: board coursera (greenhouse) -> ok requests=1 bytes=208121 excluded_non_us=8
+ingest: board duolingo (greenhouse) -> ok requests=1 bytes=996843 excluded_non_us=46
+ingest: board flexport (greenhouse) -> ok requests=1 bytes=2488629 excluded_non_us=121
+ingest: board cargomatic (greenhouse) -> ok requests=1 bytes=178980 excluded_non_us=12
+ingest: board bombas (greenhouse) -> ok requests=1 bytes=192410 excluded_non_us=0
+ingest: board convene (greenhouse) -> ok requests=1 bytes=445463 excluded_non_us=21
+ingest: board sentilink (ashby) -> ok requests=1 bytes=861000 excluded_non_us=0
+ingest: board bhhc (lever) -> ok requests=1 bytes=498244 excluded_non_us=41
+ingest: board findigs (lever) -> ok requests=1 bytes=68683 excluded_non_us=0
+ingest: board ro (lever) -> ok requests=1 bytes=767472 excluded_non_us=19
+ingest: board menta (lever) -> ok requests=1 bytes=1891290 excluded_non_us=173
+ingest: board insomniacookies (lever) -> ok requests=1 bytes=16686893 excluded_non_us=966
+ingest: board cscgeneration-2 (lever) -> ok requests=1 bytes=16814213 excluded_non_us=421
+ingest: board fi (lever) -> ok requests=1 bytes=171180 excluded_non_us=1
+ingest: board arrivelogistics (lever) -> ok requests=1 bytes=924701 excluded_non_us=38
+ingest: board fvi-school-of-nursing-and-technology (workable) -> ok requests=1 bytes=21806 excluded_non_us=0
+ingest: board indiancreekschool (workable) -> ok requests=1 bytes=4628 excluded_non_us=0
+ingest: board phoenix-home-care-and-hospice (workable) -> ok requests=1 bytes=97460 excluded_non_us=0
+ingest: board alexander-dennis (workable) -> ok requests=1 bytes=33892 excluded_non_us=24
+ingest: board carewell (workable) -> ok requests=1 bytes=8948 excluded_non_us=4
+ingest: board thomascreek (workable) -> ok requests=1 bytes=3741 excluded_non_us=0
+ingest: board Experian (smartrecruiters) -> ok requests=39 bytes=1061755 excluded_non_us=0
+ingest: board Lakeshore (smartrecruiters) -> ok requests=125 bytes=1030570 excluded_non_us=0
+ingest: board NationalVision1 (smartrecruiters) -> ok requests=865 bytes=5907468 excluded_non_us=0
+ingest: board MotelOne (smartrecruiters) -> ok requests=4 bytes=254057 excluded_non_us=0
+ingest: board bestlogisticsgroup (recruitee) -> ok requests=1 bytes=80730 excluded_non_us=0
+ingest: board odysseyhotelgroup (recruitee) -> ok requests=1 bytes=876016 excluded_non_us=52
+ingest: board thehospitalityrecruiters (recruitee) -> ok requests=1 bytes=751245 excluded_non_us=56
+ingest: cycle <cycle2> success: boards=39 ok=39 quarantined=0 failed=0 skipped=88 requests=1068 bytes=63366215

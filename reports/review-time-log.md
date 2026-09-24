@@ -105,3 +105,20 @@ employer it MUST disclose that the split is uniform, not per-employer stopwatch
 time. Gate runs and commit work are engineering/verification time and stay
 excluded per this log's existing rule. Cycle 2 and the D5 report have their own
 minutes and must be logged live.
+
+## M3 real cycles — cycle-2 ops + prove-or-retire review (`real-cycle-2-prove-retire`, 2026-09-24)
+
+Real wall-clock operator minutes for the cycle-2 work, logged live during the
+activity (this session's own timestamps; the run was polled every ~5 minutes).
+The two rows do not double-count: the pre-cycle baselines, the conservation
+checkpoint and the evidence-command prep were done inside the monitoring window.
+
+| work item | minutes | method |
+|---|---|---|
+| Cycle-2 launch + live monitoring (39 boards, remote driver) | 35 | wall-clock 07:04:54Z (baseline capture) → 07:39:47Z (run receipt `completed_at`): pre/post baseline queries, conservation checkpoint, ~5-min polls of `board_runs` count + stderr tail |
+| Prove-or-retire per-entry review (7 entries) + freshness/D4/guard evidence assembly | 10 | 07:39:47Z → ~07:50Z: per-entry verdicts from the cycle-2 receipts + accepted snapshots (cycle-1 receipts as the cross-cycle leg), the c1→c2 freshness table (37 boards + 3 job samples), the remote D4 queries, the live coverage cross-check, artifact capture + README |
+
+**Cycle-2 ops subtotal: 45 minutes** over 39 attempted employers (≈1.15
+min/employer; cycle-level ops time, same uniform-split disclosure rule as cycle
+1). Gate runs and commit work remain excluded engineering/verification time.
+The D5 report has its own minutes and must log them live.

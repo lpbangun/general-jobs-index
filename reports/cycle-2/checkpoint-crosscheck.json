@@ -1,0 +1,99 @@
+{
+  "manifest_approved_count": 39,
+  "manifest_total_entries": 127,
+  "por_entries": [
+    {
+      "board_id": "Experian",
+      "provider": "smartrecruiters",
+      "review_status": "approved",
+      "last_status": "ok",
+      "last_fetched_at": "2026-09-24T07:28:47.661Z"
+    },
+    {
+      "board_id": "Lakeshore",
+      "provider": "smartrecruiters",
+      "review_status": "approved",
+      "last_status": "ok",
+      "last_fetched_at": "2026-09-24T07:29:28.193Z"
+    },
+    {
+      "board_id": "NationalVision1",
+      "provider": "smartrecruiters",
+      "review_status": "approved",
+      "last_status": "ok",
+      "last_fetched_at": "2026-09-24T07:31:20.835Z"
+    },
+    {
+      "board_id": "MotelOne",
+      "provider": "smartrecruiters",
+      "review_status": "approved",
+      "last_status": "ok",
+      "last_fetched_at": "2026-09-24T07:38:18.192Z"
+    },
+    {
+      "board_id": "bestlogisticsgroup",
+      "provider": "recruitee",
+      "review_status": "approved",
+      "last_status": "ok",
+      "last_fetched_at": "2026-09-24T07:38:40.558Z"
+    },
+    {
+      "board_id": "odysseyhotelgroup",
+      "provider": "recruitee",
+      "review_status": "approved",
+      "last_status": "ok",
+      "last_fetched_at": "2026-09-24T07:38:59.424Z"
+    },
+    {
+      "board_id": "thehospitalityrecruiters",
+      "provider": "recruitee",
+      "review_status": "approved",
+      "last_status": "ok",
+      "last_fetched_at": "2026-09-24T07:39:21.939Z"
+    }
+  ],
+  "registry_distinct_boards": 39,
+  "coverage_distinct_boards": 39,
+  "coverage_review_status": {
+    "approved": 39,
+    "pending": 88,
+    "retired": 0
+  },
+  "coverage_prove_or_retire": [
+    {
+      "board_id": "Experian",
+      "provider": "smartrecruiters",
+      "state": "proven"
+    },
+    {
+      "board_id": "Lakeshore",
+      "provider": "smartrecruiters",
+      "state": "proven"
+    },
+    {
+      "board_id": "MotelOne",
+      "provider": "smartrecruiters",
+      "state": "proven"
+    },
+    {
+      "board_id": "NationalVision1",
+      "provider": "smartrecruiters",
+      "state": "proven"
+    },
+    {
+      "board_id": "bestlogisticsgroup",
+      "provider": "recruitee",
+      "state": "proven"
+    },
+    {
+      "board_id": "odysseyhotelgroup",
+      "provider": "recruitee",
+      "state": "proven"
+    },
+    {
+      "board_id": "thehospitalityrecruiters",
+      "provider": "recruitee",
+      "state": "proven"
+    }
+  ]
+}

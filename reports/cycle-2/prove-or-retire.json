@@ -1,0 +1,219 @@
+[
+  {
+    "board_id": "Experian",
+    "employer": "Experian",
+    "provider": "smartrecruiters",
+    "manifest_review_status": "approved",
+    "manifest_last_status": "ok",
+    "manifest_last_fetched_at": "2026-09-24T07:28:47.661Z",
+    "registry_review_status": "approved",
+    "registry_last_successful_at": "2026-09-24T07:28:47.661Z",
+    "cycle1_receipt": {
+      "status": "ok",
+      "requests": 39,
+      "bytes": 1042733,
+      "observed_open_count": 35,
+      "snapshot_id": "cycle1-20260924T055508Z:source_smartrecruiters:Experian"
+    },
+    "cycle2_receipt": {
+      "status": "ok",
+      "requests": 39,
+      "bytes": 1061755,
+      "observed_open_count": 35,
+      "completed_at": "2026-09-24T07:28:47.661Z"
+    },
+    "cycle2_snapshot": {
+      "status": "accepted",
+      "captured_at": "2026-09-24T07:28:47.661Z",
+      "observed_open_count": 35,
+      "missing_count": 0
+    },
+    "verdict": "proven"
+  },
+  {
+    "board_id": "Lakeshore",
+    "employer": "Lakeshore Learning Materials, LLC",
+    "provider": "smartrecruiters",
+    "manifest_review_status": "approved",
+    "manifest_last_status": "ok",
+    "manifest_last_fetched_at": "2026-09-24T07:29:28.193Z",
+    "registry_review_status": "approved",
+    "registry_last_successful_at": "2026-09-24T07:29:28.193Z",
+    "cycle1_receipt": {
+      "status": "ok",
+      "requests": 125,
+      "bytes": 1325635,
+      "observed_open_count": 123,
+      "snapshot_id": "cycle1-20260924T055508Z:source_smartrecruiters:Lakeshore"
+    },
+    "cycle2_receipt": {
+      "status": "ok",
+      "requests": 125,
+      "bytes": 1030570,
+      "observed_open_count": 123,
+      "completed_at": "2026-09-24T07:29:28.193Z"
+    },
+    "cycle2_snapshot": {
+      "status": "accepted",
+      "captured_at": "2026-09-24T07:29:28.193Z",
+      "observed_open_count": 123,
+      "missing_count": 0
+    },
+    "verdict": "proven"
+  },
+  {
+    "board_id": "MotelOne",
+    "employer": "Motel One",
+    "provider": "smartrecruiters",
+    "manifest_review_status": "approved",
+    "manifest_last_status": "ok",
+    "manifest_last_fetched_at": "2026-09-24T07:38:18.192Z",
+    "registry_review_status": "approved",
+    "registry_last_successful_at": "2026-09-24T07:38:18.192Z",
+    "cycle1_receipt": {
+      "status": "ok",
+      "requests": 4,
+      "bytes": 255184,
+      "observed_open_count": 2,
+      "snapshot_id": "cycle1-20260924T055508Z:source_smartrecruiters:MotelOne"
+    },
+    "cycle2_receipt": {
+      "status": "ok",
+      "requests": 4,
+      "bytes": 254057,
+      "observed_open_count": 2,
+      "completed_at": "2026-09-24T07:38:18.192Z"
+    },
+    "cycle2_snapshot": {
+      "status": "accepted",
+      "captured_at": "2026-09-24T07:38:18.192Z",
+      "observed_open_count": 2,
+      "missing_count": 0
+    },
+    "verdict": "proven"
+  },
+  {
+    "board_id": "NationalVision1",
+    "employer": "National Vision",
+    "provider": "smartrecruiters",
+    "manifest_review_status": "approved",
+    "manifest_last_status": "ok",
+    "manifest_last_fetched_at": "2026-09-24T07:31:20.835Z",
+    "registry_review_status": "approved",
+    "registry_last_successful_at": "2026-09-24T07:31:20.835Z",
+    "cycle1_receipt": {
+      "status": "ok",
+      "requests": 865,
+      "bytes": 6238640,
+      "observed_open_count": 856,
+      "snapshot_id": "cycle1-20260924T055508Z:source_smartrecruiters:NationalVision1"
+    },
+    "cycle2_receipt": {
+      "status": "ok",
+      "requests": 865,
+      "bytes": 5907468,
+      "observed_open_count": 856,
+      "completed_at": "2026-09-24T07:31:20.835Z"
+    },
+    "cycle2_snapshot": {
+      "status": "accepted",
+      "captured_at": "2026-09-24T07:31:20.835Z",
+      "observed_open_count": 856,
+      "missing_count": 0
+    },
+    "verdict": "proven"
+  },
+  {
+    "board_id": "bestlogisticsgroup",
+    "employer": "Best Logistics Group",
+    "provider": "recruitee",
+    "manifest_review_status": "approved",
+    "manifest_last_status": "ok",
+    "manifest_last_fetched_at": "2026-09-24T07:38:40.558Z",
+    "registry_review_status": "approved",
+    "registry_last_successful_at": "2026-09-24T07:38:40.558Z",
+    "cycle1_receipt": {
+      "status": "ok",
+      "requests": 1,
+      "bytes": 80730,
+      "observed_open_count": 7,
+      "snapshot_id": "cycle1-20260924T055508Z:source_recruitee:bestlogisticsgroup"
+    },
+    "cycle2_receipt": {
+      "status": "ok",
+      "requests": 1,
+      "bytes": 80730,
+      "observed_open_count": 7,
+      "completed_at": "2026-09-24T07:38:40.558Z"
+    },
+    "cycle2_snapshot": {
+      "status": "accepted",
+      "captured_at": "2026-09-24T07:38:40.558Z",
+      "observed_open_count": 7,
+      "missing_count": 0
+    },
+    "verdict": "proven"
+  },
+  {
+    "board_id": "odysseyhotelgroup",
+    "employer": "Odyssey Hotel Group",
+    "provider": "recruitee",
+    "manifest_review_status": "approved",
+    "manifest_last_status": "ok",
+    "manifest_last_fetched_at": "2026-09-24T07:38:59.424Z",
+    "registry_review_status": "approved",
+    "registry_last_successful_at": "2026-09-24T07:38:59.424Z",
+    "cycle1_receipt": {
+      "status": "ok",
+      "requests": 1,
+      "bytes": 876016,
+      "observed_open_count": 0,
+      "snapshot_id": "cycle1-20260924T055508Z:source_recruitee:odysseyhotelgroup"
+    },
+    "cycle2_receipt": {
+      "status": "ok",
+      "requests": 1,
+      "bytes": 876016,
+      "observed_open_count": 0,
+      "completed_at": "2026-09-24T07:38:59.424Z"
+    },
+    "cycle2_snapshot": {
+      "status": "accepted",
+      "captured_at": "2026-09-24T07:38:59.424Z",
+      "observed_open_count": 0,
+      "missing_count": 0
+    },
+    "verdict": "proven"
+  },
+  {
+    "board_id": "thehospitalityrecruiters",
+    "employer": "The Hospitality Recruiters",
+    "provider": "recruitee",
+    "manifest_review_status": "approved",
+    "manifest_last_status": "ok",
+    "manifest_last_fetched_at": "2026-09-24T07:39:21.939Z",
+    "registry_review_status": "approved",
+    "registry_last_successful_at": "2026-09-24T07:39:21.939Z",
+    "cycle1_receipt": {
+      "status": "ok",
+      "requests": 1,
+      "bytes": 751245,
+      "observed_open_count": 0,
+      "snapshot_id": "cycle1-20260924T055508Z:source_recruitee:thehospitalityrecruiters"
+    },
+    "cycle2_receipt": {
+      "status": "ok",
+      "requests": 1,
+      "bytes": 751245,
+      "observed_open_count": 0,
+      "completed_at": "2026-09-24T07:39:21.939Z"
+    },
+    "cycle2_snapshot": {
+      "status": "accepted",
+      "captured_at": "2026-09-24T07:39:21.939Z",
+      "observed_open_count": 0,
+      "missing_count": 0
+    },
+    "verdict": "proven"
+  }
+]

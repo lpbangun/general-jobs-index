@@ -1,0 +1,224 @@
+[
+  {
+    "board_id": "Experian",
+    "c1_max_lva": "2026-09-24T06:21:36.168Z",
+    "c2_max_lva": "2026-09-24T07:28:47.661Z",
+    "advanced": true
+  },
+  {
+    "board_id": "Lakeshore",
+    "c1_max_lva": "2026-09-24T06:22:16.768Z",
+    "c2_max_lva": "2026-09-24T07:29:28.193Z",
+    "advanced": true
+  },
+  {
+    "board_id": "LatchBio",
+    "c1_max_lva": "2026-09-24T06:01:20.211Z",
+    "c2_max_lva": "2026-09-24T07:10:02.855Z",
+    "advanced": true
+  },
+  {
+    "board_id": "MotelOne",
+    "c1_max_lva": "2026-09-24T06:30:02.868Z",
+    "c2_max_lva": "2026-09-24T07:38:18.192Z",
+    "advanced": true
+  },
+  {
+    "board_id": "NationalVision1",
+    "c1_max_lva": "2026-09-24T06:23:51.028Z",
+    "c2_max_lva": "2026-09-24T07:31:20.835Z",
+    "advanced": true
+  },
+  {
+    "board_id": "aiuc",
+    "c1_max_lva": "2026-09-24T05:55:35.335Z",
+    "c2_max_lva": "2026-09-24T07:05:56.357Z",
+    "advanced": true
+  },
+  {
+    "board_id": "alexander-dennis",
+    "c1_max_lva": "2026-09-24T06:20:32.821Z",
+    "c2_max_lva": "2026-09-24T07:27:36.089Z",
+    "advanced": true
+  },
+  {
+    "board_id": "anterior",
+    "c1_max_lva": "2026-09-24T06:00:56.255Z",
+    "c2_max_lva": "2026-09-24T07:09:40.391Z",
+    "advanced": true
+  },
+  {
+    "board_id": "arrivelogistics",
+    "c1_max_lva": "2026-09-24T06:17:03.827Z",
+    "c2_max_lva": "2026-09-24T07:24:10.942Z",
+    "advanced": true
+  },
+  {
+    "board_id": "bestlogisticsgroup",
+    "c1_max_lva": "2026-09-24T06:30:20.766Z",
+    "c2_max_lva": "2026-09-24T07:38:40.558Z",
+    "advanced": true
+  },
+  {
+    "board_id": "bhhc",
+    "c1_max_lva": "2026-09-24T06:12:14.161Z",
+    "c2_max_lva": "2026-09-24T07:19:58.858Z",
+    "advanced": true
+  },
+  {
+    "board_id": "bombas",
+    "c1_max_lva": "2026-09-24T06:09:49.172Z",
+    "c2_max_lva": "2026-09-24T07:17:49.872Z",
+    "advanced": true
+  },
+  {
+    "board_id": "careaccess",
+    "c1_max_lva": "2026-09-24T06:04:25.296Z",
+    "c2_max_lva": "2026-09-24T07:12:54.910Z",
+    "advanced": true
+  },
+  {
+    "board_id": "carewell",
+    "c1_max_lva": "2026-09-24T06:20:54.852Z",
+    "c2_max_lva": "2026-09-24T07:28:06.108Z",
+    "advanced": true
+  },
+  {
+    "board_id": "cargomatic",
+    "c1_max_lva": "2026-09-24T06:09:22.501Z",
+    "c2_max_lva": "2026-09-24T07:17:26.584Z",
+    "advanced": true
+  },
+  {
+    "board_id": "convene",
+    "c1_max_lva": "2026-09-24T06:10:20.105Z",
+    "c2_max_lva": "2026-09-24T07:18:21.374Z",
+    "advanced": true
+  },
+  {
+    "board_id": "coursera",
+    "c1_max_lva": "2026-09-24T06:06:28.876Z",
+    "c2_max_lva": "2026-09-24T07:14:32.302Z",
+    "advanced": true
+  },
+  {
+    "board_id": "cscgeneration-2",
+    "c1_max_lva": "2026-09-24T06:15:51.319Z",
+    "c2_max_lva": "2026-09-24T07:23:01.101Z",
+    "advanced": true
+  },
+  {
+    "board_id": "duolingo",
+    "c1_max_lva": "2026-09-24T06:07:01.940Z",
+    "c2_max_lva": "2026-09-24T07:14:59.975Z",
+    "advanced": true
+  },
+  {
+    "board_id": "fi",
+    "c1_max_lva": "2026-09-24T06:16:41.583Z",
+    "c2_max_lva": "2026-09-24T07:23:50.584Z",
+    "advanced": true
+  },
+  {
+    "board_id": "findigs",
+    "c1_max_lva": "2026-09-24T06:12:38.024Z",
+    "c2_max_lva": "2026-09-24T07:20:24.270Z",
+    "advanced": true
+  },
+  {
+    "board_id": "flexport",
+    "c1_max_lva": "2026-09-24T06:07:49.882Z",
+    "c2_max_lva": "2026-09-24T07:15:57.395Z",
+    "advanced": true
+  },
+  {
+    "board_id": "fvi-school-of-nursing-and-technology",
+    "c1_max_lva": "2026-09-24T06:17:31.333Z",
+    "c2_max_lva": "2026-09-24T07:24:39.495Z",
+    "advanced": true
+  },
+  {
+    "board_id": "indiancreekschool",
+    "c1_max_lva": "2026-09-24T06:17:59.798Z",
+    "c2_max_lva": "2026-09-24T07:25:04.445Z",
+    "advanced": true
+  },
+  {
+    "board_id": "insomniacookies",
+    "c1_max_lva": "2026-09-24T06:13:52.510Z",
+    "c2_max_lva": "2026-09-24T07:21:38.014Z",
+    "advanced": true
+  },
+  {
+    "board_id": "mavenclinic",
+    "c1_max_lva": "2026-09-24T06:05:29.907Z",
+    "c2_max_lva": "2026-09-24T07:13:45.133Z",
+    "advanced": true
+  },
+  {
+    "board_id": "menta",
+    "c1_max_lva": "2026-09-24T06:13:33.173Z",
+    "c2_max_lva": "2026-09-24T07:21:17.050Z",
+    "advanced": true
+  },
+  {
+    "board_id": "middesk",
+    "c1_max_lva": "2026-09-24T06:01:48.663Z",
+    "c2_max_lva": "2026-09-24T07:10:27.159Z",
+    "advanced": true
+  },
+  {
+    "board_id": "oklo",
+    "c1_max_lva": "2026-09-24T06:03:57.329Z",
+    "c2_max_lva": "2026-09-24T07:12:28.411Z",
+    "advanced": true
+  },
+  {
+    "board_id": "oscilar",
+    "c1_max_lva": "2026-09-24T06:02:17.083Z",
+    "c2_max_lva": "2026-09-24T07:10:53.481Z",
+    "advanced": true
+  },
+  {
+    "board_id": "phoenix-home-care-and-hospice",
+    "c1_max_lva": "2026-09-24T06:18:27.720Z",
+    "c2_max_lva": "2026-09-24T07:25:25.197Z",
+    "advanced": true
+  },
+  {
+    "board_id": "reframesystems",
+    "c1_max_lva": "2026-09-24T06:02:52.148Z",
+    "c2_max_lva": "2026-09-24T07:11:28.767Z",
+    "advanced": true
+  },
+  {
+    "board_id": "relativity",
+    "c1_max_lva": "2026-09-24T05:56:32.080Z",
+    "c2_max_lva": "2026-09-24T07:06:25.717Z",
+    "advanced": true
+  },
+  {
+    "board_id": "ro",
+    "c1_max_lva": "2026-09-24T06:12:59.630Z",
+    "c2_max_lva": "2026-09-24T07:20:50.054Z",
+    "advanced": true
+  },
+  {
+    "board_id": "sentilink",
+    "c1_max_lva": "2026-09-24T06:11:10.964Z",
+    "c2_max_lva": "2026-09-24T07:19:03.877Z",
+    "advanced": true
+  },
+  {
+    "board_id": "thomascreek",
+    "c1_max_lva": "2026-09-24T06:21:15.252Z",
+    "c2_max_lva": "2026-09-24T07:28:27.646Z",
+    "advanced": true
+  },
+  {
+    "board_id": "turquoise-health",
+    "c1_max_lva": "2026-09-24T06:03:18.070Z",
+    "c2_max_lva": "2026-09-24T07:12:01.223Z",
+    "advanced": true
+  }
+]

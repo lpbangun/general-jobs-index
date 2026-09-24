@@ -1,0 +1,26 @@
+[
+  {
+    "job_id": "job_smartrecruiters_Experian_744000138956859_eb0d78cf58e56bd3",
+    "board_id": "Experian",
+    "provider": "smartrecruiters",
+    "c1_last_verified_at": "2026-09-24T06:21:36.168Z",
+    "c2_last_verified_at": "2026-09-24T07:28:47.661Z",
+    "strict_advance": true
+  },
+  {
+    "job_id": "job_recruitee_bestlogisticsgroup_2362944_f07dc6cb36a435e7",
+    "board_id": "bestlogisticsgroup",
+    "provider": "recruitee",
+    "c1_last_verified_at": "2026-09-24T06:30:20.766Z",
+    "c2_last_verified_at": "2026-09-24T07:38:40.558Z",
+    "strict_advance": true
+  },
+  {
+    "job_id": "job_greenhouse_relativity_8079471002_086a08ab005b98cf",
+    "board_id": "relativity",
+    "provider": "greenhouse",
+    "c1_last_verified_at": "2026-09-24T05:56:32.080Z",
+    "c2_last_verified_at": "2026-09-24T07:06:25.717Z",
+    "strict_advance": true
+  }
+]
