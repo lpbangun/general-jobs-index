@@ -26,6 +26,11 @@ the TOML snippet whose `database_id` (`c91f7a0a-…`) replaced the scaffold
 placeholder in `wrangler.toml` (commit `34eaf29`). Re-running the setup skips the
 create: the list check is the gate, and the UUID is already committed.
 
+Raw output: `reports/deploy/d1-create.txt` (create-time output, transcribed —
+the create cannot be re-run once the row exists) and `reports/deploy/d1-list.txt`
+with `d1-list-count.txt` (the live list: one `general-jobs-index` row plus the
+unrelated `oh-shi-experimental` row, `general-jobs-index rows: 1`).
+
 ## 2. Remote schema apply is idempotent and non-destructive
 
 `wrangler d1 execute general-jobs-index --remote --file src/db/schema.sql --json -y`

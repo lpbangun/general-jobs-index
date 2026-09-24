@@ -1,0 +1,19 @@
+# Create-time output of `wrangler d1 create general-jobs-index`
+#
+# Transcribed verbatim from this feature's session (the create cannot be re-run:
+# it is gated by the exists-check whose live output is `d1-list.txt`, and
+# re-creating would be exactly the duplicate-database failure the check exists to
+# prevent). Before the create, `wrangler d1 list` showed exactly one unrelated
+# row — `oh-shi-experimental` (c0a05f64-e5a4-4185-9011-9e7f96d78a9f) — and no
+# `general-jobs-index` row.
+
+ ⛅️ wrangler 4.136.3 (update available 4.137.0)
+───────────────────────────────────────────────
+✅ Successfully created DB 'general-jobs-index' in region ENAM
+Created your new D1 database.
+
+To access your new D1 Database in your Worker, add the following snippet to your configuration file:
+[[d1_databases]]
+binding = "general_jobs_index"
+database_name = "general-jobs-index"
+database_id = "c91f7a0a-9609-4f74-b65a-a0a3c1f8ebe1"
