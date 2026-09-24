@@ -15,6 +15,7 @@
     "test": "tsx --test --test-concurrency=2 \"tests/**/*.test.ts\"",
     "lint": "node scripts/check-invariants.mjs",
     "dev:serve": "wrangler dev --port 8787",
+    "deploy:worker": "wrangler deploy --define __DEPLOYED_SHA__:\"\\\"$(git rev-parse HEAD)\\\"\"",
     "ingest": "tsx src/ingest/run.ts",
     "discovery:collect": "tsx src/discovery/run.ts",
     "publish:snapshot": "tsx src/publish/snapshot.ts",
