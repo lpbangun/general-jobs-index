@@ -27,7 +27,7 @@
 import { detectAtsCandidatesFromLinks } from "../lib/ats-adapters";
 import { parseStructuredCareerPage } from "../lib/structured-career-page";
 import { boardIdIsValid, MANIFEST_PROVIDERS, type ManifestProvider } from "../../manifest/schema";
-import { normalizeDomain } from "./leads";
+import { employerDomain } from "./leads";
 
 /** One candidate board, with the link that produced it (resolution evidence). */
 export type BoardCandidate = {
@@ -193,7 +193,9 @@ export async function probeStructuredSource(
   url: string,
   options: { fetcher?: typeof fetch; domain?: string } = {},
 ): Promise<StructuredProbeResult> {
-  const domain = normalizeDomain(options.domain ?? url);
+  // The guarded derivation: a fixture-jail / social/media host is never a
+  // structured board identity, and the probe answers before any request.
+  const domain = employerDomain(options.domain ?? url);
   if (!domain) return { qualified: false, reason: "no_domain" };
   const fetcher = options.fetcher ?? fetch;
   let response: Response;

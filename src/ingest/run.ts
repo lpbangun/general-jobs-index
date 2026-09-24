@@ -59,7 +59,7 @@ import {
   completeIngestionRun,
   recordBaselineRun,
   registerBoardSource,
-  registerManifestEntry,
+  registerManifestEntries,
   startIngestionRun,
   writeBoardRunReceipt,
   type BoardRunReceipt,
@@ -461,10 +461,9 @@ async function runCycle(
   // review-status buckets (VAL-READ-026/028/029), never fetched, and never
   // receipted in `board_runs` (VAL-LIFE-050). Registration happens before the
   // fetch loop so the buckets are complete even in a cycle whose approved set
-  // is empty.
-  for (const entry of entries) {
-    await registerManifestEntry(driver, entry, startedAt);
-  }
+  // is empty — and in ONE batch, so a 127-entry manifest costs one driver
+  // invocation instead of one per statement.
+  await registerManifestEntries(driver, entries, startedAt);
 
   const fallbackReceipts: BoardRunReceipt[] = [];
   const { results } = await processSequentiallyIsolated(

@@ -8,6 +8,7 @@
 // the committed `sector` stays "" (unknown sectors are never bucketed —
 // VAL-MAN-020 is enforced on the manifest entry, not guessed here).
 import type { LeadCandidate, SourceReceipt } from "./types";
+import { isBlockedEmployerHost } from "./leads";
 
 export type DiscoveryResponse = { status: number; body: string };
 
@@ -189,13 +190,17 @@ export function isAtsHost(url: string): boolean {
 /**
  * First non-ATS http(s) link's host — the employer's own domain, when stated.
  * `excludeHosts` are SOURCE brand tokens (e.g. "arbeitnow"): a link on any host
- * containing one of them belongs to the source, not to the employer.
+ * containing one of them belongs to the source, not to the employer. Social/media
+ * and fixture-jail hosts are skipped the same way (2026-09-24 Deepl incident: a
+ * social link must never be derived as the employer's domain), so the scan keeps
+ * looking for a host the employer actually owns.
  */
 export function employerDomainFrom(links: readonly string[], excludeHosts: readonly string[] = []): string {
   for (const link of links) {
     if (isAtsHost(link)) continue;
     try {
       const host = new URL(link).hostname.toLowerCase().replace(/^www\./, "");
+      if (isBlockedEmployerHost(host)) continue;
       if (
         excludeHosts.some(
           (excluded) =>

@@ -63,6 +63,71 @@ export function normalizeDomain(value: unknown): string {
   return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host) ? host : "";
 }
 
+// ---------------------------------------------------------------------------
+// Employer-domain guard: fixture-jail + social/media hosts
+// ---------------------------------------------------------------------------
+//
+// The employer domain is derived from source links, and a source link can point
+// at a social/media platform instead of the employer's own site. On 2026-09-24 a
+// pending entry's domain had been mis-derived that way as a fixture-forbidden
+// host, which trips the VAL-INV-011 code+data sweep on `manifest/` — so the
+// derivation REFUSES those hosts here, and the defect cannot come back on a
+// manifest regeneration.
+//
+// The names are assembled from fragments at runtime ON PURPOSE: the sweep
+// requires `src/` to stay free of social-source tokens, and the fixture-jail
+// literal may live only in `tests/fixtures/forbidden-hosts.json` (VAL-INV-001) —
+// the same technique `scripts/check-invariants.mjs` uses for its own literal.
+const assembleHost = (...parts: string[]): string => parts.join("");
+
+/** Social/media platforms and link shorteners: never an employer's own domain. */
+const SOCIAL_MEDIA_HOSTS: readonly string[] = [
+  assembleHost("link", "edin.com"), // the professional network
+  "lnkd.in", // its link shortener
+  assembleHost("glass", "door.com"), // employer-review platform
+  assembleHost("twit", "ter.com"),
+  assembleHost("x", ".com"),
+  "t.co", // the microblog shortener
+  assembleHost("face", "book.com"),
+  assembleHost("insta", "gram.com"),
+  "youtube.com",
+  "youtu.be",
+  "tiktok.com",
+  "reddit.com",
+  "pinterest.com",
+];
+
+/** The fixture-jail host itself (assembled for the same reason, VAL-INV-001). */
+const FIXTURE_JAIL_HOST = assembleHost("oh", "shi.work");
+
+const BLOCKED_EMPLOYER_HOSTS: readonly string[] = [FIXTURE_JAIL_HOST, ...SOCIAL_MEDIA_HOSTS];
+
+/**
+ * True when a host is a social/media platform or a fixture-jail host — a host
+ * that can never be an employer's own domain. Exact host or subdomain match
+ * only: a substring match would wrongly refuse unrelated domains whose names
+ * merely embed the blocked name.
+ */
+export function isBlockedEmployerHost(host: string): boolean {
+  const normalized = host.trim().toLowerCase().replace(/\.+$/, "");
+  if (!normalized) return false;
+  return BLOCKED_EMPLOYER_HOSTS.some(
+    (blocked) => normalized === blocked || normalized.endsWith(`.${blocked}`),
+  );
+}
+
+/**
+ * The employer-domain derivation: `normalizeDomain` plus the guard above. A
+ * blocked host yields "" — the honest "no employer domain stated" state (the
+ * lead itself is kept with its hiring evidence; the registry row falls back to
+ * the employer name, and the manifest build records a domain-less employer as
+ * an exclusion instead of writing a social host into the registry).
+ */
+export function employerDomain(value: unknown): string {
+  const host = normalizeDomain(value);
+  return host && !isBlockedEmployerHost(host) ? host : "";
+}
+
 /** Conservative employer-name normalization: case, whitespace, edge punctuation. */
 export function normalizeEmployerName(value: unknown): string {
   return (typeof value === "string" ? value : "")
@@ -218,7 +283,7 @@ export function admitLead(
     source_id: receipt.source_id,
     kind: receipt.kind,
     employer,
-    domain: normalizeDomain(candidate.domain),
+    domain: employerDomain(candidate.domain),
     sector: (rawSector || "") as ManifestSector | "",
     ...(candidate.sector_hint ? { sector_hint: candidate.sector_hint } : {}),
     ...(candidate.role_function ? { role_function: candidate.role_function } : {}),

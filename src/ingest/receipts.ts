@@ -8,7 +8,7 @@
 //
 // Both tables are keyed by `run_key` (the CLI run key, form `ingest:<date>:<n>`),
 // so a cycle's receipts are reconstructable with one join (VAL-CYC-007/008).
-import type { D1Driver } from "../db/d1-driver";
+import type { D1Driver, D1Statement } from "../db/d1-driver";
 import type { AtsProvider } from "../lib/provider-types";
 import type { BoardRunStatus, ManifestBoard } from "./manifest";
 
@@ -80,6 +80,56 @@ export function manifestSourceId(entry: ManifestBoard): string {
 }
 
 /**
+ * The `board_sources` registry statements for ONE manifest entry (the body of
+ * `registerManifestEntry`, split out so the whole manifest can be registered in
+ * ONE driver batch instead of one statement per call):
+ *
+ *   * an entry that gained its committed resolution drops the uncommitted
+ *     placeholder row it used to occupy (scoped to `board_id IS NULL`, so a
+ *     committed board of the same employer is never touched);
+ *   * then the registry upsert — `enabled=1` for `approved` (the only fetchable
+ *     state), `enabled=0` for `pending`/`retired`.
+ */
+export function manifestRegistryStatements(entry: ManifestBoard, now: string): D1Statement[] {
+  const committed = entry.provider !== null && entry.board_id !== null;
+  const id = manifestSourceId(entry);
+  const approved = entry.review_status === "approved";
+  const statements: D1Statement[] = [];
+  if (committed && id !== uncommittedSourceId(entry)) {
+    statements.push({
+      sql: "DELETE FROM board_sources WHERE id=? AND board_id IS NULL",
+      params: [uncommittedSourceId(entry)],
+    });
+  }
+  statements.push({
+    sql: `INSERT INTO board_sources (
+      id, board_id, provider, employer, domain, careers_url, sector,
+      review_status, enabled, discovery_status, first_discovered_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT DO UPDATE SET
+      board_id=excluded.board_id, provider=excluded.provider,
+      employer=excluded.employer, domain=excluded.domain,
+      careers_url=excluded.careers_url, sector=excluded.sector,
+      review_status=excluded.review_status, enabled=excluded.enabled,
+      discovery_status=excluded.discovery_status`,
+    params: [
+      id,
+      entry.board_id,
+      entry.provider ?? "",
+      entry.employer,
+      entry.domain,
+      entry.careers_url,
+      entry.sector,
+      entry.review_status,
+      approved ? 1 : 0,
+      approved ? "active" : "not_approved",
+      now,
+    ],
+  });
+  return statements;
+}
+
+/**
  * Register EVERY manifest entry in `board_sources` (the registry the coverage
  * surface and prove-or-retire read — decisions #16/#45).
  *
@@ -103,46 +153,27 @@ export async function registerManifestEntry(
   entry: ManifestBoard,
   now: string,
 ): Promise<string> {
-  const committed = entry.provider !== null && entry.board_id !== null;
-  const id = manifestSourceId(entry);
-  const approved = entry.review_status === "approved";
-  if (committed && id !== uncommittedSourceId(entry)) {
-    // The entry gained its committed resolution (pending → approved, or a
-    // re-review): drop the uncommitted placeholder row this same entry used to
-    // occupy, so the registry keeps ONE row per manifest entry. The delete is
-    // scoped to the uncommitted form (`board_id IS NULL`) — a committed board
-    // of the same employer is never touched.
-    await driver.run(
-      "DELETE FROM board_sources WHERE id=? AND board_id IS NULL",
-      [uncommittedSourceId(entry)],
-    );
+  for (const statement of manifestRegistryStatements(entry, now)) {
+    await driver.run(statement.sql, statement.params);
   }
-  await driver.run(
-    `INSERT INTO board_sources (
-      id, board_id, provider, employer, domain, careers_url, sector,
-      review_status, enabled, discovery_status, first_discovered_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT DO UPDATE SET
-      board_id=excluded.board_id, provider=excluded.provider,
-      employer=excluded.employer, domain=excluded.domain,
-      careers_url=excluded.careers_url, sector=excluded.sector,
-      review_status=excluded.review_status, enabled=excluded.enabled,
-      discovery_status=excluded.discovery_status`,
-    [
-      id,
-      entry.board_id,
-      entry.provider ?? "",
-      entry.employer,
-      entry.domain,
-      entry.careers_url,
-      entry.sector,
-      entry.review_status,
-      approved ? 1 : 0,
-      approved ? "active" : "not_approved",
-      now,
-    ],
-  );
-  return id;
+  return manifestSourceId(entry);
+}
+
+/**
+ * Register the WHOLE manifest in ONE `driver.batch` — the runner's cycle-start
+ * registration and the offline registry seed both use this so a 127-entry
+ * manifest costs one driver invocation, not one per statement (the wrangler
+ * driver spawns a ~3-6 s CLI process per call). Statement order per entry is
+ * preserved (placeholder cleanup, then upsert).
+ */
+export async function registerManifestEntries(
+  driver: D1Driver,
+  entries: readonly ManifestBoard[],
+  now: string,
+): Promise<void> {
+  const statements = entries.flatMap((entry) => manifestRegistryStatements(entry, now));
+  if (statements.length === 0) return;
+  await driver.batch(statements);
 }
 
 /**
