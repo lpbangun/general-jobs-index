@@ -3,13 +3,15 @@ name = "general-jobs-index"
 main = "src/serve/worker.ts"
 compatibility_date = "2026-09-01"
 
-# Remote D1 lives in the same account as the Worker. The real database_id is recorded when the
-# database is created (`wrangler d1 create general-jobs-index`); until then this placeholder keeps
-# the config valid for `wrangler dev` / `wrangler deploy --dry-run`.
+# Remote D1 lives in the same account as the Worker. Created once with
+# `wrangler d1 create general-jobs-index` (checked against `wrangler d1 list`
+# first; exactly one database exists and it is retained — validation never
+# deletes it). The schema is applied with
+# `wrangler d1 execute general-jobs-index --remote --file src/db/schema.sql`.
 [[d1_databases]]
 binding = "DB"
 database_name = "general-jobs-index"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "c91f7a0a-9609-4f74-b65a-a0a3c1f8ebe1"
 
 # Build identity for `refresh-contract.deployedSha()` (declared in cloudflare-env.d.ts).
 # Define values are raw JS source, so a string constant needs escaped quotes.
