@@ -139,3 +139,12 @@ rule applies, not per-employer stopwatch time). The per-employer cost table in
 `reports/d5-report.md` §6 uses this rate; the post-report finalization + commit +
 deploy + live-verification window is logged below as its own row (and is
 therefore NOT part of the per-employer table).
+
+| work item | minutes | method |
+|---|---|---|
+| D5 report finalization + commit + deploy + live cross-check | 4.1 | wall-clock 2026-09-24T08:27:54Z → 08:32Z: report table assembly and final edits, commit A (`8050392`), the post-report deploy from that commit, the post-deploy VAL-CROSS-006 battery (`reports/d5/live-crosscheck-post-deploy.txt`), and this evidence commit; the final identity re-deploy + `deployed_sha == HEAD` check follow immediately and are recorded in the feature handoff |
+
+**D5 finalization subtotal: 4.1 minutes** (not in the per-employer table — the
+table's D5 component is the 25.22-minute evidence/report-build window above).
+All D5 minutes are feature-level and would split uniformly per employer if
+attributed (same disclosure rule).
