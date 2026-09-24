@@ -1,0 +1,224 @@
+[
+  {
+    "board_id": "Experian",
+    "jobs": 35,
+    "min_first_seen": "2026-09-24T06:21:36.168Z",
+    "max_lva": "2026-09-24T07:28:47.661Z"
+  },
+  {
+    "board_id": "Lakeshore",
+    "jobs": 123,
+    "min_first_seen": "2026-09-24T06:22:16.768Z",
+    "max_lva": "2026-09-24T07:29:28.193Z"
+  },
+  {
+    "board_id": "LatchBio",
+    "jobs": 16,
+    "min_first_seen": "2026-09-24T06:01:20.211Z",
+    "max_lva": "2026-09-24T07:10:02.855Z"
+  },
+  {
+    "board_id": "MotelOne",
+    "jobs": 2,
+    "min_first_seen": "2026-09-24T06:30:02.868Z",
+    "max_lva": "2026-09-24T07:38:18.192Z"
+  },
+  {
+    "board_id": "NationalVision1",
+    "jobs": 856,
+    "min_first_seen": "2026-09-24T06:23:51.028Z",
+    "max_lva": "2026-09-24T07:31:20.835Z"
+  },
+  {
+    "board_id": "aiuc",
+    "jobs": 13,
+    "min_first_seen": "2026-09-24T05:55:35.335Z",
+    "max_lva": "2026-09-24T07:05:56.357Z"
+  },
+  {
+    "board_id": "alexander-dennis",
+    "jobs": 7,
+    "min_first_seen": "2026-09-24T06:20:32.821Z",
+    "max_lva": "2026-09-24T07:27:36.089Z"
+  },
+  {
+    "board_id": "anterior",
+    "jobs": 5,
+    "min_first_seen": "2026-09-24T06:00:56.255Z",
+    "max_lva": "2026-09-24T07:09:40.391Z"
+  },
+  {
+    "board_id": "arrivelogistics",
+    "jobs": 37,
+    "min_first_seen": "2026-09-24T04:56:09.071Z",
+    "max_lva": "2026-09-24T07:24:10.942Z"
+  },
+  {
+    "board_id": "bestlogisticsgroup",
+    "jobs": 7,
+    "min_first_seen": "2026-09-24T06:30:20.766Z",
+    "max_lva": "2026-09-24T07:38:40.558Z"
+  },
+  {
+    "board_id": "bhhc",
+    "jobs": 1,
+    "min_first_seen": "2026-09-24T06:12:14.161Z",
+    "max_lva": "2026-09-24T07:19:58.858Z"
+  },
+  {
+    "board_id": "bombas",
+    "jobs": 12,
+    "min_first_seen": "2026-09-24T06:09:49.172Z",
+    "max_lva": "2026-09-24T07:17:49.872Z"
+  },
+  {
+    "board_id": "careaccess",
+    "jobs": 32,
+    "min_first_seen": "2026-09-24T06:04:25.296Z",
+    "max_lva": "2026-09-24T07:12:54.910Z"
+  },
+  {
+    "board_id": "carewell",
+    "jobs": 3,
+    "min_first_seen": "2026-09-24T06:20:54.852Z",
+    "max_lva": "2026-09-24T07:28:06.108Z"
+  },
+  {
+    "board_id": "cargomatic",
+    "jobs": 6,
+    "min_first_seen": "2026-09-24T06:09:22.501Z",
+    "max_lva": "2026-09-24T07:17:26.584Z"
+  },
+  {
+    "board_id": "convene",
+    "jobs": 21,
+    "min_first_seen": "2026-09-24T06:10:20.105Z",
+    "max_lva": "2026-09-24T07:18:21.374Z"
+  },
+  {
+    "board_id": "coursera",
+    "jobs": 9,
+    "min_first_seen": "2026-09-24T06:06:28.876Z",
+    "max_lva": "2026-09-24T07:14:32.302Z"
+  },
+  {
+    "board_id": "cscgeneration-2",
+    "jobs": 70,
+    "min_first_seen": "2026-09-24T06:15:51.319Z",
+    "max_lva": "2026-09-24T07:23:01.101Z"
+  },
+  {
+    "board_id": "duolingo",
+    "jobs": 37,
+    "min_first_seen": "2026-09-24T05:10:25.234Z",
+    "max_lva": "2026-09-24T07:14:59.975Z"
+  },
+  {
+    "board_id": "fi",
+    "jobs": 12,
+    "min_first_seen": "2026-09-24T06:16:41.583Z",
+    "max_lva": "2026-09-24T07:23:50.584Z"
+  },
+  {
+    "board_id": "findigs",
+    "jobs": 4,
+    "min_first_seen": "2026-09-24T06:12:38.024Z",
+    "max_lva": "2026-09-24T07:20:24.270Z"
+  },
+  {
+    "board_id": "flexport",
+    "jobs": 80,
+    "min_first_seen": "2026-09-24T06:07:49.882Z",
+    "max_lva": "2026-09-24T07:15:57.395Z"
+  },
+  {
+    "board_id": "fvi-school-of-nursing-and-technology",
+    "jobs": 17,
+    "min_first_seen": "2026-09-24T06:17:31.333Z",
+    "max_lva": "2026-09-24T07:24:39.495Z"
+  },
+  {
+    "board_id": "indiancreekschool",
+    "jobs": 2,
+    "min_first_seen": "2026-09-24T06:17:59.798Z",
+    "max_lva": "2026-09-24T07:25:04.445Z"
+  },
+  {
+    "board_id": "insomniacookies",
+    "jobs": 250,
+    "min_first_seen": "2026-09-24T06:13:52.510Z",
+    "max_lva": "2026-09-24T07:21:38.014Z"
+  },
+  {
+    "board_id": "mavenclinic",
+    "jobs": 35,
+    "min_first_seen": "2026-09-24T06:05:29.907Z",
+    "max_lva": "2026-09-24T07:13:45.133Z"
+  },
+  {
+    "board_id": "menta",
+    "jobs": 13,
+    "min_first_seen": "2026-09-24T06:13:33.173Z",
+    "max_lva": "2026-09-24T07:21:17.050Z"
+  },
+  {
+    "board_id": "middesk",
+    "jobs": 18,
+    "min_first_seen": "2026-09-24T05:09:47.924Z",
+    "max_lva": "2026-09-24T07:10:27.159Z"
+  },
+  {
+    "board_id": "oklo",
+    "jobs": 3,
+    "min_first_seen": "2026-09-24T06:03:57.329Z",
+    "max_lva": "2026-09-24T07:12:28.411Z"
+  },
+  {
+    "board_id": "oscilar",
+    "jobs": 16,
+    "min_first_seen": "2026-09-24T06:02:17.083Z",
+    "max_lva": "2026-09-24T07:10:53.481Z"
+  },
+  {
+    "board_id": "phoenix-home-care-and-hospice",
+    "jobs": 304,
+    "min_first_seen": "2026-09-24T06:18:27.720Z",
+    "max_lva": "2026-09-24T07:25:25.197Z"
+  },
+  {
+    "board_id": "reframesystems",
+    "jobs": 2,
+    "min_first_seen": "2026-09-24T06:02:52.148Z",
+    "max_lva": "2026-09-24T07:11:28.767Z"
+  },
+  {
+    "board_id": "relativity",
+    "jobs": 179,
+    "min_first_seen": "2026-09-24T05:56:32.080Z",
+    "max_lva": "2026-09-24T07:06:25.717Z"
+  },
+  {
+    "board_id": "ro",
+    "jobs": 33,
+    "min_first_seen": "2026-09-24T06:12:59.630Z",
+    "max_lva": "2026-09-24T07:20:50.054Z"
+  },
+  {
+    "board_id": "sentilink",
+    "jobs": 58,
+    "min_first_seen": "2026-09-24T06:11:10.964Z",
+    "max_lva": "2026-09-24T07:19:03.877Z"
+  },
+  {
+    "board_id": "thomascreek",
+    "jobs": 7,
+    "min_first_seen": "2026-09-24T06:21:15.252Z",
+    "max_lva": "2026-09-24T07:28:27.646Z"
+  },
+  {
+    "board_id": "turquoise-health",
+    "jobs": 17,
+    "min_first_seen": "2026-09-24T06:03:18.070Z",
+    "max_lva": "2026-09-24T07:12:01.223Z"
+  }
+]

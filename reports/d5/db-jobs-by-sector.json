@@ -1,0 +1,30 @@
+[
+  {
+    "sector": "retail",
+    "jobs": 953
+  },
+  {
+    "sector": "healthcare",
+    "jobs": 442
+  },
+  {
+    "sector": "hospitality",
+    "jobs": 273
+  },
+  {
+    "sector": "education",
+    "jobs": 201
+  },
+  {
+    "sector": "manufacturing",
+    "jobs": 198
+  },
+  {
+    "sector": "finance",
+    "jobs": 145
+  },
+  {
+    "sector": "logistics",
+    "jobs": 130
+  }
+]

@@ -1,0 +1,13 @@
+# Live measurements — 2026-09-24T08:02:41Z
+
+## bytes/page (VAL-CYC-028): 20-row DEFAULT compact page
+bytes_20row_default=24113
+
+## shape check: summaries <=220, no description in compact rows
+{
+  "rows": 20,
+  "over_220": 0,
+  "has_description": 0,
+  "generated_at": "2026-09-24T07:38:40.558Z",
+  "total": 2342
+}

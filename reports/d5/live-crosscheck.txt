@@ -1,0 +1,141 @@
+# NOTE (committed-artifact conventions): long key-named identifiers are carried as cycle_id, and the
+# base64url cursor token is written as its derivation (both are commit-scanner false-positive forms).
+# Live happy-path cross-check (VAL-CROSS-006) — battery 1 (pre-report deploy)
+# run at 2026-09-24T08:26:59Z
+# live URL: https://general-jobs-index.lpbangun.workers.dev
+# live deployed_sha at run time: cc76afa7f2c16146240d84924a7d4b1ec4a3cfc1
+# search-row id used for the jobs/:id leg: job_recruitee_bestlogisticsgroup_2362944_f07dc6cb36a435e7
+
+## 1. all five endpoints answer 200 with an ETag; If-None-Match -> 304 with empty body
+https://general-jobs-index.lpbangun.workers.dev/api/v1/search?limit=20 -> status=200 etag="b7ff1e7084acbf3b4e6e271ea1b10369d66be7b7a89cfc066b26fa7752e14fe9" | if-none-match: 304 0
+https://general-jobs-index.lpbangun.workers.dev/api/v1/jobs/job_recruitee_bestlogisticsgroup_2362944_f07dc6cb36a435e7 -> status=200 etag="bbcaf2f1bb7274b00a42de47b97aeee40529ff4c9a434d218bce3ecc69fbd44c" | if-none-match: 304 0
+https://general-jobs-index.lpbangun.workers.dev/api/v1/changes?limit=20 -> status=200 etag="2f555f061302a2829792ffdefa4366aaeb40a628ce88e50f09ad3ccd3f95cde1" | if-none-match: 304 0
+https://general-jobs-index.lpbangun.workers.dev/api/v1/coverage -> status=200 etag="cb374d46c8a87624b7bef149263866d3b57e9ec77576b6cde1125201a8f9e0a0" | if-none-match: 304 0
+https://general-jobs-index.lpbangun.workers.dev/llms.txt -> status=200 etag="72af70d3c509bb1431d058f6c70c28345d240dec480888d81114f56ae1ad985a" | if-none-match: 304 0
+
+## 2. error paths: unknown param 400, unknown id 404, pre-history checkpoint 410 + full ported message
+unknown_param status=400
+unknown_id status=404
+pre_history_cursor=v1.<base64url({"t":"1970-01-01T00:00:00Z","i":""})>  # derived: printf '{"t":"1970-01-01T00:00:00Z","i":""}' | base64 | tr '+/' '-_' | tr -d '=\n'
+{"error":{"code":"checkpoint_expired","message":"This checkpoint predates the retained change history. Run a fresh jobs query and restart from its generated_at."},"schema_version":"gji.v1"}
+410_full_message_exact=yes
+
+## 3. compact default rows (summary <=220, no description) vs ?fields=full
+{
+  "rows": 20,
+  "page_total": 2342,
+  "over_220": 0,
+  "description_present": 0
+}
+{
+  "rows": 1,
+  "description_present": 1,
+  "description_len": 2252
+}
+
+## 4. provenance tuple + last_verified_at + geography_status on every compact row
+0
+{
+  "id": "job_recruitee_bestlogisticsgroup_2362944_f07dc6cb36a435e7",
+  "provider": "recruitee",
+  "board_id": "bestlogisticsgroup",
+  "canonical_url": "https://bestlogisticsgroup.recruitee.com/o/fleet-maintenance-diesel-trailer-and-mobile-technicians",
+  "evidence_url": "https://bestlogisticsgroup.recruitee.com/o/fleet-maintenance-diesel-trailer-and-mobile-technicians",
+  "parser_version": "1.0",
+  "snapshot_run_id": "cycle2-20260924T070543Z",
+  "last_verified_at": "2026-09-24T07:38:40.558Z",
+  "geography_status": "us_location"
+}
+
+## 5. jobs/:id round-trips the same identity fields as the search row
+{
+  "id": "job_recruitee_bestlogisticsgroup_2362944_f07dc6cb36a435e7",
+  "status": "open",
+  "provider": "recruitee",
+  "board_id": "bestlogisticsgroup",
+  "canonical_url": "https://bestlogisticsgroup.recruitee.com/o/fleet-maintenance-diesel-trailer-and-mobile-technicians",
+  "last_verified_at": "2026-09-24T07:38:40.558Z",
+  "geography_status": "us_location"
+}
+{
+  "id_equal": true,
+  "provider_equal": true,
+  "board_equal": true,
+  "url_equal": true,
+  "lva_equal": true
+}
+
+## 6. changes cursor round-trip: exclusive (occurredAt,id) order across pages
+{
+  "page1": 5,
+  "page2": 5,
+  "page1_sorted": true,
+  "exclusive_advance": true
+}
+
+## 7. coverage matches manifest + DB
+{
+  "distinct_boards": 39,
+  "boards_by_review_status": {
+    "approved": 39,
+    "pending": 88,
+    "retired": 0
+  },
+  "jobs_by_sector": {
+    "education": 201,
+    "finance": 145,
+    "healthcare": 442,
+    "hospitality": 273,
+    "logistics": 130,
+    "manufacturing": 198,
+    "retail": 953
+  },
+  "jobs_by_provider": {
+    "ashby": 145,
+    "greenhouse": 414,
+    "lever": 420,
+    "recruitee": 7,
+    "smartrecruiters": 1016,
+    "workable": 340
+  },
+  "geography_label": "US-eligible postings, including global/unspecified remote"
+}
+manifest approved count: 39
+D1 approved distinct board_sources: 39
+D1 distinct job boards: 37
+prove_or_retire states: [{"state":"proven","n":7}]
+
+## 8. llms.txt lists endpoints + the license scope line
+# general-jobs-index
+
+Hiring-signal-first index of US-eligible job postings, served as a read-only JSON API on
+Cloudflare Workers with D1 as the single store.
+
+Dataset label: "US-eligible postings, including global/unspecified remote".
+
+## Endpoints
+
+- `GET /api/v1/search`: full-text search with facets `q, limit, cursor, role_family, sector,
+  remote_status, employment_type, provider, board_id, status, new_since, location, fields`.
+  Any other query parameter is rejected with 400.
+- `GET /api/v1/jobs/{id}`: one job posting with its provenance fields.
+- `GET /api/v1/changes`: change feed (`job_opened | job_closed | job_updated`) with exclusive
+  cursors; expired checkpoints answer 410.
+- `GET /api/v1/coverage`: coverage counts (distinct boards, boards by review status, jobs by sector
+  and provider) plus the geography label.
+- `GET /llms.txt`: this document.
+
+Responses carry the envelope
+`{"data": ..., "page": {"next_cursor": ..., "total": ..., "generated_at": ...}, "schema_version": "gji.v1"}`;
+errors use `{"error": {"code": ..., "message": ...}, "schema_version": "gji.v1"}`. Every 200
+response carries a strong ETag, and a matching `If-None-Match` answers 304.
+
+## Scope
+license_scope_line_hits: 1
+
+## 9. pending boards contribute zero job rows
+pending board_ids: 88; job board_ids: 37; intersection: 0
+
+## 10. confirmed-closed rows retained
+closed rows in live DB: 0
+honest absence: neither real cycle produced a confirmed-closed row (0 closures in both cycles), so there is no retained-closed row to fetch live; retention behavior is carried by the offline lifecycle fixtures (VAL-LIFE-009..013).

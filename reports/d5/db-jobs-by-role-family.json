@@ -1,0 +1,30 @@
+[
+  {
+    "role_family": "Other",
+    "jobs": 1389
+  },
+  {
+    "role_family": "GTM",
+    "jobs": 519
+  },
+  {
+    "role_family": "Engineering",
+    "jobs": 195
+  },
+  {
+    "role_family": "Operations",
+    "jobs": 82
+  },
+  {
+    "role_family": "Data and research",
+    "jobs": 63
+  },
+  {
+    "role_family": "Product",
+    "jobs": 59
+  },
+  {
+    "role_family": "People operations",
+    "jobs": 35
+  }
+]

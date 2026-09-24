@@ -1,0 +1,32 @@
+[
+  {
+    "kind_of_run": "smoke",
+    "status": "failed",
+    "started_at": "2026-09-24T04:55:15.683Z",
+    "completed_at": "2026-09-24T04:56:42.451Z"
+  },
+  {
+    "kind_of_run": "smoke",
+    "status": "success",
+    "started_at": "2026-09-24T05:09:41.342Z",
+    "completed_at": "2026-09-24T05:11:47.878Z"
+  },
+  {
+    "kind_of_run": "cycle1",
+    "status": "success",
+    "started_at": "2026-09-24T05:55:21.150Z",
+    "completed_at": "2026-09-24T06:31:14.848Z"
+  },
+  {
+    "kind_of_run": "cycle2",
+    "status": "success",
+    "started_at": "2026-09-24T07:05:50.412Z",
+    "completed_at": "2026-09-24T07:39:47.436Z"
+  },
+  {
+    "kind_of_run": "publish",
+    "status": "published",
+    "started_at": "2026-09-24T08:08:27.768Z",
+    "completed_at": "2026-09-24T08:13:17.677Z"
+  }
+]

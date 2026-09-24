@@ -122,3 +122,20 @@ checkpoint and the evidence-command prep were done inside the monitoring window.
 min/employer; cycle-level ops time, same uniform-split disclosure rule as cycle
 1). Gate runs and commit work remain excluded engineering/verification time.
 The D5 report has its own minutes and must log them live.
+
+## M3 D5 report — evidence collection + report build (`cycle-report-d5`, 2026-09-24)
+
+Real wall-clock operator minutes for the D5 evidence/report work, logged live
+during the activity. Capture method: session timestamps — the first evidence
+command (`reports/d5/live-bytes-page.txt` header) to the report freeze.
+
+| work item | minutes | method |
+|---|---|---|
+| D5 evidence collection + report build | 25.22 | wall-clock 2026-09-24T08:02:41Z → 08:27:54Z: live bytes/page + coverage captures, the D1 breakdown/count/receipt queries, the oh-shi read-only registry + corpus checks, refresh-age computation, cost-table assembly, the live VAL-CROSS-006 battery, and writing `reports/d5-report.md` + `docs/runbook.md` |
+
+**D5 report-build subtotal: 25.22 minutes** over 39 verified employers
+(≈0.65 min/employer — cycle-level/feature-level time, uniform-split disclosure
+rule applies, not per-employer stopwatch time). The per-employer cost table in
+`reports/d5-report.md` §6 uses this rate; the post-report finalization + commit +
+deploy + live-verification window is logged below as its own row (and is
+therefore NOT part of the per-employer table).

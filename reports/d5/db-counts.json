@@ -1,0 +1,14 @@
+[
+  {
+    "jobs": 2342,
+    "closed": 0,
+    "job_boards": 37,
+    "approved_boards": 39,
+    "pending_boards": 88,
+    "retired_boards": 0,
+    "min_first_seen": "2026-09-24T04:56:09.071Z",
+    "max_first_seen": "2026-09-24T06:30:20.766Z",
+    "first_seen_in_cycles": 2250,
+    "first_seen_pre_cycle": 92
+  }
+]

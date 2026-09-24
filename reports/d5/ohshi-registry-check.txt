@@ -1,0 +1,31 @@
+# oh-shi startup-registry check (READ-ONLY) — VAL-CYC-030
+# generated 2026-09-24T08:05:28Z
+
+## artifacts named
+/home/logani/projects/oh-shi/lib/startup-directory.ts
+/home/logani/projects/oh-shi/lib/domain-registry.ts
+/home/logani/projects/oh-shi/drizzle/0003_startup_domain_registry.sql  (the startup_domains* table surface)
+
+## cohort pattern file: 39 approved employers + 39 domains = 78 lines
+  jq -r '.[] | select(.review_status=="approved") | .employer, .domain' manifest/boards.json > /tmp/gji-cohort-names.txt
+78 /tmp/gji-cohort-names.txt
+
+## PRIMARY CHECK (word-anchored, fixed-string): zero matches expected
+  rg -i -w -F -f /tmp/gji-cohort-names.txt /home/logani/projects/oh-shi/lib/startup-directory.ts /home/logani/projects/oh-shi/lib/domain-registry.ts
+rg_exit=1
+
+## same anchored check over the startup_domains* migration surface
+rg_exit=1
+
+## same anchored check over the WHOLE oh-shi repo (excluding node_modules/.git)
+/home/logani/projects/oh-shi/evals/normalization.test.ts:    ["Flexport", "flexport.com", "Logistics & Mobility"],
+/home/logani/projects/oh-shi/lib/types.ts:  "middesk.com": "Financial Technology",
+/home/logani/projects/oh-shi/lib/types.ts:  "flexport.com": "Logistics & Mobility",
+rg_exit=0
+
+## APPENDIX: the contract block's verbatim command (unanchored regex) — disclosed noise
+  rg -i -f /tmp/gji-cohort-names.txt /home/logani/projects/oh-shi/lib/startup-directory.ts /home/logani/projects/oh-shi/lib/domain-registry.ts
+36
+  -> the unanchored form matches SUBSTRINGS: the 2-character employer names 'Fi' and 'Ro'
+     match code words like 'Fixed', 'verified', 'prohibited', 'sourceClassification'.
+     No line contains a cohort employer name or domain identity; the anchored check above is the accurate one.

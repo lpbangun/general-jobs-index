@@ -1,0 +1,14 @@
+[
+  {
+    "geography_status": "us_location",
+    "jobs": 2089
+  },
+  {
+    "geography_status": "remote_us",
+    "jobs": 200
+  },
+  {
+    "geography_status": "remote_unspecified_global",
+    "jobs": 53
+  }
+]

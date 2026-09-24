@@ -1,0 +1,2870 @@
+$ tsx --test --test-concurrency=2 "tests/**/*.test.ts"
+TAP version 13
+# Subtest: the fixture payloads satisfy the ported completeness gate for every family
+ok 1 - the fixture payloads satisfy the ported completeness gate for every family
+  ---
+  duration_ms: 5.576927
+  type: 'test'
+  ...
+# Subtest: ashby: id, title, and https job url are required for every record
+ok 2 - ashby: id, title, and https job url are required for every record
+  ---
+  duration_ms: 0.477847
+  type: 'test'
+  ...
+# Subtest: greenhouse: non-empty id, title, and https absolute_url are required
+ok 3 - greenhouse: non-empty id, title, and https absolute_url are required
+  ---
+  duration_ms: 0.228542
+  type: 'test'
+  ...
+# Subtest: lever: the payload is the root array and needs id, text, and an https url
+ok 4 - lever: the payload is the root array and needs id, text, and an https url
+  ---
+  duration_ms: 0.48733
+  type: 'test'
+  ...
+# Subtest: recruitee: published offers with https careers and apply urls
+ok 5 - recruitee: published offers with https careers and apply urls
+  ---
+  duration_ms: 0.347041
+  type: 'test'
+  ...
+# Subtest: personio: the payload must be strict XML that the ported parser accepts
+ok 6 - personio: the payload must be strict XML that the ported parser accepts
+  ---
+  duration_ms: 0.944215
+  type: 'test'
+  ...
+# Subtest: smartrecruiters: every list record must be an active public posting with urls and text
+ok 7 - smartrecruiters: every list record must be an active public posting with urls and text
+  ---
+  duration_ms: 0.374732
+  type: 'test'
+  ...
+# Subtest: workable: the strictest gate rejects drafts, url mismatches, and identity conflicts
+ok 8 - workable: the strictest gate rejects drafts, url mismatches, and identity conflicts
+  ---
+  duration_ms: 0.973859
+  type: 'test'
+  ...
+# Subtest: a complete payload can still normalize to fewer jobs when the US gate rejects rows
+ok 9 - a complete payload can still normalize to fewer jobs when the US gate rejects rows
+  ---
+  duration_ms: 3.293385
+  type: 'test'
+  ...
+# Subtest: detection maps each supported ATS link family to its board identity
+ok 10 - detection maps each supported ATS link family to its board identity
+  ---
+  duration_ms: 4.293544
+  type: 'test'
+  ...
+# Subtest: detection ignores unsupported, ambiguous, and malformed links
+ok 11 - detection ignores unsupported, ambiguous, and malformed links
+  ---
+  duration_ms: 0.490605
+  type: 'test'
+  ...
+# Subtest: detection sanitizes board ids with the ported board-id pattern
+ok 12 - detection sanitizes board ids with the ported board-id pattern
+  ---
+  duration_ms: 0.241452
+  type: 'test'
+  ...
+# Subtest: candidates are deduplicated by provider+board and sorted by that key
+ok 13 - candidates are deduplicated by provider+board and sorted by that key
+  ---
+  duration_ms: 6.180161
+  type: 'test'
+  ...
+# Subtest: detectAtsFromLinks returns a board only when the evidence is unambiguous
+ok 14 - detectAtsFromLinks returns a board only when the evidence is unambiguous
+  ---
+  duration_ms: 0.409283
+  type: 'test'
+  ...
+# Subtest: every normalizer keeps only US-eligible postings and returns the ported field set
+ok 15 - every normalizer keeps only US-eligible postings and returns the ported field set
+  ---
+  duration_ms: 9.020138
+  type: 'test'
+  ...
+# Subtest: ashby normalization: listed roles only, US gate applied, compensation summary kept
+ok 16 - ashby normalization: listed roles only, US gate applied, compensation summary kept
+  ---
+  duration_ms: 0.446279
+  type: 'test'
+  ...
+# Subtest: greenhouse normalization: location/remote signals, metadata employment type, pay range
+ok 17 - greenhouse normalization: location/remote signals, metadata employment type, pay range
+  ---
+  duration_ms: 0.394492
+  type: 'test'
+  ...
+# Subtest: lever normalization: hostedUrl/applyUrl fallback and remote eligibility forms
+ok 18 - lever normalization: hostedUrl/applyUrl fallback and remote eligibility forms
+  ---
+  duration_ms: 0.290284
+  type: 'test'
+  ...
+# Subtest: workable normalization: location labels, url passthrough and US filtering
+ok 19 - workable normalization: location labels, url passthrough and US filtering
+  ---
+  duration_ms: 3.582489
+  type: 'test'
+  ...
+# Subtest: recruitee normalization: published offers only, application pools dropped, salary formatted
+ok 20 - recruitee normalization: published offers only, application pools dropped, salary formatted
+  ---
+  duration_ms: 0.404957
+  type: 'test'
+  ...
+# Subtest: recruitee normalization: salary block is rendered when present
+ok 21 - recruitee normalization: salary block is rendered when present
+  ---
+  duration_ms: 0.278337
+  type: 'test'
+  ...
+# Subtest: personio normalization: strict XML, office-driven eligibility, salary period
+ok 22 - personio normalization: strict XML, office-driven eligibility, salary period
+  ---
+  duration_ms: 0.577465
+  type: 'test'
+  ...
+# Subtest: smartrecruiters normalization: public active postings only, remote/workplace mapping
+ok 23 - smartrecruiters normalization: public active postings only, remote/workplace mapping
+  ---
+  duration_ms: 0.49421
+  type: 'test'
+  ...
+# Subtest: normalizeProvider dispatches by family and yields [] for structured/manual
+ok 24 - normalizeProvider dispatches by family and yields [] for structured/manual
+  ---
+  duration_ms: 1.722833
+  type: 'test'
+  ...
+# Subtest: summaries are truncated at 220 characters of normalized description
+ok 25 - summaries are truncated at 220 characters of normalized description
+  ---
+  duration_ms: 0.291045
+  type: 'test'
+  ...
+# Subtest: a posting without a title, id, or https url is not normalized
+ok 26 - a posting without a title, id, or https url is not normalized
+  ---
+  duration_ms: 0.188603
+  type: 'test'
+  ...
+# Subtest: every ATS family resolves provider + board_id from its canonical link shape
+ok 27 - every ATS family resolves provider + board_id from its canonical link shape
+  ---
+  duration_ms: 9.18882
+  type: 'test'
+  ...
+# Subtest: a VERIFIED structured page resolves to provider structured with the employer domain
+ok 28 - a VERIFIED structured page resolves to provider structured with the employer domain
+  ---
+  duration_ms: 8.371475
+  type: 'test'
+  ...
+# Subtest: two different candidate boards are AMBIGUOUS: unresolved, never guessed
+ok 29 - two different candidate boards are AMBIGUOUS: unresolved, never guessed
+  ---
+  duration_ms: 35.817466
+  type: 'test'
+  ...
+# Subtest: the same board repeated across links is ONE candidate and resolves
+ok 30 - the same board repeated across links is ONE candidate and resolves
+  ---
+  duration_ms: 1.385686
+  type: 'test'
+  ...
+# Subtest: non-family hosted boards stay unresolved (no guessed provider)
+ok 31 - non-family hosted boards stay unresolved (no guessed provider)
+  ---
+  duration_ms: 0.68079
+  type: 'test'
+  ...
+# Subtest: a malformed board segment yields no candidate instead of a repaired id
+ok 32 - a malformed board segment yields no candidate instead of a repaired id
+  ---
+  duration_ms: 1.672537
+  type: 'test'
+  ...
+# Subtest: per-provider endpoint constraints hold for every resolved candidate
+ok 33 - per-provider endpoint constraints hold for every resolved candidate
+  ---
+  duration_ms: 2.396973
+  type: 'test'
+  ...
+# Subtest: the structured verifier requires real JobPosting evidence (offline stub)
+ok 34 - the structured verifier requires real JobPosting evidence (offline stub)
+  ---
+  duration_ms: 66.43548
+  type: 'test'
+  ...
+# Subtest: robots.txt that disallows everything stops the verification pass
+ok 35 - robots.txt that disallows everything stops the verification pass
+  ---
+  duration_ms: 0.709673
+  type: 'test'
+  ...
+# Subtest: persistent transient errors retry exactly 3 attempts and rethrow the last error
+ok 36 - persistent transient errors retry exactly 3 attempts and rethrow the last error
+  ---
+  duration_ms: 29.905497
+  type: 'test'
+  ...
+# Subtest: a transient failure followed by success returns the third attempt's result
+ok 37 - a transient failure followed by success returns the third attempt's result
+  ---
+  duration_ms: 6.056217
+  type: 'test'
+  ...
+# Subtest: permanent errors do not retry
+ok 38 - permanent errors do not retry
+  ---
+  duration_ms: 5.0712
+  type: 'test'
+  ...
+# Subtest: completeness and dedupe failures are permanent (single call, no backoff)
+ok 39 - completeness and dedupe failures are permanent (single call, no backoff)
+  ---
+  duration_ms: 1.6741
+  type: 'test'
+  ...
+# Subtest: backoff is min(10s, retryAfter ?? 250 * 2^(n-1)) for every vector
+ok 40 - backoff is min(10s, retryAfter ?? 250 * 2^(n-1)) for every vector
+  ---
+  duration_ms: 4.561155
+  type: 'test'
+  ...
+# Subtest: a Retry-After header in HTTP-date form delays by the remaining seconds
+ok 41 - a Retry-After header in HTTP-date form delays by the remaining seconds
+  ---
+  duration_ms: 0.757235
+  type: 'test'
+  ...
+# Subtest: retry-after delays are honored by the real timer (loose lower bound)
+ok 42 - retry-after delays are honored by the real timer (loose lower bound)
+  ---
+  duration_ms: 1207.368568
+  type: 'test'
+  ...
+# Subtest: smartrecruiters short-circuits the outer retry loop (internal per-request attempts only)
+ok 43 - smartrecruiters short-circuits the outer retry loop (internal per-request attempts only)
+  ---
+  duration_ms: 766.297419
+  type: 'test'
+  ...
+# Subtest: smartrecruiters retries only the failing detail request
+ok 44 - smartrecruiters retries only the failing detail request
+  ---
+  duration_ms: 772.558564
+  type: 'test'
+  ...
+# Subtest: smartrecruiters refuses an unbounded collection instead of truncating silently
+ok 45 - smartrecruiters refuses an unbounded collection instead of truncating silently
+  ---
+  duration_ms: 2.662049
+  type: 'test'
+  ...
+# Subtest: change cursors round-trip and reject malformed values
+ok 46 - change cursors round-trip and reject malformed values
+  ---
+  duration_ms: 2.789871
+  type: 'test'
+  ...
+# Subtest: change feed parameters are validated exactly like the ported contract
+ok 47 - change feed parameters are validated exactly like the ported contract
+  ---
+  duration_ms: 1.220559
+  type: 'test'
+  ...
+# Subtest: readChangeFeed pages forward with a cursor and probes one extra row
+ok 48 - readChangeFeed pages forward with a cursor and probes one extra row
+  ---
+  duration_ms: 1.246849
+  type: 'test'
+  ...
+# Subtest: tied timestamps paginate without duplicates or gaps
+ok 49 - tied timestamps paginate without duplicates or gaps
+  ---
+  duration_ms: 0.444876
+  type: 'test'
+  ...
+# Subtest: an expired checkpoint is a 410 checkpoint_expired error
+ok 50 - an expired checkpoint is a 410 checkpoint_expired error
+  ---
+  duration_ms: 0.538286
+  type: 'test'
+  ...
+# Subtest: after includes events at the exact timestamp and never expires
+ok 51 - after includes events at the exact timestamp and never expires
+  ---
+  duration_ms: 0.350927
+  type: 'test'
+  ...
+# Subtest: an empty history returns no rows and a high-water cursor
+ok 52 - an empty history returns no rows and a high-water cursor
+  ---
+  duration_ms: 0.303886
+  type: 'test'
+  ...
+# Subtest: weak entity tags are stable SHA-256 validators
+ok 53 - weak entity tags are stable SHA-256 validators
+  ---
+  duration_ms: 10.656049
+  type: 'test'
+  ...
+# Subtest: if-none-match matching is weak, list-aware, and supports the wildcard
+ok 54 - if-none-match matching is weak, list-aware, and supports the wildcard
+  ---
+  duration_ms: 37.985315
+  type: 'test'
+  ...
+# Subtest: a matching request gets a bodiless 304 with the same headers
+ok 55 - a matching request gets a bodiless 304 with the same headers
+  ---
+  duration_ms: 2.786656
+  type: 'test'
+  ...
+# Subtest: a stale request gets the body with merged headers
+ok 56 - a stale request gets the body with merged headers
+  ---
+  duration_ms: 3.220776
+  type: 'test'
+  ...
+# Subtest: JSON responses serialize the value and honour the validator
+ok 57 - JSON responses serialize the value and honour the validator
+  ---
+  duration_ms: 3.323129
+  type: 'test'
+  ...
+# Subtest: VAL-CROSS-004 quarantine then recovery
+    # Subtest: mass-disappearance quarantines — zero job mutation, closingJobIds [], receipt truthful
+    ok 1 - mass-disappearance quarantines — zero job mutation, closingJobIds [], receipt truthful
+      ---
+      duration_ms: 3933.732695
+      type: 'test'
+      ...
+    # Subtest: quarantine — freshness NOT advanced, no change events
+    ok 2 - quarantine — freshness NOT advanced, no change events
+      ---
+      duration_ms: 571.24437
+      type: 'test'
+      ...
+    # Subtest: healthy complete payload reconciles — closures applied, rows retained, IDs stable
+    ok 3 - healthy complete payload reconciles — closures applied, rows retained, IDs stable
+      ---
+      duration_ms: 3158.410665
+      type: 'test'
+      ...
+    # Subtest: /changes reflects eventual transitions (closures after recovery, none in quarantine window)
+    ok 4 - /changes reflects eventual transitions (closures after recovery, none in quarantine window)
+      ---
+      duration_ms: 1336.800617
+      type: 'test'
+      ...
+    1..4
+ok 58 - VAL-CROSS-004 quarantine then recovery
+  ---
+  duration_ms: 18112.048914
+  type: 'test'
+  ...
+# Subtest: VAL-CROSS-005 identity consistency across search, detail, and exports
+    # Subtest: identity fields identical across search/detail/exports (open)
+    ok 1 - identity fields identical across search/detail/exports (open)
+      ---
+      duration_ms: 133.141276
+      type: 'test'
+      ...
+    # Subtest: identity fields identical across search/detail/exports (closed after close+publish)
+    ok 2 - identity fields identical across search/detail/exports (closed after close+publish)
+      ---
+      duration_ms: 125.27862
+      type: 'test'
+      ...
+    1..2
+ok 59 - VAL-CROSS-005 identity consistency across search, detail, and exports
+  ---
+  duration_ms: 27721.613957
+  type: 'test'
+  ...
+# Subtest: VAL-CROSS-002 full pipeline (lead → receipt → approved → ingest → search → changes → publish → exports)
+    # Subtest: 1. hiring-evidence lead (a lead, never a vacancy)
+    ok 1 - 1. hiring-evidence lead (a lead, never a vacancy)
+      ---
+      duration_ms: 385.917648
+      type: 'test'
+      ...
+    # Subtest: 2. permission receipt (complete, non-null, evidence recorded)
+    ok 2 - 2. permission receipt (complete, non-null, evidence recorded)
+      ---
+      duration_ms: 71.87885
+      type: 'test'
+      ...
+    # Subtest: 3. approved entry validates, and pending → approved is a legal transition
+    ok 3 - 3. approved entry validates, and pending → approved is a legal transition
+      ---
+      duration_ms: 409.858004
+      type: 'test'
+      ...
+    # Subtest: 4. FULL-board ingest (every eligible opening, provenance, labels)
+    ok 4 - 4. FULL-board ingest (every eligible opening, provenance, labels)
+      ---
+      duration_ms: 2137.815291
+      type: 'test'
+      ...
+    # Subtest: 5. FTS search hit (stemmed query, compact rows, facets, strict params)
+    ok 5 - 5. FTS search hit (stemmed query, compact rows, facets, strict params)
+      ---
+      duration_ms: 1902.771019
+      type: 'test'
+      ...
+    # Subtest: 6. /api/v1/changes reflects the ingest
+    ok 6 - 6. /api/v1/changes reflects the ingest
+      ---
+      duration_ms: 235.697668
+      type: 'test'
+      ...
+    # Subtest: 7. publish (verified counts, atomic snapshot, exports regenerated)
+    ok 7 - 7. publish (verified counts, atomic snapshot, exports regenerated)
+      ---
+      duration_ms: 649.313988
+      type: 'test'
+      ...
+    # Subtest: 8. exports carry provenance (identity, sextet, freshness)
+    ok 8 - 8. exports carry provenance (identity, sextet, freshness)
+      ---
+      duration_ms: 9.134772
+      type: 'test'
+      ...
+    # Subtest: 9. geography honesty (stored-with-label or counted excluded, none silent)
+    ok 9 - 9. geography honesty (stored-with-label or counted excluded, none silent)
+      ---
+      duration_ms: 41.153948
+      type: 'test'
+      ...
+    1..9
+ok 60 - VAL-CROSS-002 full pipeline (lead → receipt → approved → ingest → search → changes → publish → exports)
+  ---
+  duration_ms: 8453.347386
+  type: 'test'
+  ...
+# Subtest: VAL-CROSS-003 pending board: accounted in manifest/coverage, never fetched, never searchable
+    # Subtest: the manifest accounts for the pending entry (skipped, never approved)
+    ok 1 - the manifest accounts for the pending entry (skipped, never approved)
+      ---
+      duration_ms: 12.4545
+      type: 'test'
+      ...
+    # Subtest: visible in /coverage and in the registry, with no receipt row
+    ok 2 - visible in /coverage and in the registry, with no receipt row
+      ---
+      duration_ms: 675.410426
+      type: 'test'
+      ...
+    # Subtest: never fetched (the fetch-stub call log names no pending URL)
+    ok 3 - never fetched (the fetch-stub call log names no pending URL)
+      ---
+      duration_ms: 0.539678
+      type: 'test'
+      ...
+    # Subtest: zero search hits for the pending board (every page)
+    ok 4 - zero search hits for the pending board (every page)
+      ---
+      duration_ms: 1189.408974
+      type: 'test'
+      ...
+    1..4
+ok 61 - VAL-CROSS-003 pending board: accounted in manifest/coverage, never fetched, never searchable
+  ---
+  duration_ms: 6323.855442
+  type: 'test'
+  ...
+# Subtest: miniflare driver: query, run and batch shapes
+ok 62 - miniflare driver: query, run and batch shapes
+  ---
+  duration_ms: 1885.728763
+  type: 'test'
+  ...
+# Subtest: miniflare driver can persist its state under a caller-provided root
+ok 63 - miniflare driver can persist its state under a caller-provided root
+  ---
+  duration_ms: 2897.928867
+  type: 'test'
+  ...
+# Subtest: inlineSqlParams renders literals and leaves quoted placeholders alone
+ok 64 - inlineSqlParams renders literals and leaves quoted placeholders alone
+  ---
+  duration_ms: 1.042762
+  type: 'test'
+  ...
+# Subtest: parseWranglerOutput reads past banner lines and surfaces SQL errors
+ok 65 - parseWranglerOutput reads past banner lines and surfaces SQL errors
+  ---
+  duration_ms: 0.530095
+  type: 'test'
+  ...
+# Subtest: remote driver batches one invocation per batch and reports changes
+ok 66 - remote driver batches one invocation per batch and reports changes
+  ---
+  duration_ms: 0.981741
+  type: 'test'
+  ...
+# Subtest: remote driver query returns rows and rejects failed invocations
+ok 67 - remote driver query returns rows and rejects failed invocations
+  ---
+  duration_ms: 0.837025
+  type: 'test'
+  ...
+# Subtest: chunkRenderedStatements packs by UTF-8 byte budget without splitting statements
+ok 68 - chunkRenderedStatements packs by UTF-8 byte budget without splitting statements
+  ---
+  duration_ms: 0.215213
+  type: 'test'
+  ...
+# Subtest: remote driver splits an oversized batch across invocations in order
+ok 69 - remote driver splits an oversized batch across invocations in order
+  ---
+  duration_ms: 26.294176
+  type: 'test'
+  ...
+# Subtest: remote driver reports a statement above the hard argument limit
+ok 70 - remote driver reports a statement above the hard argument limit
+  ---
+  duration_ms: 3.273115
+  type: 'test'
+  ...
+# Subtest: local run keeps its statement and changes() in one invocation
+ok 71 - local run keeps its statement and changes() in one invocation
+  ---
+  duration_ms: 1.145887
+  type: 'test'
+  ...
+# Subtest: jobs_fts is an fts5 table with the porter unicode61 tokenizer
+ok 72 - jobs_fts is an fts5 table with the porter unicode61 tokenizer
+  ---
+  duration_ms: 3488.048118
+  type: 'test'
+  ...
+# Subtest: porter stemming: 'nurse' hits a 'nursing' row and 'nursing' hits a nurse row
+ok 73 - porter stemming: 'nurse' hits a 'nursing' row and 'nursing' hits a nurse row
+  ---
+  duration_ms: 3738.848215
+  type: 'test'
+  ...
+# Subtest: match scope is title + summary + location
+ok 74 - match scope is title + summary + location
+  ---
+  duration_ms: 3509.607002
+  type: 'test'
+  ...
+# Subtest: unicode61 folds diacritics for both index and query
+ok 75 - unicode61 folds diacritics for both index and query
+  ---
+  duration_ms: 3973.849622
+  type: 'test'
+  ...
+# Subtest: triggers keep jobs_fts rowid-aligned across insert, update and delete
+ok 76 - triggers keep jobs_fts rowid-aligned across insert, update and delete
+  ---
+  duration_ms: 4129.644724
+  type: 'test'
+  ...
+# Subtest: splitSqlStatements keeps trigger bodies whole and drops comments
+ok 77 - splitSqlStatements keeps trigger bodies whole and drops comments
+  ---
+  duration_ms: 5.723128
+  type: 'test'
+  ...
+# Subtest: schema applies once and re-applies idempotently
+ok 78 - schema applies once and re-applies idempotently
+  ---
+  duration_ms: 9022.00977
+  type: 'test'
+  ...
+# Subtest: jobs keeps the ported column subset plus the project columns
+ok 79 - jobs keeps the ported column subset plus the project columns
+  ---
+  duration_ms: 2732.04014
+  type: 'test'
+  ...
+# Subtest: decided enums are enforced by the schema and match the exported constants
+ok 80 - decided enums are enforced by the schema and match the exported constants
+  ---
+  duration_ms: 6404.016209
+  type: 'test'
+  ...
+# Subtest: duplicate identity insert fails on the jobs identity index
+ok 81 - duplicate identity insert fails on the jobs identity index
+  ---
+  duration_ms: 3484.553377
+  type: 'test'
+  ...
+# Subtest: identical duplicate external ids collapse first-wins
+ok 82 - identical duplicate external ids collapse first-wins
+  ---
+  duration_ms: 0.729914
+  type: 'test'
+  ...
+# Subtest: conflicting duplicate external ids throw the ported incomplete-payload error
+ok 83 - conflicting duplicate external ids throw the ported incomplete-payload error
+  ---
+  duration_ms: 0.401271
+  type: 'test'
+  ...
+# Subtest: distinct external ids are preserved in payload order
+ok 84 - distinct external ids are preserved in payload order
+  ---
+  duration_ms: 0.75446
+  type: 'test'
+  ...
+# Subtest: normalizers dedupe their own payloads
+ok 85 - normalizers dedupe their own payloads
+  ---
+  duration_ms: 1.367671
+  type: 'test'
+  ...
+# Subtest: HN collector reads the latest thread's top-level posts into leads
+ok 86 - HN collector reads the latest thread's top-level posts into leads
+  ---
+  duration_ms: 14.384491
+  type: 'test'
+  ...
+# Subtest: HN company extraction drops discussion noise and role-only segments
+ok 87 - HN company extraction drops discussion noise and role-only segments
+  ---
+  duration_ms: 0.734631
+  type: 'test'
+  ...
+# Subtest: Himalayas collector keeps the employer's application link as evidence
+ok 88 - Himalayas collector keeps the employer's application link as evidence
+  ---
+  duration_ms: 1.878346
+  type: 'test'
+  ...
+# Subtest: Arbeitnow collector keeps the employer's own link from the description
+ok 89 - Arbeitnow collector keeps the employer's own link from the description
+  ---
+  duration_ms: 0.932107
+  type: 'test'
+  ...
+# Subtest: Remote OK collector carries the apply (ATS) link and skips the terms row
+ok 90 - Remote OK collector carries the apply (ATS) link and skips the terms row
+  ---
+  duration_ms: 1.425136
+  type: 'test'
+  ...
+# Subtest: NYC Open Data collector maps agencies to sectors and posting records
+ok 91 - NYC Open Data collector maps agencies to sectors and posting records
+  ---
+  duration_ms: 0.771456
+  type: 'test'
+  ...
+# Subtest: the employer-anonymous OFLC extract yields no employer leads (by data shape)
+ok 92 - the employer-anonymous OFLC extract yields no employer leads (by data shape)
+  ---
+  duration_ms: 1.534361
+  type: 'test'
+  ...
+# Subtest: a failing source response yields zero leads instead of a fabricated one
+ok 93 - a failing source response yields zero leads instead of a fabricated one
+  ---
+  duration_ms: 2.029952
+  type: 'test'
+  ...
+# Subtest: every collector lead passes admission (no domain-only or evidence-less rows)
+ok 94 - every collector lead passes admission (no domain-only or evidence-less rows)
+  ---
+  duration_ms: 2.196352
+  type: 'test'
+  ...
+# Subtest: host helpers behave (ATS hosts are not employer domains; hints are advisory)
+ok 95 - host helpers behave (ATS hosts are not employer domains; hints are advisory)
+  ---
+  duration_ms: 0.655533
+  type: 'test'
+  ...
+# Subtest: the ported discovery timing constants are unchanged
+ok 96 - the ported discovery timing constants are unchanged
+  ---
+  duration_ms: 1.130524
+  type: 'test'
+  ...
+# Subtest: the outcome enum keeps every ported value
+ok 97 - the outcome enum keeps every ported value
+  ---
+  duration_ms: 0.136995
+  type: 'test'
+  ...
+# Subtest: retry timing doubles from the base and caps at one week
+ok 98 - retry timing doubles from the base and caps at one week
+  ---
+  duration_ms: 0.624696
+  type: 'test'
+  ...
+# Subtest: a Retry-After longer than the exponential wins; zero is ignored
+ok 99 - a Retry-After longer than the exponential wins; zero is ignored
+  ---
+  duration_ms: 0.224797
+  type: 'test'
+  ...
+# Subtest: activation is deferred by the ported constant
+ok 100 - activation is deferred by the ported constant
+  ---
+  duration_ms: 0.198828
+  type: 'test'
+  ...
+# Subtest: transient discovery errors are classified like the ported policy
+ok 101 - transient discovery errors are classified like the ported policy
+  ---
+  duration_ms: 0.520521
+  type: 'test'
+  ...
+# {
+#   "rereviewed": "fixture-cleared-index",
+#   "previous": {
+#     "reviewed_by": "fixture-reviewer",
+#     "reviewed_at": "2026-08-01T00:00:00Z",
+#     "access_mode": "public_page",
+#     "note": "Fixture cleared index: robots allow, terms retrieved, reviewed before collection."
+#   },
+#   "receipt": {
+#     "access_mode": "public_page",
+#     "reviewed_by": "second-reviewer",
+#     "reviewed_at": "2026-09-20T00:00:00Z",
+#     "review_history": 1
+#   },
+#   "collection_stopped": false,
+#   "entries_requiring_retirement_receipt": []
+# }
+# Subtest: uncleared source collects zero leads (no receipt, page would serve 200)
+ok 102 - uncleared source collects zero leads (no receipt, page would serve 200)
+  ---
+  duration_ms: 3.467948
+  type: 'test'
+  ...
+# Subtest: public but uncleared source yields zero leads (page serves 200, receipt incomplete)
+ok 103 - public but uncleared source yields zero leads (page serves 200, receipt incomplete)
+  ---
+  duration_ms: 1.717314
+  type: 'test'
+  ...
+# Subtest: awaiting_permission source is never fetched
+ok 104 - awaiting_permission source is never fetched
+  ---
+  duration_ms: 0.468582
+  type: 'test'
+  ...
+# Subtest: manual_import source is never auto-fetched
+ok 105 - manual_import source is never auto-fetched
+  ---
+  duration_ms: 0.387502
+  type: 'test'
+  ...
+# Subtest: cleared public_page source collects leads (positive control)
+ok 106 - cleared public_page source collects leads (positive control)
+  ---
+  duration_ms: 2.276231
+  type: 'test'
+  ...
+# Subtest: receipt dated after collection does not clear earlier leads
+ok 107 - receipt dated after collection does not clear earlier leads
+  ---
+  duration_ms: 0.992898
+  type: 'test'
+  ...
+# Subtest: re-review updates reviewed_at/reviewed_by and keeps the prior revision
+ok 108 - re-review updates reviewed_at/reviewed_by and keeps the prior revision
+  ---
+  duration_ms: 0.450175
+  type: 'test'
+  ...
+# Subtest: terms change flips access_mode, retires with a written receipt
+ok 109 - terms change flips access_mode, retires with a written receipt
+  ---
+  duration_ms: 1.749672
+  type: 'test'
+  ...
+# Subtest: the CLI re-review path rewrites the receipt file and keeps the prior revision
+ok 110 - the CLI re-review path rewrites the receipt file and keeps the prior revision
+  ---
+  duration_ms: 3.368018
+  type: 'test'
+  ...
+# Subtest: every receipt in manifest/sources.json carries the five non-null fields
+ok 111 - every receipt in manifest/sources.json carries the five non-null fields
+  ---
+  duration_ms: 1.071957
+  type: 'test'
+  ...
+# Subtest: the source portfolio covers all seven sectors
+ok 112 - the source portfolio covers all seven sectors
+  ---
+  duration_ms: 0.494571
+  type: 'test'
+  ...
+# Subtest: the recorded fingerprint is the ported helper over the exported rows
+ok 113 - the recorded fingerprint is the ported helper over the exported rows
+  ---
+  duration_ms: 21320.028638
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-020 no-change re-publish byte-identical modulo meta.generated_at/snapshot_run_id
+ok 114 - VAL-PUB-020 no-change re-publish byte-identical modulo meta.generated_at/snapshot_run_id
+  ---
+  duration_ms: 769.672599
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-019 the fingerprint changes when the content changes
+ok 115 - VAL-PUB-019 the fingerprint changes when the content changes
+  ---
+  duration_ms: 9398.921647
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-009 a same-count content change aborts the publish
+ok 116 - VAL-PUB-009 a same-count content change aborts the publish
+  ---
+  duration_ms: 830.080592
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-001 happy publish: build -> verify -> atomic rename -> exports regenerated
+ok 117 - VAL-PUB-001 happy publish: build -> verify -> atomic rename -> exports regenerated
+  ---
+  duration_ms: 22346.76261
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-002 export counts == DB counts at snapshot time
+ok 118 - VAL-PUB-002 export counts == DB counts at snapshot time
+  ---
+  duration_ms: 182.883505
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-003 every export row carries the provenance sextet + freshness
+ok 119 - VAL-PUB-003 every export row carries the provenance sextet + freshness
+  ---
+  duration_ms: 4.670472
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-004 snapshot_run_id ties back to the producing run receipt
+ok 120 - VAL-PUB-004 snapshot_run_id ties back to the producing run receipt
+  ---
+  duration_ms: 998.390379
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-005 confirmed-closed rows are retained with status=closed + closed_at
+ok 121 - VAL-PUB-005 confirmed-closed rows are retained with status=closed + closed_at
+  ---
+  duration_ms: 53.835536
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-006 stable ids are exactly the ids the read API serves
+ok 122 - VAL-PUB-006 stable ids are exactly the ids the read API serves
+  ---
+  duration_ms: 33961.059496
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-007 changes.json is (occurred_at, id) ordered and equals the API feed
+ok 123 - VAL-PUB-007 changes.json is (occurred_at, id) ordered and equals the API feed
+  ---
+  duration_ms: 1703.335377
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-008/010 a verification failure aborts and leaves the live state byte-identical
+ok 124 - VAL-PUB-008/010 a verification failure aborts and leaves the live state byte-identical
+  ---
+  duration_ms: 628.219002
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-011 staging separation: a blocked build is never visible to readers
+ok 125 - VAL-PUB-011 staging separation: a blocked build is never visible to readers
+  ---
+  duration_ms: 557.118722
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-012 crash before rename: previous snapshot intact, residue inert, next publish cleans it
+ok 126 - VAL-PUB-012 crash before rename: previous snapshot intact, residue inert, next publish cleans it
+  ---
+  duration_ms: 1588.386996
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-013 rename atomicity: no reader-observed gap at the live path
+ok 127 - VAL-PUB-013 rename atomicity: no reader-observed gap at the live path
+  ---
+  duration_ms: 518.187987
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-014 metadata_only omits the description key (decided)
+ok 128 - VAL-PUB-014 metadata_only omits the description key (decided)
+  ---
+  duration_ms: 50.091204
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-015 attribution boards keep descriptions, provenance and the meta license
+ok 129 - VAL-PUB-015 attribution boards keep descriptions, provenance and the meta license
+  ---
+  duration_ms: 4.971973
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-016 the DATA-LICENSE scope line is verbatim in the export metadata and docs
+ok 130 - VAL-PUB-016 the DATA-LICENSE scope line is verbatim in the export metadata and docs
+  ---
+  duration_ms: 2.33358
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-017 no wording claims ownership of third-party descriptions
+ok 131 - VAL-PUB-017 no wording claims ownership of third-party descriptions
+  ---
+  duration_ms: 7.439144
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-018 re-publish reflects latest ingest state (open + close)
+ok 132 - VAL-PUB-018 re-publish reflects latest ingest state (open + close)
+  ---
+  duration_ms: 5994.512712
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-021 export and detail agree on identity/status fields (100%)
+ok 133 - VAL-PUB-021 export and detail agree on identity/status fields (100%)
+  ---
+  duration_ms: 38409.743411
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-022 exports carry full descriptions while the compact API stays at 220 chars
+ok 134 - VAL-PUB-022 exports carry full descriptions while the compact API stays at 220 chars
+  ---
+  duration_ms: 485.879359
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-023 a quarantined cycle exposes zero would-be mutations
+ok 135 - VAL-PUB-023 a quarantined cycle exposes zero would-be mutations
+  ---
+  duration_ms: 4491.98697
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-024 first/empty publish produces well-formed empty exports
+ok 136 - VAL-PUB-024 first/empty publish produces well-formed empty exports
+  ---
+  duration_ms: 3737.834406
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-025 rename->export-regen crash detectable; re-publish heals
+ok 137 - VAL-PUB-025 rename->export-regen crash detectable; re-publish heals
+  ---
+  duration_ms: 8654.405371
+  type: 'test'
+  ...
+# Subtest: VAL-PUB-026 the whole publish path runs with the fetch-thrower armed
+ok 138 - VAL-PUB-026 the whole publish path runs with the fetch-thrower armed
+  ---
+  duration_ms: 739.883707
+  type: 'test'
+  ...
+# Subtest: the snapshot the exports came from matches what the builder produces
+ok 139 - the snapshot the exports came from matches what the builder produces
+  ---
+  duration_ms: 688.809867
+  type: 'test'
+  ...
+# Subtest: canonicalEndpoint builds the ported endpoint for every family
+ok 140 - canonicalEndpoint builds the ported endpoint for every family
+  ---
+  duration_ms: 1.166469
+  type: 'test'
+  ...
+# Subtest: canonicalEndpoint rejects invalid board ids with the ported messages
+ok 141 - canonicalEndpoint rejects invalid board ids with the ported messages
+  ---
+  duration_ms: 0.745778
+  type: 'test'
+  ...
+# Subtest: fetchCanonicalBoard returns the normalized board plus the observed identity list
+ok 142 - fetchCanonicalBoard returns the normalized board plus the observed identity list
+  ---
+  duration_ms: 25.290835
+  type: 'test'
+  ...
+# Subtest: fetchCanonicalBoard throws CanonicalHttpError with Retry-After parsing
+ok 143 - fetchCanonicalBoard throws CanonicalHttpError with Retry-After parsing
+  ---
+  duration_ms: 1.308372
+  type: 'test'
+  ...
+# Subtest: a discarded response body is released before the error propagates
+ok 144 - a discarded response body is released before the error propagates
+  ---
+  duration_ms: 0.46734
+  type: 'test'
+  ...
+# Subtest: personio requires an XML response and a payload the strict parser accepts
+ok 145 - personio requires an XML response and a payload the strict parser accepts
+  ---
+  duration_ms: 3.998474
+  type: 'test'
+  ...
+# Subtest: workable requires a JSON response, a bounded body, and the strict gate
+ok 146 - workable requires a JSON response, a bounded body, and the strict gate
+  ---
+  duration_ms: 4.052475
+  type: 'test'
+  ...
+# Subtest: the fetch-thrower jail blocks outbound requests and records them
+ok 147 - the fetch-thrower jail blocks outbound requests and records them
+  ---
+  duration_ms: 3.236112
+  type: 'test'
+  ...
+# Subtest: an instrumented global stub is reachable and records request urls
+ok 148 - an instrumented global stub is reachable and records request urls
+  ---
+  duration_ms: 35.055845
+  type: 'test'
+  ...
+# Subtest: the mass-deletion guard thresholds are the ported literals
+ok 149 - the mass-deletion guard thresholds are the ported literals
+  ---
+  duration_ms: 1.841281
+  type: 'test'
+  ...
+# Subtest: the quarantine boundary matrix uses strict > on the missing ratio
+ok 150 - the quarantine boundary matrix uses strict > on the missing ratio
+  ---
+  duration_ms: 0.729454
+  type: 'test'
+  ...
+# Subtest: negative or fractional observations are clamped to zero
+ok 151 - negative or fractional observations are clamped to zero
+  ---
+  duration_ms: 0.210205
+  type: 'test'
+  ...
+# Subtest: a quarantined snapshot closes nothing and keeps a truthful observed count
+ok 152 - a quarantined snapshot closes nothing and keeps a truthful observed count
+  ---
+  duration_ms: 0.363594
+  type: 'test'
+  ...
+# Subtest: an accepted snapshot closes exactly the missing source identities
+ok 153 - an accepted snapshot closes exactly the missing source identities
+  ---
+  duration_ms: 0.271467
+  type: 'test'
+  ...
+# Subtest: a null observation never infers closures
+ok 154 - a null observation never infers closures
+  ---
+  duration_ms: 0.303194
+  type: 'test'
+  ...
+# Subtest: snapshot fingerprints are order-insensitive and duplicate-insensitive
+ok 155 - snapshot fingerprints are order-insensitive and duplicate-insensitive
+  ---
+  duration_ms: 0.509383
+  type: 'test'
+  ...
+# Subtest: job identity and change event ids are deterministic
+ok 156 - job identity and change event ids are deterministic
+  ---
+  duration_ms: 0.455443
+  type: 'test'
+  ...
+# Subtest: refresh outcome reports partial success and the threshold leg
+ok 157 - refresh outcome reports partial success and the threshold leg
+  ---
+  duration_ms: 0.53377
+  type: 'test'
+  ...
+# Subtest: sequential isolation keeps processing after a failure
+ok 158 - sequential isolation keeps processing after a failure
+  ---
+  duration_ms: 0.724356
+  type: 'test'
+  ...
+# Subtest: attemptWithFallback returns the fallback value on failure
+ok 159 - attemptWithFallback returns the fallback value on failure
+  ---
+  duration_ms: 0.238336
+  type: 'test'
+  ...
+# Subtest: sources group by company id in encounter order
+ok 160 - sources group by company id in encounter order
+  ---
+  duration_ms: 0.263375
+  type: 'test'
+  ...
+# Subtest: manifest pin: ingest selection filters review_status == approved
+ok 161 - manifest pin: ingest selection filters review_status == approved
+  ---
+  duration_ms: 10.149185
+  type: 'test'
+  ...
+# Subtest: guard pin: MASS_DELETION_GUARD frozen 20/10/0.5 with STRICT > ratio and >= thresholds
+ok 162 - guard pin: MASS_DELETION_GUARD frozen 20/10/0.5 with STRICT > ratio and >= thresholds
+  ---
+  duration_ms: 10.671849
+  type: 'test'
+  ...
+# Subtest: guard pin: jobsToCloseAfterFetch null observation returns [] (absence cannot be inferred)
+ok 163 - guard pin: jobsToCloseAfterFetch null observation returns [] (absence cannot be inferred)
+  ---
+  duration_ms: 0.713629
+  type: 'test'
+  ...
+# Subtest: guard pin: completeness gate per-family strictness markers + incomplete-payload classification
+ok 164 - guard pin: completeness gate per-family strictness markers + incomplete-payload classification
+  ---
+  duration_ms: 1.618998
+  type: 'test'
+  ...
+# Subtest: idempotency pin: runKey regex samples, replay never re-runs work, phase keys separated
+ok 165 - idempotency pin: runKey regex samples, replay never re-runs work, phase keys separated
+  ---
+  duration_ms: 53.925904
+  type: 'test'
+  ...
+# Subtest: changefeed pin: v1.<base64url({t,i})> cursors, exclusive (occurred_at,id) SQL, 410 recovery
+ok 166 - changefeed pin: v1.<base64url({t,i})> cursors, exclusive (occurred_at,id) SQL, 410 recovery
+  ---
+  duration_ms: 5.281337
+  type: 'test'
+  ...
+# Subtest: geography pin: isUsEligible gate, geography_status on every jobs write, honest label
+ok 167 - geography pin: isUsEligible gate, geography_status on every jobs write, honest label
+  ---
+  duration_ms: 87.714869
+  type: 'test'
+  ...
+# Subtest: lint pin: check-invariants.mjs has the four rule groups and no force-push check
+ok 168 - lint pin: check-invariants.mjs has the four rule groups and no force-push check
+  ---
+  duration_ms: 3.233438
+  type: 'test'
+  ...
+# Subtest: process pin: no-force-push policy text in AGENTS.md and README.md (linear history)
+ok 169 - process pin: no-force-push policy text in AGENTS.md and README.md (linear history)
+  ---
+  duration_ms: 7.350508
+  type: 'test'
+  ...
+# Subtest: systemd pin: general-jobs-index units are checked in and documented as never enabled
+ok 170 - systemd pin: general-jobs-index units are checked in and documented as never enabled
+  ---
+  duration_ms: 1.751566
+  type: 'test'
+  ...
+# Subtest: the contract decision table matches the ported gate vector-for-vector
+ok 171 - the contract decision table matches the ported gate vector-for-vector
+  ---
+  duration_ms: 3.652936
+  type: 'test'
+  ...
+# Subtest: bare and single-separator global-remote designations are US-eligible
+ok 172 - bare and single-separator global-remote designations are US-eligible
+  ---
+  duration_ms: 0.329434
+  type: 'test'
+  ...
+# Subtest: US signals in the location string are honored case-insensitively
+ok 173 - US signals in the location string are honored case-insensitively
+  ---
+  duration_ms: 0.347221
+  type: 'test'
+  ...
+# Subtest: an explicit non-US country is never rescued by a remote flag
+ok 174 - an explicit non-US country is never rescued by a remote flag
+  ---
+  duration_ms: 0.197496
+  type: 'test'
+  ...
+# Subtest: country values are trimmed and matched case-insensitively
+ok 175 - country values are trimmed and matched case-insensitively
+  ---
+  duration_ms: 0.276904
+  type: 'test'
+  ...
+# Subtest: ported US-signal regex quirks are preserved, not corrected
+ok 176 - ported US-signal regex quirks are preserved, not corrected
+  ---
+  duration_ms: 0.221723
+  type: 'test'
+  ...
+# Subtest: remote is required when the location carries no US signal
+ok 177 - remote is required when the location carries no US signal
+  ---
+  duration_ms: 0.290135
+  type: 'test'
+  ...
+# Subtest: non-US postings are rejected with a receipted excluded_non_us count
+ok 178 - non-US postings are rejected with a receipted excluded_non_us count
+  ---
+  duration_ms: 6.298974
+  type: 'test'
+  ...
+# Subtest: the counter stays at zero when every posting is US-eligible
+ok 179 - the counter stays at zero when every posting is US-eligible
+  ---
+  duration_ms: 0.854242
+  type: 'test'
+  ...
+# Subtest: a state name plus (US) parenthetical is not a US signal (observed cohort finding)
+ok 180 - a state name plus (US) parenthetical is not a US signal (observed cohort finding)
+  ---
+  duration_ms: 0.595222
+  type: 'test'
+  ...
+# Subtest: normalizeCanonicalJobUrl strips tracking, ports, fragments, and duplicate slashes
+ok 181 - normalizeCanonicalJobUrl strips tracking, ports, fragments, and duplicate slashes
+  ---
+  duration_ms: 1.663915
+  type: 'test'
+  ...
+# Subtest: selectCanonicalJobMatch prefers the stable source identity
+ok 182 - selectCanonicalJobMatch prefers the stable source identity
+  ---
+  duration_ms: 1.050044
+  type: 'test'
+  ...
+# Subtest: selectCanonicalJobMatch falls back to a unique canonical url
+ok 183 - selectCanonicalJobMatch falls back to a unique canonical url
+  ---
+  duration_ms: 0.3941
+  type: 'test'
+  ...
+# Subtest: selectCanonicalJobMatch uses the high-confidence path for cross-source duplicates
+ok 184 - selectCanonicalJobMatch uses the high-confidence path for cross-source duplicates
+  ---
+  duration_ms: 1.003735
+  type: 'test'
+  ...
+# Subtest: selectCanonicalJobMatch refuses ambiguous or unverifiable candidates
+ok 185 - selectCanonicalJobMatch refuses ambiguous or unverifiable candidates
+  ---
+  duration_ms: 1.034732
+  type: 'test'
+  ...
+# Subtest: classifyRole maps the ported keyword families and falls back to Other
+ok 186 - classifyRole maps the ported keyword families and falls back to Other
+  ---
+  duration_ms: 1.571707
+  type: 'test'
+  ...
+# Subtest: normalizeRoleFamily resolves canonical names and aliases
+ok 187 - normalizeRoleFamily resolves canonical names and aliases
+  ---
+  duration_ms: 0.321312
+  type: 'test'
+  ...
+# Subtest: descriptions are whitespace-normalized and summaries cap at 220 characters
+ok 188 - descriptions are whitespace-normalized and summaries cap at 220 characters
+  ---
+  duration_ms: 0.387321
+  type: 'test'
+  ...
+# Subtest: retainCanonicalPostingBody keeps the stored body when a snapshot omits it
+ok 189 - retainCanonicalPostingBody keeps the stored body when a snapshot omits it
+  ---
+  duration_ms: 0.915442
+  type: 'test'
+  ...
+# Subtest: three leads, two sources, one employer -> one entry (primary discovery), all signals persisted
+ok 190 - three leads, two sources, one employer -> one entry (primary discovery), all signals persisted
+  ---
+  duration_ms: 4760.432642
+  type: 'test'
+  ...
+# Subtest: same multi-tenant host, two employers -> two entries
+ok 191 - same multi-tenant host, two employers -> two entries
+  ---
+  duration_ms: 1.613209
+  type: 'test'
+  ...
+# Subtest: similar names stay distinct
+ok 192 - similar names stay distinct
+  ---
+  duration_ms: 0.690234
+  type: 'test'
+  ...
+# Subtest: conflicting identity resolves to the latest reviewed_at, source_id tiebreak, order-independent
+ok 193 - conflicting identity resolves to the latest reviewed_at, source_id tiebreak, order-independent
+  ---
+  duration_ms: 1.433429
+  type: 'test'
+  ...
+# Subtest: every fixture-forbidden host is refused as an employer domain
+ok 194 - every fixture-forbidden host is refused as an employer domain
+  ---
+  duration_ms: 1.651896
+  type: 'test'
+  ...
+# Subtest: social/media hosts are refused; the match is host-shaped, never a substring
+ok 195 - social/media hosts are refused; the match is host-shaped, never a substring
+  ---
+  duration_ms: 0.324607
+  type: 'test'
+  ...
+# Subtest: admission never carries a blocked host as the employer domain
+ok 196 - admission never carries a blocked host as the employer domain
+  ---
+  duration_ms: 1.000501
+  type: 'test'
+  ...
+# Subtest: the collector's link scan skips social links and finds the employer's own domain
+ok 197 - the collector's link scan skips social links and finds the employer's own domain
+  ---
+  duration_ms: 2.924063
+  type: 'test'
+  ...
+# Subtest: the structured probe refuses a blocked host before any request
+ok 198 - the structured probe refuses a blocked host before any request
+  ---
+  duration_ms: 1.170665
+  type: 'test'
+  ...
+# Subtest: a regenerated manifest cannot carry a fixture-forbidden host (incident hygiene)
+ok 199 - a regenerated manifest cannot carry a fixture-forbidden host (incident hygiene)
+  ---
+  duration_ms: 1.564145
+  type: 'test'
+  ...
+# Subtest: lead without evidence_url is rejected
+ok 200 - lead without evidence_url is rejected
+  ---
+  duration_ms: 4.280216
+  type: 'test'
+  ...
+# Subtest: domain-only lead rejected (lane breaker) and never becomes an entry
+ok 201 - domain-only lead rejected (lane breaker) and never becomes an entry
+  ---
+  duration_ms: 2.42155
+  type: 'test'
+  ...
+# Subtest: every admitted lead carries enum-valid evidence (kind + evidence_url)
+ok 202 - every admitted lead carries enum-valid evidence (kind + evidence_url)
+  ---
+  duration_ms: 1.156934
+  type: 'test'
+  ...
+# Subtest: LCA filing yields employer leads only — zero job mutations
+ok 203 - LCA filing yields employer leads only — zero job mutations
+  ---
+  duration_ms: 4025.328608
+  type: 'test'
+  ...
+# Subtest: no lead is persisted from a source without a complete receipt
+ok 204 - no lead is persisted from a source without a complete receipt
+  ---
+  duration_ms: 3528.309513
+  type: 'test'
+  ...
+# Subtest: promotion without an exact canonical role-URL match is refused
+ok 205 - promotion without an exact canonical role-URL match is refused
+  ---
+  duration_ms: 3817.751217
+  type: 'test'
+  ...
+# Subtest: a lead that carries a real posting link can still be refused for a board-root promotion
+ok 206 - a lead that carries a real posting link can still be refused for a board-root promotion
+  ---
+  duration_ms: 4.07494
+  type: 'test'
+  ...
+# Subtest: every src/lib/*.ts file carries the exact ported header line
+ok 207 - every src/lib/*.ts file carries the exact ported header line
+  ---
+  duration_ms: 4.04828
+  type: 'test'
+  ...
+# Subtest: the ported core exposes the guard literals verbatim
+ok 208 - the ported core exposes the guard literals verbatim
+  ---
+  duration_ms: 0.881822
+  type: 'test'
+  ...
+# Subtest: no ported file hard-codes a legacy user agent
+ok 209 - no ported file hard-codes a legacy user agent
+  ---
+  duration_ms: 1.099889
+  type: 'test'
+  ...
+# Subtest: event keys are deterministic changeEventId values with the short kind segment
+ok 210 - event keys are deterministic changeEventId values with the short kind segment
+  ---
+  duration_ms: 4048.267282
+  type: 'test'
+  ...
+# Subtest: cursor round trip: v1.<base64url({t,i})> survives awkward ids
+ok 211 - cursor round trip: v1.<base64url({t,i})> survives awkward ids
+  ---
+  duration_ms: 5.519206
+  type: 'test'
+  ...
+# Subtest: exclusive pagination walks a tied-timestamp feed with no duplicate and no gap
+ok 212 - exclusive pagination walks a tied-timestamp feed with no duplicate and no gap
+  ---
+  duration_ms: 5064.119341
+  type: 'test'
+  ...
+# Subtest: after=<ISO> derives {occurredAt, id: ''} and includes the boundary timestamp
+ok 213 - after=<ISO> derives {occurredAt, id: ''} and includes the boundary timestamp
+  ---
+  duration_ms: 3048.113909
+  type: 'test'
+  ...
+# Subtest: expired checkpoint yields the exact 410 checkpoint_expired error; the MIN boundary stays valid
+ok 214 - expired checkpoint yields the exact 410 checkpoint_expired error; the MIN boundary stays valid
+  ---
+  duration_ms: 3152.930602
+  type: 'test'
+  ...
+# Subtest: a complete payload omitting an open job confirms the close, retains the row and emits one event
+ok 215 - a complete payload omitting an open job confirms the close, retains the row and emits one event
+  ---
+  duration_ms: 4702.498041
+  type: 'test'
+  ...
+# Subtest: unsafe snapshots never close anything: every open row stays open with a null closed_at
+ok 216 - unsafe snapshots never close anything: every open row stays open with a null closed_at
+  ---
+  duration_ms: 1544.746759
+  type: 'test'
+  ...
+# Subtest: closure targets the missing source identity: the job survives on its other observation
+ok 217 - closure targets the missing source identity: the job survives on its other observation
+  ---
+  duration_ms: 5194.026769
+  type: 'test'
+  ...
+# Subtest: two identities of one source vanishing in one payload emit exactly one job_closed
+ok 218 - two identities of one source vanishing in one payload emit exactly one job_closed
+  ---
+  duration_ms: 2489.251797
+  type: 'test'
+  ...
+# Subtest: structured sources close only after two clean misses 24–48h apart
+ok 219 - structured sources close only after two clean misses 24–48h apart
+  ---
+  duration_ms: 7906.334441
+  type: 'test'
+  ...
+# Subtest: re-open after a close reuses the same row, clears closed_at and re-emits job_opened
+ok 220 - re-open after a close reuses the same row, clears closed_at and re-emits job_opened
+  ---
+  duration_ms: 5333.211165
+  type: 'test'
+  ...
+# Subtest: exhausted transient failures preserve all job state and write no snapshot
+    # Subtest: network TypeError
+    ok 1 - network TypeError
+      ---
+      duration_ms: 3138.347573
+      type: 'test'
+      ...
+    # Subtest: timeout-abort
+    ok 2 - timeout-abort
+      ---
+      duration_ms: 2565.118112
+      type: 'test'
+      ...
+    # Subtest: 429 after retries
+    ok 3 - 429 after retries
+      ---
+      duration_ms: 1966.701531
+      type: 'test'
+      ...
+    # Subtest: 5xx after retries
+    ok 4 - 5xx after retries
+      ---
+      duration_ms: 1701.668798
+      type: 'test'
+      ...
+    1..4
+ok 221 - exhausted transient failures preserve all job state and write no snapshot
+  ---
+  duration_ms: 13428.656167
+  type: 'test'
+  ...
+# Subtest: consecutive failures accumulate 1→3 and last_error keeps the newest message truncated to 500 chars
+ok 222 - consecutive failures accumulate 1→3 and last_error keeps the newest message truncated to 500 chars
+  ---
+  duration_ms: 1242.897852
+  type: 'test'
+  ...
+# Subtest: a later success advances freshness strictly and resets the failure state
+ok 223 - a later success advances freshness strictly and resets the failure state
+  ---
+  duration_ms: 2368.301657
+  type: 'test'
+  ...
+# Subtest: freshness is monotonic: an older completing run cannot regress timestamps or touch rows
+ok 224 - freshness is monotonic: an older completing run cannot regress timestamps or touch rows
+  ---
+  duration_ms: 2079.793996
+  type: 'test'
+  ...
+# Subtest: the ported guard constants, strict comparison and message template are verbatim
+ok 225 - the ported guard constants, strict comparison and message template are verbatim
+  ---
+  duration_ms: 4246.976181
+  type: 'test'
+  ...
+# Subtest: assessCanonicalSnapshot classifies every matrix cell at full float precision
+ok 226 - assessCanonicalSnapshot classifies every matrix cell at full float precision
+  ---
+  duration_ms: 1.079679
+  type: 'test'
+  ...
+# Subtest: planCanonicalClosures applies the matrix, empties quarantine closures and reports the true observed size
+ok 227 - planCanonicalClosures applies the matrix, empties quarantine closures and reports the true observed size
+  ---
+  duration_ms: 1.278719
+  type: 'test'
+  ...
+# Subtest: exactly 0.5 missing ratio closes normally: 10 closures, 0 quarantine snapshots
+ok 228 - exactly 0.5 missing ratio closes normally: 10 closures, 0 quarantine snapshots
+  ---
+  duration_ms: 5543.749422
+  type: 'test'
+  ...
+# Subtest: above-boundary mass disappearance quarantines with ZERO job mutation and a truthful observed_open_count
+ok 229 - above-boundary mass disappearance quarantines with ZERO job mutation and a truthful observed_open_count
+  ---
+  duration_ms: 6448.210752
+  type: 'test'
+  ...
+# Subtest: guard legs below their minima never quarantine: (19,11), (21,9) and (19,9) close normally
+ok 230 - guard legs below their minima never quarantine: (19,11), (21,9) and (19,9) close normally
+  ---
+  duration_ms: 21042.12559
+  type: 'test'
+  ...
+# Subtest: null observations close nothing; a partial paginated fetch ends in bookkeeping with zero closures
+ok 231 - null observations close nothing; a partial paginated fetch ends in bookkeeping with zero closures
+  ---
+  duration_ms: 5993.098417
+  type: 'test'
+  ...
+# Subtest: claim is first-writer-wins and read reports an in-flight run as null
+ok 232 - claim is first-writer-wins and read reports an in-flight run as null
+  ---
+  duration_ms: 3095.515976
+  type: 'test'
+  ...
+# Subtest: completion must be durable: unknown and already-completed keys throw the ported message
+ok 233 - completion must be durable: unknown and already-completed keys throw the ported message
+  ---
+  duration_ms: 3409.203063
+  type: 'test'
+  ...
+# Subtest: a completed run persists the full row shape and gates replay
+ok 234 - a completed run persists the full row shape and gates replay
+  ---
+  duration_ms: 2901.591278
+  type: 'test'
+  ...
+# Subtest: executeRefreshOnce: work runs once, the replay is byte-identical and mutation-free
+ok 235 - executeRefreshOnce: work runs once, the replay is byte-identical and mutation-free
+  ---
+  duration_ms: 5093.560749
+  type: 'test'
+  ...
+# Subtest: executeRefreshOnce: a concurrent claim reports duplicate_in_progress
+ok 236 - executeRefreshOnce: a concurrent claim reports duplicate_in_progress
+  ---
+  duration_ms: 3067.297327
+  type: 'test'
+  ...
+# Subtest: runkey-format: the ported gate accepts 6 vectors, rejects 10 with the exact message
+ok 237 - runkey-format: the ported gate accepts 6 vectors, rejects 10 with the exact message
+  ---
+  duration_ms: 7539.529711
+  type: 'test'
+  ...
+# Subtest: phase-keys: 4/4 parity vs the ported semantics, deterministic and phase-separated
+ok 238 - phase-keys: 4/4 parity vs the ported semantics, deterministic and phase-separated
+  ---
+  duration_ms: 43.537224
+  type: 'test'
+  ...
+# Subtest: runner replay: the same runKey is a NO-OP — no fetch, no DB or manifest write
+ok 239 - runner replay: the same runKey is a NO-OP — no fetch, no DB or manifest write
+  ---
+  duration_ms: 10393.22649
+  type: 'test'
+  ...
+# Subtest: runner concurrency: a held cycle makes a concurrent same-key run duplicate_in_progress
+ok 240 - runner concurrency: a held cycle makes a concurrent same-key run duplicate_in_progress
+  ---
+  duration_ms: 9070.814844
+  type: 'test'
+  ...
+# Subtest: personio strict-XML failures quarantine with zero job mutation
+    # Subtest: malformed XML (unclosed element)
+    ok 1 - malformed XML (unclosed element)
+      ---
+      duration_ms: 2937.324799
+      type: 'test'
+      ...
+    # Subtest: unexpected root element
+    ok 2 - unexpected root element
+      ---
+      duration_ms: 1342.081761
+      type: 'test'
+      ...
+    # Subtest: duplicate position id
+    ok 3 - duplicate position id
+      ---
+      duration_ms: 3166.070205
+      type: 'test'
+      ...
+    1..3
+ok 241 - personio strict-XML failures quarantine with zero job mutation
+  ---
+  duration_ms: 12609.822907
+  type: 'test'
+  ...
+# Subtest: smartrecruiters list-gate failures quarantine with zero job mutation
+    # Subtest: record missing id
+    ok 1 - record missing id
+      ---
+      duration_ms: 2740.808526
+      type: 'test'
+      ...
+    # Subtest: record active:false
+    ok 2 - record active:false
+      ---
+      duration_ms: 3885.269103
+      type: 'test'
+      ...
+    # Subtest: record active truthy-non-true
+    ok 3 - record active truthy-non-true
+      ---
+      duration_ms: 4604.867396
+      type: 'test'
+      ...
+    # Subtest: record visibility PRIVATE
+    ok 4 - record visibility PRIVATE
+      ---
+      duration_ms: 3898.219503
+      type: 'test'
+      ...
+    # Subtest: record visibility missing
+    ok 5 - record visibility missing
+      ---
+      duration_ms: 3853.445323
+      type: 'test'
+      ...
+    # Subtest: record http postingUrl
+    ok 6 - record http postingUrl
+      ---
+      duration_ms: 3063.932484
+      type: 'test'
+      ...
+    # Subtest: record http applyUrl
+    ok 7 - record http applyUrl
+      ---
+      duration_ms: 2040.4673
+      type: 'test'
+      ...
+    # Subtest: empty jobDescription text
+    ok 8 - empty jobDescription text
+      ---
+      duration_ms: 2547.72393
+      type: 'test'
+      ...
+    # Subtest: non-array payload
+    ok 9 - non-array payload
+      ---
+      duration_ms: 3132.092577
+      type: 'test'
+      ...
+    # Subtest: paged adapter failure on the real fetch path
+    ok 10 - paged adapter failure on the real fetch path
+      ---
+      duration_ms: 2399.480231
+      type: 'test'
+      ...
+    1..10
+ok 242 - smartrecruiters list-gate failures quarantine with zero job mutation
+  ---
+  duration_ms: 32187.372286
+  type: 'test'
+  ...
+# Subtest: workable strict gate failures quarantine with zero job mutation
+    # Subtest: url id segment mismatch
+    ok 1 - url id segment mismatch
+      ---
+      duration_ms: 2564.689302
+      type: 'test'
+      ...
+    # Subtest: url http scheme
+    ok 2 - url http scheme
+      ---
+      duration_ms: 2511.112842
+      type: 'test'
+      ...
+    # Subtest: url foreign host
+    ok 3 - url foreign host
+      ---
+      duration_ms: 4848.395168
+      type: 'test'
+      ...
+    # Subtest: application_url without /apply
+    ok 4 - application_url without /apply
+      ---
+      duration_ms: 2489.851416
+      type: 'test'
+      ...
+    # Subtest: dead state closed
+    ok 5 - dead state closed
+      ---
+      duration_ms: 1488.053353
+      type: 'test'
+      ...
+    # Subtest: dead state archived
+    ok 6 - dead state archived
+      ---
+      duration_ms: 1616.737289
+      type: 'test'
+      ...
+    # Subtest: missing shortcode and id
+    ok 7 - missing shortcode and id
+      ---
+      duration_ms: 2362.342568
+      type: 'test'
+      ...
+    # Subtest: missing title
+    ok 8 - missing title
+      ---
+      duration_ms: 2849.223628
+      type: 'test'
+      ...
+    # Subtest: missing published_on and created_at
+    ok 9 - missing published_on and created_at
+      ---
+      duration_ms: 1326.587406
+      type: 'test'
+      ...
+    # Subtest: empty description
+    ok 10 - empty description
+      ---
+      duration_ms: 2814.462824
+      type: 'test'
+      ...
+    # Subtest: no location, no state, and no remote flags
+    ok 11 - no location, no state, and no remote flags
+      ---
+      duration_ms: 1918.040148
+      type: 'test'
+      ...
+    # Subtest: conflicting duplicate identities are an incomplete payload
+    ok 12 - conflicting duplicate identities are an incomplete payload
+      ---
+      duration_ms: 2032.352007
+      type: 'test'
+      ...
+    1..12
+ok 243 - workable strict gate failures quarantine with zero job mutation
+  ---
+  duration_ms: 28836.627328
+  type: 'test'
+  ...
+# Subtest: generic dedupe conflicts quarantine with the exact message; identical duplicates collapse
+ok 244 - generic dedupe conflicts quarantine with the exact message; identical duplicates collapse
+  ---
+  duration_ms: 3030.813764
+  type: 'test'
+  ...
+# Subtest: parser errors quarantine with parser_error receipts
+    # Subtest: truncated JSON payload (SyntaxError from the real adapter)
+    ok 1 - truncated JSON payload (SyntaxError from the real adapter)
+      ---
+      duration_ms: 2094.539639
+      type: 'test'
+      ...
+    # Subtest: truncated XML payload keeps the ported incomplete-payload classification
+    ok 2 - truncated XML payload keeps the ported incomplete-payload classification
+      ---
+      duration_ms: 1784.091591
+      type: 'test'
+      ...
+    1..2
+ok 245 - parser errors quarantine with parser_error receipts
+  ---
+  duration_ms: 3880.513493
+  type: 'test'
+  ...
+# Subtest: the zero-mutation harness itself fails on a mutating run (positive control)
+ok 246 - the zero-mutation harness itself fails on a mutating run (positive control)
+  ---
+  duration_ms: 755.694923
+  type: 'test'
+  ...
+# Subtest: quarantine receipts stay truthful for a source with zero open jobs
+ok 247 - quarantine receipts stay truthful for a source with zero open jobs
+  ---
+  duration_ms: 1413.07564
+  type: 'test'
+  ...
+# Subtest: no vector touched the network: every fetch went through the injected stub
+ok 248 - no vector touched the network: every fetch went through the injected stub
+  ---
+  duration_ms: 0.404737
+  type: 'test'
+  ...
+# Subtest: approved-only: pending and retired boards are skipped with a reason and never fetched
+ok 249 - approved-only: pending and retired boards are skipped with a reason and never fetched
+  ---
+  duration_ms: 14273.262112
+  type: 'test'
+  ...
+# Subtest: a board is fetched only after its entry flips to approved
+ok 250 - a board is fetched only after its entry flips to approved
+  ---
+  duration_ms: 17525.304763
+  type: 'test'
+  ...
+# Subtest: a bare run resolves the fixture lifecycle while the registry does not exist
+ok 251 - a bare run resolves the fixture lifecycle while the registry does not exist
+  ---
+  duration_ms: 4.871267
+  type: 'test'
+  ...
+# Subtest: the fixture lifecycle seeds the read-surface state in one cycle
+ok 252 - the fixture lifecycle seeds the read-surface state in one cycle
+  ---
+  duration_ms: 20428.650011
+  type: 'test'
+  ...
+# Subtest: a test:fail cycle leaves the board under test unrefreshed, then recovers
+ok 253 - a test:fail cycle leaves the board under test unrefreshed, then recovers
+  ---
+  duration_ms: 34961.231973
+  type: 'test'
+  ...
+# Subtest: the CLI parses the -- separator, the fixture flags, and an unresolved target
+ok 254 - the CLI parses the -- separator, the fixture flags, and an unresolved target
+  ---
+  duration_ms: 8.554502
+  type: 'test'
+  ...
+# Subtest: a second source identity matched to the same job accumulates an observation, never a job
+ok 255 - a second source identity matched to the same job accumulates an observation, never a job
+  ---
+  duration_ms: 7101.079876
+  type: 'test'
+  ...
+# Subtest: a complete payload with a new job writes one jobs row, one observation and one job_opened event
+ok 256 - a complete payload with a new job writes one jobs row, one observation and one job_opened event
+  ---
+  duration_ms: 5537.028681
+  type: 'test'
+  ...
+# Subtest: stored fields equal the ported normalizer output field-for-field
+ok 257 - stored fields equal the ported normalizer output field-for-field
+  ---
+  duration_ms: 1265.738062
+  type: 'test'
+  ...
+# Subtest: the employer sector is denormalized onto job rows and geography labels follow the gate
+ok 258 - the employer sector is denormalized onto job rows and geography labels follow the gate
+  ---
+  duration_ms: 668.069855
+  type: 'test'
+  ...
+# Subtest: material updates emit exactly one job_updated and never touch identity
+ok 259 - material updates emit exactly one job_updated and never touch identity
+  ---
+  duration_ms: 3692.51381
+  type: 'test'
+  ...
+# Subtest: an invalid run timestamp is refused before any write
+ok 260 - an invalid run timestamp is refused before any write
+  ---
+  duration_ms: 297.211835
+  type: 'test'
+  ...
+# Subtest: quarantine receipts survive later successful runs untouched
+ok 261 - quarantine receipts survive later successful runs untouched
+  ---
+  duration_ms: 7114.038272
+  type: 'test'
+  ...
+# Subtest: a healthy payload after a mass-guard quarantine reconciles: exactly the omitted identities close
+ok 262 - a healthy payload after a mass-guard quarantine reconciles: exactly the omitted identities close
+  ---
+  duration_ms: 12577.220527
+  type: 'test'
+  ...
+# Subtest: an incomplete-payload quarantine is not sticky: the next complete payload is assessed on its own merits
+ok 263 - an incomplete-payload quarantine is not sticky: the next complete payload is assessed on its own merits
+  ---
+  duration_ms: 2970.085045
+  type: 'test'
+  ...
+# Subtest: run receipts reconstruct the cycle: per-board counters, statuses, failure isolation
+ok 264 - run receipts reconstruct the cycle: per-board counters, statuses, failure isolation
+  ---
+  duration_ms: 22701.942742
+  type: 'test'
+  ...
+# Subtest: the checked-in manifest satisfies every rule (exit 0)
+ok 265 - the checked-in manifest satisfies every rule (exit 0)
+  ---
+  duration_ms: 231.934077
+  type: 'test'
+  ...
+# Subtest: a valid manifest with approved, pending and retired entries passes (exit 0)
+ok 266 - a valid manifest with approved, pending and retired entries passes (exit 0)
+  ---
+  duration_ms: 90.660314
+  type: 'test'
+  ...
+# Subtest: approved without a complete receipt is rejected with an attributed error
+ok 267 - approved without a complete receipt is rejected with an attributed error
+  ---
+  duration_ms: 844.263457
+  type: 'test'
+  ...
+# Subtest: the fixture snippet for a missing receipt is rejected naming entry + field
+ok 268 - the fixture snippet for a missing receipt is rejected naming entry + field
+  ---
+  duration_ms: 349.188488
+  type: 'test'
+  ...
+# Subtest: board_id format validated (global sanitizer + per-provider constraints)
+ok 269 - board_id format validated (global sanitizer + per-provider constraints)
+  ---
+  duration_ms: 4206.864951
+  type: 'test'
+  ...
+# Subtest: the fixture snippet with a raw URL board_id is rejected naming entry + field
+ok 270 - the fixture snippet with a raw URL board_id is rejected naming entry + field
+  ---
+  duration_ms: 237.308794
+  type: 'test'
+  ...
+# Subtest: provider/board_id/careers_url mismatch is rejected
+ok 271 - provider/board_id/careers_url mismatch is rejected
+  ---
+  duration_ms: 299.907249
+  type: 'test'
+  ...
+# Subtest: unknown provider is rejected with an attributed error (never coerced)
+ok 272 - unknown provider is rejected with an attributed error (never coerced)
+  ---
+  duration_ms: 74.996383
+  type: 'test'
+  ...
+# Subtest: an unknown sector is rejected (no silent bucketing)
+ok 273 - an unknown sector is rejected (no silent bucketing)
+  ---
+  duration_ms: 2138.880632
+  type: 'test'
+  ...
+# Subtest: an approved entry may not lean on a non-authoritative keyword hint for its sector
+ok 274 - an approved entry may not lean on a non-authoritative keyword hint for its sector
+  ---
+  duration_ms: 706.826118
+  type: 'test'
+  ...
+# Subtest: missing redistribution is rejected (no default applied) and the enum is enforced
+ok 275 - missing redistribution is rejected (no default applied) and the enum is enforced
+  ---
+  duration_ms: 554.196805
+  type: 'test'
+  ...
+# Subtest: rate_limit schema is enforced
+ok 276 - rate_limit schema is enforced
+  ---
+  duration_ms: 914.78079
+  type: 'test'
+  ...
+# Subtest: geography label honesty is enforced
+ok 277 - geography label honesty is enforced
+  ---
+  duration_ms: 541.716372
+  type: 'test'
+  ...
+# Subtest: discovery provenance is required and domain-only evidence is rejected
+ok 278 - discovery provenance is required and domain-only evidence is rejected
+  ---
+  duration_ms: 1092.928244
+  type: 'test'
+  ...
+# Subtest: the fixture snippet with domain-only discovery is rejected
+ok 279 - the fixture snippet with domain-only discovery is rejected
+  ---
+  duration_ms: 84.789858
+  type: 'test'
+  ...
+# Subtest: a pending entry with a committed provider/board_id is rejected
+ok 280 - a pending entry with a committed provider/board_id is rejected
+  ---
+  duration_ms: 166.582501
+  type: 'test'
+  ...
+# Subtest: retired without a written receipt is rejected; with one it passes
+ok 281 - retired without a written receipt is rejected; with one it passes
+  ---
+  duration_ms: 300.255968
+  type: 'test'
+  ...
+# Subtest: review-status transitions are validated (pending→approved, →retired, no silent absence)
+ok 282 - review-status transitions are validated (pending→approved, →retired, no silent absence)
+  ---
+  duration_ms: 420.911495
+  type: 'test'
+  ...
+# Subtest: the validator's enums are the same values manifest/schema.ts declares
+ok 283 - the validator's enums are the same values manifest/schema.ts declares
+  ---
+  duration_ms: 19.899385
+  type: 'test'
+  ...
+# Subtest: cohort identity is distinct: employers, domains and board_ids (VAL-MAN-035)
+ok 284 - cohort identity is distinct: employers, domains and board_ids (VAL-MAN-035)
+  ---
+  duration_ms: 1.166119
+  type: 'test'
+  ...
+# Subtest: every approved entry carries a complete non-null permission receipt (VAL-MAN-036)
+ok 285 - every approved entry carries a complete non-null permission receipt (VAL-MAN-036)
+  ---
+  duration_ms: 3.663356
+  type: 'test'
+  ...
+# Subtest: the cohort tallies equal the frozen target minus the documented shortfall (VAL-MAN-031/032/033)
+ok 286 - the cohort tallies equal the frozen target minus the documented shortfall (VAL-MAN-031/032/033)
+  ---
+  duration_ms: 3.769815
+  type: 'test'
+  ...
+# Subtest: every short bucket is declared with a reason and evidence — no slot silently absent (VAL-MAN-034)
+ok 287 - every short bucket is declared with a reason and evidence — no slot silently absent (VAL-MAN-034)
+  ---
+  duration_ms: 1.064628
+  type: 'test'
+  ...
+# Subtest: pending and retired entries stay listed — never silently absent (VAL-MAN-028 conservation)
+ok 288 - pending and retired entries stay listed — never silently absent (VAL-MAN-028 conservation)
+  ---
+  duration_ms: 1.682694
+  type: 'test'
+  ...
+# Subtest: workable requests are serialized one start per second in arrival order
+ok 289 - workable requests are serialized one start per second in arrival order
+  ---
+  duration_ms: 2319.026169
+  type: 'test'
+  ...
+# Subtest: an explicitly injected fetcher bypasses workable pacing
+ok 290 - an explicitly injected fetcher bypasses workable pacing
+  ---
+  duration_ms: 159.906627
+  type: 'test'
+  ...
+# Subtest: non-workable boards are never paced
+ok 291 - non-workable boards are never paced
+  ---
+  duration_ms: 168.040948
+  type: 'test'
+  ...
+# Subtest: robots rules follow the ported longest-match policy
+ok 292 - robots rules follow the ported longest-match policy
+  ---
+  duration_ms: 2.011507
+  type: 'test'
+  ...
+# Subtest: robots groups prefer a matching agent over the wildcard group
+ok 293 - robots groups prefer a matching agent over the wildcard group
+  ---
+  duration_ms: 0.414863
+  type: 'test'
+  ...
+# Subtest: links and sitemaps are extracted and filtered to https
+ok 294 - links and sitemaps are extracted and filtered to https
+  ---
+  duration_ms: 1.99917
+  type: 'test'
+  ...
+# Subtest: boundedText enforces the declared and streaming byte limits
+ok 295 - boundedText enforces the declared and streaming byte limits
+  ---
+  duration_ms: 64.840549
+  type: 'test'
+  ...
+# Subtest: the session refuses plain http before any request
+ok 296 - the session refuses plain http before any request
+  ---
+  duration_ms: 0.647472
+  type: 'test'
+  ...
+# Subtest: the session honours robots.txt and sends the rebranded user agent
+ok 297 - the session honours robots.txt and sends the rebranded user agent
+  ---
+  duration_ms: 2.043275
+  type: 'test'
+  ...
+# Subtest: robots.txt is cached per origin and 404 means allow-all
+ok 298 - robots.txt is cached per origin and 404 means allow-all
+  ---
+  duration_ms: 1.609305
+  type: 'test'
+  ...
+# Subtest: redirects must stay on https and respect the hop limit
+ok 299 - redirects must stay on https and respect the hop limit
+  ---
+  duration_ms: 2.041212
+  type: 'test'
+  ...
+# Subtest: robots.txt redirects are followed but must stay on https
+ok 300 - robots.txt redirects are followed but must stay on https
+  ---
+  duration_ms: 1.256096
+  type: 'test'
+  ...
+# Subtest: robots redirects without a location and beyond the limit fail
+ok 301 - robots redirects without a location and beyond the limit fail
+  ---
+  duration_ms: 1.10711
+  type: 'test'
+  ...
+# Subtest: sitemapUrls prefers explicit sitemaps and falls back to the root
+ok 302 - sitemapUrls prefers explicit sitemaps and falls back to the root
+  ---
+  duration_ms: 1.226349
+  type: 'test'
+  ...
+# Subtest: permittedFetch surfaces non-ok responses as source errors
+ok 303 - permittedFetch surfaces non-ok responses as source errors
+  ---
+  duration_ms: 0.762104
+  type: 'test'
+  ...
+# Subtest: publish paths keep staging beside the live snapshot and out of exports/
+ok 304 - publish paths keep staging beside the live snapshot and out of exports/
+  ---
+  duration_ms: 1.15941
+  type: 'test'
+  ...
+# Subtest: scope source: both document shapes parse, unknown values throw, defaults withhold
+ok 305 - scope source: both document shapes parse, unknown values throw, defaults withhold
+  ---
+  duration_ms: 0.908442
+  type: 'test'
+  ...
+# Subtest: scope resolution prefers the registry and falls back to the fixture file
+ok 306 - scope resolution prefers the registry and falls back to the fixture file
+  ---
+  duration_ms: 488.150881
+  type: 'test'
+  ...
+# Subtest: publish CLI flags parse, default to the offline local target, and reject unknown flags
+ok 307 - publish CLI flags parse, default to the offline local target, and reject unknown flags
+  ---
+  duration_ms: 1.954642
+  type: 'test'
+  ...
+# Subtest: jobs.jsonl is pure NDJSON: no meta line, one row per line, empty stays empty
+ok 308 - jobs.jsonl is pure NDJSON: no meta line, one row per line, empty stays empty
+  ---
+  duration_ms: 0.442593
+  type: 'test'
+  ...
+# Subtest: count mismatch aborts before any write and names the counts
+ok 309 - count mismatch aborts before any write and names the counts
+  ---
+  duration_ms: 85.530471
+  type: 'test'
+  ...
+# Subtest: fingerprint mismatch aborts with both fingerprints and leaves live state untouched
+ok 310 - fingerprint mismatch aborts with both fingerprints and leaves live state untouched
+  ---
+  duration_ms: 6.471559
+  type: 'test'
+  ...
+# Subtest: publish run ids are unique per timestamp and recorded in the receipt table
+ok 311 - publish run ids are unique per timestamp and recorded in the receipt table
+  ---
+  duration_ms: 0.539439
+  type: 'test'
+  ...
+# Subtest: the receipt line carries counts, fingerprint and run id
+ok 312 - the receipt line carries counts, fingerprint and run id
+  ---
+  duration_ms: 77.828366
+  type: 'test'
+  ...
+# Subtest: export consistency reports healthy and stale pairs honestly
+ok 313 - export consistency reports healthy and stale pairs honestly
+  ---
+  duration_ms: 93.445795
+  type: 'test'
+  ...
+# Subtest: the DATA-LICENSE scope line is verbatim in the export metadata constants
+ok 314 - the DATA-LICENSE scope line is verbatim in the export metadata constants
+  ---
+  duration_ms: 6.869107
+  type: 'test'
+  ...
+# Subtest: deployedSha requires a full 40-character Git SHA
+ok 315 - deployedSha requires a full 40-character Git SHA
+  ---
+  duration_ms: 2.216546
+  type: 'test'
+  ...
+# Subtest: preflight advertises the ported mutation contract
+ok 316 - preflight advertises the ported mutation contract
+  ---
+  duration_ms: 1.166931
+  type: 'test'
+  ...
+# Subtest: the refresh envelope carries receipts for both lanes
+ok 317 - the refresh envelope carries receipts for both lanes
+  ---
+  duration_ms: 0.583886
+  type: 'test'
+  ...
+# Subtest: the envelope defaults missing receipt lanes to empty arrays
+ok 318 - the envelope defaults missing receipt lanes to empty arrays
+  ---
+  duration_ms: 0.224407
+  type: 'test'
+  ...
+# Subtest: discovery receipts reconcile configured, fetched, and terminal counts
+ok 319 - discovery receipts reconcile configured, fetched, and terminal counts
+  ---
+  duration_ms: 0.430936
+  type: 'test'
+  ...
+# Subtest: receipts that disagree with their status flags are unreconciled
+ok 320 - receipts that disagree with their status flags are unreconciled
+  ---
+  duration_ms: 0.289324
+  type: 'test'
+  ...
+# Subtest: run keys accept only the ported shape
+ok 321 - run keys accept only the ported shape
+  ---
+  duration_ms: 1.271617
+  type: 'test'
+  ...
+# Subtest: an invalid idempotency key fails before the store is touched
+ok 322 - an invalid idempotency key fails before the store is touched
+  ---
+  duration_ms: 1.4858
+  type: 'test'
+  ...
+# Subtest: the first execution claims, runs, and stores a completed response
+ok 323 - the first execution claims, runs, and stores a completed response
+  ---
+  duration_ms: 0.615813
+  type: 'test'
+  ...
+# Subtest: a completed duplicate replays the stored response without running work
+ok 324 - a completed duplicate replays the stored response without running work
+  ---
+  duration_ms: 0.356655
+  type: 'test'
+  ...
+# Subtest: an unfinished duplicate reports duplicate_in_progress
+ok 325 - an unfinished duplicate reports duplicate_in_progress
+  ---
+  duration_ms: 0.290145
+  type: 'test'
+  ...
+# Subtest: phase run keys hash the phase prefix deterministically
+ok 326 - phase run keys hash the phase prefix deterministically
+  ---
+  duration_ms: 25.969653
+  type: 'test'
+  ...
+# Subtest: pending→approved without a complete receipt is refused; with one it is accepted
+ok 327 - pending→approved without a complete receipt is refused; with one it is accepted
+  ---
+  duration_ms: 605.468634
+  type: 'test'
+  ...
+# Subtest: approved→retired without a written receipt is refused; with one it is accepted
+ok 328 - approved→retired without a written receipt is refused; with one it is accepted
+  ---
+  duration_ms: 241.794335
+  type: 'test'
+  ...
+# Subtest: retired board is not ingested
+ok 329 - retired board is not ingested
+  ---
+  duration_ms: 11333.572124
+  type: 'test'
+  ...
+# Subtest: entry re-review updates reviewed_at/reviewed_by
+ok 330 - entry re-review updates reviewed_at/reviewed_by
+  ---
+  duration_ms: 1.111757
+  type: 'test'
+  ...
+# Subtest: entry terms change flips access_mode, retires with a written receipt
+ok 331 - entry terms change flips access_mode, retires with a written receipt
+  ---
+  duration_ms: 1131.869814
+  type: 'test'
+  ...
+# Subtest: role-family facets filter ≥3 families through identical mechanics
+ok 332 - role-family facets filter ≥3 families through identical mechanics
+  ---
+  duration_ms: 46552.816221
+  type: 'test'
+  ...
+# Subtest: role-family values are matched verbatim and validated against the index
+ok 333 - role-family values are matched verbatim and validated against the index
+  ---
+  duration_ms: 1683.616503
+  type: 'test'
+  ...
+# Subtest: the ported sector taxonomy is the stable 20-value list
+ok 334 - the ported sector taxonomy is the stable 20-value list
+  ---
+  duration_ms: 0.980512
+  type: 'test'
+  ...
+# Subtest: industry labels map into the taxonomy (cohort sectors included)
+ok 335 - industry labels map into the taxonomy (cohort sectors included)
+  ---
+  duration_ms: 8.097389
+  type: 'test'
+  ...
+# Subtest: unknown or placeholder labels fall back to Other without context
+ok 336 - unknown or placeholder labels fall back to Other without context
+  ---
+  duration_ms: 53.56057
+  type: 'test'
+  ...
+# Subtest: placeholder labels consult name/domain/description context exactly once
+ok 337 - placeholder labels consult name/domain/description context exactly once
+  ---
+  duration_ms: 1.114121
+  type: 'test'
+  ...
+# Subtest: an explicit non-placeholder industry is never overridden by context
+ok 338 - an explicit non-placeholder industry is never overridden by context
+  ---
+  duration_ms: 0.331978
+  type: 'test'
+  ...
+# Subtest: VAL-READ-012 the feed head equals the DB's (occurred_at, id) order
+ok 339 - VAL-READ-012 the feed head equals the DB's (occurred_at, id) order
+  ---
+  duration_ms: 36991.709004
+  type: 'test'
+  ...
+# Subtest: VAL-READ-020 the feed carries the decided kind enum and every event names its job
+ok 340 - VAL-READ-020 the feed carries the decided kind enum and every event names its job
+  ---
+  duration_ms: 312.141387
+  type: 'test'
+  ...
+# Subtest: VAL-READ-013 the cursor is v1.<base64url({t,i})> and equals the page tail
+ok 341 - VAL-READ-013 the cursor is v1.<base64url({t,i})> and equals the page tail
+  ---
+  duration_ms: 266.468286
+  type: 'test'
+  ...
+# Subtest: VAL-READ-014/015 the exclusive walk has no duplicate, no gap and every row exactly once
+ok 342 - VAL-READ-014/015 the exclusive walk has no duplicate, no gap and every row exactly once
+  ---
+  duration_ms: 5428.606822
+  type: 'test'
+  ...
+# Subtest: VAL-READ-016 limit handling: bounds, repeats and cursor/after exclusivity
+ok 343 - VAL-READ-016 limit handling: bounds, repeats and cursor/after exclusivity
+  ---
+  duration_ms: 1911.700533
+  type: 'test'
+  ...
+# Subtest: VAL-READ-017 malformed cursors answer 400 invalid_change_cursor (never 200, never 5xx)
+ok 344 - VAL-READ-017 malformed cursors answer 400 invalid_change_cursor (never 200, never 5xx)
+  ---
+  duration_ms: 3.298961
+  type: 'test'
+  ...
+# Subtest: VAL-READ-018 an expired checkpoint answers 410 with the exact full ported message
+ok 345 - VAL-READ-018 an expired checkpoint answers 410 with the exact full ported message
+  ---
+  duration_ms: 537.00632
+  type: 'test'
+  ...
+# Subtest: VAL-READ-019/021 recovery: after=<generated_at> restarts inclusively and new_since agrees
+ok 346 - VAL-READ-019/021 recovery: after=<generated_at> restarts inclusively and new_since agrees
+  ---
+  duration_ms: 7931.518471
+  type: 'test'
+  ...
+# Subtest: VAL-READ-022 unknown query parameters answer 400 (alone and appended)
+ok 347 - VAL-READ-022 unknown query parameters answer 400 (alone and appended)
+  ---
+  duration_ms: 18.385376
+  type: 'test'
+  ...
+# Subtest: VAL-READ-023 ETag/304 round trip, including a cursor page
+ok 348 - VAL-READ-023 ETag/304 round trip, including a cursor page
+  ---
+  duration_ms: 2080.005739
+  type: 'test'
+  ...
+# Subtest: VAL-READ-018 (expiry by pruning) a head cursor older than the retained floor answers 410
+ok 349 - VAL-READ-018 (expiry by pruning) a head cursor older than the retained floor answers 410
+  ---
+  duration_ms: 347.475122
+  type: 'test'
+  ...
+# Subtest: VAL-READ-027 distinct_boards equals COUNT(DISTINCT board_id) FROM board_sources
+ok 350 - VAL-READ-027 distinct_boards equals COUNT(DISTINCT board_id) FROM board_sources
+  ---
+  duration_ms: 25870.032235
+  type: 'test'
+  ...
+# Subtest: VAL-READ-026/029 boards_by_review_status covers the whole registry with honest buckets
+ok 351 - VAL-READ-026/029 boards_by_review_status covers the whole registry with honest buckets
+  ---
+  duration_ms: 530.845127
+  type: 'test'
+  ...
+# Subtest: VAL-READ-024 jobs_by_sector equals the DB grouping over ALL rows
+ok 352 - VAL-READ-024 jobs_by_sector equals the DB grouping over ALL rows
+  ---
+  duration_ms: 418.506531
+  type: 'test'
+  ...
+# Subtest: VAL-READ-025 jobs_by_provider equals the DB grouping over ALL rows
+ok 353 - VAL-READ-025 jobs_by_provider equals the DB grouping over ALL rows
+  ---
+  duration_ms: 388.815649
+  type: 'test'
+  ...
+# Subtest: VAL-READ-040 coverage counts agree with search totals for the same filters
+ok 354 - VAL-READ-040 coverage counts agree with search totals for the same filters
+  ---
+  duration_ms: 1071.733116
+  type: 'test'
+  ...
+# Subtest: VAL-READ-028 prove_or_retire reports one explicit state per recruitee/smartrecruiters entry
+ok 355 - VAL-READ-028 prove_or_retire reports one explicit state per recruitee/smartrecruiters entry
+  ---
+  duration_ms: 2556.266753
+  type: 'test'
+  ...
+# Subtest: VAL-READ-009 geography_label carries the exact honest dataset label
+ok 356 - VAL-READ-009 geography_label carries the exact honest dataset label
+  ---
+  duration_ms: 770.506743
+  type: 'test'
+  ...
+# Subtest: coverage reports the deployed build identity, and null when the bundle has none
+ok 357 - coverage reports the deployed build identity, and null when the bundle has none
+  ---
+  duration_ms: 1570.004074
+  type: 'test'
+  ...
+# Subtest: VAL-READ-030 unknown query parameters answer 400
+ok 358 - VAL-READ-030 unknown query parameters answer 400
+  ---
+  duration_ms: 7.39045
+  type: 'test'
+  ...
+# Subtest: VAL-READ-031 ETag/304 round trip, HEAD headers and the 405 matrix
+ok 359 - VAL-READ-031 ETag/304 round trip, HEAD headers and the 405 matrix
+  ---
+  duration_ms: 2139.444644
+  type: 'test'
+  ...
+# Subtest: VAL-API-032 every unknown query parameter is a 400, alone and appended
+ok 360 - VAL-API-032 every unknown query parameter is a 400, alone and appended
+  ---
+  duration_ms: 24383.449284
+  type: 'test'
+  ...
+# Subtest: VAL-API-033 every 200 carries a strong per-representation ETag
+ok 361 - VAL-API-033 every 200 carries a strong per-representation ETag
+  ---
+  duration_ms: 889.551598
+  type: 'test'
+  ...
+# Subtest: VAL-API-034 If-None-Match round-trip answers 304 with an empty body
+ok 362 - VAL-API-034 If-None-Match round-trip answers 304 with an empty body
+  ---
+  duration_ms: 1945.772109
+  type: 'test'
+  ...
+# Subtest: VAL-API-035 foreign or mismatched validators answer 200 with a full body
+ok 363 - VAL-API-035 foreign or mismatched validators answer 200 with a full body
+  ---
+  duration_ms: 2778.354233
+  type: 'test'
+  ...
+# Subtest: VAL-API-036 GET and HEAD only; other methods answer 405
+ok 364 - VAL-API-036 GET and HEAD only; other methods answer 405
+  ---
+  duration_ms: 1244.361909
+  type: 'test'
+  ...
+# Subtest: unknown paths answer 404 with the error envelope
+ok 365 - unknown paths answer 404 with the error envelope
+  ---
+  duration_ms: 1.81247
+  type: 'test'
+  ...
+# Subtest: job detail: unknown and malformed ids answer 404, unknown params 400
+ok 366 - job detail: unknown and malformed ids answer 404, unknown params 400
+  ---
+  duration_ms: 1295.962672
+  type: 'test'
+  ...
+# Subtest: VAL-READ-032 llms.txt is served as plain text
+ok 367 - VAL-READ-032 llms.txt is served as plain text
+  ---
+  duration_ms: 31055.579391
+  type: 'test'
+  ...
+# Subtest: VAL-READ-036 the served body is the checked-in llms.txt (byte-identical modulo one trailing newline)
+ok 368 - VAL-READ-036 the served body is the checked-in llms.txt (byte-identical modulo one trailing newline)
+  ---
+  duration_ms: 4.020432
+  type: 'test'
+  ...
+# Subtest: VAL-READ-033 the document lists the real endpoints and nothing fictitious
+ok 369 - VAL-READ-033 the document lists the real endpoints and nothing fictitious
+  ---
+  duration_ms: 2.782565
+  type: 'test'
+  ...
+# Subtest: VAL-READ-034 the exact license scope line is served and matches DATA-LICENSE
+ok 370 - VAL-READ-034 the exact license scope line is served and matches DATA-LICENSE
+  ---
+  duration_ms: 2.348414
+  type: 'test'
+  ...
+# Subtest: VAL-READ-035 public readability is explicitly NOT a redistribution grant
+ok 371 - VAL-READ-035 public readability is explicitly NOT a redistribution grant
+  ---
+  duration_ms: 3.022776
+  type: 'test'
+  ...
+# Subtest: VAL-READ-009 the honest dataset label is served and no mislabel appears anywhere
+ok 372 - VAL-READ-009 the honest dataset label is served and no mislabel appears anywhere
+  ---
+  duration_ms: 2011.775398
+  type: 'test'
+  ...
+# Subtest: VAL-READ-037 ETag/304 round trip, HEAD headers and the 405 matrix
+ok 373 - VAL-READ-037 ETag/304 round trip, HEAD headers and the 405 matrix
+  ---
+  duration_ms: 41.211043
+  type: 'test'
+  ...
+# Subtest: unknown query parameters on /llms.txt answer 400
+ok 374 - unknown query parameters on /llms.txt answer 400
+  ---
+  duration_ms: 105.239125
+  type: 'test'
+  ...
+# Subtest: serve offline: search served with fetch-thrower installed (0 throws)
+ok 375 - serve offline: search served with fetch-thrower installed (0 throws)
+  ---
+  duration_ms: 43787.743609
+  type: 'test'
+  ...
+# Subtest: serve offline: job detail served with fetch-thrower installed (0 throws)
+ok 376 - serve offline: job detail served with fetch-thrower installed (0 throws)
+  ---
+  duration_ms: 836.9208
+  type: 'test'
+  ...
+# Subtest: serve offline: change feed served with fetch-thrower installed (0 throws)
+ok 377 - serve offline: change feed served with fetch-thrower installed (0 throws)
+  ---
+  duration_ms: 2694.566848
+  type: 'test'
+  ...
+# Subtest: serve offline: coverage served with fetch-thrower installed (0 throws)
+ok 378 - serve offline: coverage served with fetch-thrower installed (0 throws)
+  ---
+  duration_ms: 1490.664175
+  type: 'test'
+  ...
+# Subtest: serve offline: llms.txt served with fetch-thrower installed (0 throws)
+ok 379 - serve offline: llms.txt served with fetch-thrower installed (0 throws)
+  ---
+  duration_ms: 3.962226
+  type: 'test'
+  ...
+# Subtest: VAL-API-019 default page size is 20 with a resumable cursor
+ok 380 - VAL-API-019 default page size is 20 with a resumable cursor
+  ---
+  duration_ms: 42809.512569
+  type: 'test'
+  ...
+# Subtest: VAL-API-020 limit semantics: exact sizes, invalid limits are 400
+ok 381 - VAL-API-020 limit semantics: exact sizes, invalid limits are 400
+  ---
+  duration_ms: 510.18772
+  type: 'test'
+  ...
+# Subtest: VAL-API-021 cursor loop: complete coverage, no duplicates, no gaps
+ok 382 - VAL-API-021 cursor loop: complete coverage, no duplicates, no gaps
+  ---
+  duration_ms: 2798.716475
+  type: 'test'
+  ...
+# Subtest: VAL-API-022 cursor shape v2.jobs.N is issued and accepted
+ok 383 - VAL-API-022 cursor shape v2.jobs.N is issued and accepted
+  ---
+  duration_ms: 747.457978
+  type: 'test'
+  ...
+# Subtest: VAL-API-023 exhausted cursor answers 200 with an empty page
+ok 384 - VAL-API-023 exhausted cursor answers 200 with an empty page
+  ---
+  duration_ms: 465.634821
+  type: 'test'
+  ...
+# Subtest: VAL-API-024 reused cursor is idempotent on unchanged data
+ok 385 - VAL-API-024 reused cursor is idempotent on unchanged data
+  ---
+  duration_ms: 948.533265
+  type: 'test'
+  ...
+# Subtest: VAL-API-025 invalid cursors are 400 and never restart at page 1
+ok 386 - VAL-API-025 invalid cursors are 400 and never restart at page 1
+  ---
+  duration_ms: 1.743838
+  type: 'test'
+  ...
+# Subtest: VAL-API-026 pagination respects the active query and facets
+ok 387 - VAL-API-026 pagination respects the active query and facets
+  ---
+  duration_ms: 4902.979196
+  type: 'test'
+  ...
+# Subtest: VAL-API-027 compact default: summary <= 220 with an ellipsis tail, no description
+ok 388 - VAL-API-027 compact default: summary <= 220 with an ellipsis tail, no description
+  ---
+  duration_ms: 261.64659
+  type: 'test'
+  ...
+# Subtest: VAL-API-028 fields=full returns full summary and full description
+ok 389 - VAL-API-028 fields=full returns full summary and full description
+  ---
+  duration_ms: 418.987683
+  type: 'test'
+  ...
+# Subtest: VAL-API-029 fields=full changes the payload, not the result set
+ok 390 - VAL-API-029 fields=full changes the payload, not the result set
+  ---
+  duration_ms: 840.050269
+  type: 'test'
+  ...
+# Subtest: VAL-API-030 stable row ids resolve at the detail endpoint
+ok 391 - VAL-API-030 stable row ids resolve at the detail endpoint
+  ---
+  duration_ms: 7845.676983
+  type: 'test'
+  ...
+# Subtest: VAL-API-031 provenance, freshness and geography match the detail endpoint
+ok 392 - VAL-API-031 provenance, freshness and geography match the detail endpoint
+  ---
+  duration_ms: 1437.319881
+  type: 'test'
+  ...
+# Subtest: VAL-API-001 keyword search returns matching rows
+ok 393 - VAL-API-001 keyword search returns matching rows
+  ---
+  duration_ms: 29148.279771
+  type: 'test'
+  ...
+# Subtest: VAL-API-002 porter stemming: nursing hits nurse rows
+ok 394 - VAL-API-002 porter stemming: nursing hits nurse rows
+  ---
+  duration_ms: 448.647257
+  type: 'test'
+  ...
+# Subtest: VAL-API-003 match scope covers location-only and summary-only terms
+ok 395 - VAL-API-003 match scope covers location-only and summary-only terms
+  ---
+  duration_ms: 559.383472
+  type: 'test'
+  ...
+# Subtest: VAL-API-004 non-tech titles are searchable
+ok 396 - VAL-API-004 non-tech titles are searchable
+  ---
+  duration_ms: 1729.763688
+  type: 'test'
+  ...
+# Subtest: VAL-API-005 boolean forms: OR unions, AND intersects, NOT excludes
+ok 397 - VAL-API-005 boolean forms: OR unions, AND intersects, NOT excludes
+  ---
+  duration_ms: 4068.995159
+  type: 'test'
+  ...
+# Subtest: VAL-API-006 quoted phrase form matches the contiguous phrase
+ok 398 - VAL-API-006 quoted phrase form matches the contiguous phrase
+  ---
+  duration_ms: 719.271049
+  type: 'test'
+  ...
+# Subtest: VAL-API-007 prefix form matches token prefixes
+ok 399 - VAL-API-007 prefix form matches token prefixes
+  ---
+  duration_ms: 1719.18785
+  type: 'test'
+  ...
+# Subtest: VAL-API-008 malformed FTS syntax is literalized: 200, no leak
+ok 400 - VAL-API-008 malformed FTS syntax is literalized: 200, no leak
+  ---
+  duration_ms: 2690.758356
+  type: 'test'
+  ...
+# Subtest: VAL-API-009 empty query browses; oversized query is a 400
+ok 401 - VAL-API-009 empty query browses; oversized query is a 400
+  ---
+  duration_ms: 828.199459
+  type: 'test'
+  ...
+# Subtest: VAL-API-010 no-hit query returns a well-formed empty result
+ok 402 - VAL-API-010 no-hit query returns a well-formed empty result
+  ---
+  duration_ms: 316.983606
+  type: 'test'
+  ...
+# Subtest: VAL-API-011 each facet alone narrows correctly
+ok 403 - VAL-API-011 each facet alone narrows correctly
+  ---
+  duration_ms: 1905.0599
+  type: 'test'
+  ...
+# Subtest: VAL-API-012 status over retained closed rows; default open
+ok 404 - VAL-API-012 status over retained closed rows; default open
+  ---
+  duration_ms: 738.280942
+  type: 'test'
+  ...
+# Subtest: VAL-API-013 new_since filters first_seen_at strictly greater
+ok 405 - VAL-API-013 new_since filters first_seen_at strictly greater
+  ---
+  duration_ms: 426.823289
+  type: 'test'
+  ...
+# Subtest: VAL-API-014 facet + q combination is an intersection
+ok 406 - VAL-API-014 facet + q combination is an intersection
+  ---
+  duration_ms: 512.542099
+  type: 'test'
+  ...
+# Subtest: VAL-API-015 multi-facet combinations without q
+ok 407 - VAL-API-015 multi-facet combinations without q
+  ---
+  duration_ms: 445.823065
+  type: 'test'
+  ...
+# Subtest: VAL-API-016 invalid facet values answer 400 with the error envelope
+ok 408 - VAL-API-016 invalid facet values answer 400 with the error envelope
+  ---
+  duration_ms: 563.492367
+  type: 'test'
+  ...
+# Subtest: VAL-API-017 closed rows stay discoverable by facets and by detail id
+ok 409 - VAL-API-017 closed rows stay discoverable by facets and by detail id
+  ---
+  duration_ms: 946.856113
+  type: 'test'
+  ...
+# Subtest: VAL-API-018 facet values on returned rows match the detail endpoint
+ok 410 - VAL-API-018 facet values on returned rows match the detail endpoint
+  ---
+  duration_ms: 3008.175901
+  type: 'test'
+  ...
+# Subtest: the adapter version and JSON-LD extraction are the ported behaviour
+ok 411 - the adapter version and JSON-LD extraction are the ported behaviour
+  ---
+  duration_ms: 5.512963
+  type: 'test'
+  ...
+# Subtest: JSON-LD graphs and arrays are both searched
+ok 412 - JSON-LD graphs and arrays are both searched
+  ---
+  duration_ms: 2.204068
+  type: 'test'
+  ...
+# Subtest: invalid JSON-LD is an incomplete payload
+ok 413 - invalid JSON-LD is an incomplete payload
+  ---
+  duration_ms: 0.754382
+  type: 'test'
+  ...
+# Subtest: postings must be actionable, same-site, unexpired, and US-eligible
+ok 414 - postings must be actionable, same-site, unexpired, and US-eligible
+  ---
+  duration_ms: 4.741606
+  type: 'test'
+  ...
+# Subtest: global remote postings pass the US gate and keep their identity
+ok 415 - global remote postings pass the US gate and keep their identity
+  ---
+  duration_ms: 0.785429
+  type: 'test'
+  ...
+# Subtest: external ids fall back to requisition text and then the URL slug
+ok 416 - external ids fall back to requisition text and then the URL slug
+  ---
+  duration_ms: 1.322294
+  type: 'test'
+  ...
+# Subtest: the semantic fallback reads h1, requisition, location, and pay
+ok 417 - the semantic fallback reads h1, requisition, location, and pay
+  ---
+  duration_ms: 0.67354
+  type: 'test'
+  ...
+# Subtest: the semantic fallback refuses thin or non-US pages
+ok 418 - the semantic fallback refuses thin or non-US pages
+  ---
+  duration_ms: 0.478028
+  type: 'test'
+  ...
+# Subtest: fetchStructuredCareerSource crawls the entry page and returns jobs
+ok 419 - fetchStructuredCareerSource crawls the entry page and returns jobs
+  ---
+  duration_ms: 37.715713
+  type: 'test'
+  ...
+# Subtest: a missing required entry page is an incomplete payload
+ok 420 - a missing required entry page is an incomplete payload
+  ---
+  duration_ms: 5.842628
+  type: 'test'
+  ...
+# Subtest: crawl options bound pages and depth while discovery can return null
+ok 421 - crawl options bound pages and depth while discovery can return null
+  ---
+  duration_ms: 4.804772
+  type: 'test'
+  ...
+# Subtest: non-https structured sources are refused before any request
+ok 422 - non-https structured sources are refused before any request
+  ---
+  duration_ms: 0.414872
+  type: 'test'
+  ...
+1..422
+# tests 472
+# suites 0
+# pass 472
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 596749.237577
+TEST_EXIT=0

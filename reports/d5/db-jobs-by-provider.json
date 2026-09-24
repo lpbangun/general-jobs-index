@@ -1,0 +1,26 @@
+[
+  {
+    "provider": "smartrecruiters",
+    "jobs": 1016
+  },
+  {
+    "provider": "lever",
+    "jobs": 420
+  },
+  {
+    "provider": "greenhouse",
+    "jobs": 414
+  },
+  {
+    "provider": "workable",
+    "jobs": 340
+  },
+  {
+    "provider": "ashby",
+    "jobs": 145
+  },
+  {
+    "provider": "recruitee",
+    "jobs": 7
+  }
+]

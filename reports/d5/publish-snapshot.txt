@@ -1,0 +1,41 @@
+# publish:snapshot --remote — 2026-09-24T08:13:30Z
+## stdout
+publish: verified counts=jobs:2342,open:2342,closed:0,changes:2342 fingerprint=fnv1a32:a6268594:2342 run=publish:2026-09-24T08:08:27.768Z snapshot=snapshot/jobs.json exports=exports/jobs.jsonl,exports/changes.json
+
+## stderr (full)
+$ tsx src/publish/snapshot.ts -- --remote
+publish: driver=wrangler d1 execute general-jobs-index --remote
+publish: scopes from registry (manifest/boards.json), 39 boards
+publish: verified counts=jobs:2342,open:2342,closed:0,changes:2342 fingerprint=fnv1a32:a6268594:2342 run=publish:2026-09-24T08:08:27.768Z
+{
+  "kind": "publish",
+  "cycle_id": "publish:2026-09-24T08:08:27.768Z",
+  "generated_at": "2026-09-24T08:08:27.768Z",
+  "completed_at": "2026-09-24T08:13:17.677Z",
+  "target": "remote",
+  "scope_source": "manifest/boards.json",
+  "scope_origin": "registry",
+  "counts": {
+    "jobs": 2342,
+    "open": 2342,
+    "closed": 0,
+    "changes": 2342
+  },
+  "snapshot_fingerprint": "fnv1a32:a6268594:2342",
+  "snapshot": {
+    "path": "snapshot/jobs.json",
+    "bytes": 4372319
+  },
+  "exports": {
+    "jobs": {
+      "path": "exports/jobs.jsonl",
+      "lines": 2342,
+      "bytes": 2720306
+    },
+    "changes": {
+      "path": "exports/changes.json",
+      "entries": 2342,
+      "bytes": 1197649
+    }
+  }
+}

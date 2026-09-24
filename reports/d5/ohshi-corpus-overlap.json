@@ -1,0 +1,16 @@
+{
+  "keys": {
+    "employers": "domain (exact, lowercased), then employer name (case-insensitive)",
+    "jobs": "canonical_url (exact), then external_id"
+  },
+  "totals": {
+    "our_employers": 39,
+    "ohshi_employers": 12,
+    "our_jobs": 2342,
+    "ohshi_jobs": 8
+  },
+  "matching_employers_by_domain": [],
+  "matching_employers_by_name": [],
+  "matching_jobs_by_canonical_url": [],
+  "matching_jobs_by_external_id": []
+}

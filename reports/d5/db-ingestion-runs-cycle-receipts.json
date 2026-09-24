@@ -1,0 +1,46 @@
+[
+  {
+    "kind_of_run": "smoke",
+    "status": "failed",
+    "started_at": "2026-09-24T04:55:15.683Z",
+    "completed_at": "2026-09-24T04:56:42.451Z",
+    "requests": 3,
+    "bytes": 2124625,
+    "verified": 37,
+    "opened": 37,
+    "closed": 0
+  },
+  {
+    "kind_of_run": "smoke",
+    "status": "success",
+    "started_at": "2026-09-24T05:09:41.342Z",
+    "completed_at": "2026-09-24T05:11:47.878Z",
+    "requests": 3,
+    "bytes": 2124625,
+    "verified": 92,
+    "opened": 55,
+    "closed": 0
+  },
+  {
+    "kind_of_run": "cycle1",
+    "status": "success",
+    "started_at": "2026-09-24T05:55:21.150Z",
+    "completed_at": "2026-09-24T06:31:14.848Z",
+    "requests": 1068,
+    "bytes": 63984988,
+    "verified": 2342,
+    "opened": 2250,
+    "closed": 0
+  },
+  {
+    "kind_of_run": "cycle2",
+    "status": "success",
+    "started_at": "2026-09-24T07:05:50.412Z",
+    "completed_at": "2026-09-24T07:39:47.436Z",
+    "requests": 1068,
+    "bytes": 63366215,
+    "verified": 2342,
+    "opened": 0,
+    "closed": 0
+  }
+]

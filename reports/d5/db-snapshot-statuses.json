@@ -1,0 +1,17 @@
+[
+  {
+    "cycle": "cycle1",
+    "status": "accepted",
+    "n": 39
+  },
+  {
+    "cycle": "cycle2",
+    "status": "accepted",
+    "n": 39
+  },
+  {
+    "cycle": "other",
+    "status": "accepted",
+    "n": 4
+  }
+]

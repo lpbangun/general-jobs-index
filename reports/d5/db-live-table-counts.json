@@ -1,0 +1,13 @@
+[
+  {
+    "jobs": 2342,
+    "observations": 2342,
+    "changes": 2342,
+    "signals": 8,
+    "promotions": 8,
+    "board_sources": 127,
+    "snapshots": 82,
+    "ingestion_runs": 5,
+    "board_runs": 84
+  }
+]
