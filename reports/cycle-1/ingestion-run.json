@@ -1,0 +1,31 @@
+[
+  {
+    "results": [
+      {
+        "started_at": "2026-09-24T05:55:21.150Z",
+        "completed_at": "2026-09-24T06:31:14.848Z",
+        "status": "success",
+        "metrics_json": "{\"boards_approved\":39,\"boards_attempted\":39,\"boards_skipped\":88,\"boards_by_status\":{\"ok\":39,\"failed\":0,\"partial\":0,\"quarantined\":0,\"skipped\":88},\"requests\":1068,\"bytes\":63984988,\"verified\":2342,\"opened\":2250,\"closed\":0,\"excluded_non_us\":{\"total\":2281,\"by_board\":{\"alexander-dennis\":24,\"arrivelogistics\":38,\"bhhc\":41,\"careaccess\":2,\"carewell\":4,\"cargomatic\":12,\"convene\":21,\"coursera\":9,\"cscgeneration-2\":421,\"duolingo\":46,\"fi\":1,\"flexport\":121,\"insomniacookies\":966,\"menta\":173,\"odysseyhotelgroup\":52,\"oklo\":83,\"oscilar\":5,\"reframesystems\":31,\"relativity\":156,\"ro\":19,\"thehospitalityrecruiters\":56}},\"success_ratio\":1,\"required_success_ratio\":0.5,\"overall_status\":\"success\"}",
+        "cycle_id": "cycle1-20260924T055508Z"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "ENAM",
+      "served_by_colo": "ORD",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.2187
+      },
+      "duration": 0.2187,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 35590144,
+      "rows_read": 1,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]

@@ -1,0 +1,361 @@
+{
+  "generated_at": "2026-09-24T06:36:17.126Z",
+  "target": "remote",
+  "manifest_path": "/home/logani/projects/general-jobs-index/manifest/boards.json",
+  "leads_path": "/home/logani/projects/general-jobs-index/reports/discovery/leads.json",
+  "approved_boards": 39,
+  "promoted_boards": 8,
+  "refused_boards": 31,
+  "leads_persisted": 8,
+  "written": {
+    "signals": 8,
+    "promotions": 8
+  },
+  "promotions_in_database": 8,
+  "promotions": [
+    {
+      "id": "promo_59dc95f295bd1238b9c2d882_aiuc",
+      "signal_id": "lead_59dc95f295bd1238b9c2d882",
+      "board_id": "aiuc",
+      "employer": "Artificial Intelligence Underwriting Company (aiuc.com)",
+      "domain": "aiuc-1.com",
+      "provider": "ashby",
+      "decision": "approved",
+      "decided_at": "2026-09-24T06:36:17.126Z",
+      "evidence_url": "https://news.ycombinator.com/item?id=49527452"
+    },
+    {
+      "id": "promo_02b10f160bf4bf5ac99bff7f_anterior",
+      "signal_id": "lead_02b10f160bf4bf5ac99bff7f",
+      "board_id": "anterior",
+      "employer": "Anterior (Sequoia-backed, Series B)",
+      "domain": "youtube.com",
+      "provider": "ashby",
+      "decision": "approved",
+      "decided_at": "2026-09-24T06:36:17.126Z",
+      "evidence_url": "https://news.ycombinator.com/item?id=49649994"
+    },
+    {
+      "id": "promo_394cd35e190a608cee8a5387_findigs",
+      "signal_id": "lead_394cd35e190a608cee8a5387",
+      "board_id": "findigs",
+      "employer": "Findigs",
+      "domain": "",
+      "provider": "lever",
+      "decision": "approved",
+      "decided_at": "2026-09-24T06:36:17.126Z",
+      "evidence_url": "https://news.ycombinator.com/item?id=49524341"
+    },
+    {
+      "id": "promo_fe8bd2081225cca6506db0e9_middesk",
+      "signal_id": "lead_fe8bd2081225cca6506db0e9",
+      "board_id": "middesk",
+      "employer": "Middesk",
+      "domain": "",
+      "provider": "ashby",
+      "decision": "approved",
+      "decided_at": "2026-09-24T06:36:17.126Z",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525141"
+    },
+    {
+      "id": "promo_d54ebce14787ec82cdfd2f38_oklo",
+      "signal_id": "lead_d54ebce14787ec82cdfd2f38",
+      "board_id": "oklo",
+      "employer": "Oklo",
+      "domain": "oklo.com",
+      "provider": "greenhouse",
+      "decision": "approved",
+      "decided_at": "2026-09-24T06:36:17.126Z",
+      "evidence_url": "https://news.ycombinator.com/item?id=49525241"
+    },
+    {
+      "id": "promo_d0282f3417e4dc55c6df8486_reframesystems",
+      "signal_id": "lead_d0282f3417e4dc55c6df8486",
+      "board_id": "reframesystems",
+      "employer": "Reframe Systems",
+      "domain": "",
+      "provider": "ashby",
+      "decision": "approved",
+      "decided_at": "2026-09-24T06:36:17.126Z",
+      "evidence_url": "https://news.ycombinator.com/item?id=49534270"
+    },
+    {
+      "id": "promo_13cc6e259d0872a5875348ed_relativity",
+      "signal_id": "lead_13cc6e259d0872a5875348ed",
+      "board_id": "relativity",
+      "employer": "Relativity Space",
+      "domain": "relativityspace.com",
+      "provider": "greenhouse",
+      "decision": "approved",
+      "decided_at": "2026-09-24T06:36:17.126Z",
+      "evidence_url": "https://news.ycombinator.com/item?id=49528132"
+    },
+    {
+      "id": "promo_aa0a711a406e1b5e28c7730e_turquoise-health",
+      "signal_id": "lead_aa0a711a406e1b5e28c7730e",
+      "board_id": "turquoise-health",
+      "employer": "Turquoise",
+      "domain": "",
+      "provider": "ashby",
+      "decision": "approved",
+      "decided_at": "2026-09-24T06:36:17.126Z",
+      "evidence_url": "https://news.ycombinator.com/item?id=49612508"
+    }
+  ],
+  "refusals": [
+    {
+      "board_id": "alexander-dennis",
+      "provider": "workable",
+      "employer": "Alexander Dennis",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "arrivelogistics",
+      "provider": "lever",
+      "employer": "Arrive Logistics",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "bestlogisticsgroup",
+      "provider": "recruitee",
+      "employer": "Best Logistics Group",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "bhhc",
+      "provider": "lever",
+      "employer": "Berkshire Hathaway Homestate Companies",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "bombas",
+      "provider": "greenhouse",
+      "employer": "Bombas",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "careaccess",
+      "provider": "greenhouse",
+      "employer": "Care Access",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "carewell",
+      "provider": "workable",
+      "employer": "Carewell",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "cargomatic",
+      "provider": "greenhouse",
+      "employer": "Cargomatic",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "convene",
+      "provider": "greenhouse",
+      "employer": "Convene Hospitality Group",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "coursera",
+      "provider": "greenhouse",
+      "employer": "Coursera",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "cscgeneration-2",
+      "provider": "lever",
+      "employer": "CSC Generation",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "duolingo",
+      "provider": "greenhouse",
+      "employer": "Duolingo",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "Experian",
+      "provider": "smartrecruiters",
+      "employer": "Experian",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "fi",
+      "provider": "lever",
+      "employer": "Fi",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "flexport",
+      "provider": "greenhouse",
+      "employer": "Flexport",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "fvi-school-of-nursing-and-technology",
+      "provider": "workable",
+      "employer": "FVI School of Nursing and Technology",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "indiancreekschool",
+      "provider": "workable",
+      "employer": "Indian Creek School",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "insomniacookies",
+      "provider": "lever",
+      "employer": "Insomnia Cookies",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "Lakeshore",
+      "provider": "smartrecruiters",
+      "employer": "Lakeshore Learning Materials, LLC",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "LatchBio",
+      "provider": "ashby",
+      "employer": "LatchBio",
+      "reason": "no_exact_canonical_role_url",
+      "lead_hits": 1,
+      "lead_ids": [
+        "lead_a018b8e91148ebc7ca0e491e"
+      ]
+    },
+    {
+      "board_id": "mavenclinic",
+      "provider": "greenhouse",
+      "employer": "Maven Clinic",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "menta",
+      "provider": "lever",
+      "employer": "The Menta Education Group",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "MotelOne",
+      "provider": "smartrecruiters",
+      "employer": "Motel One",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "NationalVision1",
+      "provider": "smartrecruiters",
+      "employer": "National Vision",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "odysseyhotelgroup",
+      "provider": "recruitee",
+      "employer": "Odyssey Hotel Group",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "oscilar",
+      "provider": "ashby",
+      "employer": "Oscilar",
+      "reason": "no_exact_canonical_role_url",
+      "lead_hits": 1,
+      "lead_ids": [
+        "lead_95828794f30fd5a584f9cefc"
+      ]
+    },
+    {
+      "board_id": "phoenix-home-care-and-hospice",
+      "provider": "workable",
+      "employer": "Phoenix Home Care and Hospice",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "ro",
+      "provider": "lever",
+      "employer": "Ro",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "sentilink",
+      "provider": "ashby",
+      "employer": "SentiLink",
+      "reason": "no_exact_canonical_role_url",
+      "lead_hits": 1,
+      "lead_ids": [
+        "lead_1a927dcbf4c4e2f40b4bc7b4"
+      ]
+    },
+    {
+      "board_id": "thehospitalityrecruiters",
+      "provider": "recruitee",
+      "employer": "The Hospitality Recruiters",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    },
+    {
+      "board_id": "thomascreek",
+      "provider": "workable",
+      "employer": "Thomas Creek Woodworks",
+      "reason": "no_lead_signal",
+      "lead_hits": 0,
+      "lead_ids": []
+    }
+  ]
+}

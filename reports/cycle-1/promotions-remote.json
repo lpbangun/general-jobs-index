@@ -1,0 +1,96 @@
+[
+  {
+    "results": [
+      {
+        "id": "promo_59dc95f295bd1238b9c2d882_aiuc",
+        "signal_id": "lead_59dc95f295bd1238b9c2d882",
+        "board_id": "aiuc",
+        "provider": "ashby",
+        "decision": "approved",
+        "decided_at": "2026-09-24T06:36:17.126Z",
+        "evidence_url": "https://news.ycombinator.com/item?id=49527452"
+      },
+      {
+        "id": "promo_02b10f160bf4bf5ac99bff7f_anterior",
+        "signal_id": "lead_02b10f160bf4bf5ac99bff7f",
+        "board_id": "anterior",
+        "provider": "ashby",
+        "decision": "approved",
+        "decided_at": "2026-09-24T06:36:17.126Z",
+        "evidence_url": "https://news.ycombinator.com/item?id=49649994"
+      },
+      {
+        "id": "promo_394cd35e190a608cee8a5387_findigs",
+        "signal_id": "lead_394cd35e190a608cee8a5387",
+        "board_id": "findigs",
+        "provider": "lever",
+        "decision": "approved",
+        "decided_at": "2026-09-24T06:36:17.126Z",
+        "evidence_url": "https://news.ycombinator.com/item?id=49524341"
+      },
+      {
+        "id": "promo_fe8bd2081225cca6506db0e9_middesk",
+        "signal_id": "lead_fe8bd2081225cca6506db0e9",
+        "board_id": "middesk",
+        "provider": "ashby",
+        "decision": "approved",
+        "decided_at": "2026-09-24T06:36:17.126Z",
+        "evidence_url": "https://news.ycombinator.com/item?id=49525141"
+      },
+      {
+        "id": "promo_d54ebce14787ec82cdfd2f38_oklo",
+        "signal_id": "lead_d54ebce14787ec82cdfd2f38",
+        "board_id": "oklo",
+        "provider": "greenhouse",
+        "decision": "approved",
+        "decided_at": "2026-09-24T06:36:17.126Z",
+        "evidence_url": "https://news.ycombinator.com/item?id=49525241"
+      },
+      {
+        "id": "promo_d0282f3417e4dc55c6df8486_reframesystems",
+        "signal_id": "lead_d0282f3417e4dc55c6df8486",
+        "board_id": "reframesystems",
+        "provider": "ashby",
+        "decision": "approved",
+        "decided_at": "2026-09-24T06:36:17.126Z",
+        "evidence_url": "https://news.ycombinator.com/item?id=49534270"
+      },
+      {
+        "id": "promo_13cc6e259d0872a5875348ed_relativity",
+        "signal_id": "lead_13cc6e259d0872a5875348ed",
+        "board_id": "relativity",
+        "provider": "greenhouse",
+        "decision": "approved",
+        "decided_at": "2026-09-24T06:36:17.126Z",
+        "evidence_url": "https://news.ycombinator.com/item?id=49528132"
+      },
+      {
+        "id": "promo_aa0a711a406e1b5e28c7730e_turquoise-health",
+        "signal_id": "lead_aa0a711a406e1b5e28c7730e",
+        "board_id": "turquoise-health",
+        "provider": "ashby",
+        "decision": "approved",
+        "decided_at": "2026-09-24T06:36:17.126Z",
+        "evidence_url": "https://news.ycombinator.com/item?id=49612508"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "ENAM",
+      "served_by_colo": "ORD",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.2325
+      },
+      "duration": 0.2325,
+      "changes": 0,
+      "last_row_id": 8,
+      "changed_db": false,
+      "size_after": 35590144,
+      "rows_read": 8,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]

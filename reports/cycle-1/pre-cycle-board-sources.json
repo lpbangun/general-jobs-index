@@ -1,0 +1,57 @@
+[
+  {
+    "results": [
+      {
+        "id": "source_ashby:middesk",
+        "board_id": "middesk",
+        "provider": "ashby",
+        "employer": "Middesk",
+        "enabled": 1,
+        "last_attempted_at": "2026-09-24T05:09:47.924Z",
+        "last_successful_at": "2026-09-24T05:09:47.924Z",
+        "last_error": null,
+        "consecutive_failures": 0
+      },
+      {
+        "id": "source_greenhouse:duolingo",
+        "board_id": "duolingo",
+        "provider": "greenhouse",
+        "employer": "Duolingo",
+        "enabled": 1,
+        "last_attempted_at": "2026-09-24T05:10:25.234Z",
+        "last_successful_at": "2026-09-24T05:10:25.234Z",
+        "last_error": null,
+        "consecutive_failures": 0
+      },
+      {
+        "id": "source_lever:arrivelogistics",
+        "board_id": "arrivelogistics",
+        "provider": "lever",
+        "employer": "Arrive Logistics",
+        "enabled": 1,
+        "last_attempted_at": "2026-09-24T05:11:17.414Z",
+        "last_successful_at": "2026-09-24T05:11:17.414Z",
+        "last_error": null,
+        "consecutive_failures": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "ENAM",
+      "served_by_colo": "ORD",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.3192
+      },
+      "duration": 0.3192,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 1634304,
+      "rows_read": 3,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "results": [
+      {
+        "jobs": 2342,
+        "obs": 2342,
+        "changes": 2342,
+        "board_sources": 127,
+        "board_runs": 45,
+        "ingestion_runs": 3,
+        "signals": 0,
+        "promotions": 0,
+        "max_lva": "2026-09-24T06:30:20.766Z"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "ENAM",
+      "served_by_colo": "ORD",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 48.9656
+      },
+      "duration": 48.9656,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 35590144,
+      "rows_read": 9543,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]

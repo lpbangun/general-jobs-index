@@ -1,0 +1,363 @@
+{
+  "cycle_started_at": "2026-09-24T05:55:21.150Z",
+  "cycle_completed_at": "2026-09-24T06:31:14.848Z",
+  "per_employer": [
+    {
+      "board_id": "aiuc",
+      "provider": "ashby",
+      "employer": "Artificial Intelligence Underwriting Company",
+      "requests": 1,
+      "bytes": 135794,
+      "status": "ok",
+      "completed_at": "2026-09-24T05:55:35.335Z"
+    },
+    {
+      "board_id": "alexander-dennis",
+      "provider": "workable",
+      "employer": "Alexander Dennis",
+      "requests": 1,
+      "bytes": 33892,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:20:32.821Z"
+    },
+    {
+      "board_id": "anterior",
+      "provider": "ashby",
+      "employer": "Anterior",
+      "requests": 1,
+      "bytes": 68409,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:00:56.255Z"
+    },
+    {
+      "board_id": "arrivelogistics",
+      "provider": "lever",
+      "employer": "Arrive Logistics",
+      "requests": 1,
+      "bytes": 924701,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:17:03.827Z"
+    },
+    {
+      "board_id": "bestlogisticsgroup",
+      "provider": "recruitee",
+      "employer": "Best Logistics Group",
+      "requests": 1,
+      "bytes": 80730,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:30:20.766Z"
+    },
+    {
+      "board_id": "bhhc",
+      "provider": "lever",
+      "employer": "Berkshire Hathaway Homestate Companies",
+      "requests": 1,
+      "bytes": 498244,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:12:14.161Z"
+    },
+    {
+      "board_id": "bombas",
+      "provider": "greenhouse",
+      "employer": "Bombas",
+      "requests": 1,
+      "bytes": 192410,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:09:49.172Z"
+    },
+    {
+      "board_id": "careaccess",
+      "provider": "greenhouse",
+      "employer": "Care Access",
+      "requests": 1,
+      "bytes": 637348,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:04:25.296Z"
+    },
+    {
+      "board_id": "carewell",
+      "provider": "workable",
+      "employer": "Carewell",
+      "requests": 1,
+      "bytes": 8948,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:20:54.852Z"
+    },
+    {
+      "board_id": "cargomatic",
+      "provider": "greenhouse",
+      "employer": "Cargomatic",
+      "requests": 1,
+      "bytes": 178980,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:09:22.501Z"
+    },
+    {
+      "board_id": "convene",
+      "provider": "greenhouse",
+      "employer": "Convene Hospitality Group",
+      "requests": 1,
+      "bytes": 445463,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:10:20.105Z"
+    },
+    {
+      "board_id": "coursera",
+      "provider": "greenhouse",
+      "employer": "Coursera",
+      "requests": 1,
+      "bytes": 218552,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:06:28.876Z"
+    },
+    {
+      "board_id": "cscgeneration-2",
+      "provider": "lever",
+      "employer": "CSC Generation",
+      "requests": 1,
+      "bytes": 16814213,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:15:51.319Z"
+    },
+    {
+      "board_id": "duolingo",
+      "provider": "greenhouse",
+      "employer": "Duolingo",
+      "requests": 1,
+      "bytes": 996843,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:07:01.940Z"
+    },
+    {
+      "board_id": "Experian",
+      "provider": "smartrecruiters",
+      "employer": "Experian",
+      "requests": 39,
+      "bytes": 1042733,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:21:36.168Z"
+    },
+    {
+      "board_id": "fi",
+      "provider": "lever",
+      "employer": "Fi",
+      "requests": 1,
+      "bytes": 171180,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:16:41.583Z"
+    },
+    {
+      "board_id": "findigs",
+      "provider": "lever",
+      "employer": "Findigs",
+      "requests": 1,
+      "bytes": 68683,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:12:38.024Z"
+    },
+    {
+      "board_id": "flexport",
+      "provider": "greenhouse",
+      "employer": "Flexport",
+      "requests": 1,
+      "bytes": 2488629,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:07:49.882Z"
+    },
+    {
+      "board_id": "fvi-school-of-nursing-and-technology",
+      "provider": "workable",
+      "employer": "FVI School of Nursing and Technology",
+      "requests": 1,
+      "bytes": 21806,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:17:31.333Z"
+    },
+    {
+      "board_id": "indiancreekschool",
+      "provider": "workable",
+      "employer": "Indian Creek School",
+      "requests": 1,
+      "bytes": 4628,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:17:59.798Z"
+    },
+    {
+      "board_id": "insomniacookies",
+      "provider": "lever",
+      "employer": "Insomnia Cookies",
+      "requests": 1,
+      "bytes": 16686893,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:13:52.510Z"
+    },
+    {
+      "board_id": "Lakeshore",
+      "provider": "smartrecruiters",
+      "employer": "Lakeshore Learning Materials, LLC",
+      "requests": 125,
+      "bytes": 1325635,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:22:16.768Z"
+    },
+    {
+      "board_id": "LatchBio",
+      "provider": "ashby",
+      "employer": "LatchBio",
+      "requests": 1,
+      "bytes": 145561,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:01:20.211Z"
+    },
+    {
+      "board_id": "mavenclinic",
+      "provider": "greenhouse",
+      "employer": "Maven Clinic",
+      "requests": 1,
+      "bytes": 465934,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:05:29.907Z"
+    },
+    {
+      "board_id": "menta",
+      "provider": "lever",
+      "employer": "The Menta Education Group",
+      "requests": 1,
+      "bytes": 1891290,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:13:33.173Z"
+    },
+    {
+      "board_id": "middesk",
+      "provider": "ashby",
+      "employer": "Middesk",
+      "requests": 1,
+      "bytes": 203081,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:01:48.663Z"
+    },
+    {
+      "board_id": "MotelOne",
+      "provider": "smartrecruiters",
+      "employer": "Motel One",
+      "requests": 4,
+      "bytes": 255184,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:30:02.868Z"
+    },
+    {
+      "board_id": "NationalVision1",
+      "provider": "smartrecruiters",
+      "employer": "National Vision",
+      "requests": 865,
+      "bytes": 6238640,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:23:51.028Z"
+    },
+    {
+      "board_id": "odysseyhotelgroup",
+      "provider": "recruitee",
+      "employer": "Odyssey Hotel Group",
+      "requests": 1,
+      "bytes": 876016,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:30:39.425Z"
+    },
+    {
+      "board_id": "oklo",
+      "provider": "greenhouse",
+      "employer": "Oklo",
+      "requests": 1,
+      "bytes": 1649070,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:03:57.329Z"
+    },
+    {
+      "board_id": "oscilar",
+      "provider": "ashby",
+      "employer": "Oscilar",
+      "requests": 1,
+      "bytes": 319185,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:02:17.083Z"
+    },
+    {
+      "board_id": "phoenix-home-care-and-hospice",
+      "provider": "workable",
+      "employer": "Phoenix Home Care and Hospice",
+      "requests": 1,
+      "bytes": 97460,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:18:27.720Z"
+    },
+    {
+      "board_id": "reframesystems",
+      "provider": "ashby",
+      "employer": "Reframe Systems",
+      "requests": 1,
+      "bytes": 416001,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:02:52.148Z"
+    },
+    {
+      "board_id": "relativity",
+      "provider": "greenhouse",
+      "employer": "Relativity Space",
+      "requests": 1,
+      "bytes": 5761401,
+      "status": "ok",
+      "completed_at": "2026-09-24T05:56:32.080Z"
+    },
+    {
+      "board_id": "ro",
+      "provider": "lever",
+      "employer": "Ro",
+      "requests": 1,
+      "bytes": 767472,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:12:59.630Z"
+    },
+    {
+      "board_id": "sentilink",
+      "provider": "ashby",
+      "employer": "SentiLink",
+      "requests": 1,
+      "bytes": 861000,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:11:10.964Z"
+    },
+    {
+      "board_id": "thehospitalityrecruiters",
+      "provider": "recruitee",
+      "employer": "The Hospitality Recruiters",
+      "requests": 1,
+      "bytes": 751245,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:30:57.939Z"
+    },
+    {
+      "board_id": "thomascreek",
+      "provider": "workable",
+      "employer": "Thomas Creek Woodworks",
+      "requests": 1,
+      "bytes": 3741,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:21:15.252Z"
+    },
+    {
+      "board_id": "turquoise-health",
+      "provider": "ashby",
+      "employer": "Turquoise Health",
+      "requests": 1,
+      "bytes": 237993,
+      "status": "ok",
+      "completed_at": "2026-09-24T06:03:18.070Z"
+    }
+  ],
+  "totals": {
+    "employers": 39,
+    "requests": 1068,
+    "bytes": 63984988
+  },
+  "cycle_id": "cycle1-20260924T055508Z"
+}
