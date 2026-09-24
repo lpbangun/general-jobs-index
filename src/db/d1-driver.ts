@@ -6,8 +6,12 @@
 //     wrapped with `convertV4MiniflareOptions()`).
 //   * `WranglerRemoteDriver` — real cycles: batched `wrangler d1 execute
 //     general-jobs-index --remote` calls (≈5.5 s per invocation, so one call per
-//     batch, never one per statement). The spawned process is injectable, which
-//     keeps the command construction and output parsing testable offline.
+//     batch, never one per statement). A batch whose SQL crosses the OS's
+//     per-argument limit is packed into several invocations by byte budget
+//     (`chunkRenderedStatements`) — the limit is real: a 327 KB command fails
+//     with `spawn E2BIG` before wrangler ever runs. The spawned process is
+//     injectable, which keeps the command construction and output parsing
+//     testable offline.
 //
 // The driver is typed structurally on purpose: the ambient globals in this repo
 // are Node's, and the binding only has to expose `prepare().bind().all()/.run()`
@@ -50,6 +54,60 @@ export class D1SqlError extends Error {
     this.name = "D1SqlError";
     this.text = text;
   }
+}
+
+/**
+ * Hard cap on ONE argument of a spawned process on Linux: `MAX_ARG_STRLEN`
+ * (32 pages = 128 KiB). A `wrangler d1 execute --command <sql>` invocation whose
+ * SQL crosses it fails inside `execve` with `spawn E2BIG` — observed on the
+ * first real cycle, where a board's first persist chunk measured 327 KB and the
+ * whole board was receipted `failed` for an argument-length limit rather than a
+ * data problem.
+ */
+export const MAX_COMMAND_ARG_BYTES = 128 * 1024;
+
+/**
+ * The SQL budget one `--command` invocation is packed to. Comfortably under
+ * `MAX_COMMAND_ARG_BYTES` so a chunk boundary never lands on the hard cap, and
+ * counted in UTF-8 bytes (a description full of non-ASCII text costs more bytes
+ * than characters).
+ */
+export const COMMAND_BUDGET_BYTES = 96 * 1024;
+
+/** Join rendered statements the way one invocation sends them. */
+export function joinCommandSql(rendered: readonly string[]): string {
+  return rendered.join(";\n");
+}
+
+/**
+ * Pack rendered statements into invocations whose joined command stays under
+ * `budgetBytes`.
+ *
+ * Statement order is preserved and a statement is never split: the caller's
+ * per-statement result mapping (and D1's per-statement `changes`) survives the
+ * split. A statement larger than the budget travels alone — and
+ * `executeChunk` then reports its real size instead of letting `execve` fail.
+ */
+export function chunkRenderedStatements(
+  rendered: readonly string[],
+  budgetBytes = COMMAND_BUDGET_BYTES,
+): string[][] {
+  const chunks: string[][] = [];
+  let current: string[] = [];
+  let currentBytes = 0;
+  for (const sql of rendered) {
+    const bytes = Buffer.byteLength(sql, "utf8");
+    const separatorBytes = current.length ? 2 : 0;
+    if (current.length && currentBytes + separatorBytes + bytes > budgetBytes) {
+      chunks.push(current);
+      current = [];
+      currentBytes = 0;
+    }
+    currentBytes += (current.length ? 2 : 0) + bytes;
+    current.push(sql);
+  }
+  if (current.length) chunks.push(current);
+  return chunks;
 }
 
 // ---------------------------------------------------------------------------
@@ -295,8 +353,12 @@ export class WranglerRemoteDriver implements D1Driver {
     if (this.mode === "local") {
       // `wrangler d1 execute --local` reports only `duration` in `meta`, so the
       // affected-row count is read back from SQLite itself: `changes()` runs in
-      // the same session and therefore sees exactly the statement above.
-      const results = await this.execute([{ sql, params }, { sql: "SELECT changes() AS changes" }]);
+      // the same session and therefore sees exactly the statement above — which
+      // is why both statements travel in ONE invocation, never split by budget.
+      const results = await this.executeChunk([
+        this.render({ sql, params }),
+        this.render({ sql: "SELECT changes() AS changes" }),
+      ]);
       const row = results[1]?.results[0] as { changes?: number } | undefined;
       return { changes: Number(row?.changes ?? 0) };
     }
@@ -310,11 +372,37 @@ export class WranglerRemoteDriver implements D1Driver {
     return results.map((result) => ({ changes: result.changes }));
   }
 
-  /** One `wrangler d1 execute --remote|--local` invocation for the whole batch. */
+  /** Render one statement the way the CLI receives it (params inlined). */
+  private render(statement: D1Statement): string {
+    return inlineSqlParams(
+      statement.sql.trim().replace(/;+$/, ""),
+      statement.params ?? [],
+    );
+  }
+
+  /**
+   * `wrangler d1 execute` for a whole batch: ONE invocation per byte-budget
+   * chunk (see `chunkRenderedStatements`), never one per statement.
+   */
   private async execute(statements: readonly D1Statement[]): Promise<WranglerStatementResult[]> {
-    const command = statements
-      .map((statement) => inlineSqlParams(statement.sql.trim().replace(/;+$/, ""), statement.params ?? []))
-      .join(";\n");
+    const rendered = statements.map((statement) => this.render(statement));
+    const results: WranglerStatementResult[] = [];
+    for (const chunk of chunkRenderedStatements(rendered)) {
+      results.push(...(await this.executeChunk(chunk)));
+    }
+    return results;
+  }
+
+  /** One `wrangler d1 execute --remote|--local` invocation for these statements. */
+  private async executeChunk(rendered: readonly string[]): Promise<WranglerStatementResult[]> {
+    const command = joinCommandSql(rendered);
+    const commandBytes = Buffer.byteLength(command, "utf8");
+    if (commandBytes > MAX_COMMAND_ARG_BYTES) {
+      throw new Error(
+        `A single statement renders to ${commandBytes} bytes, above the ${MAX_COMMAND_ARG_BYTES}-byte ` +
+          "argument limit of one wrangler d1 execute invocation.",
+      );
+    }
     const args = [
       "d1",
       "execute",
@@ -336,9 +424,9 @@ export class WranglerRemoteDriver implements D1Driver {
     if (!Array.isArray(parsed)) {
       throw new Error(`wrangler d1 execute returned no result array: ${stdout.trim().slice(0, 400)}`);
     }
-    if (parsed.length !== statements.length) {
+    if (parsed.length !== rendered.length) {
       throw new Error(
-        `wrangler d1 execute returned ${parsed.length} results for ${statements.length} statements.`,
+        `wrangler d1 execute returned ${parsed.length} results for ${rendered.length} statements.`,
       );
     }
     return parsed.map((entry) => {
