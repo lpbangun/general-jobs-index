@@ -224,5 +224,25 @@
       "education"
     ],
     "notes": "DOL Registered Apprenticeship active-program (sponsor) data — employer sponsors across manufacturing/healthcare/logistics/trades. The registry is published only through an embedded Tableau dashboard with no bulk export or API, so the mode is manual_import: a reviewer imports sponsor rows by hand. This source is never auto-fetched."
+  },
+  {
+    "source_id": "cohort-research-2026-09",
+    "kind": "manual",
+    "url": "reports/discovery/cohort-research.json",
+    "robots_url": "https://jobs.lever.co/robots.txt",
+    "terms_url": "https://www.lever.co/terms-of-service",
+    "access_mode": "manual_import",
+    "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+    "reviewed_at": "2026-09-24T03:00:00Z",
+    "sectors": [
+      "healthcare",
+      "finance",
+      "education",
+      "manufacturing",
+      "retail",
+      "hospitality",
+      "logistics"
+    ],
+    "notes": "The M2 cohort-curation research pass. NOT a fetched source: the reviewer enumerated employers by hand over public surfaces only - the employers own ATS links in the lead pool, the public Workable and SmartRecruiters job-search APIs, public Recruitee boards, and public web search - then verified every board with the repository own adapter. The url names the local research report (reports/discovery/cohort-research.json); the per-entry evidence (endpoint, statuses, titles, robots, terms) is recorded in manifest/reviews.json. access_mode manual_import because nothing here is ever auto-fetched as a source: only the approved manifest boards are fetched, by the ingest runner."
   }
 ]

@@ -1,0 +1,483 @@
+{
+  "anterior": {
+    "domain": "anterior.com",
+    "site": {
+      "url": "https://anterior.com/",
+      "status": 200,
+      "title": "AI transformation for health plans | Anterior",
+      "bytes": 68345
+    },
+    "board_page": {
+      "url": "https://jobs.ashbyhq.com/anterior",
+      "status": 200,
+      "title": "Anterior Jobs",
+      "bytes": 14617
+    }
+  },
+  "findigs": {
+    "domain": "findigs.com",
+    "site": {
+      "url": "https://findigs.com/",
+      "status": 200,
+      "title": "Resident screening and rental decisioning | Findigs",
+      "bytes": 725682
+    },
+    "board_page": {
+      "url": "https://jobs.lever.co/findigs",
+      "status": 200,
+      "title": "Findigs",
+      "bytes": 717386
+    }
+  },
+  "Lakeshore": {
+    "domain": "lakeshorelearning.com",
+    "site": {
+      "url": "https://lakeshorelearning.com/",
+      "status": 200,
+      "title": "Teacher Supply Store | Top-Quality Learning Products &amp; Furniture | Lakeshore®",
+      "bytes": 333190
+    },
+    "board_page": {
+      "url": "https://jobs.smartrecruiters.com/Lakeshore",
+      "status": 200,
+      "title": "Careers at Lakeshore Learning Materials, LLC",
+      "bytes": 99959
+    }
+  },
+  "Experian": {
+    "domain": "experian.com",
+    "site": {
+      "url": "https://experian.com/",
+      "status": 200,
+      "title": "Experian: Credit Report, FICO® Score &amp; Financial Tools",
+      "bytes": 297589
+    },
+    "board_page": {
+      "url": "https://jobs.smartrecruiters.com/Experian",
+      "status": 200,
+      "title": "Careers at Experian",
+      "bytes": 127213
+    }
+  },
+  "NationalVision1": {
+    "domain": "nationalvision.com",
+    "site": {
+      "url": "https://nationalvision.com/",
+      "status": 200,
+      "title": "Home | National Vision",
+      "bytes": 50280
+    },
+    "board_page": {
+      "url": "https://jobs.smartrecruiters.com/NationalVision1",
+      "status": 200,
+      "title": "Careers at National Vision",
+      "bytes": 100367
+    }
+  },
+  "oklo": {
+    "domain": "oklo.com",
+    "site": {
+      "url": "https://oklo.com/",
+      "status": 200,
+      "title": "Oklo — Advanced fission power, fuel recycling and isotopes",
+      "bytes": 318092
+    },
+    "board_page": {
+      "url": "https://job-boards.greenhouse.io/oklo",
+      "status": 200,
+      "title": "Jobs at Oklo",
+      "bytes": 56614
+    }
+  },
+  "careaccess": {
+    "domain": "careaccess.com",
+    "site": {
+      "url": "https://careaccess.com/",
+      "status": 200,
+      "title": "Care Access | Let&#39;s Accelerate the Future of Medicine for Everyone.",
+      "bytes": 257429
+    },
+    "board_page": {
+      "url": "https://job-boards.greenhouse.io/careaccess",
+      "status": 200,
+      "title": "Jobs at Care Access",
+      "bytes": 59469
+    }
+  },
+  "MotelOne": {
+    "domain": "motel-one.com",
+    "site": {
+      "url": "https://motel-one.com/",
+      "status": 200,
+      "title": "Motel One | Günstige Designhotels in Berlin, München, Wien, Manchester buchen",
+      "bytes": 2338966
+    },
+    "board_page": {
+      "url": "https://jobs.smartrecruiters.com/MotelOne",
+      "status": 200,
+      "title": "Karriere bei der Motel One Group – Gemeinsam wachsen",
+      "bytes": 707883
+    }
+  },
+  "mavenclinic": {
+    "domain": "mavenclinic.com",
+    "site": {
+      "url": "https://mavenclinic.com/",
+      "status": 200,
+      "title": "Maven Clinic - The next generation of care for women and families",
+      "bytes": 269430
+    },
+    "board_page": {
+      "url": "https://job-boards.greenhouse.io/mavenclinic",
+      "status": 200,
+      "title": "Jobs at Maven Clinic",
+      "bytes": 57398
+    }
+  },
+  "duolingo": {
+    "domain": "duolingo.com",
+    "site": {
+      "url": "https://duolingo.com/",
+      "status": 200,
+      "title": "Duolingo",
+      "bytes": 11281
+    },
+    "board_page": {
+      "url": "https://job-boards.greenhouse.io/duolingo",
+      "status": 200,
+      "title": "Duolingo Careers",
+      "bytes": 3063
+    }
+  },
+  "coursera": {
+    "domain": "coursera.org",
+    "site": {
+      "url": "https://coursera.org/",
+      "status": 200,
+      "title": "Coursera | Online Courses, Certificates, &amp; Degrees",
+      "bytes": 795251
+    },
+    "board_page": {
+      "url": "https://job-boards.greenhouse.io/coursera",
+      "status": 200,
+      "title": "Jobs at Coursera",
+      "bytes": 41801
+    }
+  },
+  "bombas": {
+    "domain": "bombas.com",
+    "site": {
+      "url": "https://bombas.com/",
+      "status": 429,
+      "title": "Vercel Security Checkpoint",
+      "bytes": 31193
+    },
+    "board_page": {
+      "url": "https://job-boards.greenhouse.io/bombas",
+      "status": 200,
+      "title": "Jobs at Bombas",
+      "bytes": 34682
+    }
+  },
+  "flexport": {
+    "domain": "flexport.com",
+    "site": {
+      "url": "https://flexport.com/",
+      "status": 200,
+      "title": "Freight Forwarding &amp; Supply Chain Platform | Flexport | Flexport",
+      "bytes": 463744
+    },
+    "board_page": {
+      "url": "https://job-boards.greenhouse.io/flexport",
+      "status": 200,
+      "title": "Jobs at Flexport",
+      "bytes": 73268
+    }
+  },
+  "cargomatic": {
+    "domain": "cargomatic.com",
+    "site": {
+      "url": "https://cargomatic.com/",
+      "status": 200,
+      "title": "On-Demand Capacity for an On-Demand World | Cargomatic",
+      "bytes": 85103
+    },
+    "board_page": {
+      "url": "https://job-boards.greenhouse.io/cargomatic",
+      "status": 200,
+      "title": "Jobs at Cargomatic",
+      "bytes": 35655
+    }
+  },
+  "bhhc": {
+    "domain": "bhhc.com",
+    "site": {
+      "url": "https://bhhc.com/",
+      "status": 200,
+      "title": "BHHC | Representing Financial Strength &amp; Integrity",
+      "bytes": 248352
+    },
+    "board_page": {
+      "url": "https://jobs.lever.co/bhhc",
+      "status": 200,
+      "title": "Berkshire Hathaway Homestate Companies",
+      "bytes": 751853
+    }
+  },
+  "ro": {
+    "domain": "ro.co",
+    "site": {
+      "url": "https://ro.co/",
+      "status": 403,
+      "title": "Ro - Captcha Verification",
+      "bytes": 188286
+    },
+    "board_page": {
+      "url": "https://jobs.lever.co/ro",
+      "status": 200,
+      "title": "Ro",
+      "bytes": 757354
+    }
+  },
+  "menta": {
+    "domain": "menta.us",
+    "site": {
+      "url": "https://menta.us/",
+      "status": 200,
+      "title": "",
+      "bytes": 114
+    },
+    "board_page": {
+      "url": "https://jobs.lever.co/menta",
+      "status": 200,
+      "title": "The Menta Education Group",
+      "bytes": 871616
+    }
+  },
+  "sentilink": {
+    "domain": "sentilink.com",
+    "site": {
+      "url": "https://sentilink.com/",
+      "status": 200,
+      "title": "SentiLink: The fraud experts",
+      "bytes": 90856
+    },
+    "board_page": {
+      "url": "https://jobs.ashbyhq.com/sentilink",
+      "status": 200,
+      "title": "SentiLink Jobs",
+      "bytes": 32203
+    }
+  },
+  "cscgeneration-2": {
+    "domain": "cscgeneration.com",
+    "site": {
+      "url": "https://cscgeneration.com/",
+      "status": 200,
+      "title": "CSC / Generation",
+      "bytes": 5858
+    },
+    "board_page": {
+      "url": "https://jobs.lever.co/cscgeneration-2",
+      "status": 200,
+      "title": "CSC Generation",
+      "bytes": 1173895
+    }
+  },
+  "arrivelogistics": {
+    "domain": "arrivelogistics.com",
+    "site": {
+      "url": "https://arrivelogistics.com/",
+      "status": 200,
+      "title": "Arrive Logistics - We Deliver, So You Can",
+      "bytes": 719900
+    },
+    "board_page": {
+      "url": "https://jobs.lever.co/arrivelogistics",
+      "status": 200,
+      "title": "Arrive Logistics",
+      "bytes": 790517
+    }
+  },
+  "fvi-school-of-nursing-and-technology": {
+    "domain": "fvi.edu",
+    "site": {
+      "url": "https://fvi.edu/",
+      "status": 200,
+      "title": "FVI School of Nursing | Miami &amp; Miramar",
+      "bytes": 525686
+    },
+    "board_page": {
+      "url": "https://apply.workable.com/fvi-school-of-nursing-and-technology/",
+      "status": 200,
+      "title": "FVI School of Nursing and Technology - Current Openings",
+      "bytes": 5990
+    }
+  },
+  "phoenix-home-care-and-hospice": {
+    "domain": "phoenixhomehc.com",
+    "site": {
+      "url": "https://phoenixhomehc.com/",
+      "status": 200,
+      "title": "Phoenix Home Care &amp; Hospice | (855) 881-7442",
+      "bytes": 199911
+    },
+    "board_page": {
+      "url": "https://apply.workable.com/phoenix-home-care-and-hospice/",
+      "status": 200,
+      "title": "Phoenix Home Care and Hospice - Current Openings",
+      "bytes": 6155
+    }
+  },
+  "fi": {
+    "domain": "fi.com",
+    "site": {
+      "url": "https://fi.com/",
+      "status": 200,
+      "title": "Fisher Investments | Wealth Management",
+      "bytes": 280038
+    },
+    "board_page": {
+      "url": "https://jobs.lever.co/fi",
+      "status": 200,
+      "title": "Fi",
+      "bytes": 723757
+    }
+  },
+  "indiancreekschool": {
+    "domain": "indiancreekschool.org",
+    "site": {
+      "url": "https://indiancreekschool.org/",
+      "status": 200,
+      "title": "Indian Creek School | Private College Prep | Crownsville Maryland",
+      "bytes": 302548
+    },
+    "board_page": {
+      "url": "https://apply.workable.com/indiancreekschool/",
+      "status": 200,
+      "title": "Indian Creek School - Current Openings",
+      "bytes": 7616
+    }
+  },
+  "thomascreek": {
+    "domain": "thomascreekww.com",
+    "site": {
+      "url": "https://thomascreekww.com/",
+      "status": 200,
+      "title": "Home - Thomas Creek Woodworks",
+      "bytes": 125815
+    },
+    "board_page": {
+      "url": "https://apply.workable.com/thomascreek/",
+      "status": 200,
+      "title": "Thomas Creek Woodworks - Current Openings",
+      "bytes": 5791
+    }
+  },
+  "carewell": {
+    "domain": "carewell.com",
+    "site": {
+      "url": "https://carewell.com/",
+      "status": 200,
+      "title": "Carewell - Medical Supply Store - Free Delivery - Save 30%",
+      "bytes": 1382220
+    },
+    "board_page": {
+      "url": "https://apply.workable.com/carewell/",
+      "status": 200,
+      "title": "Carewell - Current Openings",
+      "bytes": 7549
+    }
+  },
+  "bestlogisticsgroup": {
+    "domain": "bestlogisticsgroup.com",
+    "site": {
+      "url": "https://bestlogisticsgroup.com/",
+      "status": 403,
+      "title": "",
+      "bytes": 52
+    },
+    "board_page": {
+      "url": "https://bestlogisticsgroup.recruitee.com/",
+      "status": 200,
+      "title": "Homepage",
+      "bytes": 363029
+    }
+  },
+  "alexander-dennis": {
+    "domain": "alexander-dennis.com",
+    "site": {
+      "url": "https://alexander-dennis.com/",
+      "status": 200,
+      "title": "Home | Alexander Dennis",
+      "bytes": 533541
+    },
+    "board_page": {
+      "url": "https://apply.workable.com/alexander-dennis/",
+      "status": 200,
+      "title": "Alexander Dennis - Current Openings",
+      "bytes": 5897
+    }
+  },
+  "odysseyhotelgroup": {
+    "domain": "odysseyhotelgroup.com",
+    "site": {
+      "url": "https://odysseyhotelgroup.com/",
+      "status": 200,
+      "title": "Homepage | Odyssey Hotel Group",
+      "bytes": 441297
+    },
+    "board_page": {
+      "url": "https://odysseyhotelgroup.recruitee.com/",
+      "status": 200,
+      "title": "Homepage",
+      "bytes": 1045684
+    }
+  },
+  "thehospitalityrecruiters": {
+    "domain": "thehospitalityrecruiters.com",
+    "site": {
+      "url": "https://thehospitalityrecruiters.com/",
+      "status": 403,
+      "title": "",
+      "bytes": 52
+    },
+    "board_page": {
+      "url": "https://thehospitalityrecruiters.recruitee.com/",
+      "status": 200,
+      "title": "The Hospitality Recruiters Vacatures",
+      "bytes": 1006013
+    }
+  },
+  "gouconnect": {
+    "domain": "uconnect.com",
+    "site": {
+      "url": "https://uconnect.com/",
+      "status": null,
+      "title": "",
+      "bytes": 0,
+      "error": "fetch failed"
+    },
+    "board_page": {
+      "url": "https://jobs.lever.co/gouconnect",
+      "status": 200,
+      "title": "uConnect",
+      "bytes": 716509
+    }
+  },
+  "convene": {
+    "domain": "convene.com",
+    "site": {
+      "url": "https://convene.com/",
+      "status": 403,
+      "title": "403 Forbidden",
+      "bytes": 118
+    },
+    "board_page": {
+      "url": "https://job-boards.greenhouse.io/convene",
+      "status": 200,
+      "title": "Jobs at Convene Hospitality Group",
+      "bytes": 57610
+    }
+  }
+}

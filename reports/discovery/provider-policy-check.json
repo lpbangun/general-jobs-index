@@ -1,0 +1,86 @@
+{
+  "https://job-boards.greenhouse.io/robots.txt": {
+    "status": 200,
+    "title": "",
+    "disallows_all": true,
+    "snippet": "# See http://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file # # To ban all spiders from the entire site uncomment the next two lines: # User-agent: * # Disallow: "
+  },
+  "https://www.greenhouse.com/legal/terms-of-service": {
+    "status": 404,
+    "title": "Not Found",
+    "disallows_all": false,
+    "snippet": ""
+  },
+  "https://jobs.ashbyhq.com/robots.txt": {
+    "status": 200,
+    "title": "",
+    "disallows_all": false,
+    "snippet": "User-Agent: * Disallow: /meeting/ Disallow: /b/ Disallow: /api/"
+  },
+  "https://www.ashbyhq.com/legal/terms-of-service": {
+    "status": 404,
+    "title": "This page doesn&#x27;t exist | We can&#x27;t find what you&#x27;re looking for.",
+    "disallows_all": false,
+    "snippet": ""
+  },
+  "https://jobs.lever.co/robots.txt": {
+    "status": 200,
+    "title": "",
+    "disallows_all": false,
+    "snippet": "User-agent: * Allow: / Crawl-delay: 1 "
+  },
+  "https://www.lever.co/terms-of-service": {
+    "status": 200,
+    "title": "Terms of Service | Lever",
+    "disallows_all": false,
+    "snippet": ""
+  },
+  "https://www.workable.com/robots.txt": {
+    "status": 200,
+    "title": "",
+    "disallows_all": false,
+    "snippet": "# See http://www.robotstxt.org/wc/norobots.html for documentation on how to use the robots.txt file # # Content signals reflect our preferences for how content may be used after access. # Definitions "
+  },
+  "https://www.workable.com/terms": {
+    "status": 200,
+    "title": "Terms and Conditions",
+    "disallows_all": false,
+    "snippet": ""
+  },
+  "https://jobs.smartrecruiters.com/robots.txt": {
+    "status": 404,
+    "title": "SmartRecruiters",
+    "disallows_all": false,
+    "snippet": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"> <head> <ti"
+  },
+  "https://www.smartrecruiters.com/terms-of-service/": {
+    "status": 200,
+    "title": "SmartRecruiters Job Search",
+    "disallows_all": false,
+    "snippet": ""
+  },
+  "https://recruitee.com/terms-of-service": {
+    "status": 404,
+    "title": "Error 404 | Page not found",
+    "disallows_all": false,
+    "snippet": ""
+  },
+  "https://bestlogisticsgroup.recruitee.com/robots.txt": {
+    "status": 200,
+    "title": "",
+    "disallows_all": false,
+    "snippet": "User-Agent: * Disallow: /v/ Sitemap: https://bestlogisticsgroup.recruitee.com/sitemap.xml "
+  },
+  "https://odysseyhotelgroup.recruitee.com/robots.txt": {
+    "status": 200,
+    "title": "",
+    "disallows_all": false,
+    "snippet": "User-Agent: * Disallow: /v/ Sitemap: https://odysseyhotelgroup.recruitee.com/sitemap.xml "
+  },
+  "https://thehospitalityrecruiters.recruitee.com/robots.txt": {
+    "status": 200,
+    "title": "",
+    "disallows_all": false,
+    "snippet": "User-Agent: * Disallow: /v/ Sitemap: https://thehospitalityrecruiters.recruitee.com/sitemap.xml "
+  }
+}

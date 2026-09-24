@@ -1,0 +1,4709 @@
+{
+  "generated_at": "2026-09-24T00:18:44.995Z",
+  "seeds": "reports/discovery/cohort-seeds.json",
+  "counts": {
+    "seeds": 142,
+    "candidates": 125,
+    "verified": 104,
+    "verified_with_jobs": 77,
+    "robots_disallow": 0
+  },
+  "candidates": [
+    {
+      "employer": "Middesk",
+      "domain": "",
+      "sector": "finance",
+      "provider": "ashby",
+      "board_id": "middesk",
+      "careers_url": "https://jobs.ashbyhq.com/middesk",
+      "evidence_url": "https://jobs.ashbyhq.com/middesk",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/middesk",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 18,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Software Engineer",
+          "Software Engineer, Infrastructure",
+          "Operations Analyst (Temporary)"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.ashbyhq.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/middesk",
+        "status": 200,
+        "title": "Middesk Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:52.729Z"
+    },
+    {
+      "employer": "Oscilar.com",
+      "domain": "",
+      "sector": "finance",
+      "provider": "ashby",
+      "board_id": "oscilar",
+      "careers_url": "https://jobs.ashbyhq.com/oscilar",
+      "evidence_url": "https://jobs.ashbyhq.com/oscilar",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/oscilar",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 16,
+        "excluded_non_us": 5,
+        "sample_titles": [
+          "Business Development Representative",
+          "Staff Data Scientist",
+          "Sr./Staff JavaScript Developer - Web SDK"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.ashbyhq.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/oscilar",
+        "status": 200,
+        "title": "Oscilar Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:52.734Z"
+    },
+    {
+      "employer": "LatchBio",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "ashby",
+      "board_id": "LatchBio",
+      "careers_url": "https://jobs.ashbyhq.com/LatchBio",
+      "evidence_url": "https://jobs.ashbyhq.com/LatchBio",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/LatchBio",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 16,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "AI Biologist - Cancer Biology (Applications)",
+          "AI Biologist - Biologics Drug Discovery",
+          "Research Partnerships Lead"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.ashbyhq.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/LatchBio",
+        "status": 200,
+        "title": "LatchBio Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:52.755Z"
+    },
+    {
+      "employer": "Turquoise",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "ashby",
+      "board_id": "turquoise-health",
+      "careers_url": "https://jobs.ashbyhq.com/turquoise-health",
+      "evidence_url": "https://jobs.ashbyhq.com/turquoise-health",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/turquoise-health",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 17,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Senior Enterprise Account Executive, Payer",
+          "Senior Enterprise Account Executive, Life Sciences",
+          "Senior Product Manager, Data Asset Strategy"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.ashbyhq.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/turquoise-health",
+        "status": 200,
+        "title": "Turquoise Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:52.796Z"
+    },
+    {
+      "employer": "Deeter Analytics",
+      "domain": "",
+      "sector": "finance",
+      "provider": "ashby",
+      "board_id": "deeter-analytics",
+      "careers_url": "https://jobs.ashbyhq.com/deeter-analytics",
+      "evidence_url": "https://jobs.ashbyhq.com/deeter-analytics",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/deeter-analytics",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 6,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.ashbyhq.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/deeter-analytics",
+        "status": 200,
+        "title": "Deeter Analytics Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:53.452Z"
+    },
+    {
+      "employer": "Reframe Systems",
+      "domain": "",
+      "sector": "manufacturing",
+      "provider": "ashby",
+      "board_id": "reframesystems",
+      "careers_url": "https://jobs.ashbyhq.com/reframesystems",
+      "evidence_url": "https://jobs.ashbyhq.com/reframesystems",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/reframesystems",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 2,
+        "excluded_non_us": 31,
+        "sample_titles": [
+          "Software Engineer, CAD Automation",
+          "Software Engineer, Design Automation (Senior / Staff+)"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.ashbyhq.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/reframesystems",
+        "status": 200,
+        "title": "Reframe Systems Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:53.456Z"
+    },
+    {
+      "employer": "Carwow",
+      "domain": "youtube.com",
+      "sector": "healthcare",
+      "provider": "ashby",
+      "board_id": "anterior",
+      "careers_url": "https://jobs.ashbyhq.com/anterior",
+      "evidence_url": "https://jobs.ashbyhq.com/anterior",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/anterior",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 5,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Clinical Solutions Architect",
+          "Technical Solutions Architect",
+          "Senior Member of Technical Staff"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://youtube.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/anterior",
+        "status": 200,
+        "title": "Anterior Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:53.754Z"
+    },
+    {
+      "employer": "SentiLink",
+      "domain": "sentilink.com",
+      "sector": "finance",
+      "provider": "ashby",
+      "board_id": "sentilink",
+      "careers_url": "https://jobs.ashbyhq.com/sentilink",
+      "evidence_url": "https://jobs.ashbyhq.com/sentilink",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/sentilink",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 58,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Government Affairs Manager",
+          "Staff Infrastructure Engineer",
+          "Strategic Account Executive, Financial Services"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://sentilink.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/sentilink",
+        "status": 200,
+        "title": "SentiLink Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:53.755Z"
+    },
+    {
+      "employer": "Artificial Intelligence Underwriting Company (aiuc.com)",
+      "domain": "aiuc-1.com",
+      "sector": "finance",
+      "provider": "ashby",
+      "board_id": "aiuc",
+      "careers_url": "https://jobs.ashbyhq.com/aiuc",
+      "evidence_url": "https://jobs.ashbyhq.com/aiuc",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/aiuc",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 13,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Content Lead",
+          "Operations Lead",
+          "Wildcard"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.ashbyhq.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/aiuc",
+        "status": 200,
+        "title": "Artificial Intelligence Underwriting Company Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:55.312Z"
+    },
+    {
+      "employer": "Comity Inc",
+      "domain": "",
+      "sector": "finance",
+      "provider": "ashby",
+      "board_id": "comity",
+      "careers_url": "https://jobs.ashbyhq.com/comity",
+      "evidence_url": "https://jobs.ashbyhq.com/comity",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/comity",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 5,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Advisor — Utility Strategy (part-time)",
+          "Advisor — Utility Commission Strategy (part-time)",
+          "Growth Lead"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.ashbyhq.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/comity",
+        "status": 200,
+        "title": "Comity Jobs",
+        "heading": "🎯 Why we exist"
+      },
+      "checked_at": "2026-09-24T00:12:55.556Z"
+    },
+    {
+      "employer": "Chariot Claims",
+      "domain": "chariotclaims.com",
+      "sector": "finance",
+      "provider": "ashby",
+      "board_id": "chariotclaims",
+      "careers_url": "https://jobs.ashbyhq.com/chariotclaims",
+      "evidence_url": "https://jobs.ashbyhq.com/chariotclaims",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/chariotclaims",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 6,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "[External] Associate Attorney (Consumer Protection / Complex Litigation)",
+          "Engineering Lead, Verticalized AI",
+          "Engineering Lead, Consumer Platform"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://chariotclaims.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/chariotclaims",
+        "status": 200,
+        "title": "Chariot Claims Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:55.745Z"
+    },
+    {
+      "employer": "Neon Commerce",
+      "domain": "neonpay.com",
+      "sector": "finance",
+      "provider": "ashby",
+      "board_id": "Neon",
+      "careers_url": "https://jobs.ashbyhq.com/Neon",
+      "evidence_url": "https://jobs.ashbyhq.com/Neon",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/Neon",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 3,
+        "excluded_non_us": 1,
+        "sample_titles": [
+          "Lead Product Marketing Manager",
+          "Senior Software Engineer",
+          "Software Engineer"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://neonpay.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/Neon",
+        "status": 200,
+        "title": "Neon Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:55.867Z"
+    },
+    {
+      "employer": "Findigs",
+      "domain": "",
+      "sector": "finance",
+      "provider": "lever",
+      "board_id": "findigs",
+      "careers_url": "https://jobs.lever.co/findigs",
+      "evidence_url": "https://jobs.lever.co/findigs",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/findigs?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 4,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Customer Success Manager",
+          "Enterprise Account Executive",
+          "Manager, Sales Development"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/findigs",
+        "status": 200,
+        "title": "Findigs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:57.292Z"
+    },
+    {
+      "employer": "Robotics and AI Institute",
+      "domain": "",
+      "sector": "education",
+      "provider": "lever",
+      "board_id": "rai",
+      "careers_url": "https://jobs.lever.co/rai",
+      "evidence_url": "https://jobs.lever.co/rai",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/rai?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 4,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/rai",
+        "status": 200,
+        "title": "Robotics and AI Institute",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:57.555Z"
+    },
+    {
+      "employer": "Oklo",
+      "domain": "oklo.com",
+      "sector": "manufacturing",
+      "provider": "greenhouse",
+      "board_id": "oklo",
+      "careers_url": "https://job-boards.greenhouse.io/oklo",
+      "evidence_url": "https://job-boards.greenhouse.io/oklo",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/oklo/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 3,
+        "excluded_non_us": 83,
+        "sample_titles": [
+          "Deployment Project Manager",
+          "Director of Chemistry, Manufacturing and Controls",
+          "People Operations Associate"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://oklo.com/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/oklo",
+        "status": 200,
+        "title": "Jobs at Oklo",
+        "heading": "Current openings at Oklo"
+      },
+      "checked_at": "2026-09-24T00:12:57.587Z"
+    },
+    {
+      "employer": "Loft Orbital",
+      "domain": "loftorbital.com",
+      "sector": "manufacturing",
+      "provider": "lever",
+      "board_id": "loftorbital",
+      "careers_url": "https://jobs.lever.co/loftorbital",
+      "evidence_url": "https://jobs.lever.co/loftorbital",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/loftorbital?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 15,
+        "excluded_non_us": 49,
+        "sample_titles": [
+          "Attitude Guidance & Performance Engineer",
+          "Backend Engineer - Mission Operations Services",
+          "Frontend Engineer"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/loftorbital",
+        "status": 200,
+        "title": "Loft Orbital Solutions",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:57.920Z"
+    },
+    {
+      "employer": "Relativity Space",
+      "domain": "relativityspace.com",
+      "sector": "manufacturing",
+      "provider": "greenhouse",
+      "board_id": "relativity",
+      "careers_url": "https://job-boards.greenhouse.io/relativity",
+      "evidence_url": "https://job-boards.greenhouse.io/relativity",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/relativity/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 179,
+        "excluded_non_us": 156,
+        "sample_titles": [
+          "AI Software Engineer",
+          "AI Software Engineer II",
+          "Asset Maintenance Technician II, First Shift"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://relativityspace.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/relativity",
+        "status": 200,
+        "title": "Careers",
+        "heading": "."
+      },
+      "checked_at": "2026-09-24T00:12:57.945Z"
+    },
+    {
+      "employer": "Seeq",
+      "domain": "seeq.com",
+      "sector": "manufacturing",
+      "provider": "workable",
+      "board_id": "seeq",
+      "careers_url": "https://apply.workable.com/seeq/",
+      "evidence_url": "https://apply.workable.com/seeq/",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/seeq?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 17,
+        "excluded_non_us": 10,
+        "sample_titles": [
+          "AI Customer Insights Engineer",
+          "AI Software Engineer - Staff/Principal",
+          "Backend Software Engineer - Staff/Principal"
+        ]
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/seeq/",
+        "status": 200,
+        "title": "Seeq - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:58.206Z"
+    },
+    {
+      "employer": "Modash.io",
+      "domain": "modash.io",
+      "sector": "retail",
+      "provider": "workable",
+      "board_id": "modash",
+      "careers_url": "https://apply.workable.com/modash/",
+      "evidence_url": "https://apply.workable.com/modash/",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/modash?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 3,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/modash/",
+        "status": 200,
+        "title": "Modash - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:12:59.520Z"
+    },
+    {
+      "employer": "Convene Hospitality Group",
+      "domain": "convene.com",
+      "sector": "hospitality",
+      "provider": "greenhouse",
+      "board_id": "convene",
+      "careers_url": "https://job-boards.greenhouse.io/convene",
+      "evidence_url": "https://job-boards.greenhouse.io/convene",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/convene/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 21,
+        "excluded_non_us": 21,
+        "sample_titles": [
+          "A1 Audio Engineer, Live Events (part-time)",
+          "Area Director of Operations, Live Events",
+          "Audio Visual Event Technology Manager"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.greenhouse.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/convene",
+        "status": 200,
+        "title": "Jobs at Convene Hospitality Group",
+        "heading": "Current openings at Convene Hospitality Group"
+      },
+      "checked_at": "2026-09-24T00:12:59.711Z"
+    },
+    {
+      "employer": "Care Access",
+      "domain": "careaccess.com",
+      "sector": "healthcare",
+      "provider": "greenhouse",
+      "board_id": "careaccess",
+      "careers_url": "https://job-boards.greenhouse.io/careaccess",
+      "evidence_url": "https://job-boards.greenhouse.io/careaccess",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/careaccess/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 32,
+        "excluded_non_us": 2,
+        "sample_titles": [
+          "Clinical Research Assistant (Tuesday - Saturday)",
+          "Clinical Research Coordinator I",
+          "Clinical Research Coordinator I"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://careaccess.com/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/careaccess",
+        "status": 200,
+        "title": "Jobs at Care Access",
+        "heading": "Open Positions"
+      },
+      "checked_at": "2026-09-24T00:12:59.726Z"
+    },
+    {
+      "employer": "Maven Clinic",
+      "domain": "mavenclinic.com",
+      "sector": "healthcare",
+      "provider": "greenhouse",
+      "board_id": "mavenclinic",
+      "careers_url": "https://job-boards.greenhouse.io/mavenclinic",
+      "evidence_url": "https://job-boards.greenhouse.io/mavenclinic",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/mavenclinic/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 35,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Billing Specialist Associate",
+          "Care Coach",
+          "Client Success Manager"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://mavenclinic.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/mavenclinic",
+        "status": 200,
+        "title": "Jobs at Maven Clinic",
+        "heading": "Current openings at Maven Clinic"
+      },
+      "checked_at": "2026-09-24T00:12:59.836Z"
+    },
+    {
+      "employer": "Attendi",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "recruitee",
+      "board_id": "attendi",
+      "careers_url": "https://attendi.recruitee.com/",
+      "evidence_url": "https://attendi.recruitee.com/",
+      "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)",
+      "verification": {
+        "endpoint": "https://attendi.recruitee.com/api/offers/",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 6,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://attendi.recruitee.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://recruitee.com/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://attendi.recruitee.com/",
+        "status": 200,
+        "title": "Careers homepage",
+        "heading": "Less screens. More human."
+      },
+      "checked_at": "2026-09-24T00:13:00.018Z"
+    },
+    {
+      "employer": "THE ICONIC",
+      "domain": "theiconic.com.au",
+      "sector": "retail",
+      "provider": "greenhouse",
+      "board_id": "theiconic",
+      "careers_url": "https://job-boards.greenhouse.io/theiconic",
+      "evidence_url": "https://job-boards.greenhouse.io/theiconic",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/theiconic/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 7,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.greenhouse.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/theiconic",
+        "status": 200,
+        "title": "Jobs at THE ICONIC",
+        "heading": "Current openings at THE ICONIC"
+      },
+      "checked_at": "2026-09-24T00:13:00.655Z"
+    },
+    {
+      "employer": "Khan Academy",
+      "domain": "khanacademy.org",
+      "sector": "education",
+      "provider": "greenhouse",
+      "board_id": "khanacademy",
+      "careers_url": "https://job-boards.greenhouse.io/khanacademy",
+      "evidence_url": "https://job-boards.greenhouse.io/khanacademy",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/khanacademy/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 2,
+        "excluded_non_us": 12,
+        "sample_titles": [
+          "Interim Associate Manager, Email Marketing (3-month contract, $42/hour, 20 hours",
+          "Senior Legal Counsel (Product), Khan Kids"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://khanacademy.org/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/khanacademy",
+        "status": 200,
+        "title": "Jobs at Khan Academy",
+        "heading": "Current openings at Khan Academy"
+      },
+      "checked_at": "2026-09-24T00:13:00.732Z"
+    },
+    {
+      "employer": "Flexport",
+      "domain": "flexport.com",
+      "sector": "logistics",
+      "provider": "greenhouse",
+      "board_id": "flexport",
+      "careers_url": "https://job-boards.greenhouse.io/flexport",
+      "evidence_url": "https://job-boards.greenhouse.io/flexport",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/flexport/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 80,
+        "excluded_non_us": 119,
+        "sample_titles": [
+          "3PL Customer Success Manager",
+          "Account Executive",
+          "Account Executive"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://flexport.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/flexport",
+        "status": 200,
+        "title": "Jobs at Flexport",
+        "heading": "Current openings at Flexport"
+      },
+      "checked_at": "2026-09-24T00:13:01.118Z"
+    },
+    {
+      "employer": "Warby Parker",
+      "domain": "warbyparker.com",
+      "sector": "retail",
+      "provider": "greenhouse",
+      "board_id": "warbyparker",
+      "careers_url": "https://job-boards.greenhouse.io/warbyparker",
+      "evidence_url": "https://job-boards.greenhouse.io/warbyparker",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/warbyparker/jobs?content=true",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "greenhouse board warbyparker returned 404"
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.greenhouse.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/warbyparker",
+        "status": 404,
+        "title": "",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:01.348Z"
+    },
+    {
+      "employer": "Coursera",
+      "domain": "coursera.org",
+      "sector": "education",
+      "provider": "greenhouse",
+      "board_id": "coursera",
+      "careers_url": "https://job-boards.greenhouse.io/coursera",
+      "evidence_url": "https://job-boards.greenhouse.io/coursera",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/coursera/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 9,
+        "excluded_non_us": 8,
+        "sample_titles": [
+          "Chief of Staff, Enterprise",
+          "Consumer Strategy & Growth Lead",
+          "Director, FP&A Systems and Transformation"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.greenhouse.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/coursera",
+        "status": 200,
+        "title": "Jobs at Coursera",
+        "heading": "Current openings at Coursera + Udemy"
+      },
+      "checked_at": "2026-09-24T00:13:01.447Z"
+    },
+    {
+      "employer": "Guild Education",
+      "domain": "guildeducation.com",
+      "sector": "education",
+      "provider": "greenhouse",
+      "board_id": "guildeducation",
+      "careers_url": "https://job-boards.greenhouse.io/guildeducation",
+      "evidence_url": "https://job-boards.greenhouse.io/guildeducation",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/guildeducation/jobs?content=true",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "greenhouse board guildeducation returned 404"
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://guildeducation.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/guildeducation",
+        "status": 404,
+        "title": "",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:02.345Z"
+    },
+    {
+      "employer": "Benchling",
+      "domain": "benchling.com",
+      "sector": "healthcare",
+      "provider": "greenhouse",
+      "board_id": "benchling",
+      "careers_url": "https://job-boards.greenhouse.io/benchling",
+      "evidence_url": "https://job-boards.greenhouse.io/benchling",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/benchling/jobs?content=true",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "greenhouse board benchling returned 404"
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://benchling.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/benchling",
+        "status": 404,
+        "title": "",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:02.346Z"
+    },
+    {
+      "employer": "Handshake",
+      "domain": "joinhandshake.com",
+      "sector": "education",
+      "provider": "greenhouse",
+      "board_id": "handshake",
+      "careers_url": "https://job-boards.greenhouse.io/handshake",
+      "evidence_url": "https://job-boards.greenhouse.io/handshake",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/handshake/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 5,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://joinhandshake.com/legal",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/handshake",
+        "status": 200,
+        "title": "Jobs at Handshake",
+        "heading": "Current openings at"
+      },
+      "checked_at": "2026-09-24T00:13:02.807Z"
+    },
+    {
+      "employer": "Duolingo",
+      "domain": "duolingo.com",
+      "sector": "education",
+      "provider": "greenhouse",
+      "board_id": "duolingo",
+      "careers_url": "https://job-boards.greenhouse.io/duolingo",
+      "evidence_url": "https://job-boards.greenhouse.io/duolingo",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/duolingo/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 37,
+        "excluded_non_us": 46,
+        "sample_titles": [
+          "Director of Ad Platform Operations",
+          "Engineering Manager, Product",
+          "Executive Assistant to the CEO"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://duolingo.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/duolingo",
+        "status": 200,
+        "title": "Duolingo Careers",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:03.523Z"
+    },
+    {
+      "employer": "Cargomatic",
+      "domain": "cargomatic.com",
+      "sector": "logistics",
+      "provider": "greenhouse",
+      "board_id": "cargomatic",
+      "careers_url": "https://job-boards.greenhouse.io/cargomatic",
+      "evidence_url": "https://job-boards.greenhouse.io/cargomatic",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/cargomatic/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 6,
+        "excluded_non_us": 12,
+        "sample_titles": [
+          "AI Engineer",
+          "Customer Success Manager",
+          "Customer Support Specialist"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://cargomatic.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/cargomatic",
+        "status": 200,
+        "title": "Jobs at Cargomatic",
+        "heading": "Current openings at Cargomatic"
+      },
+      "checked_at": "2026-09-24T00:13:04.769Z"
+    },
+    {
+      "employer": "Bombas",
+      "domain": "bombas.com",
+      "sector": "retail",
+      "provider": "greenhouse",
+      "board_id": "bombas",
+      "careers_url": "https://job-boards.greenhouse.io/bombas",
+      "evidence_url": "https://job-boards.greenhouse.io/bombas",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/bombas/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 12,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Administrative Assistant",
+          "Designer, Footwear (temporary; full-time)",
+          "Director, Insights"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.greenhouse.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/bombas",
+        "status": 200,
+        "title": "Jobs at Bombas",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:04.781Z"
+    },
+    {
+      "employer": "Betterment",
+      "domain": "betterment.com",
+      "sector": "finance",
+      "provider": "greenhouse",
+      "board_id": "betterment",
+      "careers_url": "https://job-boards.greenhouse.io/betterment",
+      "evidence_url": "https://job-boards.greenhouse.io/betterment",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/betterment/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 28,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "401(k) Compliance Associate",
+          "Business Development Representative",
+          "Business Systems Architect, GTM Systems"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://betterment.com/legal",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/betterment",
+        "status": 200,
+        "title": "Current Job Openings | New Positions | Careers at Betterment",
+        "heading": "Current openings"
+      },
+      "checked_at": "2026-09-24T00:13:04.975Z"
+    },
+    {
+      "employer": "Saltbox",
+      "domain": "saltbox.com",
+      "sector": "logistics",
+      "provider": "greenhouse",
+      "board_id": "saltbox",
+      "careers_url": "https://job-boards.greenhouse.io/saltbox",
+      "evidence_url": "https://job-boards.greenhouse.io/saltbox",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/saltbox/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 10,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Director of Demand Generation",
+          "Dock Sortation Lead",
+          "Fulfillment Specialist"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.greenhouse.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/saltbox",
+        "status": 200,
+        "title": "Jobs at Saltbox",
+        "heading": "Current openings at Saltbox"
+      },
+      "checked_at": "2026-09-24T00:13:06.498Z"
+    },
+    {
+      "employer": "Max Retail",
+      "domain": "maxretail.com",
+      "sector": "retail",
+      "provider": "lever",
+      "board_id": "max-retail",
+      "careers_url": "https://jobs.lever.co/max-retail",
+      "evidence_url": "https://jobs.lever.co/max-retail",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/max-retail?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 2,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/max-retail",
+        "status": 200,
+        "title": "Max Retail",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:06.631Z"
+    },
+    {
+      "employer": "Fi",
+      "domain": "fi.com",
+      "sector": "retail",
+      "provider": "lever",
+      "board_id": "fi",
+      "careers_url": "https://jobs.lever.co/fi",
+      "evidence_url": "https://jobs.lever.co/fi",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/fi?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 12,
+        "excluded_non_us": 1,
+        "sample_titles": [
+          "Accounting Manager",
+          "Director of Integrated Marketing",
+          "Director of Lifecycle Marketing"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/fi",
+        "status": 200,
+        "title": "Fi",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:06.842Z"
+    },
+    {
+      "employer": "Arrive Logistics",
+      "domain": "arrivelogistics.com",
+      "sector": "logistics",
+      "provider": "lever",
+      "board_id": "arrivelogistics",
+      "careers_url": "https://jobs.lever.co/arrivelogistics",
+      "evidence_url": "https://jobs.lever.co/arrivelogistics",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/arrivelogistics?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 37,
+        "excluded_non_us": 38,
+        "sample_titles": [
+          "Accounts Receivable Specialist",
+          "Associate Benefits Specialist",
+          "Associate Facilities Coordinator"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/arrivelogistics",
+        "status": 200,
+        "title": "Arrive Logistics",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:07.416Z"
+    },
+    {
+      "employer": "uConnect",
+      "domain": "uconnect.com",
+      "sector": "education",
+      "provider": "lever",
+      "board_id": "gouconnect",
+      "careers_url": "https://jobs.lever.co/gouconnect",
+      "evidence_url": "https://jobs.lever.co/gouconnect",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/gouconnect?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 1,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Future Opportunities"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/gouconnect",
+        "status": 200,
+        "title": "uConnect",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:07.592Z"
+    },
+    {
+      "employer": "Menta",
+      "domain": "menta.us",
+      "sector": "education",
+      "provider": "lever",
+      "board_id": "menta",
+      "careers_url": "https://jobs.lever.co/menta",
+      "evidence_url": "https://jobs.lever.co/menta",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/menta?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 13,
+        "excluded_non_us": 173,
+        "sample_titles": [
+          "1:1 Individual Student Aide Paraprofessional",
+          "Board Certified Behavior Analyst BCBA",
+          "Certified Bilingual Specialist LBS2"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/menta",
+        "status": 200,
+        "title": "The Menta Education Group",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:07.604Z"
+    },
+    {
+      "employer": "Ro",
+      "domain": "ro.co",
+      "sector": "healthcare",
+      "provider": "lever",
+      "board_id": "ro",
+      "careers_url": "https://jobs.lever.co/ro",
+      "evidence_url": "https://jobs.lever.co/ro",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/ro?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 33,
+        "excluded_non_us": 19,
+        "sample_titles": [
+          "Analytics Engineer, Conversational Analytics",
+          "Associate Director, Customer Experience Operations",
+          "Director, Integrated Marketing"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/ro",
+        "status": 200,
+        "title": "Ro",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:08.774Z"
+    },
+    {
+      "employer": "zendbox",
+      "domain": "zendbox.io",
+      "sector": "logistics",
+      "provider": "workable",
+      "board_id": "zendbox",
+      "careers_url": "https://apply.workable.com/zendbox/",
+      "evidence_url": "https://apply.workable.com/zendbox/",
+      "evidence_note": "account slug resolved from the employer's own page (https://www.zendbox.io/); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/zendbox?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 12,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/zendbox/",
+        "status": 200,
+        "title": "zendbox - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:09.653Z"
+    },
+    {
+      "employer": "Berkshire Hathaway Homestate Companies",
+      "domain": "bhhc.com",
+      "sector": "finance",
+      "provider": "lever",
+      "board_id": "bhhc",
+      "careers_url": "https://jobs.lever.co/bhhc",
+      "evidence_url": "https://jobs.lever.co/bhhc",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/bhhc?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 1,
+        "excluded_non_us": 41,
+        "sample_titles": [
+          "Claims Adjuster Trainee"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/bhhc",
+        "status": 200,
+        "title": "Berkshire Hathaway Homestate Companies",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:09.686Z"
+    },
+    {
+      "employer": "NOW Courier",
+      "domain": "nowcourier.com",
+      "sector": "logistics",
+      "provider": "workable",
+      "board_id": "now-courier",
+      "careers_url": "https://apply.workable.com/now-courier/",
+      "evidence_url": "https://apply.workable.com/now-courier/",
+      "evidence_note": "account slug resolved from the employer's own page (https://www.nowcourier.com/contact); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/now-courier?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 8,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Account Executive",
+          "Box Truck Driver",
+          "CDL B Dedicated Route Driver"
+        ]
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/now-courier/",
+        "status": 200,
+        "title": "NOW Courier - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:10.359Z"
+    },
+    {
+      "employer": "Petra Brands",
+      "domain": "petrabrands.com",
+      "sector": "retail",
+      "provider": "workable",
+      "board_id": "petra-brands-1",
+      "careers_url": "https://apply.workable.com/petra-brands-1/",
+      "evidence_url": "https://apply.workable.com/petra-brands-1/",
+      "evidence_note": "account slug resolved from the employer's own page (https://petrabrands.com/); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/petra-brands-1?details=true",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "workable board petra-brands-1 returned 404"
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/petra-brands-1/",
+        "status": 200,
+        "title": "Workable",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:10.771Z"
+    },
+    {
+      "employer": "Insomnia Cookies",
+      "domain": "insomniacookies.com",
+      "sector": "hospitality",
+      "provider": "lever",
+      "board_id": "insomniacookies",
+      "careers_url": "https://jobs.lever.co/insomniacookies",
+      "evidence_url": "https://jobs.lever.co/insomniacookies",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/insomniacookies?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 250,
+        "excluded_non_us": 966,
+        "sample_titles": [
+          "Accounting Manager",
+          "Accounting Manager",
+          "Assistant Bakery Manager (Events Supervisor)"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/insomniacookies",
+        "status": 200,
+        "title": "Insomnia Cookies",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:10.786Z"
+    },
+    {
+      "employer": "CSC Generation",
+      "domain": "cscgeneration.com",
+      "sector": "retail",
+      "provider": "lever",
+      "board_id": "cscgeneration-2",
+      "careers_url": "https://jobs.lever.co/cscgeneration-2",
+      "evidence_url": "https://jobs.lever.co/cscgeneration-2",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/cscgeneration-2?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 70,
+        "excluded_non_us": 421,
+        "sample_titles": [
+          "Assistant Store Manager (Sur La Table)",
+          "Assistant Store Manager (Sur La Table)",
+          "Chef Instructor, Pastry (Sur La Table)"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/cscgeneration-2",
+        "status": 200,
+        "title": "CSC Generation",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:10.838Z"
+    },
+    {
+      "employer": "Carewell",
+      "domain": "carewell.com",
+      "sector": "retail",
+      "provider": "workable",
+      "board_id": "carewell",
+      "careers_url": "https://apply.workable.com/carewell/",
+      "evidence_url": "https://apply.workable.com/carewell/",
+      "evidence_note": "account slug resolved from the employer's own page (https://apply.workable.com/carewell/); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/carewell?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 3,
+        "excluded_non_us": 4,
+        "sample_titles": [
+          "Care Concierge, US Remote",
+          "Care Concierge: Charlotte, North Carolina",
+          "Care Concierge: Fort Lauderdale to Boca Raton, Florida"
+        ]
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/carewell/",
+        "status": 200,
+        "title": "Carewell - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:11.636Z"
+    },
+    {
+      "employer": "Texas Health Action",
+      "domain": "texashealthaction.org",
+      "sector": "healthcare",
+      "provider": "workable",
+      "board_id": "texashealthaction",
+      "careers_url": "https://apply.workable.com/texashealthaction/",
+      "evidence_url": "https://apply.workable.com/texashealthaction/",
+      "evidence_note": "account slug resolved from the employer's own page (https://texashealthaction.org/careers/); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/texashealthaction?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 10,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Bilingual Patient Advocate (South Austin)",
+          "Bilingual Patient Support Center Representative",
+          "Eligibility Enrollment Specialist"
+        ]
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/texashealthaction/",
+        "status": 200,
+        "title": "Texas Health Action - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:12.462Z"
+    },
+    {
+      "employer": "Phoenix Home Care and Hospice",
+      "domain": "phoenixhomehc.com",
+      "sector": "healthcare",
+      "provider": "workable",
+      "board_id": "phoenix-home-care-and-hospice",
+      "careers_url": "https://apply.workable.com/phoenix-home-care-and-hospice/",
+      "evidence_url": "https://apply.workable.com/phoenix-home-care-and-hospice/",
+      "evidence_note": "account slug resolved from the employer's own page (https://careers.phoenixhomehc.com/); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/phoenix-home-care-and-hospice?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 304,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Accounts Payable Specialist",
+          "Administrative Assistant",
+          "After School Care Aide"
+        ]
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/phoenix-home-care-and-hospice/",
+        "status": 200,
+        "title": "Phoenix Home Care and Hospice - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:14.017Z"
+    },
+    {
+      "employer": "Abi Global Health",
+      "domain": "abiglobalhealth.com",
+      "sector": "healthcare",
+      "provider": "workable",
+      "board_id": "abi-hiring",
+      "careers_url": "https://apply.workable.com/abi-hiring/",
+      "evidence_url": "https://apply.workable.com/abi-hiring/",
+      "evidence_note": "account slug resolved from the employer's own page (https://www.abiglobalhealth.com/); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/abi-hiring?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 8,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/abi-hiring/",
+        "status": 200,
+        "title": "Abi Global Health - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:15.012Z"
+    },
+    {
+      "employer": "H2 Health",
+      "domain": "h2health.com",
+      "sector": "healthcare",
+      "provider": "workable",
+      "board_id": "j",
+      "careers_url": "https://apply.workable.com/j/",
+      "evidence_url": "https://apply.workable.com/j/",
+      "evidence_note": "account slug resolved from the employer's own page (https://www.h2health.com/jobs/); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/j?details=true",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "workable board j returned 404"
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/j/",
+        "status": 400,
+        "title": "",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:15.364Z"
+    },
+    {
+      "employer": "Indian Creek School",
+      "domain": "indiancreekschool.org",
+      "sector": "education",
+      "provider": "workable",
+      "board_id": "indiancreekschool",
+      "careers_url": "https://apply.workable.com/indiancreekschool/",
+      "evidence_url": "https://apply.workable.com/indiancreekschool/",
+      "evidence_note": "account slug resolved from the employer's own page (https://www.indiancreekschool.org/); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/indiancreekschool?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 2,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Admission Office Operations Associate",
+          "Girls Lacrosse Program Director"
+        ]
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/indiancreekschool/",
+        "status": 200,
+        "title": "Indian Creek School - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:16.450Z"
+    },
+    {
+      "employer": "Intellect",
+      "domain": "intellect.co",
+      "sector": "education",
+      "provider": "workable",
+      "board_id": "intellecthq",
+      "careers_url": "https://apply.workable.com/intellecthq/",
+      "evidence_url": "https://apply.workable.com/intellecthq/",
+      "evidence_note": "account slug resolved from the employer's own page (https://intellect.co/); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/intellecthq?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 8,
+        "excluded_non_us": 252,
+        "sample_titles": [
+          "Clinical Provider",
+          "Clinical Psychologist (San Jose, CA, United States)",
+          "Clinical Psychologist (Washington DC, USA)"
+        ]
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/intellecthq/",
+        "status": 200,
+        "title": "Intellect - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:17.766Z"
+    },
+    {
+      "employer": "FVI School of Nursing and Technology",
+      "domain": "fvi.edu",
+      "sector": "education",
+      "provider": "workable",
+      "board_id": "fvi-school-of-nursing-and-technology",
+      "careers_url": "https://apply.workable.com/fvi-school-of-nursing-and-technology/",
+      "evidence_url": "https://apply.workable.com/fvi-school-of-nursing-and-technology/",
+      "evidence_note": "account slug resolved from the employer's own page (https://fvi.edu/admissions/career-services/); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/fvi-school-of-nursing-and-technology?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 17,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Academic Advisor - Miami Campus",
+          "Adjunct Instructor - Emergency Medical Services (EMS)",
+          "Adjunct Nurse Faculty - Clinicals"
+        ]
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/fvi-school-of-nursing-and-technology/",
+        "status": 200,
+        "title": "FVI School of Nursing and Technology - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:18.790Z"
+    },
+    {
+      "employer": "Alexander Dennis",
+      "domain": "alexander-dennis.com",
+      "sector": "manufacturing",
+      "provider": "workable",
+      "board_id": "alexander-dennis",
+      "careers_url": "https://apply.workable.com/alexander-dennis/",
+      "evidence_url": "https://apply.workable.com/alexander-dennis/",
+      "evidence_note": "account slug resolved from the employer's own page (https://www.alexander-dennis.com/careers/); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/alexander-dennis?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 7,
+        "excluded_non_us": 24,
+        "sample_titles": [
+          "Build Support Engineer - Electrical",
+          "Build Support Engineer - Mechanical",
+          "Electrical Manufacturing Engineer"
+        ]
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/alexander-dennis/",
+        "status": 200,
+        "title": "Alexander Dennis - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:20.440Z"
+    },
+    {
+      "employer": "Distalmotion SA",
+      "domain": "distalmotion.com",
+      "sector": "healthcare",
+      "provider": "workable",
+      "board_id": "distalmotion",
+      "careers_url": "https://apply.workable.com/distalmotion/",
+      "evidence_url": "https://apply.workable.com/distalmotion/",
+      "evidence_note": "account slug resolved from the employer's own page (https://www.distalmotion.com/); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/distalmotion?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 5,
+        "excluded_non_us": 3,
+        "sample_titles": [
+          "Area Sales Manager, Great Lakes",
+          "Area Sales Manager, North Central",
+          "Area Sales Manager, Southeast Territory"
+        ]
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/distalmotion/",
+        "status": 200,
+        "title": "Distalmotion SA - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:20.673Z"
+    },
+    {
+      "employer": "Envalior",
+      "domain": "envalior.com",
+      "sector": "manufacturing",
+      "provider": "workable",
+      "board_id": "envalior",
+      "careers_url": "https://apply.workable.com/envalior/",
+      "evidence_url": "https://apply.workable.com/envalior/",
+      "evidence_note": "account slug resolved from the employer's own page (https://www.envalior.com/en-us/home); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/envalior?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 4,
+        "excluded_non_us": 44,
+        "sample_titles": [
+          "Maintenance Technician - 2nd or 3rd shift",
+          "Manufacturing Maintenance Electrician - 2nd or 3rd Shift",
+          "Operating Technician II"
+        ]
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/envalior/",
+        "status": 200,
+        "title": "Envalior - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:22.194Z"
+    },
+    {
+      "employer": "Thomas Creek Woodworks",
+      "domain": "thomascreekww.com",
+      "sector": "manufacturing",
+      "provider": "workable",
+      "board_id": "thomascreek",
+      "careers_url": "https://apply.workable.com/thomascreek/",
+      "evidence_url": "https://apply.workable.com/thomascreek/",
+      "evidence_note": "account slug resolved from the employer's own page (https://thomascreekww.com/careers/); enumerated via the public Workable job search API",
+      "verification": {
+        "endpoint": "https://www.workable.com/api/accounts/thomascreek?details=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 7,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Manufacturing Maintenance Technician",
+          "Packaging Technician",
+          "Wood Finishing Technician I"
+        ]
+      },
+      "robots": {
+        "url": "https://www.workable.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.workable.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://apply.workable.com/thomascreek/",
+        "status": 200,
+        "title": "Thomas Creek Woodworks - Current Openings",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:13:22.709Z"
+    },
+    {
+      "employer": "AccorHotel",
+      "domain": "",
+      "sector": "hospitality",
+      "provider": "smartrecruiters",
+      "board_id": "AccorHotel",
+      "careers_url": "https://careers.smartrecruiters.com/AccorHotel",
+      "evidence_url": "https://careers.smartrecruiters.com/AccorHotel",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/AccorHotel/postings?limit=100&offset=0",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "smartrecruiters board AccorHotel returned an incomplete payload: totalFound exceeds the bounded collection limit"
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/AccorHotel",
+        "status": 200,
+        "title": "Hospitality is a work of heart | Accor",
+        "heading": "Hospitality is a work of heart"
+      },
+      "checked_at": "2026-09-24T00:13:23.894Z"
+    },
+    {
+      "employer": "Northwestern Memorial Healthcare",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "smartrecruiters",
+      "board_id": "NorthwesternMedicine",
+      "careers_url": "https://careers.smartrecruiters.com/NorthwesternMedicine",
+      "evidence_url": "https://careers.smartrecruiters.com/NorthwesternMedicine",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/NorthwesternMedicine/postings?limit=100&offset=0",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "smartrecruiters board NorthwesternMedicine returned an incomplete payload: totalFound changed during pagination"
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/NorthwesternMedicine",
+        "status": 200,
+        "title": "Careers at Northwestern Memorial Healthcare",
+        "heading": "Northwestern Memorial Healthcare"
+      },
+      "checked_at": "2026-09-24T00:13:27.862Z"
+    },
+    {
+      "employer": "Experian",
+      "domain": "",
+      "sector": "finance",
+      "provider": "smartrecruiters",
+      "board_id": "Experian",
+      "careers_url": "https://careers.smartrecruiters.com/Experian",
+      "evidence_url": "https://careers.smartrecruiters.com/Experian",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/Experian/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 35,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Senior Director, Client Education - Healthcare SaaS",
+          "Healthcare Contract Definition Analyst - Hospital",
+          "Hospital Contract Definition Analyst"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/Experian",
+        "status": 200,
+        "title": "Careers at Experian",
+        "heading": "Experian"
+      },
+      "checked_at": "2026-09-24T00:13:31.305Z"
+    },
+    {
+      "employer": "Theracare INC",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "smartrecruiters",
+      "board_id": "TheracareINC",
+      "careers_url": "https://careers.smartrecruiters.com/TheracareINC",
+      "evidence_url": "https://careers.smartrecruiters.com/TheracareINC",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/TheracareINC/postings?limit=100&offset=0",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "smartrecruiters board TheracareINC returned an incomplete payload: invalid detail for posting 744000101700921"
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/TheracareINC",
+        "status": 200,
+        "title": "Careers at Theracare INC",
+        "heading": "Theracare INC"
+      },
+      "checked_at": "2026-09-24T00:13:46.775Z"
+    },
+    {
+      "employer": "Asbury Communities",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "smartrecruiters",
+      "board_id": "AsburyCommunities",
+      "careers_url": "https://careers.smartrecruiters.com/AsburyCommunities",
+      "evidence_url": "https://careers.smartrecruiters.com/AsburyCommunities",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/AsburyCommunities/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 135,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Dining Room Attendant",
+          "CNA- PRN",
+          "Well-Being Professional (Wellness Professional)"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/AsburyCommunities",
+        "status": 200,
+        "title": "Careers at Asbury Communities",
+        "heading": "Asbury Communities"
+      },
+      "checked_at": "2026-09-24T00:13:47.167Z"
+    },
+    {
+      "employer": "International SOS Government Medical Services",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "smartrecruiters",
+      "board_id": "InternationalSOSGovernmentMedicalServices",
+      "careers_url": "https://careers.smartrecruiters.com/InternationalSOSGovernmentMedicalServices",
+      "evidence_url": "https://careers.smartrecruiters.com/InternationalSOSGovernmentMedicalServices",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/InternationalSOSGovernmentMedicalServices/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 130,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "CLR Clerk",
+          "Patient Appointment Services (PAS) Clerk",
+          "Public Health Analyst"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/InternationalSOSGovernmentMedicalServices",
+        "status": 200,
+        "title": "Careers at International SOS Government Medical Services",
+        "heading": "International SOS Government Medical Services"
+      },
+      "checked_at": "2026-09-24T00:13:48.162Z"
+    },
+    {
+      "employer": "Senior Resource Group, LLC",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "smartrecruiters",
+      "board_id": "SeniorResourceGroupLLC",
+      "careers_url": "https://careers.smartrecruiters.com/SeniorResourceGroupLLC",
+      "evidence_url": "https://careers.smartrecruiters.com/SeniorResourceGroupLLC",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/SeniorResourceGroupLLC/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 102,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Receptionist NOC Shift - SpringRidge",
+          "LPN - Villa Hermosa",
+          "Housekeeper - SpringRidge"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/SeniorResourceGroupLLC",
+        "status": 200,
+        "title": "Senior Living Careers | Senior Resource Group",
+        "heading": "Helping Where it matters."
+      },
+      "checked_at": "2026-09-24T00:13:48.464Z"
+    },
+    {
+      "employer": "Home Instead",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "smartrecruiters",
+      "board_id": "HomeInsteadCare",
+      "careers_url": "https://careers.smartrecruiters.com/HomeInsteadCare",
+      "evidence_url": "https://careers.smartrecruiters.com/HomeInsteadCare",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/HomeInsteadCare/postings?limit=100&offset=0",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "smartrecruiters board HomeInsteadCare returned an incomplete payload: totalFound exceeds the bounded collection limit"
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/HomeInsteadCare",
+        "status": 200,
+        "title": "Careers at Home Instead",
+        "heading": "Home Instead"
+      },
+      "checked_at": "2026-09-24T00:13:50.489Z"
+    },
+    {
+      "employer": "Motel One",
+      "domain": "",
+      "sector": "hospitality",
+      "provider": "smartrecruiters",
+      "board_id": "MotelOne",
+      "careers_url": "https://careers.smartrecruiters.com/MotelOne",
+      "evidence_url": "https://careers.smartrecruiters.com/MotelOne",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/MotelOne/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 2,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Deli Server/Barista",
+          "Line Cook/Prep Cook"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/MotelOne",
+        "status": 200,
+        "title": "Karriere bei der Motel One Group – Gemeinsam wachsen",
+        "heading": "YouTube Video"
+      },
+      "checked_at": "2026-09-24T00:13:52.496Z"
+    },
+    {
+      "employer": "DO & CO",
+      "domain": "",
+      "sector": "hospitality",
+      "provider": "smartrecruiters",
+      "board_id": "DOCO1",
+      "careers_url": "https://careers.smartrecruiters.com/DOCO1",
+      "evidence_url": "https://careers.smartrecruiters.com/DOCO1",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/DOCO1/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/DOCO1",
+        "status": 200,
+        "title": "Careers at DO &amp; CO",
+        "heading": "DO &amp; CO"
+      },
+      "checked_at": "2026-09-24T00:13:53.695Z"
+    },
+    {
+      "employer": "Privia Health",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "smartrecruiters",
+      "board_id": "PriviaHealth",
+      "careers_url": "https://careers.smartrecruiters.com/PriviaHealth",
+      "evidence_url": "https://careers.smartrecruiters.com/PriviaHealth",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/PriviaHealth/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 47,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Manager, Revenue Cycle",
+          "Funds Flow Staff Accountant",
+          "Sr. Care Center HR Generalist"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/PriviaHealth",
+        "status": 200,
+        "title": "Careers - Help Transform Healthcare | Privia Health",
+        "heading": "Let’s Transform Healthcare Together"
+      },
+      "checked_at": "2026-09-24T00:13:57.293Z"
+    },
+    {
+      "employer": "DENTEGO",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "smartrecruiters",
+      "board_id": "DENTEGO",
+      "careers_url": "https://careers.smartrecruiters.com/DENTEGO",
+      "evidence_url": "https://careers.smartrecruiters.com/DENTEGO",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/DENTEGO/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/DENTEGO",
+        "status": 200,
+        "title": "Careers at DENTEGO",
+        "heading": "DENTEGO"
+      },
+      "checked_at": "2026-09-24T00:13:58.635Z"
+    },
+    {
+      "employer": "Summerset",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "smartrecruiters",
+      "board_id": "Summerset1",
+      "careers_url": "https://careers.smartrecruiters.com/Summerset1",
+      "evidence_url": "https://careers.smartrecruiters.com/Summerset1",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/Summerset1/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/Summerset1",
+        "status": 200,
+        "title": "Careers at Summerset",
+        "heading": "Summerset"
+      },
+      "checked_at": "2026-09-24T00:13:59.814Z"
+    },
+    {
+      "employer": "Christian Living Communities",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "smartrecruiters",
+      "board_id": "ChristianLivingCommunities",
+      "careers_url": "https://careers.smartrecruiters.com/ChristianLivingCommunities",
+      "evidence_url": "https://careers.smartrecruiters.com/ChristianLivingCommunities",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/ChristianLivingCommunities/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 30,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Flex Team RN",
+          "Business Office Coordinator",
+          "QMAP Care Partner (FT) – Wednesday-Saturday, 7:00 AM-3:30 PM"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/ChristianLivingCommunities",
+        "status": 200,
+        "title": "Careers at Christian Living Communities",
+        "heading": "Christian Living Communities"
+      },
+      "checked_at": "2026-09-24T00:14:01.402Z"
+    },
+    {
+      "employer": "The Warehouse Group",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "TheWarehouseGroup1",
+      "careers_url": "https://careers.smartrecruiters.com/TheWarehouseGroup1",
+      "evidence_url": "https://careers.smartrecruiters.com/TheWarehouseGroup1",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/TheWarehouseGroup1/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/TheWarehouseGroup1",
+        "status": 200,
+        "title": "Careers at The Warehouse Group",
+        "heading": "The Warehouse Group"
+      },
+      "checked_at": "2026-09-24T00:14:03.575Z"
+    },
+    {
+      "employer": "Senior Lifestyle",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "smartrecruiters",
+      "board_id": "SeniorLifestyle1",
+      "careers_url": "https://careers.smartrecruiters.com/SeniorLifestyle1",
+      "evidence_url": "https://careers.smartrecruiters.com/SeniorLifestyle1",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/SeniorLifestyle1/postings?limit=100&offset=0",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "smartrecruiters board SeniorLifestyle1 returned an incomplete payload: invalid detail for posting 744000149046329"
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/SeniorLifestyle1",
+        "status": 200,
+        "title": "Careers at Senior Lifestyle",
+        "heading": "Senior Lifestyle"
+      },
+      "checked_at": "2026-09-24T00:14:19.062Z"
+    },
+    {
+      "employer": "Monarch Communities",
+      "domain": "",
+      "sector": "healthcare",
+      "provider": "smartrecruiters",
+      "board_id": "MonarchCommunities",
+      "careers_url": "https://careers.smartrecruiters.com/MonarchCommunities",
+      "evidence_url": "https://careers.smartrecruiters.com/MonarchCommunities",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/MonarchCommunities/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 199,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Care Manager (CNA/CHHA) PT/ Per Diem all shifts",
+          "Care Manager (CNA: Per-Diem)",
+          "Care Manager (CNA: part-time)"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/MonarchCommunities",
+        "status": 200,
+        "title": "Careers at Monarch Communities",
+        "heading": "Monarch Communities"
+      },
+      "checked_at": "2026-09-24T00:14:20.666Z"
+    },
+    {
+      "employer": "Lakeshore Learning Materials, LLC",
+      "domain": "",
+      "sector": "education",
+      "provider": "smartrecruiters",
+      "board_id": "Lakeshore",
+      "careers_url": "https://careers.smartrecruiters.com/Lakeshore",
+      "evidence_url": "https://careers.smartrecruiters.com/Lakeshore",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/Lakeshore/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 123,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Seasonal Sales Associate",
+          "Part-Time Retail Sales Associate",
+          "Part-Time Retail Sales Associate"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/Lakeshore",
+        "status": 200,
+        "title": "Careers at Lakeshore Learning Materials, LLC",
+        "heading": "Lakeshore Learning Materials, LLC"
+      },
+      "checked_at": "2026-09-24T00:14:26.074Z"
+    },
+    {
+      "employer": "H&M Group",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "HMGroup",
+      "careers_url": "https://careers.smartrecruiters.com/HMGroup",
+      "evidence_url": "https://careers.smartrecruiters.com/HMGroup",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/HMGroup/postings?limit=100&offset=0",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "smartrecruiters board HMGroup returned an incomplete payload: invalid detail for posting 744000150174780"
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/HMGroup",
+        "status": 200,
+        "title": "Explore Careers in Fashion at H&amp;M | H&amp;M Careers",
+        "heading": "The journey starts here &#038; it starts with you. it starts with us. changes our industry. builds lasting connections. leads to new paths. unlocks potential. T"
+      },
+      "checked_at": "2026-09-24T00:14:29.109Z"
+    },
+    {
+      "employer": "North40 Outfitters",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "North40Outfitters",
+      "careers_url": "https://careers.smartrecruiters.com/North40Outfitters",
+      "evidence_url": "https://careers.smartrecruiters.com/North40Outfitters",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/North40Outfitters/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 61,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Retail Sales Associate - Lawn & Garden",
+          "Retail Sales Associate - Yard",
+          "Retail Sales Associate - Tack And Pet (East Location)"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/North40Outfitters",
+        "status": 200,
+        "title": "Careers at North40 Outfitters",
+        "heading": "North40 Outfitters"
+      },
+      "checked_at": "2026-09-24T00:14:42.812Z"
+    },
+    {
+      "employer": "Vuori, Inc",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "VuoriInc",
+      "careers_url": "https://careers.smartrecruiters.com/VuoriInc",
+      "evidence_url": "https://careers.smartrecruiters.com/VuoriInc",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/VuoriInc/postings?limit=100&offset=0",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "smartrecruiters board VuoriInc returned an incomplete payload: invalid detail for posting 744000148620559"
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/VuoriInc",
+        "status": 200,
+        "title": "Careers at Vuori, Inc",
+        "heading": "Vuori, Inc"
+      },
+      "checked_at": "2026-09-24T00:14:43.463Z"
+    },
+    {
+      "employer": "RR Donnelley",
+      "domain": "",
+      "sector": "manufacturing",
+      "provider": "smartrecruiters",
+      "board_id": "RRDonnelley",
+      "careers_url": "https://careers.smartrecruiters.com/RRDonnelley",
+      "evidence_url": "https://careers.smartrecruiters.com/RRDonnelley",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/RRDonnelley/postings?limit=100&offset=0",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "smartrecruiters board RRDonnelley returned an incomplete payload: invalid detail for posting 744000002650775"
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/RRDonnelley",
+        "status": 200,
+        "title": "Careers at RR Donnelley",
+        "heading": "RR Donnelley"
+      },
+      "checked_at": "2026-09-24T00:14:58.829Z"
+    },
+    {
+      "employer": "The Tile Shop",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "TheTileShop1",
+      "careers_url": "https://careers.smartrecruiters.com/TheTileShop1",
+      "evidence_url": "https://careers.smartrecruiters.com/TheTileShop1",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/TheTileShop1/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 231,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Assistant Manager",
+          "Sales Associate",
+          "Assistant Manager"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/TheTileShop1",
+        "status": 200,
+        "title": "Careers at The Tile Shop",
+        "heading": "The Tile Shop"
+      },
+      "checked_at": "2026-09-24T00:14:59.751Z"
+    },
+    {
+      "employer": "JYSK",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "JYSK",
+      "careers_url": "https://careers.smartrecruiters.com/JYSK",
+      "evidence_url": "https://careers.smartrecruiters.com/JYSK",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/JYSK/postings?limit=100&offset=0",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "smartrecruiters board JYSK returned an incomplete payload: totalFound exceeds the bounded collection limit"
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/JYSK",
+        "status": 200,
+        "title": "Careers at JYSK",
+        "heading": "JYSK"
+      },
+      "checked_at": "2026-09-24T00:15:01.157Z"
+    },
+    {
+      "employer": "Frasers Group",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "FrasersGroup",
+      "careers_url": "https://careers.smartrecruiters.com/FrasersGroup",
+      "evidence_url": "https://careers.smartrecruiters.com/FrasersGroup",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/FrasersGroup/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/FrasersGroup",
+        "status": 200,
+        "title": "Careers at Frasers Group",
+        "heading": "Frasers Group"
+      },
+      "checked_at": "2026-09-24T00:15:06.305Z"
+    },
+    {
+      "employer": "LVMH Perfumes & Cosmetics",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "LVMHPerfumesCosmetics",
+      "careers_url": "https://careers.smartrecruiters.com/LVMHPerfumesCosmetics",
+      "evidence_url": "https://careers.smartrecruiters.com/LVMHPerfumesCosmetics",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/LVMHPerfumesCosmetics/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 75,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Manager, Retail Education, Travel Retail Americas",
+          "Manager, CRM",
+          "Web Support (2nd Shift)"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/LVMHPerfumesCosmetics",
+        "status": 200,
+        "title": "Careers at LVMH Perfumes &amp; Cosmetics",
+        "heading": "LVMH Perfumes &amp; Cosmetics"
+      },
+      "checked_at": "2026-09-24T00:15:16.103Z"
+    },
+    {
+      "employer": "Expeditors",
+      "domain": "",
+      "sector": "logistics",
+      "provider": "smartrecruiters",
+      "board_id": "Expeditors",
+      "careers_url": "https://careers.smartrecruiters.com/Expeditors",
+      "evidence_url": "https://careers.smartrecruiters.com/Expeditors",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/Expeditors/postings?limit=100&offset=0",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "smartrecruiters board Expeditors returned an incomplete payload: invalid detail for posting 744000151033899"
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/Expeditors",
+        "status": 200,
+        "title": "Careers at Expeditors",
+        "heading": "Expeditors"
+      },
+      "checked_at": "2026-09-24T00:15:16.813Z"
+    },
+    {
+      "employer": "Mattel",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "MattelInc",
+      "careers_url": "https://careers.smartrecruiters.com/MattelInc",
+      "evidence_url": "https://careers.smartrecruiters.com/MattelInc",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/MattelInc/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 288,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Mattel Retail Team Associate - Queens, NY 11373",
+          "Sr Paralegal - Rights Management",
+          "Paralegal - Rights Management"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/MattelInc",
+        "status": 200,
+        "title": "Careers at Mattel",
+        "heading": "Mattel"
+      },
+      "checked_at": "2026-09-24T00:15:34.206Z"
+    },
+    {
+      "employer": "Avery Dennison",
+      "domain": "",
+      "sector": "manufacturing",
+      "provider": "smartrecruiters",
+      "board_id": "AveryDennison",
+      "careers_url": "https://careers.smartrecruiters.com/AveryDennison",
+      "evidence_url": "https://careers.smartrecruiters.com/AveryDennison",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/AveryDennison/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 148,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Engineering and Maintenance Manager",
+          "Label Machine Operator - Sun-Tue 8am-7:30pm/Wed 9:30am-6pm",
+          "Technical Setup Specialist"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/AveryDennison",
+        "status": 200,
+        "title": "Careers at Avery Dennison",
+        "heading": "Avery Dennison"
+      },
+      "checked_at": "2026-09-24T00:16:05.238Z"
+    },
+    {
+      "employer": "Culina Group",
+      "domain": "",
+      "sector": "logistics",
+      "provider": "smartrecruiters",
+      "board_id": "CulinaGroup1",
+      "careers_url": "https://careers.smartrecruiters.com/CulinaGroup1",
+      "evidence_url": "https://careers.smartrecruiters.com/CulinaGroup1",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/CulinaGroup1/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/CulinaGroup1",
+        "status": 200,
+        "title": "Careers at Culina Group",
+        "heading": "Culina Group"
+      },
+      "checked_at": "2026-09-24T00:16:08.923Z"
+    },
+    {
+      "employer": "LEONI",
+      "domain": "",
+      "sector": "manufacturing",
+      "provider": "smartrecruiters",
+      "board_id": "LEONI1",
+      "careers_url": "https://careers.smartrecruiters.com/LEONI1",
+      "evidence_url": "https://careers.smartrecruiters.com/LEONI1",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/LEONI1/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 5,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Automotive E/E Systems Engineer",
+          "Lead Automotive E/E Systems Engineer",
+          "Customer Quality Resident"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/LEONI1",
+        "status": 200,
+        "title": "Jobs &amp; Career | LEONI Group",
+        "heading": "Your empowering connection"
+      },
+      "checked_at": "2026-09-24T00:16:15.562Z"
+    },
+    {
+      "employer": "Public Storage",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "PublicStorage",
+      "careers_url": "https://careers.smartrecruiters.com/PublicStorage",
+      "evidence_url": "https://careers.smartrecruiters.com/PublicStorage",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/PublicStorage/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 665,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "District Manager",
+          "District Manager",
+          "Customer Service - Self Storage Manager"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/PublicStorage",
+        "status": 200,
+        "title": "Careers at Public Storage",
+        "heading": "Public Storage"
+      },
+      "checked_at": "2026-09-24T00:16:16.635Z"
+    },
+    {
+      "employer": "DPD Group UK",
+      "domain": "",
+      "sector": "logistics",
+      "provider": "smartrecruiters",
+      "board_id": "DPDGroupUK1",
+      "careers_url": "https://careers.smartrecruiters.com/DPDGroupUK1",
+      "evidence_url": "https://careers.smartrecruiters.com/DPDGroupUK1",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/DPDGroupUK1/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/DPDGroupUK1",
+        "status": 200,
+        "title": "Careers at DPD Group UK",
+        "heading": "DPD Group UK"
+      },
+      "checked_at": "2026-09-24T00:16:20.113Z"
+    },
+    {
+      "employer": "Brakes Plus",
+      "domain": "",
+      "sector": "manufacturing",
+      "provider": "smartrecruiters",
+      "board_id": "BrakesPlus",
+      "careers_url": "https://careers.smartrecruiters.com/BrakesPlus",
+      "evidence_url": "https://careers.smartrecruiters.com/BrakesPlus",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/BrakesPlus/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 377,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Warehouse Associate",
+          "Automotive Service Advisor",
+          "Automotive Service Advisor"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/BrakesPlus",
+        "status": 200,
+        "title": "Careers at Brakes Plus",
+        "heading": "Brakes Plus"
+      },
+      "checked_at": "2026-09-24T00:16:23.162Z"
+    },
+    {
+      "employer": "Tomra",
+      "domain": "",
+      "sector": "manufacturing",
+      "provider": "smartrecruiters",
+      "board_id": "Tomra",
+      "careers_url": "https://careers.smartrecruiters.com/Tomra",
+      "evidence_url": "https://careers.smartrecruiters.com/Tomra",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/Tomra/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 42,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Maintenance Supervisor",
+          "Redemption Center Associate",
+          "Box Truck Driver"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/Tomra",
+        "status": 200,
+        "title": "Careers at Tomra",
+        "heading": "Tomra"
+      },
+      "checked_at": "2026-09-24T00:16:33.454Z"
+    },
+    {
+      "employer": "PS Logistics",
+      "domain": "",
+      "sector": "logistics",
+      "provider": "smartrecruiters",
+      "board_id": "PSLogistics",
+      "careers_url": "https://careers.smartrecruiters.com/PSLogistics",
+      "evidence_url": "https://careers.smartrecruiters.com/PSLogistics",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/PSLogistics/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 43,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Warehouse Training Supervisor",
+          "Senior Accountant",
+          "Driver Manager"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/PSLogistics",
+        "status": 200,
+        "title": "Careers at PS Logistics",
+        "heading": "PS Logistics"
+      },
+      "checked_at": "2026-09-24T00:16:44.925Z"
+    },
+    {
+      "employer": "Red Bull",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "RedBull",
+      "careers_url": "https://careers.smartrecruiters.com/RedBull",
+      "evidence_url": "https://careers.smartrecruiters.com/RedBull",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/RedBull/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 490,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Sr. Manager, Business Development",
+          "Sr. Manager, Shopper Marketing - Convenience",
+          "Category Development Manager"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/RedBull",
+        "status": 200,
+        "title": "Red Bull Jobs USA: Discover our Career Opportunities",
+        "heading": "Your Journey Starts here"
+      },
+      "checked_at": "2026-09-24T00:16:49.251Z"
+    },
+    {
+      "employer": "Bosch Group",
+      "domain": "",
+      "sector": "manufacturing",
+      "provider": "smartrecruiters",
+      "board_id": "BoschGroup",
+      "careers_url": "https://careers.smartrecruiters.com/BoschGroup",
+      "evidence_url": "https://careers.smartrecruiters.com/BoschGroup",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/BoschGroup/postings?limit=100&offset=0",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "smartrecruiters board BoschGroup returned an incomplete payload: totalFound exceeds the bounded collection limit"
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/BoschGroup",
+        "status": 200,
+        "title": "Careers at Bosch",
+        "heading": "Work LikeABosch"
+      },
+      "checked_at": "2026-09-24T00:16:50.252Z"
+    },
+    {
+      "employer": "Renesas Electronics",
+      "domain": "",
+      "sector": "manufacturing",
+      "provider": "smartrecruiters",
+      "board_id": "RenesasElectronics",
+      "careers_url": "https://careers.smartrecruiters.com/RenesasElectronics",
+      "evidence_url": "https://careers.smartrecruiters.com/RenesasElectronics",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/RenesasElectronics/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 187,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Engineering Technician 4",
+          "Sr. Staff Supply Chain Operations Planner",
+          "Mgr, Marketing Ops"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/RenesasElectronics",
+        "status": 200,
+        "title": "Careers at Renesas Electronics",
+        "heading": "Renesas Electronics"
+      },
+      "checked_at": "2026-09-24T00:16:57.542Z"
+    },
+    {
+      "employer": "Kronospan",
+      "domain": "",
+      "sector": "manufacturing",
+      "provider": "smartrecruiters",
+      "board_id": "Kronospan",
+      "careers_url": "https://careers.smartrecruiters.com/Kronospan",
+      "evidence_url": "https://careers.smartrecruiters.com/Kronospan",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/Kronospan/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 50,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "General Laborer",
+          "Commercial / Technical Internship",
+          "Particle Board Maintenance Tech, Rotating Shift"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/Kronospan",
+        "status": 200,
+        "title": "Careers at Kronospan",
+        "heading": "Kronospan"
+      },
+      "checked_at": "2026-09-24T00:17:04.058Z"
+    },
+    {
+      "employer": "Techo-Bloc",
+      "domain": "",
+      "sector": "manufacturing",
+      "provider": "smartrecruiters",
+      "board_id": "techo-bloc",
+      "careers_url": "https://careers.smartrecruiters.com/techo-bloc",
+      "evidence_url": "https://careers.smartrecruiters.com/techo-bloc",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/techo-bloc/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 36,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Production Machine Operator",
+          "Forklift Operator",
+          "Outside Sales Representative"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/techo-bloc",
+        "status": 200,
+        "title": "Careers at Techo-Bloc",
+        "heading": "Techo-Bloc"
+      },
+      "checked_at": "2026-09-24T00:17:06.332Z"
+    },
+    {
+      "employer": "REXEL",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "REXEL1",
+      "careers_url": "https://careers.smartrecruiters.com/REXEL1",
+      "evidence_url": "https://careers.smartrecruiters.com/REXEL1",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/REXEL1/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 254,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Manager Region Procurement",
+          "Early Morning Branch Driver",
+          "Sales Trainee"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/REXEL1",
+        "status": 200,
+        "title": "Careers at REXEL",
+        "heading": "REXEL"
+      },
+      "checked_at": "2026-09-24T00:17:09.099Z"
+    },
+    {
+      "employer": "National Vision",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "NationalVision1",
+      "careers_url": "https://careers.smartrecruiters.com/NationalVision1",
+      "evidence_url": "https://careers.smartrecruiters.com/NationalVision1",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/NationalVision1/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 859,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Sales Associate – Optical - Part Time",
+          "Sales Associate - Optical Specialist - Part Time - Bilingual Spanish",
+          "Front Desk Receptionist - Part Time"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/NationalVision1",
+        "status": 200,
+        "title": "Careers at National Vision",
+        "heading": "National Vision"
+      },
+      "checked_at": "2026-09-24T00:17:12.070Z"
+    },
+    {
+      "employer": "Delivery Hero",
+      "domain": "",
+      "sector": "logistics",
+      "provider": "smartrecruiters",
+      "board_id": "DeliveryHero",
+      "careers_url": "https://careers.smartrecruiters.com/DeliveryHero",
+      "evidence_url": "https://careers.smartrecruiters.com/DeliveryHero",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/DeliveryHero/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/DeliveryHero",
+        "status": 200,
+        "title": "Careers at Delivery Hero",
+        "heading": "Delivery Hero"
+      },
+      "checked_at": "2026-09-24T00:17:13.355Z"
+    },
+    {
+      "employer": "ALDI Stores",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "ALDIStores",
+      "careers_url": "https://careers.smartrecruiters.com/ALDIStores",
+      "evidence_url": "https://careers.smartrecruiters.com/ALDIStores",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/ALDIStores/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/ALDIStores",
+        "status": 200,
+        "title": "Careers at ALDI Stores",
+        "heading": "ALDI Stores"
+      },
+      "checked_at": "2026-09-24T00:17:13.550Z"
+    },
+    {
+      "employer": "Redcare Pharmacy",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "Redcare-Pharmacy",
+      "careers_url": "https://careers.smartrecruiters.com/Redcare-Pharmacy",
+      "evidence_url": "https://careers.smartrecruiters.com/Redcare-Pharmacy",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/Redcare-Pharmacy/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/Redcare-Pharmacy",
+        "status": 200,
+        "title": "Careers at Redcare Pharmacy",
+        "heading": "Redcare Pharmacy"
+      },
+      "checked_at": "2026-09-24T00:17:16.907Z"
+    },
+    {
+      "employer": "Groupement Mousquetaires",
+      "domain": "",
+      "sector": "retail",
+      "provider": "smartrecruiters",
+      "board_id": "GroupementMousquetaires3",
+      "careers_url": "https://careers.smartrecruiters.com/GroupementMousquetaires3",
+      "evidence_url": "https://careers.smartrecruiters.com/GroupementMousquetaires3",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/GroupementMousquetaires3/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/GroupementMousquetaires3",
+        "status": null,
+        "title": "",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:17:18.915Z"
+    },
+    {
+      "employer": "InPost",
+      "domain": "",
+      "sector": "logistics",
+      "provider": "smartrecruiters",
+      "board_id": "InPost",
+      "careers_url": "https://careers.smartrecruiters.com/InPost",
+      "evidence_url": "https://careers.smartrecruiters.com/InPost",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/InPost/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/InPost",
+        "status": 200,
+        "title": "Careers at InPost",
+        "heading": "InPost"
+      },
+      "checked_at": "2026-09-24T00:17:20.654Z"
+    },
+    {
+      "employer": "Michelberger Hotel",
+      "domain": "michelbergerhotel.com",
+      "sector": "hospitality",
+      "provider": "personio",
+      "board_id": "monaco-freunde-gmbh-co-kg.jobs.personio.de",
+      "careers_url": "https://monaco-freunde-gmbh-co-kg.jobs.personio.de/",
+      "evidence_url": "https://monaco-freunde-gmbh-co-kg.jobs.personio.de/",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Personio XML feed",
+      "verification": {
+        "endpoint": "https://monaco-freunde-gmbh-co-kg.jobs.personio.de/xml?language=en",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "personio board monaco-freunde-gmbh-co-kg.jobs.personio.de returned an incomplete payload"
+      },
+      "robots": {
+        "url": "https://monaco-freunde-gmbh-co-kg.jobs.personio.de/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.personio.com/legal/terms-of-service/",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://monaco-freunde-gmbh-co-kg.jobs.personio.de/",
+        "status": 200,
+        "title": "Jobs bei Michelberger Hotel",
+        "heading": "Offene Stellen"
+      },
+      "checked_at": "2026-09-24T00:17:22.945Z"
+    },
+    {
+      "employer": "Primestar Group",
+      "domain": "primestar-hospitality.com",
+      "sector": "hospitality",
+      "provider": "personio",
+      "board_id": "primestar-hospitality.jobs.personio.de",
+      "careers_url": "https://primestar-hospitality.jobs.personio.de/",
+      "evidence_url": "https://primestar-hospitality.jobs.personio.de/",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Personio XML feed",
+      "verification": {
+        "endpoint": "https://primestar-hospitality.jobs.personio.de/xml?language=en",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "personio board primestar-hospitality.jobs.personio.de returned an incomplete payload"
+      },
+      "robots": {
+        "url": "https://primestar-hospitality.jobs.personio.de/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.personio.com/legal/terms-of-service/",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://primestar-hospitality.jobs.personio.de/",
+        "status": 200,
+        "title": "Jobs bei Primestar Group Karriere",
+        "heading": "Offene Stellen"
+      },
+      "checked_at": "2026-09-24T00:17:24.531Z"
+    },
+    {
+      "employer": "Reverion",
+      "domain": "reverion.com",
+      "sector": "manufacturing",
+      "provider": "personio",
+      "board_id": "reverion.jobs.personio.de",
+      "careers_url": "https://reverion.jobs.personio.de/",
+      "evidence_url": "https://reverion.jobs.personio.de/",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Personio XML feed",
+      "verification": {
+        "endpoint": "https://reverion.jobs.personio.de/xml?language=en",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "personio board reverion.jobs.personio.de returned an incomplete payload"
+      },
+      "robots": {
+        "url": "https://reverion.jobs.personio.de/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://reverion.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://reverion.jobs.personio.de/",
+        "status": 200,
+        "title": "Jobs bei Reverion",
+        "heading": "Gestalte die Zukunft der erneuerbaren Energie!"
+      },
+      "checked_at": "2026-09-24T00:17:26.957Z"
+    },
+    {
+      "employer": "RHK",
+      "domain": "rhk.de",
+      "sector": "hospitality",
+      "provider": "personio",
+      "board_id": "rhk.jobs.personio.de",
+      "careers_url": "https://rhk.jobs.personio.de/",
+      "evidence_url": "https://rhk.jobs.personio.de/",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Personio XML feed",
+      "verification": {
+        "endpoint": "https://rhk.jobs.personio.de/xml?language=en",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://rhk.jobs.personio.de/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.personio.com/legal/terms-of-service/",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://rhk.jobs.personio.de/",
+        "status": 200,
+        "title": "Jobs bei",
+        "heading": "Offene Stellen"
+      },
+      "checked_at": "2026-09-24T00:17:28.606Z"
+    },
+    {
+      "employer": "Voiceline",
+      "domain": "voiceline.com",
+      "sector": "manufacturing",
+      "provider": "personio",
+      "board_id": "voiceline.jobs.personio.de",
+      "careers_url": "https://voiceline.jobs.personio.de/",
+      "evidence_url": "https://voiceline.jobs.personio.de/",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Personio XML feed",
+      "verification": {
+        "endpoint": "https://voiceline.jobs.personio.de/xml?language=en",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "personio board voiceline.jobs.personio.de returned 404"
+      },
+      "robots": {
+        "url": "https://voiceline.jobs.personio.de/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://voiceline.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://voiceline.jobs.personio.de/",
+        "status": 200,
+        "title": "Jobs at",
+        "heading": "Open positions"
+      },
+      "checked_at": "2026-09-24T00:17:31.348Z"
+    },
+    {
+      "employer": "Continental Group Sector ContiTech",
+      "domain": "",
+      "sector": "manufacturing",
+      "provider": "smartrecruiters",
+      "board_id": "ContinentalGroupSectorContiTech",
+      "careers_url": "https://careers.smartrecruiters.com/ContinentalGroupSectorContiTech",
+      "evidence_url": "https://careers.smartrecruiters.com/ContinentalGroupSectorContiTech",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/ContinentalGroupSectorContiTech/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 75,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Material Planner",
+          "Product Manager - Braided Industrial Hose",
+          "SAP S/4HANA Plant Maintenance Local Key User (Temporary Assignment)"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/ContinentalGroupSectorContiTech",
+        "status": 200,
+        "title": "Careers at Continental Group Sector ContiTech",
+        "heading": "Continental Group Sector ContiTech"
+      },
+      "checked_at": "2026-09-24T00:17:32.892Z"
+    },
+    {
+      "employer": "Best Logistics Group",
+      "domain": "bestlogisticsgroup.com",
+      "sector": "logistics",
+      "provider": "recruitee",
+      "board_id": "bestlogisticsgroup",
+      "careers_url": "https://bestlogisticsgroup.recruitee.com/",
+      "evidence_url": "https://bestlogisticsgroup.recruitee.com/",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Recruitee offers API",
+      "verification": {
+        "endpoint": "https://bestlogisticsgroup.recruitee.com/api/offers/",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 7,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Driver Processor",
+          "Strategic Maintenance Manager",
+          "Logistics Account Manager"
+        ]
+      },
+      "robots": {
+        "url": "https://bestlogisticsgroup.recruitee.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://recruitee.com/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://bestlogisticsgroup.recruitee.com/",
+        "status": 200,
+        "title": "Homepage",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:17:35.980Z"
+    },
+    {
+      "employer": "iits",
+      "domain": "iits.de",
+      "sector": "manufacturing",
+      "provider": "personio",
+      "board_id": "iits.jobs.personio.de",
+      "careers_url": "https://iits.jobs.personio.de/",
+      "evidence_url": "https://iits.jobs.personio.de/",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Personio XML feed",
+      "verification": {
+        "endpoint": "https://iits.jobs.personio.de/xml?language=en",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "personio board iits.jobs.personio.de returned an incomplete payload"
+      },
+      "robots": {
+        "url": "https://iits.jobs.personio.de/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.personio.com/legal/terms-of-service/",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://iits.jobs.personio.de/",
+        "status": 200,
+        "title": "Jobs bei",
+        "heading": "Offene Stellen"
+      },
+      "checked_at": "2026-09-24T00:17:38.376Z"
+    },
+    {
+      "employer": "Odyssey Hotel Group",
+      "domain": "odysseyhotelgroup.com",
+      "sector": "hospitality",
+      "provider": "recruitee",
+      "board_id": "odysseyhotelgroup",
+      "careers_url": "https://odysseyhotelgroup.recruitee.com/",
+      "evidence_url": "https://odysseyhotelgroup.recruitee.com/",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Recruitee offers API",
+      "verification": {
+        "endpoint": "https://odysseyhotelgroup.recruitee.com/api/offers/",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 52,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://odysseyhotelgroup.recruitee.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://recruitee.com/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://odysseyhotelgroup.recruitee.com/",
+        "status": 200,
+        "title": "Homepage",
+        "heading": "YOUR SUCCESS IS OUR STORY"
+      },
+      "checked_at": "2026-09-24T00:17:38.782Z"
+    },
+    {
+      "employer": "OpenCorporates",
+      "domain": "opencorporates.com",
+      "sector": "finance",
+      "provider": "recruitee",
+      "board_id": "opencorporates",
+      "careers_url": "https://opencorporates.recruitee.com/",
+      "evidence_url": "https://opencorporates.recruitee.com/",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Recruitee offers API",
+      "verification": {
+        "endpoint": "https://opencorporates.recruitee.com/api/offers/",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://opencorporates.recruitee.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://recruitee.com/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://opencorporates.recruitee.com/",
+        "status": 200,
+        "title": "Homepage",
+        "heading": "Join OpenCorporates and make a"
+      },
+      "checked_at": "2026-09-24T00:17:41.305Z"
+    },
+    {
+      "employer": "The Hospitality Recruiters",
+      "domain": "thehospitalityrecruiters.com",
+      "sector": "hospitality",
+      "provider": "recruitee",
+      "board_id": "thehospitalityrecruiters",
+      "careers_url": "https://thehospitalityrecruiters.recruitee.com/",
+      "evidence_url": "https://thehospitalityrecruiters.recruitee.com/",
+      "evidence_note": "board enumerated by targeted cohort research; verified via the public Recruitee offers API",
+      "verification": {
+        "endpoint": "https://thehospitalityrecruiters.recruitee.com/api/offers/",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 56,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://thehospitalityrecruiters.recruitee.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://recruitee.com/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://thehospitalityrecruiters.recruitee.com/",
+        "status": 200,
+        "title": "The Hospitality Recruiters Vacatures",
+        "heading": "De wereld ligt aan je voeten vind je droomjob in hospitality!"
+      },
+      "checked_at": "2026-09-24T00:17:42.288Z"
+    },
+    {
+      "employer": "Syngenta Group",
+      "domain": "",
+      "sector": "manufacturing",
+      "provider": "smartrecruiters",
+      "board_id": "SyngentaGroup",
+      "careers_url": "https://careers.smartrecruiters.com/SyngentaGroup",
+      "evidence_url": "https://careers.smartrecruiters.com/SyngentaGroup",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/SyngentaGroup/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 181,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Research Associate 2",
+          "Senior Scientist",
+          "Inventory Associate"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/SyngentaGroup",
+        "status": 200,
+        "title": "Careers and jobs at Syngenta",
+        "heading": "[[ job_loaded.title ]]"
+      },
+      "checked_at": "2026-09-24T00:17:44.256Z"
+    },
+    {
+      "employer": "Apex Space",
+      "domain": "apexspace.com",
+      "sector": "manufacturing",
+      "provider": "ashby",
+      "board_id": "apex-technology-inc",
+      "careers_url": "https://jobs.ashbyhq.com/apex-technology-inc",
+      "evidence_url": "https://www.apexspace.com/careers",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/apex-technology-inc",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 116,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Principal Spacecraft GNC Engineer",
+          "Mission Integration Engineer",
+          "Senior Flight Software Engineer"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://apexspace.com/privacy",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/apex-technology-inc",
+        "status": 200,
+        "title": "Apex Technology, Inc. Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:17:44.759Z"
+    },
+    {
+      "employer": "Brain Corp",
+      "domain": "braincorp.com",
+      "sector": "manufacturing",
+      "provider": "greenhouse",
+      "board_id": "braincorporation",
+      "careers_url": "https://job-boards.greenhouse.io/braincorporation",
+      "evidence_url": "https://www.braincorp.com/open-positions",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/braincorporation/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 10,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://braincorp.com/legal",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/braincorporation",
+        "status": 200,
+        "title": "Open positions",
+        "heading": "Open positions"
+      },
+      "checked_at": "2026-09-24T00:17:46.218Z"
+    },
+    {
+      "employer": "Brilliant.org",
+      "domain": "brilliant.org",
+      "sector": "education",
+      "provider": "lever",
+      "board_id": "brilliant",
+      "careers_url": "https://jobs.lever.co/brilliant",
+      "evidence_url": "https://brilliant.org/careers/",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/brilliant?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 4,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/brilliant",
+        "status": 200,
+        "title": "Brilliant",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:17:46.263Z"
+    },
+    {
+      "employer": "Natera",
+      "domain": "natera.com",
+      "sector": "healthcare",
+      "provider": "greenhouse",
+      "board_id": "natera",
+      "careers_url": "https://job-boards.greenhouse.io/natera",
+      "evidence_url": "https://www.natera.com/company/careers/",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/natera/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 59,
+        "excluded_non_us": 142,
+        "sample_titles": [
+          "Accessioning Team Runner",
+          "Account Nephrology Representative",
+          "Account Nephrology Representative"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://natera.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/natera",
+        "status": 200,
+        "title": "Jobs at Natera",
+        "heading": "Current openings at Natera"
+      },
+      "checked_at": "2026-09-24T00:17:50.305Z"
+    },
+    {
+      "employer": "Equinox",
+      "domain": "",
+      "sector": "hospitality",
+      "provider": "smartrecruiters",
+      "board_id": "Equinox",
+      "careers_url": "https://careers.smartrecruiters.com/Equinox",
+      "evidence_url": "https://careers.smartrecruiters.com/Equinox",
+      "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API",
+      "verification": {
+        "endpoint": "https://api.smartrecruiters.com/v1/companies/Equinox/postings?limit=100&offset=0",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 674,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Assistant General Manager, Nashville",
+          "Maintenance Manager, Nashville",
+          "Membership Sales Advisors, San Ramon"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.smartrecruiters.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.smartrecruiters.com/terms-of-service/",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://careers.smartrecruiters.com/Equinox",
+        "status": 200,
+        "title": "Careers at Equinox",
+        "heading": "Equinox"
+      },
+      "checked_at": "2026-09-24T00:18:44.995Z"
+    }
+  ]
+}

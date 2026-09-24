@@ -1,0 +1,228 @@
+{
+  "generated_at": "2026-09-24T00:29:51.219Z",
+  "seeds": "/tmp/personio-seeds.json",
+  "counts": {
+    "seeds": 6,
+    "candidates": 6,
+    "verified": 1,
+    "verified_with_jobs": 0,
+    "robots_disallow": 0
+  },
+  "candidates": [
+    {
+      "employer": "MJ Hotelbetrieb",
+      "domain": "mjhotel.at",
+      "sector": "hospitality",
+      "provider": "personio",
+      "board_id": "mjhotel.jobs.personio.de",
+      "careers_url": "https://mjhotel.jobs.personio.de/",
+      "evidence_url": "https://mjhotel.jobs.personio.de/",
+      "evidence_note": "personio board enumerated by public web search (Vienna hotel group)",
+      "verification": {
+        "endpoint": "https://mjhotel.jobs.personio.de/xml?language=en",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "personio board mjhotel.jobs.personio.de returned an incomplete payload"
+      },
+      "robots": {
+        "url": "https://mjhotel.jobs.personio.de/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.personio.com/legal/terms-of-service/",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://mjhotel.jobs.personio.de/",
+        "status": 200,
+        "title": "Jobs bei MJ Hotelbetrieb GmbH - Imperial Riding School, Autograph Collection",
+        "heading": "Offene Stellen"
+      },
+      "checked_at": "2026-09-24T00:29:41.819Z"
+    },
+    {
+      "employer": "Distran",
+      "domain": "distran.com",
+      "sector": "manufacturing",
+      "provider": "personio",
+      "board_id": "distran.jobs.personio.com",
+      "careers_url": "https://distran.jobs.personio.com/",
+      "evidence_url": "https://distran.jobs.personio.com/",
+      "evidence_note": "personio board enumerated by public web search (US-location posting: Field Application Engineer, Remote Texas (US))",
+      "verification": {
+        "endpoint": "https://distran.jobs.personio.com/xml?language=en",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 3,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://distran.jobs.personio.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.personio.com/legal/terms-of-service/",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://distran.jobs.personio.com/",
+        "status": 200,
+        "title": "Jobs at",
+        "heading": "Open positions"
+      },
+      "checked_at": "2026-09-24T00:29:43.580Z"
+    },
+    {
+      "employer": "AVIAN",
+      "domain": "avian.ch",
+      "sector": "manufacturing",
+      "provider": "personio",
+      "board_id": "avian.jobs.personio.com",
+      "careers_url": "https://avian.jobs.personio.com/",
+      "evidence_url": "https://avian.jobs.personio.com/",
+      "evidence_note": "personio board enumerated by public web search (US-location posting: Computer Vision Applications Engineer, Zurich US (Remote))",
+      "verification": {
+        "endpoint": "https://avian.jobs.personio.com/xml?language=en",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "personio board avian.jobs.personio.com returned an incomplete payload"
+      },
+      "robots": {
+        "url": "https://avian.jobs.personio.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.personio.com/legal/terms-of-service/",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://avian.jobs.personio.com/",
+        "status": 200,
+        "title": "Jobs at AVIAN",
+        "heading": "Open positions"
+      },
+      "checked_at": "2026-09-24T00:29:43.695Z"
+    },
+    {
+      "employer": "Personio Open Jobs",
+      "domain": "personio.com",
+      "sector": "manufacturing",
+      "provider": "personio",
+      "board_id": "open.jobs.personio.com",
+      "careers_url": "https://open.jobs.personio.com/",
+      "evidence_url": "https://open.jobs.personio.com/",
+      "evidence_note": "personio board enumerated by public web search",
+      "verification": {
+        "endpoint": "https://open.jobs.personio.com/xml?language=en",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "personio board open.jobs.personio.com returned an incomplete payload"
+      },
+      "robots": {
+        "url": "https://open.jobs.personio.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.personio.com/legal/terms-of-service/",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://open.jobs.personio.com/",
+        "status": 200,
+        "title": "Jobs at",
+        "heading": "Open positions"
+      },
+      "checked_at": "2026-09-24T00:29:43.957Z"
+    },
+    {
+      "employer": "DESOTEC",
+      "domain": "desotec.com",
+      "sector": "manufacturing",
+      "provider": "personio",
+      "board_id": "desotec.jobs.personio.com",
+      "careers_url": "https://desotec.jobs.personio.com/",
+      "evidence_url": "https://desotec.jobs.personio.com/",
+      "evidence_note": "personio board enumerated by public web search (US-location posting at US, Houston)",
+      "verification": {
+        "endpoint": "https://desotec.jobs.personio.com/xml?language=en",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "personio board desotec.jobs.personio.com returned an incomplete payload"
+      },
+      "robots": {
+        "url": "https://desotec.jobs.personio.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://desotec.com/legal",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://desotec.jobs.personio.com/",
+        "status": 200,
+        "title": "Jobs at",
+        "heading": "Open positions"
+      },
+      "checked_at": "2026-09-24T00:29:45.697Z"
+    },
+    {
+      "employer": "AUVESY-MDT",
+      "domain": "auvesy-mdt.com",
+      "sector": "manufacturing",
+      "provider": "personio",
+      "board_id": "auvesy-mdt-holding-gmbh.jobs.personio.com",
+      "careers_url": "https://auvesy-mdt-holding-gmbh.jobs.personio.com/",
+      "evidence_url": "https://auvesy-mdt-holding-gmbh.jobs.personio.com/",
+      "evidence_note": "personio board enumerated by public web search (US-location posting: Solution Engineer - Americas, US-Remote/US-Alpharetta)",
+      "verification": {
+        "endpoint": "https://auvesy-mdt-holding-gmbh.jobs.personio.com/xml?language=en",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "personio board auvesy-mdt-holding-gmbh.jobs.personio.com returned an incomplete payload"
+      },
+      "robots": {
+        "url": "https://auvesy-mdt-holding-gmbh.jobs.personio.com/robots.txt",
+        "status": 404,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://auvesy-mdt.com/legal",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://auvesy-mdt-holding-gmbh.jobs.personio.com/",
+        "status": 200,
+        "title": "Jobs at AMDT",
+        "heading": "Open positions"
+      },
+      "checked_at": "2026-09-24T00:29:51.218Z"
+    }
+  ]
+}

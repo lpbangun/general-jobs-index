@@ -1111,10 +1111,10 @@
   },
   {
     "employer": "Deepl",
-    "domain": "linkedin.com",
+    "domain": "deepl.com",
     "sector": "finance",
     "sector_basis": "source_hint",
-    "careers_url": "https://linkedin.com/",
+    "careers_url": "https://www.deepl.com/en/careers",
     "provider": null,
     "board_id": null,
     "geography": "US-eligible postings, including global/unspecified remote",
@@ -2461,30 +2461,30 @@
   },
   {
     "employer": "Anterior",
-    "domain": "xn--xp5a.anterior.app",
+    "domain": "anterior.com",
     "sector": "healthcare",
-    "sector_basis": "source_hint",
-    "careers_url": "https://xn--xp5a.anterior.app/",
-    "provider": null,
-    "board_id": null,
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.ashbyhq.com/anterior",
+    "provider": "ashby",
+    "board_id": "anterior",
     "geography": "US-eligible postings, including global/unspecified remote",
     "permission": {
-      "access_mode": null,
-      "robots_url": null,
-      "terms_url": null,
-      "reviewed_by": null,
-      "reviewed_at": null
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
     },
     "redistribution": "metadata_only",
     "rate_limit": {
       "max_rps": 0.5,
       "honor_retry_after": true
     },
-    "review_status": "pending",
+    "review_status": "approved",
     "discovery": {
-      "kind": "cleared_index",
-      "evidence_url": "https://news.ycombinator.com/item?id=49527193",
-      "source_id": "hn-who-is-hiring"
+      "kind": "manual",
+      "evidence_url": "https://jobs.ashbyhq.com/anterior",
+      "source_id": "cohort-research-2026-09"
     },
     "last_fetched_at": null,
     "last_status": null
@@ -2875,6 +2875,936 @@
       "kind": "cleared_index",
       "evidence_url": "https://news.ycombinator.com/item?id=49524580",
       "source_id": "hn-who-is-hiring"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Oklo",
+    "domain": "oklo.com",
+    "sector": "manufacturing",
+    "sector_basis": "reviewed",
+    "careers_url": "https://job-boards.greenhouse.io/oklo",
+    "provider": "greenhouse",
+    "board_id": "oklo",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://job-boards.greenhouse.io/oklo",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Care Access",
+    "domain": "careaccess.com",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "careers_url": "https://job-boards.greenhouse.io/careaccess",
+    "provider": "greenhouse",
+    "board_id": "careaccess",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://job-boards.greenhouse.io/careaccess",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Maven Clinic",
+    "domain": "mavenclinic.com",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "careers_url": "https://job-boards.greenhouse.io/mavenclinic",
+    "provider": "greenhouse",
+    "board_id": "mavenclinic",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://job-boards.greenhouse.io/mavenclinic",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Coursera",
+    "domain": "coursera.org",
+    "sector": "education",
+    "sector_basis": "reviewed",
+    "careers_url": "https://job-boards.greenhouse.io/coursera",
+    "provider": "greenhouse",
+    "board_id": "coursera",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://job-boards.greenhouse.io/coursera",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Duolingo",
+    "domain": "duolingo.com",
+    "sector": "education",
+    "sector_basis": "reviewed",
+    "careers_url": "https://job-boards.greenhouse.io/duolingo",
+    "provider": "greenhouse",
+    "board_id": "duolingo",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://job-boards.greenhouse.io/duolingo",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Flexport",
+    "domain": "flexport.com",
+    "sector": "logistics",
+    "sector_basis": "reviewed",
+    "careers_url": "https://job-boards.greenhouse.io/flexport",
+    "provider": "greenhouse",
+    "board_id": "flexport",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://job-boards.greenhouse.io/flexport",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Cargomatic",
+    "domain": "cargomatic.com",
+    "sector": "logistics",
+    "sector_basis": "reviewed",
+    "careers_url": "https://job-boards.greenhouse.io/cargomatic",
+    "provider": "greenhouse",
+    "board_id": "cargomatic",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://job-boards.greenhouse.io/cargomatic",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Bombas",
+    "domain": "bombas.com",
+    "sector": "retail",
+    "sector_basis": "reviewed",
+    "careers_url": "https://job-boards.greenhouse.io/bombas",
+    "provider": "greenhouse",
+    "board_id": "bombas",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://job-boards.greenhouse.io/bombas",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Convene Hospitality Group",
+    "domain": "convene.com",
+    "sector": "hospitality",
+    "sector_basis": "reviewed",
+    "careers_url": "https://job-boards.greenhouse.io/convene",
+    "provider": "greenhouse",
+    "board_id": "convene",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://job-boards.greenhouse.io/convene",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "SentiLink",
+    "domain": "sentilink.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.ashbyhq.com/sentilink",
+    "provider": "ashby",
+    "board_id": "sentilink",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://jobs.ashbyhq.com/sentilink",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Berkshire Hathaway Homestate Companies",
+    "domain": "bhhc.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.lever.co/bhhc",
+    "provider": "lever",
+    "board_id": "bhhc",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://jobs.lever.co/bhhc",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Findigs",
+    "domain": "findigs.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.lever.co/findigs",
+    "provider": "lever",
+    "board_id": "findigs",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://jobs.lever.co/findigs",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Ro",
+    "domain": "ro.co",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.lever.co/ro",
+    "provider": "lever",
+    "board_id": "ro",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://jobs.lever.co/ro",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "The Menta Education Group",
+    "domain": "menta.com",
+    "sector": "education",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.lever.co/menta",
+    "provider": "lever",
+    "board_id": "menta",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://menta.com/careers",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Insomnia Cookies",
+    "domain": "insomniacookies.com",
+    "sector": "hospitality",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.lever.co/insomniacookies",
+    "provider": "lever",
+    "board_id": "insomniacookies",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://jobs.lever.co/insomniacookies",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "CSC Generation",
+    "domain": "cscgeneration.com",
+    "sector": "retail",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.lever.co/cscgeneration-2",
+    "provider": "lever",
+    "board_id": "cscgeneration-2",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://jobs.lever.co/cscgeneration-2",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Fi",
+    "domain": "tryfi.com",
+    "sector": "retail",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.lever.co/fi",
+    "provider": "lever",
+    "board_id": "fi",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://jobs.lever.co/fi",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Arrive Logistics",
+    "domain": "arrivelogistics.com",
+    "sector": "logistics",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.lever.co/arrivelogistics",
+    "provider": "lever",
+    "board_id": "arrivelogistics",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://jobs.lever.co/arrivelogistics",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "FVI School of Nursing and Technology",
+    "domain": "fvi.edu",
+    "sector": "education",
+    "sector_basis": "reviewed",
+    "careers_url": "https://apply.workable.com/fvi-school-of-nursing-and-technology/",
+    "provider": "workable",
+    "board_id": "fvi-school-of-nursing-and-technology",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://www.workable.com/robots.txt",
+      "terms_url": "https://www.workable.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://apply.workable.com/fvi-school-of-nursing-and-technology/",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Indian Creek School",
+    "domain": "indiancreekschool.org",
+    "sector": "education",
+    "sector_basis": "reviewed",
+    "careers_url": "https://apply.workable.com/indiancreekschool/",
+    "provider": "workable",
+    "board_id": "indiancreekschool",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://www.workable.com/robots.txt",
+      "terms_url": "https://www.workable.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://apply.workable.com/indiancreekschool/",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Phoenix Home Care and Hospice",
+    "domain": "phoenixhomehc.com",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "careers_url": "https://apply.workable.com/phoenix-home-care-and-hospice/",
+    "provider": "workable",
+    "board_id": "phoenix-home-care-and-hospice",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://www.workable.com/robots.txt",
+      "terms_url": "https://www.workable.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://apply.workable.com/phoenix-home-care-and-hospice/",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Alexander Dennis",
+    "domain": "alexander-dennis.com",
+    "sector": "manufacturing",
+    "sector_basis": "reviewed",
+    "careers_url": "https://apply.workable.com/alexander-dennis/",
+    "provider": "workable",
+    "board_id": "alexander-dennis",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://www.workable.com/robots.txt",
+      "terms_url": "https://www.workable.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://apply.workable.com/alexander-dennis/",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Carewell",
+    "domain": "carewell.com",
+    "sector": "retail",
+    "sector_basis": "reviewed",
+    "careers_url": "https://apply.workable.com/carewell/",
+    "provider": "workable",
+    "board_id": "carewell",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://www.workable.com/robots.txt",
+      "terms_url": "https://www.workable.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://apply.workable.com/carewell/",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Thomas Creek Woodworks",
+    "domain": "thomascreekww.com",
+    "sector": "manufacturing",
+    "sector_basis": "reviewed",
+    "careers_url": "https://apply.workable.com/thomascreek/",
+    "provider": "workable",
+    "board_id": "thomascreek",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://www.workable.com/robots.txt",
+      "terms_url": "https://www.workable.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://apply.workable.com/thomascreek/",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Experian",
+    "domain": "experian.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.smartrecruiters.com/Experian",
+    "provider": "smartrecruiters",
+    "board_id": "Experian",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.smartrecruiters.com/robots.txt",
+      "terms_url": "https://www.smartrecruiters.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://jobs.smartrecruiters.com/Experian",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Lakeshore Learning Materials, LLC",
+    "domain": "lakeshorelearning.com",
+    "sector": "education",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.smartrecruiters.com/Lakeshore",
+    "provider": "smartrecruiters",
+    "board_id": "Lakeshore",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.smartrecruiters.com/robots.txt",
+      "terms_url": "https://www.smartrecruiters.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://jobs.smartrecruiters.com/Lakeshore",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "National Vision",
+    "domain": "nationalvision.com",
+    "sector": "retail",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.smartrecruiters.com/NationalVision1",
+    "provider": "smartrecruiters",
+    "board_id": "NationalVision1",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.smartrecruiters.com/robots.txt",
+      "terms_url": "https://www.smartrecruiters.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://jobs.smartrecruiters.com/NationalVision1",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Motel One",
+    "domain": "motel-one.com",
+    "sector": "hospitality",
+    "sector_basis": "reviewed",
+    "careers_url": "https://jobs.smartrecruiters.com/MotelOne",
+    "provider": "smartrecruiters",
+    "board_id": "MotelOne",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.smartrecruiters.com/robots.txt",
+      "terms_url": "https://www.smartrecruiters.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://jobs.smartrecruiters.com/MotelOne",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Best Logistics Group",
+    "domain": "bestlogisticsgroup.com",
+    "sector": "logistics",
+    "sector_basis": "reviewed",
+    "careers_url": "https://bestlogisticsgroup.recruitee.com/",
+    "provider": "recruitee",
+    "board_id": "bestlogisticsgroup",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://bestlogisticsgroup.recruitee.com/robots.txt",
+      "terms_url": "https://recruitee.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://bestlogisticsgroup.recruitee.com/o/driver-processor",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "Odyssey Hotel Group",
+    "domain": "odysseyhotelgroup.com",
+    "sector": "hospitality",
+    "sector_basis": "reviewed",
+    "careers_url": "https://odysseyhotelgroup.recruitee.com/",
+    "provider": "recruitee",
+    "board_id": "odysseyhotelgroup",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://odysseyhotelgroup.recruitee.com/robots.txt",
+      "terms_url": "https://recruitee.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://odysseyhotelgroup.recruitee.com/o/front-office-intern-jan-2027",
+      "source_id": "cohort-research-2026-09"
+    },
+    "last_fetched_at": null,
+    "last_status": null
+  },
+  {
+    "employer": "The Hospitality Recruiters",
+    "domain": "thehospitalityrecruiters.com",
+    "sector": "hospitality",
+    "sector_basis": "reviewed",
+    "careers_url": "https://thehospitalityrecruiters.recruitee.com/",
+    "provider": "recruitee",
+    "board_id": "thehospitalityrecruiters",
+    "geography": "US-eligible postings, including global/unspecified remote",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://thehospitalityrecruiters.recruitee.com/robots.txt",
+      "terms_url": "https://recruitee.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "discovery": {
+      "kind": "manual",
+      "evidence_url": "https://careers.thehospitalityrecruiters.com/o/front-office-medewerker-fulltime",
+      "source_id": "cohort-research-2026-09"
     },
     "last_fetched_at": null,
     "last_status": null

@@ -1,0 +1,958 @@
+{
+  "generated_at": "2026-09-24T00:20:18.247Z",
+  "seeds": "/tmp/structured-seeds.json",
+  "counts": {
+    "seeds": 164,
+    "candidates": 25,
+    "verified": 21,
+    "verified_with_jobs": 17,
+    "robots_disallow": 0
+  },
+  "candidates": [
+    {
+      "employer": "Brain Corp",
+      "domain": "braincorp.com",
+      "sector": "manufacturing",
+      "provider": "greenhouse",
+      "board_id": "braincorporation",
+      "careers_url": "https://job-boards.greenhouse.io/braincorporation",
+      "evidence_url": "https://www.braincorp.com/open-positions",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/braincorporation/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 10,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://braincorp.com/legal",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/braincorporation",
+        "status": 200,
+        "title": "Open positions",
+        "heading": "Open positions"
+      },
+      "checked_at": "2026-09-24T00:19:42.465Z"
+    },
+    {
+      "employer": "Apex Space",
+      "domain": "apexspace.com",
+      "sector": "manufacturing",
+      "provider": "ashby",
+      "board_id": "apex-technology-inc",
+      "careers_url": "https://jobs.ashbyhq.com/apex-technology-inc",
+      "evidence_url": "https://www.apexspace.com/careers",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/apex-technology-inc",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 116,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Principal Spacecraft GNC Engineer",
+          "Mission Integration Engineer",
+          "Senior Flight Software Engineer"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://apexspace.com/privacy",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/apex-technology-inc",
+        "status": 200,
+        "title": "Apex Technology, Inc. Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:19:43.306Z"
+    },
+    {
+      "employer": "Brilliant.org",
+      "domain": "brilliant.org",
+      "sector": "education",
+      "provider": "lever",
+      "board_id": "brilliant",
+      "careers_url": "https://jobs.lever.co/brilliant",
+      "evidence_url": "https://brilliant.org/careers/",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/brilliant?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 4,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/brilliant",
+        "status": 200,
+        "title": "Brilliant",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:19:43.404Z"
+    },
+    {
+      "employer": "DAT",
+      "domain": "careers.dat.com",
+      "sector": "",
+      "provider": "greenhouse",
+      "board_id": "datsolutions",
+      "careers_url": "https://job-boards.greenhouse.io/datsolutions",
+      "evidence_url": "https://careers.dat.com/jobs/?gh_jid=6139594004",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/datsolutions/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 23,
+        "excluded_non_us": 7,
+        "sample_titles": [
+          "Contract Specialist",
+          "Customer Support Representative",
+          "Deal Desk & Commercial Services Manager"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.greenhouse.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/datsolutions",
+        "status": 200,
+        "title": "Jobs - DAT Careers",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:19:47.573Z"
+    },
+    {
+      "employer": "Factory",
+      "domain": "factory.ai",
+      "sector": "manufacturing",
+      "provider": "ashby",
+      "board_id": "factory",
+      "careers_url": "https://jobs.ashbyhq.com/factory",
+      "evidence_url": "https://factory.com/careers/software-engineer-security",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/factory",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 47,
+        "excluded_non_us": 3,
+        "sample_titles": [
+          "People Operations",
+          "Software Engineer, AI",
+          "Software Engineer, Fullstack"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://factory.ai/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/factory",
+        "status": 200,
+        "title": "Factory Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:19:50.356Z"
+    },
+    {
+      "employer": "Mattermost",
+      "domain": "mattermost.com",
+      "sector": "",
+      "provider": "greenhouse",
+      "board_id": "mattermost",
+      "careers_url": "https://job-boards.greenhouse.io/mattermost",
+      "evidence_url": "https://job-boards.greenhouse.io/mattermost/jobs/5379251008",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/mattermost/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 10,
+        "excluded_non_us": 4,
+        "sample_titles": [
+          "Account Manager - Federal",
+          "GRC Manager",
+          "Lead Site Reliability Engineer"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://mattermost.com/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/mattermost",
+        "status": 200,
+        "title": "Jobs at Mattermost",
+        "heading": "Current openings at Mattermost"
+      },
+      "checked_at": "2026-09-24T00:19:57.258Z"
+    },
+    {
+      "employer": "BCC",
+      "domain": "ncbi.nlm.nih.gov",
+      "sector": "",
+      "provider": "greenhouse",
+      "board_id": "blackcanyonconsulting",
+      "careers_url": "https://job-boards.greenhouse.io/blackcanyonconsulting",
+      "evidence_url": "https://job-boards.greenhouse.io/blackcanyonconsulting/jobs/5531216003",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/blackcanyonconsulting/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 67,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.greenhouse.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/blackcanyonconsulting",
+        "status": 200,
+        "title": "Jobs at Black Canyon Consulting",
+        "heading": "Current Openings"
+      },
+      "checked_at": "2026-09-24T00:20:00.383Z"
+    },
+    {
+      "employer": "NetBird",
+      "domain": "netbird.io",
+      "sector": "",
+      "provider": "ashby",
+      "board_id": "netbird",
+      "careers_url": "https://jobs.ashbyhq.com/netbird",
+      "evidence_url": "https://netbird.io/careers",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/netbird",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 0,
+        "excluded_non_us": 12,
+        "sample_titles": []
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://netbird.io/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/netbird",
+        "status": 200,
+        "title": "NetBird Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:20:00.702Z"
+    },
+    {
+      "employer": "New Lantern",
+      "domain": "newlantern.ai",
+      "sector": "healthcare",
+      "provider": "ashby",
+      "board_id": "newlantern",
+      "careers_url": "https://jobs.ashbyhq.com/newlantern",
+      "evidence_url": "https://newlantern.ai/careers",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/newlantern",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 3,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Recruiter",
+          "Backend Software Engineer",
+          "Client Deployment Lead"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.ashbyhq.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/newlantern",
+        "status": 200,
+        "title": "New Lantern Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:20:01.990Z"
+    },
+    {
+      "employer": "Natera",
+      "domain": "natera.com",
+      "sector": "healthcare",
+      "provider": "greenhouse",
+      "board_id": "natera",
+      "careers_url": "https://job-boards.greenhouse.io/natera",
+      "evidence_url": "https://www.natera.com/company/careers/",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/natera/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 59,
+        "excluded_non_us": 142,
+        "sample_titles": [
+          "Accessioning Team Runner",
+          "Account Nephrology Representative",
+          "Account Nephrology Representative"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://natera.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/natera",
+        "status": 200,
+        "title": "Jobs at Natera",
+        "heading": "Current openings at Natera"
+      },
+      "checked_at": "2026-09-24T00:20:02.189Z"
+    },
+    {
+      "employer": "Loft Orbital",
+      "domain": "loftorbital.com",
+      "sector": "",
+      "provider": "lever",
+      "board_id": "cdn-cgi",
+      "careers_url": "https://jobs.lever.co/cdn-cgi",
+      "evidence_url": "https://jobs.lever.co/loftorbital/3ae5c3e3-c1e0-4311-83b5-0b6cea03b390?lever-via=Hwgjd9YHeA",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/cdn-cgi?mode=json",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "lever board cdn-cgi returned 404"
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/cdn-cgi",
+        "status": 404,
+        "title": "",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:19:55.280Z"
+    },
+    {
+      "employer": "Loft Orbital",
+      "domain": "loftorbital.com",
+      "sector": "",
+      "provider": "lever",
+      "board_id": "img",
+      "careers_url": "https://jobs.lever.co/img",
+      "evidence_url": "https://jobs.lever.co/loftorbital/3ae5c3e3-c1e0-4311-83b5-0b6cea03b390?lever-via=Hwgjd9YHeA",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/img?mode=json",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "lever board img returned 404"
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/img",
+        "status": 404,
+        "title": "",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:19:56.144Z"
+    },
+    {
+      "employer": "Loft Orbital",
+      "domain": "loftorbital.com",
+      "sector": "",
+      "provider": "lever",
+      "board_id": "js",
+      "careers_url": "https://jobs.lever.co/js",
+      "evidence_url": "https://jobs.lever.co/loftorbital/3ae5c3e3-c1e0-4311-83b5-0b6cea03b390?lever-via=Hwgjd9YHeA",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/js?mode=json",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "lever board js returned 404"
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/js",
+        "status": 404,
+        "title": "",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:19:57.493Z"
+    },
+    {
+      "employer": "Loft Orbital",
+      "domain": "loftorbital.com",
+      "sector": "",
+      "provider": "lever",
+      "board_id": "loftorbital",
+      "careers_url": "https://jobs.lever.co/loftorbital",
+      "evidence_url": "https://jobs.lever.co/loftorbital/3ae5c3e3-c1e0-4311-83b5-0b6cea03b390?lever-via=Hwgjd9YHeA",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.lever.co/v0/postings/loftorbital?mode=json",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 15,
+        "excluded_non_us": 49,
+        "sample_titles": [
+          "Attitude Guidance & Performance Engineer",
+          "Backend Engineer - Mission Operations Services",
+          "Frontend Engineer"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.lever.co/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.lever.co/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.lever.co/loftorbital",
+        "status": 200,
+        "title": "Loft Orbital Solutions",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:19:59.663Z"
+    },
+    {
+      "employer": "Loft Orbital",
+      "domain": "loftorbital.com",
+      "sector": "",
+      "provider": "structured",
+      "board_id": "loftorbital.com",
+      "careers_url": "https://jobs.lever.co/loftorbital/3ae5c3e3-c1e0-4311-83b5-0b6cea03b390?lever-via=Hwgjd9YHeA",
+      "evidence_url": "https://jobs.lever.co/loftorbital/3ae5c3e3-c1e0-4311-83b5-0b6cea03b390?lever-via=Hwgjd9YHeA",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "loftorbital.com",
+        "status": "parse_error",
+        "http_status": null,
+        "jobs": 0,
+        "excluded_non_us": 0,
+        "sample_titles": [],
+        "error": "Invalid URL"
+      },
+      "robots": {
+        "url": "https://loftorbital.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://loftorbital.com/terms",
+        "status": null
+      },
+      "structured": {
+        "evidence": "jsonld_jobposting",
+        "postings": 1
+      },
+      "identity": {
+        "url": "https://jobs.lever.co/loftorbital/3ae5c3e3-c1e0-4311-83b5-0b6cea03b390?lever-via=Hwgjd9YHeA",
+        "status": 200,
+        "title": "Loft Orbital Solutions - Senior Cloud Infrastructure Engineer",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:20:04.304Z"
+    },
+    {
+      "employer": "Ohr",
+      "domain": "ohr.xyz",
+      "sector": "",
+      "provider": "ashby",
+      "board_id": "Ohr",
+      "careers_url": "https://jobs.ashbyhq.com/Ohr",
+      "evidence_url": "https://ohr.xyz/careers/5f2b1267-f692-4be6-b796-bd7e8cf53ee3",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/Ohr",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 2,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Data Engineer",
+          "Software Engineer"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.ashbyhq.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/Ohr",
+        "status": 200,
+        "title": "Ohr Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:20:04.369Z"
+    },
+    {
+      "employer": "Oklo",
+      "domain": "oklo.com",
+      "sector": "",
+      "provider": "greenhouse",
+      "board_id": "oklo",
+      "careers_url": "https://job-boards.greenhouse.io/oklo",
+      "evidence_url": "https://job-boards.greenhouse.io/oklo/jobs/4018702004",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/oklo/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 3,
+        "excluded_non_us": 83,
+        "sample_titles": [
+          "Deployment Project Manager",
+          "Director of Chemistry, Manufacturing and Controls",
+          "People Operations Associate"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://oklo.com/terms-of-service",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/oklo",
+        "status": 200,
+        "title": "Jobs at Oklo",
+        "heading": "Current openings at Oklo"
+      },
+      "checked_at": "2026-09-24T00:20:05.040Z"
+    },
+    {
+      "employer": "ORIGAMICS",
+      "domain": "origamics.ai",
+      "sector": "manufacturing",
+      "provider": "ashby",
+      "board_id": "origamics",
+      "careers_url": "https://jobs.ashbyhq.com/origamics",
+      "evidence_url": "https://www.origamics.ai/join-us?ashby_jid=7acf3a2d-46a5-420e-8397-a4e0b67bd968",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/origamics",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 2,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Founding Engineer",
+          "Founding Researcher"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.ashbyhq.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/origamics",
+        "status": 200,
+        "title": "Origamics Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:20:06.523Z"
+    },
+    {
+      "employer": "PlantingSpace",
+      "domain": "planting.space",
+      "sector": "",
+      "provider": "ashby",
+      "board_id": "PlantingSpace",
+      "careers_url": "https://jobs.ashbyhq.com/PlantingSpace",
+      "evidence_url": "https://planting.space/joinus/",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/PlantingSpace",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 1,
+        "excluded_non_us": 7,
+        "sample_titles": [
+          "Backend Software Engineering"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://planting.space/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/PlantingSpace",
+        "status": 200,
+        "title": "PlantingSpace Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:20:07.477Z"
+    },
+    {
+      "employer": "OysterHR",
+      "domain": "oysterhr.com",
+      "sector": "",
+      "provider": "ashby",
+      "board_id": "oyster",
+      "careers_url": "https://jobs.ashbyhq.com/oyster",
+      "evidence_url": "https://www.oysterhr.com/careers?ashby_jid=51d58fcb-8e1c-4570-84ad-8ee7b0220b7c",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/oyster",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 2,
+        "excluded_non_us": 26,
+        "sample_titles": [
+          "Payroll Operations Manager, Americas",
+          "Business Development Representative (Americas)"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://oysterhr.com/legal",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/oyster",
+        "status": 200,
+        "title": "Oyster Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:20:07.922Z"
+    },
+    {
+      "employer": "Shepherd (Series B)",
+      "domain": "shepherdinsurance.com",
+      "sector": "finance",
+      "provider": "ashby",
+      "board_id": "shepherd",
+      "careers_url": "https://jobs.ashbyhq.com/shepherd",
+      "evidence_url": "https://www.shepherdinsurance.com/careers",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/shepherd",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 21,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Senior Underwriter",
+          "Software Engineer, Full Stack",
+          "Executive Underwriter"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://shepherdinsurance.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/shepherd",
+        "status": 200,
+        "title": "Shepherd Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:20:11.039Z"
+    },
+    {
+      "employer": "Relativity Space",
+      "domain": "relativityspace.com",
+      "sector": "",
+      "provider": "greenhouse",
+      "board_id": "relativity",
+      "careers_url": "https://job-boards.greenhouse.io/relativity",
+      "evidence_url": "https://job-boards.greenhouse.io/relativity/jobs/8633353002?gh_jid=8633353002",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://boards-api.greenhouse.io/v1/boards/relativity/jobs?content=true",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 179,
+        "excluded_non_us": 156,
+        "sample_titles": [
+          "AI Software Engineer",
+          "AI Software Engineer II",
+          "Asset Maintenance Technician II, First Shift"
+        ]
+      },
+      "robots": {
+        "url": "https://job-boards.greenhouse.io/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://relativityspace.com/terms",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://job-boards.greenhouse.io/relativity",
+        "status": 200,
+        "title": "Careers",
+        "heading": "."
+      },
+      "checked_at": "2026-09-24T00:20:11.143Z"
+    },
+    {
+      "employer": "Uncountable",
+      "domain": "uncountable.com",
+      "sector": "",
+      "provider": "ashby",
+      "board_id": "uncountable",
+      "careers_url": "https://jobs.ashbyhq.com/uncountable",
+      "evidence_url": "https://www.uncountable.com/hiring/hn",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/uncountable",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 27,
+        "excluded_non_us": 4,
+        "sample_titles": [
+          "Engineering Manager, Implementations",
+          "Product Manager (New Grad)",
+          "Junior Account Executive"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://uncountable.com/privacy",
+        "status": 200
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/uncountable",
+        "status": 200,
+        "title": "Uncountable Inc. Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:20:16.662Z"
+    },
+    {
+      "employer": "vCluster Labs",
+      "domain": "vcluster.com",
+      "sector": "",
+      "provider": "ashby",
+      "board_id": "vClusterLabs",
+      "careers_url": "https://jobs.ashbyhq.com/vClusterLabs",
+      "evidence_url": "https://www.vcluster.com/careers",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/vClusterLabs",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 19,
+        "excluded_non_us": 2,
+        "sample_titles": [
+          "Senior Software Engineer (Backend)",
+          "Sr. Solutions Engineer",
+          "Engineering Tech Lead (vNode)"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.ashbyhq.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/vClusterLabs",
+        "status": 200,
+        "title": "vCluster Labs Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:20:16.824Z"
+    },
+    {
+      "employer": "WorkHero https://workhero.pro",
+      "domain": "workhero.pro",
+      "sector": "",
+      "provider": "ashby",
+      "board_id": "workhero",
+      "careers_url": "https://jobs.ashbyhq.com/workhero",
+      "evidence_url": "https://www.workhero.pro/careers?ashby_jid=2b76354a-1012-476f-a7fe-9e044a1d16e9",
+      "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings",
+      "verification": {
+        "endpoint": "https://api.ashbyhq.com/posting-api/job-board/workhero",
+        "status": "ok",
+        "http_status": 200,
+        "jobs": 6,
+        "excluded_non_us": 0,
+        "sample_titles": [
+          "Remote Senior HVAC Office Manager",
+          "Junior Office Manager (HVAC), Accounts Receivable Focus",
+          "Senior Product Manager"
+        ]
+      },
+      "robots": {
+        "url": "https://jobs.ashbyhq.com/robots.txt",
+        "status": 200,
+        "disallows_all": false
+      },
+      "terms": {
+        "url": "https://www.ashbyhq.com/legal/terms-of-service",
+        "status": null
+      },
+      "structured": null,
+      "identity": {
+        "url": "https://jobs.ashbyhq.com/workhero",
+        "status": 200,
+        "title": "WorkHero Jobs",
+        "heading": ""
+      },
+      "checked_at": "2026-09-24T00:20:18.247Z"
+    }
+  ]
+}

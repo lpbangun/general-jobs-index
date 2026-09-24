@@ -1,0 +1,1259 @@
+[
+  {
+    "employer": "Turquoise",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "ashby",
+    "board_id": "turquoise-health",
+    "careers_url": "https://jobs.ashbyhq.com/turquoise-health",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "LatchBio",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "ashby",
+    "board_id": "LatchBio",
+    "careers_url": "https://jobs.ashbyhq.com/LatchBio",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Artificial Intelligence Underwriting Company (aiuc.com)",
+    "domain": "aiuc-1.com",
+    "sector": "finance",
+    "provider": "ashby",
+    "board_id": "aiuc",
+    "careers_url": "https://jobs.ashbyhq.com/aiuc",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Middesk",
+    "domain": "",
+    "sector": "finance",
+    "provider": "ashby",
+    "board_id": "middesk",
+    "careers_url": "https://jobs.ashbyhq.com/middesk",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Oscilar.com",
+    "domain": "",
+    "sector": "finance",
+    "provider": "ashby",
+    "board_id": "oscilar",
+    "careers_url": "https://jobs.ashbyhq.com/oscilar",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "SentiLink",
+    "domain": "sentilink.com",
+    "sector": "finance",
+    "provider": "ashby",
+    "board_id": "sentilink",
+    "careers_url": "https://jobs.ashbyhq.com/sentilink",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Deeter Analytics",
+    "domain": "",
+    "sector": "finance",
+    "provider": "ashby",
+    "board_id": "deeter-analytics",
+    "careers_url": "https://jobs.ashbyhq.com/deeter-analytics",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Reframe Systems",
+    "domain": "",
+    "sector": "manufacturing",
+    "provider": "ashby",
+    "board_id": "reframesystems",
+    "careers_url": "https://jobs.ashbyhq.com/reframesystems",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Carwow",
+    "domain": "youtube.com",
+    "sector": "healthcare",
+    "provider": "ashby",
+    "board_id": "anterior",
+    "careers_url": "https://jobs.ashbyhq.com/anterior",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Chariot Claims",
+    "domain": "chariotclaims.com",
+    "sector": "finance",
+    "provider": "ashby",
+    "board_id": "chariotclaims",
+    "careers_url": "https://jobs.ashbyhq.com/chariotclaims",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Neon Commerce",
+    "domain": "neonpay.com",
+    "sector": "finance",
+    "provider": "ashby",
+    "board_id": "Neon",
+    "careers_url": "https://jobs.ashbyhq.com/Neon",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Comity Inc",
+    "domain": "",
+    "sector": "finance",
+    "provider": "ashby",
+    "board_id": "comity",
+    "careers_url": "https://jobs.ashbyhq.com/comity",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Relativity Space",
+    "domain": "relativityspace.com",
+    "sector": "manufacturing",
+    "provider": "greenhouse",
+    "board_id": "relativity",
+    "careers_url": "https://job-boards.greenhouse.io/relativity",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Oklo",
+    "domain": "oklo.com",
+    "sector": "manufacturing",
+    "provider": "greenhouse",
+    "board_id": "oklo",
+    "careers_url": "https://job-boards.greenhouse.io/oklo",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Findigs",
+    "domain": "",
+    "sector": "finance",
+    "provider": "lever",
+    "board_id": "findigs",
+    "careers_url": "https://jobs.lever.co/findigs",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Loft Orbital",
+    "domain": "loftorbital.com",
+    "sector": "manufacturing",
+    "provider": "lever",
+    "board_id": "loftorbital",
+    "careers_url": "https://jobs.lever.co/loftorbital",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Robotics and AI Institute",
+    "domain": "",
+    "sector": "education",
+    "provider": "lever",
+    "board_id": "rai",
+    "careers_url": "https://jobs.lever.co/rai",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Seeq",
+    "domain": "seeq.com",
+    "sector": "manufacturing",
+    "provider": "workable",
+    "board_id": "seeq",
+    "careers_url": "https://apply.workable.com/seeq/",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Modash.io",
+    "domain": "modash.io",
+    "sector": "retail",
+    "provider": "workable",
+    "board_id": "modash",
+    "careers_url": "https://apply.workable.com/modash/",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Attendi",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "recruitee",
+    "board_id": "attendi",
+    "careers_url": "https://attendi.recruitee.com/",
+    "evidence_note": "resolved from the employer's own lead links (reports/discovery/board-resolution.json)"
+  },
+  {
+    "employer": "Convene Hospitality Group",
+    "domain": "convene.com",
+    "sector": "hospitality",
+    "provider": "greenhouse",
+    "board_id": "convene",
+    "careers_url": "https://job-boards.greenhouse.io/convene",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Maven Clinic",
+    "domain": "mavenclinic.com",
+    "sector": "healthcare",
+    "provider": "greenhouse",
+    "board_id": "mavenclinic",
+    "careers_url": "https://job-boards.greenhouse.io/mavenclinic",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Care Access",
+    "domain": "careaccess.com",
+    "sector": "healthcare",
+    "provider": "greenhouse",
+    "board_id": "careaccess",
+    "careers_url": "https://job-boards.greenhouse.io/careaccess",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Flexport",
+    "domain": "flexport.com",
+    "sector": "logistics",
+    "provider": "greenhouse",
+    "board_id": "flexport",
+    "careers_url": "https://job-boards.greenhouse.io/flexport",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "THE ICONIC",
+    "domain": "theiconic.com.au",
+    "sector": "retail",
+    "provider": "greenhouse",
+    "board_id": "theiconic",
+    "careers_url": "https://job-boards.greenhouse.io/theiconic",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Coursera",
+    "domain": "coursera.org",
+    "sector": "education",
+    "provider": "greenhouse",
+    "board_id": "coursera",
+    "careers_url": "https://job-boards.greenhouse.io/coursera",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Khan Academy",
+    "domain": "khanacademy.org",
+    "sector": "education",
+    "provider": "greenhouse",
+    "board_id": "khanacademy",
+    "careers_url": "https://job-boards.greenhouse.io/khanacademy",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Warby Parker",
+    "domain": "warbyparker.com",
+    "sector": "retail",
+    "provider": "greenhouse",
+    "board_id": "warbyparker",
+    "careers_url": "https://job-boards.greenhouse.io/warbyparker",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Betterment",
+    "domain": "betterment.com",
+    "sector": "finance",
+    "provider": "greenhouse",
+    "board_id": "betterment",
+    "careers_url": "https://job-boards.greenhouse.io/betterment",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Guild Education",
+    "domain": "guildeducation.com",
+    "sector": "education",
+    "provider": "greenhouse",
+    "board_id": "guildeducation",
+    "careers_url": "https://job-boards.greenhouse.io/guildeducation",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Handshake",
+    "domain": "joinhandshake.com",
+    "sector": "education",
+    "provider": "greenhouse",
+    "board_id": "handshake",
+    "careers_url": "https://job-boards.greenhouse.io/handshake",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Benchling",
+    "domain": "benchling.com",
+    "sector": "healthcare",
+    "provider": "greenhouse",
+    "board_id": "benchling",
+    "careers_url": "https://job-boards.greenhouse.io/benchling",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Duolingo",
+    "domain": "duolingo.com",
+    "sector": "education",
+    "provider": "greenhouse",
+    "board_id": "duolingo",
+    "careers_url": "https://job-boards.greenhouse.io/duolingo",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Bombas",
+    "domain": "bombas.com",
+    "sector": "retail",
+    "provider": "greenhouse",
+    "board_id": "bombas",
+    "careers_url": "https://job-boards.greenhouse.io/bombas",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Saltbox",
+    "domain": "saltbox.com",
+    "sector": "logistics",
+    "provider": "greenhouse",
+    "board_id": "saltbox",
+    "careers_url": "https://job-boards.greenhouse.io/saltbox",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "Cargomatic",
+    "domain": "cargomatic.com",
+    "sector": "logistics",
+    "provider": "greenhouse",
+    "board_id": "cargomatic",
+    "careers_url": "https://job-boards.greenhouse.io/cargomatic",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Greenhouse board API"
+  },
+  {
+    "employer": "CSC Generation",
+    "domain": "cscgeneration.com",
+    "sector": "retail",
+    "provider": "lever",
+    "board_id": "cscgeneration-2",
+    "careers_url": "https://jobs.lever.co/cscgeneration-2",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API"
+  },
+  {
+    "employer": "Max Retail",
+    "domain": "maxretail.com",
+    "sector": "retail",
+    "provider": "lever",
+    "board_id": "max-retail",
+    "careers_url": "https://jobs.lever.co/max-retail",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API"
+  },
+  {
+    "employer": "Fi",
+    "domain": "fi.com",
+    "sector": "retail",
+    "provider": "lever",
+    "board_id": "fi",
+    "careers_url": "https://jobs.lever.co/fi",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API"
+  },
+  {
+    "employer": "Arrive Logistics",
+    "domain": "arrivelogistics.com",
+    "sector": "logistics",
+    "provider": "lever",
+    "board_id": "arrivelogistics",
+    "careers_url": "https://jobs.lever.co/arrivelogistics",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API"
+  },
+  {
+    "employer": "Ro",
+    "domain": "ro.co",
+    "sector": "healthcare",
+    "provider": "lever",
+    "board_id": "ro",
+    "careers_url": "https://jobs.lever.co/ro",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API"
+  },
+  {
+    "employer": "Menta",
+    "domain": "menta.us",
+    "sector": "education",
+    "provider": "lever",
+    "board_id": "menta",
+    "careers_url": "https://jobs.lever.co/menta",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API"
+  },
+  {
+    "employer": "uConnect",
+    "domain": "uconnect.com",
+    "sector": "education",
+    "provider": "lever",
+    "board_id": "gouconnect",
+    "careers_url": "https://jobs.lever.co/gouconnect",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API"
+  },
+  {
+    "employer": "Berkshire Hathaway Homestate Companies",
+    "domain": "bhhc.com",
+    "sector": "finance",
+    "provider": "lever",
+    "board_id": "bhhc",
+    "careers_url": "https://jobs.lever.co/bhhc",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API"
+  },
+  {
+    "employer": "Insomnia Cookies",
+    "domain": "insomniacookies.com",
+    "sector": "hospitality",
+    "provider": "lever",
+    "board_id": "insomniacookies",
+    "careers_url": "https://jobs.lever.co/insomniacookies",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Lever postings API"
+  },
+  {
+    "employer": "zendbox",
+    "domain": "www.zendbox.io",
+    "sector": "logistics",
+    "provider": "workable",
+    "board_id": "zendbox",
+    "careers_url": "https://apply.workable.com/zendbox/",
+    "evidence_note": "account slug resolved from the employer's own page (https://www.zendbox.io/); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "NOW Courier",
+    "domain": "www.nowcourier.com",
+    "sector": "logistics",
+    "provider": "workable",
+    "board_id": "now-courier",
+    "careers_url": "https://apply.workable.com/now-courier/",
+    "evidence_note": "account slug resolved from the employer's own page (https://www.nowcourier.com/contact); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "Petra Brands",
+    "domain": "petrabrands.com",
+    "sector": "retail",
+    "provider": "workable",
+    "board_id": "petra-brands-1",
+    "careers_url": "https://apply.workable.com/petra-brands-1/",
+    "evidence_note": "account slug resolved from the employer's own page (https://petrabrands.com/); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "Carewell",
+    "domain": "www.carewell.com",
+    "sector": "retail",
+    "provider": "workable",
+    "board_id": "carewell",
+    "careers_url": "https://apply.workable.com/carewell/",
+    "evidence_note": "account slug resolved from the employer's own page (https://apply.workable.com/carewell/); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "Texas Health Action",
+    "domain": "texashealthaction.org",
+    "sector": "healthcare",
+    "provider": "workable",
+    "board_id": "texashealthaction",
+    "careers_url": "https://apply.workable.com/texashealthaction/",
+    "evidence_note": "account slug resolved from the employer's own page (https://texashealthaction.org/careers/); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "Phoenix Home Care and Hospice",
+    "domain": "www.phoenixhomehc.com",
+    "sector": "healthcare",
+    "provider": "workable",
+    "board_id": "phoenix-home-care-and-hospice",
+    "careers_url": "https://apply.workable.com/phoenix-home-care-and-hospice/",
+    "evidence_note": "account slug resolved from the employer's own page (https://careers.phoenixhomehc.com/); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "Abi Global Health",
+    "domain": "www.abiglobalhealth.com",
+    "sector": "healthcare",
+    "provider": "workable",
+    "board_id": "abi-hiring",
+    "careers_url": "https://apply.workable.com/abi-hiring/",
+    "evidence_note": "account slug resolved from the employer's own page (https://www.abiglobalhealth.com/); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "H2 Health",
+    "domain": "www.h2health.com",
+    "sector": "healthcare",
+    "provider": "workable",
+    "board_id": "j",
+    "careers_url": "https://apply.workable.com/j/",
+    "evidence_note": "account slug resolved from the employer's own page (https://www.h2health.com/jobs/); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "Indian Creek School",
+    "domain": "www.indiancreekschool.org",
+    "sector": "education",
+    "provider": "workable",
+    "board_id": "indiancreekschool",
+    "careers_url": "https://apply.workable.com/indiancreekschool/",
+    "evidence_note": "account slug resolved from the employer's own page (https://www.indiancreekschool.org/); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "Intellect",
+    "domain": "www.intellect.co",
+    "sector": "education",
+    "provider": "workable",
+    "board_id": "intellecthq",
+    "careers_url": "https://apply.workable.com/intellecthq/",
+    "evidence_note": "account slug resolved from the employer's own page (https://intellect.co/); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "FVI School of Nursing and Technology",
+    "domain": "fvi.edu",
+    "sector": "education",
+    "provider": "workable",
+    "board_id": "fvi-school-of-nursing-and-technology",
+    "careers_url": "https://apply.workable.com/fvi-school-of-nursing-and-technology/",
+    "evidence_note": "account slug resolved from the employer's own page (https://fvi.edu/admissions/career-services/); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "Alexander Dennis",
+    "domain": "www.alexander-dennis.com",
+    "sector": "manufacturing",
+    "provider": "workable",
+    "board_id": "alexander-dennis",
+    "careers_url": "https://apply.workable.com/alexander-dennis/",
+    "evidence_note": "account slug resolved from the employer's own page (https://www.alexander-dennis.com/careers/); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "Distalmotion SA",
+    "domain": "www.distalmotion.com",
+    "sector": "healthcare",
+    "provider": "workable",
+    "board_id": "distalmotion",
+    "careers_url": "https://apply.workable.com/distalmotion/",
+    "evidence_note": "account slug resolved from the employer's own page (https://www.distalmotion.com/); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "Envalior",
+    "domain": "envalior.com",
+    "sector": "manufacturing",
+    "provider": "workable",
+    "board_id": "envalior",
+    "careers_url": "https://apply.workable.com/envalior/",
+    "evidence_note": "account slug resolved from the employer's own page (https://www.envalior.com/en-us/home); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "Thomas Creek Woodworks",
+    "domain": "thomascreekww.com",
+    "sector": "manufacturing",
+    "provider": "workable",
+    "board_id": "thomascreek",
+    "careers_url": "https://apply.workable.com/thomascreek/",
+    "evidence_note": "account slug resolved from the employer's own page (https://thomascreekww.com/careers/); enumerated via the public Workable job search API"
+  },
+  {
+    "employer": "AccorHotel",
+    "domain": "",
+    "sector": "hospitality",
+    "provider": "smartrecruiters",
+    "board_id": "AccorHotel",
+    "careers_url": "https://careers.smartrecruiters.com/AccorHotel",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Theracare INC",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "smartrecruiters",
+    "board_id": "TheracareINC",
+    "careers_url": "https://careers.smartrecruiters.com/TheracareINC",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Experian",
+    "domain": "",
+    "sector": "finance",
+    "provider": "smartrecruiters",
+    "board_id": "Experian",
+    "careers_url": "https://careers.smartrecruiters.com/Experian",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Northwestern Memorial Healthcare",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "smartrecruiters",
+    "board_id": "NorthwesternMedicine",
+    "careers_url": "https://careers.smartrecruiters.com/NorthwesternMedicine",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Asbury Communities",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "smartrecruiters",
+    "board_id": "AsburyCommunities",
+    "careers_url": "https://careers.smartrecruiters.com/AsburyCommunities",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "International SOS Government Medical Services",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "smartrecruiters",
+    "board_id": "InternationalSOSGovernmentMedicalServices",
+    "careers_url": "https://careers.smartrecruiters.com/InternationalSOSGovernmentMedicalServices",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Senior Resource Group, LLC",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "smartrecruiters",
+    "board_id": "SeniorResourceGroupLLC",
+    "careers_url": "https://careers.smartrecruiters.com/SeniorResourceGroupLLC",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "RR Donnelley",
+    "domain": "",
+    "sector": "manufacturing",
+    "provider": "smartrecruiters",
+    "board_id": "RRDonnelley",
+    "careers_url": "https://careers.smartrecruiters.com/RRDonnelley",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Privia Health",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "smartrecruiters",
+    "board_id": "PriviaHealth",
+    "careers_url": "https://careers.smartrecruiters.com/PriviaHealth",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Monarch Communities",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "smartrecruiters",
+    "board_id": "MonarchCommunities",
+    "careers_url": "https://careers.smartrecruiters.com/MonarchCommunities",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Home Instead",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "smartrecruiters",
+    "board_id": "HomeInsteadCare",
+    "careers_url": "https://careers.smartrecruiters.com/HomeInsteadCare",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Motel One",
+    "domain": "",
+    "sector": "hospitality",
+    "provider": "smartrecruiters",
+    "board_id": "MotelOne",
+    "careers_url": "https://careers.smartrecruiters.com/MotelOne",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "DO & CO",
+    "domain": "",
+    "sector": "hospitality",
+    "provider": "smartrecruiters",
+    "board_id": "DOCO1",
+    "careers_url": "https://careers.smartrecruiters.com/DOCO1",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Christian Living Communities",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "smartrecruiters",
+    "board_id": "ChristianLivingCommunities",
+    "careers_url": "https://careers.smartrecruiters.com/ChristianLivingCommunities",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "DENTEGO",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "smartrecruiters",
+    "board_id": "DENTEGO",
+    "careers_url": "https://careers.smartrecruiters.com/DENTEGO",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Summerset",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "smartrecruiters",
+    "board_id": "Summerset1",
+    "careers_url": "https://careers.smartrecruiters.com/Summerset1",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Senior Lifestyle",
+    "domain": "",
+    "sector": "healthcare",
+    "provider": "smartrecruiters",
+    "board_id": "SeniorLifestyle1",
+    "careers_url": "https://careers.smartrecruiters.com/SeniorLifestyle1",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "The Warehouse Group",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "TheWarehouseGroup1",
+    "careers_url": "https://careers.smartrecruiters.com/TheWarehouseGroup1",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "H&M Group",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "HMGroup",
+    "careers_url": "https://careers.smartrecruiters.com/HMGroup",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Lakeshore Learning Materials, LLC",
+    "domain": "",
+    "sector": "education",
+    "provider": "smartrecruiters",
+    "board_id": "Lakeshore",
+    "careers_url": "https://careers.smartrecruiters.com/Lakeshore",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "The Tile Shop",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "TheTileShop1",
+    "careers_url": "https://careers.smartrecruiters.com/TheTileShop1",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Public Storage",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "PublicStorage",
+    "careers_url": "https://careers.smartrecruiters.com/PublicStorage",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Vuori, Inc",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "VuoriInc",
+    "careers_url": "https://careers.smartrecruiters.com/VuoriInc",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "North40 Outfitters",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "North40Outfitters",
+    "careers_url": "https://careers.smartrecruiters.com/North40Outfitters",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Mattel",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "MattelInc",
+    "careers_url": "https://careers.smartrecruiters.com/MattelInc",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "National Vision",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "NationalVision1",
+    "careers_url": "https://careers.smartrecruiters.com/NationalVision1",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "JYSK",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "JYSK",
+    "careers_url": "https://careers.smartrecruiters.com/JYSK",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "LVMH Perfumes & Cosmetics",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "LVMHPerfumesCosmetics",
+    "careers_url": "https://careers.smartrecruiters.com/LVMHPerfumesCosmetics",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Frasers Group",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "FrasersGroup",
+    "careers_url": "https://careers.smartrecruiters.com/FrasersGroup",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Expeditors",
+    "domain": "",
+    "sector": "logistics",
+    "provider": "smartrecruiters",
+    "board_id": "Expeditors",
+    "careers_url": "https://careers.smartrecruiters.com/Expeditors",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Red Bull",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "RedBull",
+    "careers_url": "https://careers.smartrecruiters.com/RedBull",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Brakes Plus",
+    "domain": "",
+    "sector": "manufacturing",
+    "provider": "smartrecruiters",
+    "board_id": "BrakesPlus",
+    "careers_url": "https://careers.smartrecruiters.com/BrakesPlus",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Avery Dennison",
+    "domain": "",
+    "sector": "manufacturing",
+    "provider": "smartrecruiters",
+    "board_id": "AveryDennison",
+    "careers_url": "https://careers.smartrecruiters.com/AveryDennison",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Culina Group",
+    "domain": "",
+    "sector": "logistics",
+    "provider": "smartrecruiters",
+    "board_id": "CulinaGroup1",
+    "careers_url": "https://careers.smartrecruiters.com/CulinaGroup1",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "LEONI",
+    "domain": "",
+    "sector": "manufacturing",
+    "provider": "smartrecruiters",
+    "board_id": "LEONI1",
+    "careers_url": "https://careers.smartrecruiters.com/LEONI1",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "DPD Group UK",
+    "domain": "",
+    "sector": "logistics",
+    "provider": "smartrecruiters",
+    "board_id": "DPDGroupUK1",
+    "careers_url": "https://careers.smartrecruiters.com/DPDGroupUK1",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Renesas Electronics",
+    "domain": "",
+    "sector": "manufacturing",
+    "provider": "smartrecruiters",
+    "board_id": "RenesasElectronics",
+    "careers_url": "https://careers.smartrecruiters.com/RenesasElectronics",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "REXEL",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "REXEL1",
+    "careers_url": "https://careers.smartrecruiters.com/REXEL1",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Tomra",
+    "domain": "",
+    "sector": "manufacturing",
+    "provider": "smartrecruiters",
+    "board_id": "Tomra",
+    "careers_url": "https://careers.smartrecruiters.com/Tomra",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "PS Logistics",
+    "domain": "",
+    "sector": "logistics",
+    "provider": "smartrecruiters",
+    "board_id": "PSLogistics",
+    "careers_url": "https://careers.smartrecruiters.com/PSLogistics",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Bosch Group",
+    "domain": "",
+    "sector": "manufacturing",
+    "provider": "smartrecruiters",
+    "board_id": "BoschGroup",
+    "careers_url": "https://careers.smartrecruiters.com/BoschGroup",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Equinox",
+    "domain": "",
+    "sector": "hospitality",
+    "provider": "smartrecruiters",
+    "board_id": "Equinox",
+    "careers_url": "https://careers.smartrecruiters.com/Equinox",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Kronospan",
+    "domain": "",
+    "sector": "manufacturing",
+    "provider": "smartrecruiters",
+    "board_id": "Kronospan",
+    "careers_url": "https://careers.smartrecruiters.com/Kronospan",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Techo-Bloc",
+    "domain": "",
+    "sector": "manufacturing",
+    "provider": "smartrecruiters",
+    "board_id": "techo-bloc",
+    "careers_url": "https://careers.smartrecruiters.com/techo-bloc",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Delivery Hero",
+    "domain": "",
+    "sector": "logistics",
+    "provider": "smartrecruiters",
+    "board_id": "DeliveryHero",
+    "careers_url": "https://careers.smartrecruiters.com/DeliveryHero",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Syngenta Group",
+    "domain": "",
+    "sector": "manufacturing",
+    "provider": "smartrecruiters",
+    "board_id": "SyngentaGroup",
+    "careers_url": "https://careers.smartrecruiters.com/SyngentaGroup",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "ALDI Stores",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "ALDIStores",
+    "careers_url": "https://careers.smartrecruiters.com/ALDIStores",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Redcare Pharmacy",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "Redcare-Pharmacy",
+    "careers_url": "https://careers.smartrecruiters.com/Redcare-Pharmacy",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Groupement Mousquetaires",
+    "domain": "",
+    "sector": "retail",
+    "provider": "smartrecruiters",
+    "board_id": "GroupementMousquetaires3",
+    "careers_url": "https://careers.smartrecruiters.com/GroupementMousquetaires3",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Continental Group Sector ContiTech",
+    "domain": "",
+    "sector": "manufacturing",
+    "provider": "smartrecruiters",
+    "board_id": "ContinentalGroupSectorContiTech",
+    "careers_url": "https://careers.smartrecruiters.com/ContinentalGroupSectorContiTech",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "InPost",
+    "domain": "",
+    "sector": "logistics",
+    "provider": "smartrecruiters",
+    "board_id": "InPost",
+    "careers_url": "https://careers.smartrecruiters.com/InPost",
+    "evidence_note": "board enumerated via the public SmartRecruiters job search API (jobs.smartrecruiters.com/sr-jobs/search); verified via the public postings API"
+  },
+  {
+    "employer": "Michelberger Hotel",
+    "domain": "michelbergerhotel.com",
+    "sector": "hospitality",
+    "provider": "personio",
+    "board_id": "monaco-freunde-gmbh-co-kg.jobs.personio.de",
+    "careers_url": "https://monaco-freunde-gmbh-co-kg.jobs.personio.de/",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Personio XML feed"
+  },
+  {
+    "employer": "Primestar Group",
+    "domain": "primestar-hospitality.com",
+    "sector": "hospitality",
+    "provider": "personio",
+    "board_id": "primestar-hospitality.jobs.personio.de",
+    "careers_url": "https://primestar-hospitality.jobs.personio.de/",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Personio XML feed"
+  },
+  {
+    "employer": "Reverion",
+    "domain": "reverion.com",
+    "sector": "manufacturing",
+    "provider": "personio",
+    "board_id": "reverion.jobs.personio.de",
+    "careers_url": "https://reverion.jobs.personio.de/",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Personio XML feed"
+  },
+  {
+    "employer": "RHK",
+    "domain": "rhk.de",
+    "sector": "hospitality",
+    "provider": "personio",
+    "board_id": "rhk.jobs.personio.de",
+    "careers_url": "https://rhk.jobs.personio.de/",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Personio XML feed"
+  },
+  {
+    "employer": "iits",
+    "domain": "iits.de",
+    "sector": "manufacturing",
+    "provider": "personio",
+    "board_id": "iits.jobs.personio.de",
+    "careers_url": "https://iits.jobs.personio.de/",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Personio XML feed"
+  },
+  {
+    "employer": "Voiceline",
+    "domain": "voiceline.com",
+    "sector": "manufacturing",
+    "provider": "personio",
+    "board_id": "voiceline.jobs.personio.de",
+    "careers_url": "https://voiceline.jobs.personio.de/",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Personio XML feed"
+  },
+  {
+    "employer": "Odyssey Hotel Group",
+    "domain": "odysseyhotelgroup.com",
+    "sector": "hospitality",
+    "provider": "recruitee",
+    "board_id": "odysseyhotelgroup",
+    "careers_url": "https://odysseyhotelgroup.recruitee.com/",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Recruitee offers API"
+  },
+  {
+    "employer": "Best Logistics Group",
+    "domain": "bestlogisticsgroup.com",
+    "sector": "logistics",
+    "provider": "recruitee",
+    "board_id": "bestlogisticsgroup",
+    "careers_url": "https://bestlogisticsgroup.recruitee.com/",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Recruitee offers API"
+  },
+  {
+    "employer": "The Hospitality Recruiters",
+    "domain": "thehospitalityrecruiters.com",
+    "sector": "hospitality",
+    "provider": "recruitee",
+    "board_id": "thehospitalityrecruiters",
+    "careers_url": "https://thehospitalityrecruiters.recruitee.com/",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Recruitee offers API"
+  },
+  {
+    "employer": "OpenCorporates",
+    "domain": "opencorporates.com",
+    "sector": "finance",
+    "provider": "recruitee",
+    "board_id": "opencorporates",
+    "careers_url": "https://opencorporates.recruitee.com/",
+    "evidence_note": "board enumerated by targeted cohort research; verified via the public Recruitee offers API"
+  },
+  {
+    "employer": "Universit\u00e9 de Technologie de Compi\u00e8gne",
+    "domain": "anr.fr",
+    "sector": "education",
+    "careers_url": "https://www.arbeitnow.fr/jobs/companies/universite-de-technologie-de-compiegne/ingenieur-de-recherche-f-h-detection-danomalies-visuelles-complexes-par-apprentissage-tres-faiblement-supervise-etudes-applications-et-transpositi-27399",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Apex Space",
+    "domain": "apexspace.com",
+    "sector": "manufacturing",
+    "careers_url": "https://www.apexspace.com/careers",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Boom Supersonic",
+    "domain": "boomsupersonic.com",
+    "sector": "manufacturing",
+    "careers_url": "https://ats.rippling.com/boom-supersonic/jobs/21b8325e-66aa-40e7-8fe7-c8ed7ab80af2",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Brain Corp",
+    "domain": "braincorp.com",
+    "sector": "manufacturing",
+    "careers_url": "https://www.braincorp.com/open-positions",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Brilliant.org",
+    "domain": "brilliant.org",
+    "sector": "education",
+    "careers_url": "https://brilliant.org/careers",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Cascade Space",
+    "domain": "cascadespace.com",
+    "sector": "manufacturing",
+    "careers_url": "https://www.cascadespace.com/careers/mech-e/",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "fanaticscollectibles",
+    "domain": "fanaticsinc.com",
+    "sector": "retail",
+    "careers_url": "http://www.fanaticsinc.com/careers\">www.fanaticsinc.com/careers</a></em></p><div",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "FlixTrain",
+    "domain": "flix.careers",
+    "sector": "logistics",
+    "careers_url": "https://flix.careers/job/?jobid=8729129002",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Kpler",
+    "domain": "kpler.com",
+    "sector": "logistics",
+    "careers_url": "https://www.arbeitnow.co.uk/english-speaking-jobs",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Leidos",
+    "domain": "leidos.com",
+    "sector": "logistics",
+    "careers_url": "https://careers.leidos.com/jobs/18180624-software-engineer",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Matterhaul",
+    "domain": "matterhaul.com",
+    "sector": "logistics",
+    "careers_url": "https://matterhaul.com/careers",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Miltenyi Biotec",
+    "domain": "miltenyibiotec.com",
+    "sector": "healthcare",
+    "careers_url": "https://www.miltenyibiotec.com/DE-en/about-us/careers/open-positions/job-details/show/5ce6c1a9-fae0-4428-9d12-3b98b77bc347_xx",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Natera",
+    "domain": "natera.com",
+    "sector": "healthcare",
+    "careers_url": "https://natera.com/careers",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Open Education Applications / Neon",
+    "domain": "openeducation.foundation",
+    "sector": "education",
+    "careers_url": "https://openeducation.foundation/careers",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Perk",
+    "domain": "perk.com",
+    "sector": "hospitality",
+    "careers_url": "https://www.arbeitnow.com/jobs/companies/perk/senior-sales-executive-swiss-markets-zurich-barcelona-munich-or-berlin-376188",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Paul Scherrer Institut (PSI), Switzerland",
+    "domain": "psi.ch",
+    "sector": "education",
+    "careers_url": "https://psi.ch/careers",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Shield AI",
+    "domain": "shield.ai",
+    "sector": "manufacturing",
+    "careers_url": "https://www.arbeitnow.co.uk/english-speaking-jobs",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "St. Jude Children's Research Hospital",
+    "domain": "stjude.org",
+    "sector": "healthcare",
+    "careers_url": "https://talent.stjude.org/careers/JobDetail/Senior-Staff-Principal-Software-Engineer-Rust-Genomics-Infrastructure-JR6999/4886",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Universit\u00e9 de Technologie de Compi\u00e8gne",
+    "domain": "utc.fr",
+    "sector": "education",
+    "careers_url": "https://www.arbeitnow.fr/jobs/companies/universite-de-technologie-de-compiegne/assistant-ingenieur-f-h-en-techniques-experimentales-et-realisation-mecanique-compiegne-12227",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Valstad Shipworks",
+    "domain": "valstad.com",
+    "sector": "manufacturing",
+    "careers_url": "https://valstad.com/careers/",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  },
+  {
+    "employer": "Whistle Robotics",
+    "domain": "whistlerobotics.com",
+    "sector": "manufacturing",
+    "careers_url": "https://whistlerobotics.com/careers",
+    "structured": true,
+    "evidence_note": "first-party career page probed for JobPosting JSON-LD / semantic postings"
+  }
+]

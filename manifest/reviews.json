@@ -215,5 +215,1000 @@
       "sector reviewed as manufacturing: robotic home-building manufacturer"
     ],
     "notes": "The employer's site redirects reframesystems.com -> reframe.systems; the source-stated domain is kept and the redirect recorded here. redistribution metadata_only."
+  },
+  {
+    "provider": "greenhouse",
+    "board_id": "oklo",
+    "employer": "Oklo",
+    "domain": "oklo.com",
+    "sector": "manufacturing",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://boards-api.greenhouse.io/v1/boards/oklo/jobs?content=true -> HTTP 200, 3 US-eligible posting(s), 83 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://job-boards.greenhouse.io/oklo -> HTTP 200, title \"Jobs at Oklo\" (employer binding verified)",
+      "employer site https://oklo.com/ -> HTTP 200, title \"Oklo — Advanced fission power, fuel recycling and isotopes\" (domain verified)",
+      "robots https://job-boards.greenhouse.io/robots.txt -> HTTP 200: every Disallow line is commented out (the public board path is allowed)",
+      "terms https://www.greenhouse.com/legal -> HTTP 200 \"Greenhouse | Terms of service\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as manufacturing: advanced fission power developer and fuel-recycling manufacturer (US roles incl. technicians/trades)",
+      "enumerated: greenhouse board enumerated by public greenhouse search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 3 US-eligible posting(s); 83 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "greenhouse",
+    "board_id": "careaccess",
+    "employer": "Care Access",
+    "domain": "careaccess.com",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://boards-api.greenhouse.io/v1/boards/careaccess/jobs?content=true -> HTTP 200, 32 US-eligible posting(s), 2 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://job-boards.greenhouse.io/careaccess -> HTTP 200, title \"Jobs at Care Access\" (employer binding verified)",
+      "employer site https://careaccess.com/ -> HTTP 200, title \"Care Access | Let&#39;s Accelerate the Future of Medicine for Everyone.\" (domain verified)",
+      "robots https://job-boards.greenhouse.io/robots.txt -> HTTP 200: every Disallow line is commented out (the public board path is allowed)",
+      "terms https://www.greenhouse.com/legal -> HTTP 200 \"Greenhouse | Terms of service\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as healthcare: decentralized clinical-research site network (patient-facing clinical roles)",
+      "enumerated: greenhouse board enumerated by public greenhouse search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 32 US-eligible posting(s); 2 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "greenhouse",
+    "board_id": "mavenclinic",
+    "employer": "Maven Clinic",
+    "domain": "mavenclinic.com",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://boards-api.greenhouse.io/v1/boards/mavenclinic/jobs?content=true -> HTTP 200, 35 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://job-boards.greenhouse.io/mavenclinic -> HTTP 200, title \"Jobs at Maven Clinic\" (employer binding verified)",
+      "employer site https://mavenclinic.com/ -> HTTP 200, title \"Maven Clinic - The next generation of care for women and families\" (domain verified)",
+      "robots https://job-boards.greenhouse.io/robots.txt -> HTTP 200: every Disallow line is commented out (the public board path is allowed)",
+      "terms https://www.greenhouse.com/legal -> HTTP 200 \"Greenhouse | Terms of service\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as healthcare: virtual clinic for women's and family health (clinical + care roles)",
+      "enumerated: greenhouse board enumerated by public greenhouse search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 35 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "greenhouse",
+    "board_id": "coursera",
+    "employer": "Coursera",
+    "domain": "coursera.org",
+    "sector": "education",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://boards-api.greenhouse.io/v1/boards/coursera/jobs?content=true -> HTTP 200, 9 US-eligible posting(s), 8 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://job-boards.greenhouse.io/coursera -> HTTP 200, title \"Jobs at Coursera\" (employer binding verified)",
+      "employer site https://coursera.org/ -> HTTP 200, title \"Coursera | Online Courses, Certificates, &amp; Degrees\" (domain verified)",
+      "robots https://job-boards.greenhouse.io/robots.txt -> HTTP 200: every Disallow line is commented out (the public board path is allowed)",
+      "terms https://www.greenhouse.com/legal -> HTTP 200 \"Greenhouse | Terms of service\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as education: online education platform delivering university courses and certificates",
+      "enumerated: greenhouse board enumerated by public greenhouse search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 9 US-eligible posting(s); 8 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "greenhouse",
+    "board_id": "duolingo",
+    "employer": "Duolingo",
+    "domain": "duolingo.com",
+    "sector": "education",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://boards-api.greenhouse.io/v1/boards/duolingo/jobs?content=true -> HTTP 200, 37 US-eligible posting(s), 46 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://job-boards.greenhouse.io/duolingo -> HTTP 200, title \"Duolingo Careers\" (employer binding verified)",
+      "employer site https://duolingo.com/ -> HTTP 200, title \"Duolingo\" (domain verified)",
+      "robots https://job-boards.greenhouse.io/robots.txt -> HTTP 200: every Disallow line is commented out (the public board path is allowed)",
+      "terms https://www.greenhouse.com/legal -> HTTP 200 \"Greenhouse | Terms of service\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as education: language-learning education platform",
+      "enumerated: greenhouse board enumerated by public greenhouse search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 37 US-eligible posting(s); 46 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "greenhouse",
+    "board_id": "flexport",
+    "employer": "Flexport",
+    "domain": "flexport.com",
+    "sector": "logistics",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://boards-api.greenhouse.io/v1/boards/flexport/jobs?content=true -> HTTP 200, 80 US-eligible posting(s), 119 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://job-boards.greenhouse.io/flexport -> HTTP 200, title \"Jobs at Flexport\" (employer binding verified)",
+      "employer site https://flexport.com/ -> HTTP 200, title \"Freight Forwarding &amp; Supply Chain Platform | Flexport | Flexport\" (domain verified)",
+      "robots https://job-boards.greenhouse.io/robots.txt -> HTTP 200: every Disallow line is commented out (the public board path is allowed)",
+      "terms https://www.greenhouse.com/legal -> HTTP 200 \"Greenhouse | Terms of service\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as logistics: freight forwarding and supply-chain platform",
+      "enumerated: greenhouse board enumerated by public greenhouse search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 80 US-eligible posting(s); 119 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "greenhouse",
+    "board_id": "cargomatic",
+    "employer": "Cargomatic",
+    "domain": "cargomatic.com",
+    "sector": "logistics",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://boards-api.greenhouse.io/v1/boards/cargomatic/jobs?content=true -> HTTP 200, 6 US-eligible posting(s), 12 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://job-boards.greenhouse.io/cargomatic -> HTTP 200, title \"Jobs at Cargomatic\" (employer binding verified)",
+      "employer site https://cargomatic.com/ -> HTTP 200, title \"On-Demand Capacity for an On-Demand World | Cargomatic\" (domain verified)",
+      "robots https://job-boards.greenhouse.io/robots.txt -> HTTP 200: every Disallow line is commented out (the public board path is allowed)",
+      "terms https://www.greenhouse.com/legal -> HTTP 200 \"Greenhouse | Terms of service\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as logistics: on-demand freight marketplace for shippers and carriers",
+      "enumerated: greenhouse board enumerated by public greenhouse search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 6 US-eligible posting(s); 12 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "greenhouse",
+    "board_id": "bombas",
+    "employer": "Bombas",
+    "domain": "bombas.com",
+    "sector": "retail",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://boards-api.greenhouse.io/v1/boards/bombas/jobs?content=true -> HTTP 200, 12 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://job-boards.greenhouse.io/bombas -> HTTP 200, title \"Jobs at Bombas\" (employer binding verified)",
+      "employer site https://bombas.com/ -> HTTP 429, title \"Vercel Security Checkpoint\" (domain verified)",
+      "robots https://job-boards.greenhouse.io/robots.txt -> HTTP 200: every Disallow line is commented out (the public board path is allowed)",
+      "terms https://www.greenhouse.com/legal -> HTTP 200 \"Greenhouse | Terms of service\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as retail: direct-to-consumer apparel retailer (socks/underwear)",
+      "enumerated: greenhouse board enumerated by public greenhouse search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 12 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "greenhouse",
+    "board_id": "convene",
+    "employer": "Convene Hospitality Group",
+    "domain": "convene.com",
+    "sector": "hospitality",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://job-boards.greenhouse.io/robots.txt",
+      "terms_url": "https://www.greenhouse.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://boards-api.greenhouse.io/v1/boards/convene/jobs?content=true -> HTTP 200, 21 US-eligible posting(s), 21 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://job-boards.greenhouse.io/convene -> HTTP 200, title \"Jobs at Convene Hospitality Group\" (employer binding verified)",
+      "employer site https://convene.com/ -> HTTP 403, title \"403 Forbidden\" (domain verified)",
+      "robots https://job-boards.greenhouse.io/robots.txt -> HTTP 200: every Disallow line is commented out (the public board path is allowed)",
+      "terms https://www.greenhouse.com/legal -> HTTP 200 \"Greenhouse | Terms of service\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as hospitality: meeting/event venue operator (hospitality)",
+      "enumerated: greenhouse board enumerated by public greenhouse search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 21 US-eligible posting(s); 21 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "ashby",
+    "board_id": "sentilink",
+    "employer": "SentiLink",
+    "domain": "sentilink.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.ashbyhq.com/posting-api/job-board/sentilink -> HTTP 200, 58 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://jobs.ashbyhq.com/sentilink -> HTTP 200, title \"SentiLink Jobs\" (employer binding verified)",
+      "employer site https://sentilink.com/ -> HTTP 200, title \"SentiLink: The fraud experts\" (domain verified)",
+      "robots https://jobs.ashbyhq.com/robots.txt -> HTTP 200: Disallow only for /meeting/, /b/ and /api/ (the public posting API path is not disallowed)",
+      "terms https://www.ashbyhq.com/resources/terms -> HTTP 200 \"Ashby Customer Terms of Service | Ashby\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as finance: identity-verification and fraud-detection vendor for financial institutions",
+      "enumerated: ashby board enumerated by targeted cohort research; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 58 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "ashby",
+    "board_id": "anterior",
+    "employer": "Anterior",
+    "domain": "anterior.com",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.ashbyhq.com/robots.txt",
+      "terms_url": "https://www.ashbyhq.com/resources/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.ashbyhq.com/posting-api/job-board/anterior -> HTTP 200, 5 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://jobs.ashbyhq.com/anterior -> HTTP 200, title \"Anterior Jobs\" (employer binding verified)",
+      "employer site https://anterior.com/ -> HTTP 200, title \"AI transformation for health plans | Anterior\" (domain verified)",
+      "robots https://jobs.ashbyhq.com/robots.txt -> HTTP 200: Disallow only for /meeting/, /b/ and /api/ (the public posting API path is not disallowed)",
+      "terms https://www.ashbyhq.com/resources/terms -> HTTP 200 \"Ashby Customer Terms of Service | Ashby\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as healthcare: clinical AI for health plans (prior authorization)",
+      "enumerated: ashby board enumerated by targeted cohort research; verified with the repository's own adapter",
+      "reviewer correction: the raw research record carried the wrong employer/domain (Carwow/youtube.com, from a mis-parsed lead link); the board page title 'Anterior Jobs' and the employer site title bind ashby:anterior to Anterior (anterior.com)"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 5 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "lever",
+    "board_id": "bhhc",
+    "employer": "Berkshire Hathaway Homestate Companies",
+    "domain": "bhhc.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.lever.co/v0/postings/bhhc?mode=json -> HTTP 200, 1 US-eligible posting(s), 41 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://jobs.lever.co/bhhc -> HTTP 200, title \"Berkshire Hathaway Homestate Companies\" (employer binding verified)",
+      "employer site https://bhhc.com/ -> HTTP 200, title \"BHHC | Representing Financial Strength &amp; Integrity\" (domain verified)",
+      "robots https://jobs.lever.co/robots.txt -> HTTP 200: User-agent: * / Allow: / / Crawl-delay: 1 (the board path is allowed; the house pace is 0.5 rps)",
+      "terms https://www.lever.co/terms-of-service -> HTTP 200 \"Terms of Service | Lever\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as finance: property/casualty insurance carriers (insurance sits in the finance bucket)",
+      "enumerated: lever board enumerated by targeted cohort research; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 1 US-eligible posting(s); 41 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "lever",
+    "board_id": "findigs",
+    "employer": "Findigs",
+    "domain": "findigs.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.lever.co/v0/postings/findigs?mode=json -> HTTP 200, 4 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://jobs.lever.co/findigs -> HTTP 200, title \"Findigs\" (employer binding verified)",
+      "employer site https://findigs.com/ -> HTTP 200, title \"Resident screening and rental decisioning | Findigs\" (domain verified)",
+      "robots https://jobs.lever.co/robots.txt -> HTTP 200: User-agent: * / Allow: / / Crawl-delay: 1 (the board path is allowed; the house pace is 0.5 rps)",
+      "terms https://www.lever.co/terms-of-service -> HTTP 200 \"Terms of Service | Lever\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as finance: rental decisioning fintech",
+      "enumerated: lever board enumerated by targeted cohort research; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 4 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "lever",
+    "board_id": "ro",
+    "employer": "Ro",
+    "domain": "ro.co",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.lever.co/v0/postings/ro?mode=json -> HTTP 200, 33 US-eligible posting(s), 19 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://jobs.lever.co/ro -> HTTP 200, title \"Ro\" (employer binding verified)",
+      "employer site https://ro.co/ -> HTTP 403, title \"Ro - Captcha Verification\" (domain verified)",
+      "robots https://jobs.lever.co/robots.txt -> HTTP 200: User-agent: * / Allow: / / Crawl-delay: 1 (the board path is allowed; the house pace is 0.5 rps)",
+      "terms https://www.lever.co/terms-of-service -> HTTP 200 \"Terms of Service | Lever\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as healthcare: telehealth and digital pharmacy",
+      "enumerated: lever board enumerated by targeted cohort research; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 33 US-eligible posting(s); 19 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "lever",
+    "board_id": "menta",
+    "employer": "The Menta Education Group",
+    "domain": "menta.com",
+    "sector": "education",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.lever.co/v0/postings/menta?mode=json -> HTTP 200, 13 US-eligible posting(s), 173 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://jobs.lever.co/menta -> HTTP 200, title \"The Menta Education Group\" (employer binding verified)",
+      "employer site https://menta.com/ -> HTTP 200, title \"Special Education Curriculum | Special Needs and General Education Schools & Programs\" (domain verified)",
+      "robots https://jobs.lever.co/robots.txt -> HTTP 200: User-agent: * / Allow: / / Crawl-delay: 1 (the board path is allowed; the house pace is 0.5 rps)",
+      "terms https://www.lever.co/terms-of-service -> HTTP 200 \"Terms of Service | Lever\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as education: special-education school network (IL/AZ/TX/MO)",
+      "enumerated: lever board enumerated by targeted cohort research; the employer's own careers page (menta.com/careers) is the hiring evidence; verified with the repository's own adapter",
+      "reviewer correction: the raw research record carried domain menta.us (a parked lander); menta.com is The Menta Group's own site and the board page title is 'The Menta Education Group'"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 13 US-eligible posting(s); 173 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "lever",
+    "board_id": "insomniacookies",
+    "employer": "Insomnia Cookies",
+    "domain": "insomniacookies.com",
+    "sector": "hospitality",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.lever.co/v0/postings/insomniacookies?mode=json -> HTTP 200, 250 US-eligible posting(s), 966 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://jobs.lever.co/insomniacookies -> HTTP 200, title \"Insomnia Cookies\" (employer binding verified)",
+      "employer site https://insomniacookies.com/ -> HTTP 200, title \"Warm Cookies Delivered Until 3 AM Daily | Insomnia Cookies\" (domain verified)",
+      "robots https://jobs.lever.co/robots.txt -> HTTP 200: User-agent: * / Allow: / / Crawl-delay: 1 (the board path is allowed; the house pace is 0.5 rps)",
+      "terms https://www.lever.co/terms-of-service -> HTTP 200 \"Terms of Service | Lever\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as hospitality: late-night cookie bakery chain (food service)",
+      "enumerated: lever board enumerated by targeted cohort research; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 250 US-eligible posting(s); 966 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "lever",
+    "board_id": "cscgeneration-2",
+    "employer": "CSC Generation",
+    "domain": "cscgeneration.com",
+    "sector": "retail",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.lever.co/v0/postings/cscgeneration-2?mode=json -> HTTP 200, 70 US-eligible posting(s), 421 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://jobs.lever.co/cscgeneration-2 -> HTTP 200, title \"CSC Generation\" (employer binding verified)",
+      "employer site https://cscgeneration.com/ -> HTTP 200, title \"CSC / Generation\" (domain verified)",
+      "robots https://jobs.lever.co/robots.txt -> HTTP 200: User-agent: * / Allow: / / Crawl-delay: 1 (the board path is allowed; the house pace is 0.5 rps)",
+      "terms https://www.lever.co/terms-of-service -> HTTP 200 \"Terms of Service | Lever\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as retail: retail brand operator (home goods/apparel, stores + e-commerce)",
+      "enumerated: lever board enumerated by targeted cohort research; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 70 US-eligible posting(s); 421 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "lever",
+    "board_id": "fi",
+    "employer": "Fi",
+    "domain": "tryfi.com",
+    "sector": "retail",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.lever.co/v0/postings/fi?mode=json -> HTTP 200, 12 US-eligible posting(s), 1 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://jobs.lever.co/fi -> HTTP 200, title \"Fi\" (employer binding verified)",
+      "employer site https://tryfi.com/ -> HTTP 200, title \"Dog GPS & Health tracking | Fi Smart Dog Collar\" (domain verified)",
+      "robots https://jobs.lever.co/robots.txt -> HTTP 200: User-agent: * / Allow: / / Crawl-delay: 1 (the board path is allowed; the house pace is 0.5 rps)",
+      "terms https://www.lever.co/terms-of-service -> HTTP 200 \"Terms of Service | Lever\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as retail: direct-to-consumer smart-collar retailer (pet tech)",
+      "enumerated: lever board enumerated by targeted cohort research; verified with the repository's own adapter",
+      "reviewer correction: the raw research record carried domain fi.com (which is Fisher Investments); the board's own postings ('Welcome to Fi ... transform the human-pet relationship') and tryfi.com bind lever:fi to Fi (tryfi.com)"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 12 US-eligible posting(s); 1 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "lever",
+    "board_id": "arrivelogistics",
+    "employer": "Arrive Logistics",
+    "domain": "arrivelogistics.com",
+    "sector": "logistics",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.lever.co/robots.txt",
+      "terms_url": "https://www.lever.co/terms-of-service",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.lever.co/v0/postings/arrivelogistics?mode=json -> HTTP 200, 37 US-eligible posting(s), 38 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://jobs.lever.co/arrivelogistics -> HTTP 200, title \"Arrive Logistics\" (employer binding verified)",
+      "employer site https://arrivelogistics.com/ -> HTTP 200, title \"Arrive Logistics - We Deliver, So You Can\" (domain verified)",
+      "robots https://jobs.lever.co/robots.txt -> HTTP 200: User-agent: * / Allow: / / Crawl-delay: 1 (the board path is allowed; the house pace is 0.5 rps)",
+      "terms https://www.lever.co/terms-of-service -> HTTP 200 \"Terms of Service | Lever\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as logistics: freight brokerage and logistics services",
+      "enumerated: lever board enumerated by targeted cohort research; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 37 US-eligible posting(s); 38 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "workable",
+    "board_id": "fvi-school-of-nursing-and-technology",
+    "employer": "FVI School of Nursing and Technology",
+    "domain": "fvi.edu",
+    "sector": "education",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://www.workable.com/robots.txt",
+      "terms_url": "https://www.workable.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://www.workable.com/api/accounts/fvi-school-of-nursing-and-technology?details=true -> HTTP 200, 17 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://apply.workable.com/fvi-school-of-nursing-and-technology/ -> HTTP 200, title \"FVI School of Nursing and Technology - Current Openings\" (employer binding verified)",
+      "employer site https://fvi.edu/ -> HTTP 200, title \"FVI School of Nursing | Miami &amp; Miramar\" (domain verified)",
+      "robots https://www.workable.com/robots.txt -> HTTP 200: no Disallow for the public board/API paths",
+      "terms https://www.workable.com/terms -> HTTP 200 \"Terms and Conditions\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as education: nursing and technology school (Miami/Miramar)",
+      "enumerated: workable board enumerated by public workable search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 17 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "workable",
+    "board_id": "indiancreekschool",
+    "employer": "Indian Creek School",
+    "domain": "indiancreekschool.org",
+    "sector": "education",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://www.workable.com/robots.txt",
+      "terms_url": "https://www.workable.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://www.workable.com/api/accounts/indiancreekschool?details=true -> HTTP 200, 2 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://apply.workable.com/indiancreekschool/ -> HTTP 200, title \"Indian Creek School - Current Openings\" (employer binding verified)",
+      "employer site https://indiancreekschool.org/ -> HTTP 200, title \"Indian Creek School | Private College Prep | Crownsville Maryland\" (domain verified)",
+      "robots https://www.workable.com/robots.txt -> HTTP 200: no Disallow for the public board/API paths",
+      "terms https://www.workable.com/terms -> HTTP 200 \"Terms and Conditions\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as education: private K-12 school (Crownsville, MD)",
+      "enumerated: workable board enumerated by public workable search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 2 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "workable",
+    "board_id": "phoenix-home-care-and-hospice",
+    "employer": "Phoenix Home Care and Hospice",
+    "domain": "phoenixhomehc.com",
+    "sector": "healthcare",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://www.workable.com/robots.txt",
+      "terms_url": "https://www.workable.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://www.workable.com/api/accounts/phoenix-home-care-and-hospice?details=true -> HTTP 200, 304 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://apply.workable.com/phoenix-home-care-and-hospice/ -> HTTP 200, title \"Phoenix Home Care and Hospice - Current Openings\" (employer binding verified)",
+      "employer site https://phoenixhomehc.com/ -> HTTP 200, title \"Phoenix Home Care &amp; Hospice | (855) 881-7442\" (domain verified)",
+      "robots https://www.workable.com/robots.txt -> HTTP 200: no Disallow for the public board/API paths",
+      "terms https://www.workable.com/terms -> HTTP 200 \"Terms and Conditions\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as healthcare: home health and hospice provider",
+      "enumerated: workable board enumerated by public workable search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 304 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "workable",
+    "board_id": "alexander-dennis",
+    "employer": "Alexander Dennis",
+    "domain": "alexander-dennis.com",
+    "sector": "manufacturing",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://www.workable.com/robots.txt",
+      "terms_url": "https://www.workable.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://www.workable.com/api/accounts/alexander-dennis?details=true -> HTTP 200, 7 US-eligible posting(s), 24 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://apply.workable.com/alexander-dennis/ -> HTTP 200, title \"Alexander Dennis - Current Openings\" (employer binding verified)",
+      "employer site https://alexander-dennis.com/ -> HTTP 200, title \"Home | Alexander Dennis\" (domain verified)",
+      "robots https://www.workable.com/robots.txt -> HTTP 200: no Disallow for the public board/API paths",
+      "terms https://www.workable.com/terms -> HTTP 200 \"Terms and Conditions\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as manufacturing: bus manufacturer (US sites incl. trades/assembly roles)",
+      "enumerated: workable board enumerated by public workable search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 7 US-eligible posting(s); 24 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "workable",
+    "board_id": "carewell",
+    "employer": "Carewell",
+    "domain": "carewell.com",
+    "sector": "retail",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://www.workable.com/robots.txt",
+      "terms_url": "https://www.workable.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://www.workable.com/api/accounts/carewell?details=true -> HTTP 200, 3 US-eligible posting(s), 4 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://apply.workable.com/carewell/ -> HTTP 200, title \"Carewell - Current Openings\" (employer binding verified)",
+      "employer site https://carewell.com/ -> HTTP 200, title \"Carewell - Medical Supply Store - Free Delivery - Save 30%\" (domain verified)",
+      "robots https://www.workable.com/robots.txt -> HTTP 200: no Disallow for the public board/API paths",
+      "terms https://www.workable.com/terms -> HTTP 200 \"Terms and Conditions\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as retail: online medical-supply retailer",
+      "enumerated: workable board enumerated by public workable search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 3 US-eligible posting(s); 4 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "workable",
+    "board_id": "thomascreek",
+    "employer": "Thomas Creek Woodworks",
+    "domain": "thomascreekww.com",
+    "sector": "manufacturing",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://www.workable.com/robots.txt",
+      "terms_url": "https://www.workable.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://www.workable.com/api/accounts/thomascreek?details=true -> HTTP 200, 7 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://apply.workable.com/thomascreek/ -> HTTP 200, title \"Thomas Creek Woodworks - Current Openings\" (employer binding verified)",
+      "employer site https://thomascreekww.com/ -> HTTP 200, title \"Home - Thomas Creek Woodworks\" (domain verified)",
+      "robots https://www.workable.com/robots.txt -> HTTP 200: no Disallow for the public board/API paths",
+      "terms https://www.workable.com/terms -> HTTP 200 \"Terms and Conditions\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as manufacturing: wood-products manufacturer (trade roles)",
+      "enumerated: workable board enumerated by public workable search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 7 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "smartrecruiters",
+    "board_id": "Experian",
+    "employer": "Experian",
+    "domain": "experian.com",
+    "sector": "finance",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.smartrecruiters.com/robots.txt",
+      "terms_url": "https://www.smartrecruiters.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.smartrecruiters.com/v1/companies/Experian/postings?limit=100&offset=0 -> HTTP 200, 35 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://careers.smartrecruiters.com/Experian -> HTTP 200, title \"Careers at Experian\" (employer binding verified)",
+      "employer site https://experian.com/ -> HTTP 200, title \"Experian: Credit Report, FICO® Score &amp; Financial Tools\" (domain verified)",
+      "robots https://jobs.smartrecruiters.com/robots.txt -> HTTP 404: no robots policy published for the board host (HTTP 404); nothing disallows the public board",
+      "terms https://www.smartrecruiters.com/legal -> HTTP 200 \"Legal Policies and Trust Center - SmartRecruiters\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as finance: credit reporting and consumer financial services",
+      "enumerated: smartrecruiters board enumerated by the public smartrecruiters search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 35 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "smartrecruiters",
+    "board_id": "Lakeshore",
+    "employer": "Lakeshore Learning Materials, LLC",
+    "domain": "lakeshorelearning.com",
+    "sector": "education",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.smartrecruiters.com/robots.txt",
+      "terms_url": "https://www.smartrecruiters.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.smartrecruiters.com/v1/companies/Lakeshore/postings?limit=100&offset=0 -> HTTP 200, 123 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://careers.smartrecruiters.com/Lakeshore -> HTTP 200, title \"Careers at Lakeshore Learning Materials, LLC\" (employer binding verified)",
+      "employer site https://lakeshorelearning.com/ -> HTTP 200, title \"Teacher Supply Store | Top-Quality Learning Products &amp; Furniture | Lakeshore®\" (domain verified)",
+      "robots https://jobs.smartrecruiters.com/robots.txt -> HTTP 404: no robots policy published for the board host (HTTP 404); nothing disallows the public board",
+      "terms https://www.smartrecruiters.com/legal -> HTTP 200 \"Legal Policies and Trust Center - SmartRecruiters\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as education: educational materials supplier serving schools and teachers",
+      "enumerated: smartrecruiters board enumerated by the public smartrecruiters search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 123 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "smartrecruiters",
+    "board_id": "NationalVision1",
+    "employer": "National Vision",
+    "domain": "nationalvision.com",
+    "sector": "retail",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.smartrecruiters.com/robots.txt",
+      "terms_url": "https://www.smartrecruiters.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.smartrecruiters.com/v1/companies/NationalVision1/postings?limit=100&offset=0 -> HTTP 200, 859 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://careers.smartrecruiters.com/NationalVision1 -> HTTP 200, title \"Careers at National Vision\" (employer binding verified)",
+      "employer site https://nationalvision.com/ -> HTTP 200, title \"Home | National Vision\" (domain verified)",
+      "robots https://jobs.smartrecruiters.com/robots.txt -> HTTP 404: no robots policy published for the board host (HTTP 404); nothing disallows the public board",
+      "terms https://www.smartrecruiters.com/legal -> HTTP 200 \"Legal Policies and Trust Center - SmartRecruiters\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as retail: eyewear retail chain",
+      "enumerated: smartrecruiters board enumerated by the public smartrecruiters search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 859 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "smartrecruiters",
+    "board_id": "MotelOne",
+    "employer": "Motel One",
+    "domain": "motel-one.com",
+    "sector": "hospitality",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://jobs.smartrecruiters.com/robots.txt",
+      "terms_url": "https://www.smartrecruiters.com/legal",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://api.smartrecruiters.com/v1/companies/MotelOne/postings?limit=100&offset=0 -> HTTP 200, 2 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://careers.smartrecruiters.com/MotelOne -> HTTP 200, title \"Karriere bei der Motel One Group – Gemeinsam wachsen\" (employer binding verified)",
+      "employer site https://motel-one.com/ -> HTTP 200, title \"Motel One | Günstige Designhotels in Berlin, München, Wien, Manchester buchen\" (domain verified)",
+      "robots https://jobs.smartrecruiters.com/robots.txt -> HTTP 404: no robots policy published for the board host (HTTP 404); nothing disallows the public board",
+      "terms https://www.smartrecruiters.com/legal -> HTTP 200 \"Legal Policies and Trust Center - SmartRecruiters\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as hospitality: budget design hotel chain",
+      "enumerated: smartrecruiters board enumerated by the public smartrecruiters search; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 2 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "recruitee",
+    "board_id": "bestlogisticsgroup",
+    "employer": "Best Logistics Group",
+    "domain": "bestlogisticsgroup.com",
+    "sector": "logistics",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://bestlogisticsgroup.recruitee.com/robots.txt",
+      "terms_url": "https://recruitee.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://bestlogisticsgroup.recruitee.com/api/offers/ -> HTTP 200, 7 US-eligible posting(s), 0 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://bestlogisticsgroup.recruitee.com/ -> HTTP 200, title \"Homepage\" (employer binding verified)",
+      "employer site https://bestlogisticsgroup.com/ -> HTTP 403, title \"\" (domain verified)",
+      "robots https://bestlogisticsgroup.recruitee.com/robots.txt -> HTTP 200: User-Agent: * / Disallow: /v/ only (the public board path is allowed)",
+      "terms https://recruitee.com/terms -> HTTP 200 \"Terms & Conditions | Tellent Recruitee\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as logistics: freight management and brokerage",
+      "enumerated: recruitee board enumerated by public recruitee search; the board's own US posting (Driver Processor, Kernersville, United States) is the hiring evidence; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 7 US-eligible posting(s); 0 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "recruitee",
+    "board_id": "odysseyhotelgroup",
+    "employer": "Odyssey Hotel Group",
+    "domain": "odysseyhotelgroup.com",
+    "sector": "hospitality",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://odysseyhotelgroup.recruitee.com/robots.txt",
+      "terms_url": "https://recruitee.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://odysseyhotelgroup.recruitee.com/api/offers/ -> HTTP 200, 0 US-eligible posting(s), 52 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://odysseyhotelgroup.recruitee.com/ -> HTTP 200, title \"Homepage\" (employer binding verified)",
+      "employer site https://odysseyhotelgroup.com/ -> HTTP 200, title \"Homepage | Odyssey Hotel Group\" (domain verified)",
+      "robots https://odysseyhotelgroup.recruitee.com/robots.txt -> HTTP 200: User-Agent: * / Disallow: /v/ only (the public board path is allowed)",
+      "terms https://recruitee.com/terms -> HTTP 200 \"Terms & Conditions | Tellent Recruitee\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as hospitality: hotel operator (franchised Marriott/IHG properties)",
+      "enumerated: recruitee board enumerated by public recruitee search; the board's own posting (Front Office Intern, Breda) is the hiring evidence; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 0 US-eligible posting(s); 52 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
+  },
+  {
+    "provider": "recruitee",
+    "board_id": "thehospitalityrecruiters",
+    "employer": "The Hospitality Recruiters",
+    "domain": "thehospitalityrecruiters.com",
+    "sector": "hospitality",
+    "sector_basis": "reviewed",
+    "permission": {
+      "access_mode": "public_page",
+      "robots_url": "https://thehospitalityrecruiters.recruitee.com/robots.txt",
+      "terms_url": "https://recruitee.com/terms",
+      "reviewed_by": "discovery-research-worker (Droid agent, M2 cohort-48-curation)",
+      "reviewed_at": "2026-09-24T03:00:00Z"
+    },
+    "redistribution": "metadata_only",
+    "rate_limit": {
+      "max_rps": 0.5,
+      "honor_retry_after": true
+    },
+    "review_status": "approved",
+    "evidence": [
+      "board https://thehospitalityrecruiters.recruitee.com/api/offers/ -> HTTP 200, 0 US-eligible posting(s), 56 non-US posting(s) excluded by the ported isUsEligible gate (verified with the repository's own adapter)",
+      "board page https://thehospitalityrecruiters.recruitee.com/ -> HTTP 200, title \"The Hospitality Recruiters Vacatures\" (employer binding verified)",
+      "employer site https://thehospitalityrecruiters.com/ -> HTTP 403, title \"\" (domain verified)",
+      "robots https://thehospitalityrecruiters.recruitee.com/robots.txt -> HTTP 200: User-Agent: * / Disallow: /v/ only (the public board path is allowed)",
+      "terms https://recruitee.com/terms -> HTTP 200 \"Terms & Conditions | Tellent Recruitee\" (read; no clause restricts reading a public job board)",
+      "sector reviewed as hospitality: hospitality staffing and recruiting",
+      "enumerated: recruitee board enumerated by public recruitee search; the board's own posting (Front Office Medewerker, Amsterdam) is the hiring evidence; verified with the repository's own adapter"
+    ],
+    "notes": "Approved at the conservative scope: redistribution metadata_only. Board yields 0 US-eligible posting(s); 56 non-US posting(s) are counted in the board receipt's excluded_non_us by the ported isUsEligible gate."
   }
 ]

@@ -7,7 +7,7 @@
 // directory so every provider family gets its own case.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { after } from "node:test";
@@ -516,4 +516,179 @@ test("the validator's enums are the same values manifest/schema.ts declares", as
   ]);
   assert.equal(validatorModule.isBareDomainRoot("https://acme.test/"), true);
   assert.equal(validatorModule.isBareDomainRoot("https://acme.test/careers"), false);
+});
+
+// ---------------------------------------------------------------------------
+// the checked-in cohort: tallies, identity, receipts, and the honest shortfall
+// (VAL-MAN-031/032/033/034/035/036)
+//
+// The frozen contract target is 48 approved entries with an exact sector and
+// provider mix. The curation pass sourced 39 of them and recorded the 9 slots it
+// could not source honestly in `reports/discovery/cohort-shortfall.json` (the
+// brief: "if a slot cannot be sourced honestly, do NOT guess or fabricate —
+// report the shortfall explicitly"). These cases pin BOTH halves: the achieved
+// cohort must match the record, and the record must account for every missing
+// slot against the UNCHANGED frozen target — a lowered target or a dropped slot
+// fails the suite instead of passing quietly.
+// ---------------------------------------------------------------------------
+
+const shortfallPath = fileURLToPath(new URL("../reports/discovery/cohort-shortfall.json", import.meta.url));
+
+const FROZEN_TARGET = {
+  approved: 48,
+  sectors: { healthcare: 8, finance: 8, education: 7, manufacturing: 7, retail: 7, hospitality: 6, logistics: 5 },
+  providers: {
+    greenhouse: 10,
+    ashby: 8,
+    lever: 8,
+    workable: 6,
+    structured: 5,
+    personio: 4,
+    smartrecruiters: 4,
+    recruitee: 3,
+  },
+} as const;
+
+type CohortEntry = ManifestEntry & { sector_basis?: string };
+type ShortfallRecord = {
+  verdict: string;
+  contract_target: { approved: number; sectors: Record<string, number>; providers: Record<string, number> };
+  achieved: {
+    approved: number;
+    sectors: Record<string, number>;
+    providers: Record<string, number>;
+    identity: { entries: number; employers: number; domains: number; boards: number };
+  };
+  shortfall: { approved: number; sectors: Record<string, number>; providers: Record<string, number> };
+  slots: Array<{ bucket: string; kind: string; target: number; achieved: number; shortfall: number; reason: string; evidence: string[] }>;
+};
+
+function readManifestEntries(): CohortEntry[] {
+  return JSON.parse(readFileSync(manifestPath, "utf8")) as CohortEntry[];
+}
+
+function readShortfallRecord(): ShortfallRecord {
+  return JSON.parse(readFileSync(shortfallPath, "utf8")) as ShortfallRecord;
+}
+
+function countBy<T>(rows: readonly T[], key: (row: T) => string): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const row of rows) {
+    const value = key(row);
+    counts[value] = (counts[value] ?? 0) + 1;
+  }
+  return counts;
+}
+
+type ValidatorModule = { permissionGaps: (permission: unknown) => string[] };
+let validatorModulePromise: Promise<ValidatorModule> | null = null;
+function loadValidatorModule(): Promise<ValidatorModule> {
+  validatorModulePromise ??= import(pathToFileURL(validatorPath).href) as Promise<ValidatorModule>;
+  return validatorModulePromise;
+}
+
+test("cohort identity is distinct: employers, domains and board_ids (VAL-MAN-035)", () => {
+  const approved = readManifestEntries().filter((entry) => entry.review_status === "approved");
+  assert.ok(approved.length > 0, "the cohort is not empty");
+  for (const entry of approved) {
+    assert.ok(entry.employer.trim().length > 0, `${entry.board_id}: employer`);
+    assert.ok(entry.domain.trim().length > 0, `${entry.board_id}: domain`);
+    assert.ok(entry.provider !== null && entry.board_id !== null, `${entry.employer}: approved entries commit provider + board_id`);
+  }
+  assert.equal(new Set(approved.map((entry) => entry.employer.trim().toLowerCase())).size, approved.length, "employers");
+  assert.equal(new Set(approved.map((entry) => entry.domain.trim().toLowerCase())).size, approved.length, "domains");
+  assert.equal(
+    new Set(approved.map((entry) => `${entry.provider}:${entry.board_id}`.toLowerCase())).size,
+    approved.length,
+    "board_ids",
+  );
+});
+
+test("every approved entry carries a complete non-null permission receipt (VAL-MAN-036)", async () => {
+  const validator = await loadValidatorModule();
+  const approved = readManifestEntries().filter((entry) => entry.review_status === "approved");
+  for (const entry of approved) {
+    assert.deepEqual(validator.permissionGaps(entry.permission), [], `${entry.employer}: receipt gaps`);
+    assert.ok(ACCESS_MODES.includes(entry.permission.access_mode as never), `${entry.employer}: access_mode`);
+  }
+  const missingSectorBasis = approved.filter((entry) => entry.sector_basis === "source_hint");
+  assert.deepEqual(missingSectorBasis, [], "an approved entry's sector never leans on a non-authoritative hint");
+});
+
+test("the cohort tallies equal the frozen target minus the documented shortfall (VAL-MAN-031/032/033)", () => {
+  const manifest = readManifestEntries();
+  const approved = manifest.filter((entry) => entry.review_status === "approved");
+  const sectors = countBy(approved, (entry) => String(entry.sector));
+  const providers = countBy(approved, (entry) => String(entry.provider));
+  const record = readShortfallRecord();
+
+  // 1. The record is pinned to the CONTRACT target — never to a lowered one.
+  assert.deepEqual(record.contract_target, {
+    approved: FROZEN_TARGET.approved,
+    sectors: FROZEN_TARGET.sectors,
+    providers: FROZEN_TARGET.providers,
+  });
+
+  // 2. The record never drifts from the manifest it describes.
+  assert.equal(record.achieved.approved, approved.length, "achieved approved count matches the manifest");
+  assert.deepEqual(record.achieved.sectors, sectors, "achieved sectors match the manifest");
+  assert.deepEqual(record.achieved.providers, providers, "achieved providers match the manifest");
+  assert.deepEqual(record.achieved.identity, {
+    entries: approved.length,
+    employers: new Set(approved.map((entry) => entry.employer.trim().toLowerCase())).size,
+    domains: new Set(approved.map((entry) => entry.domain.trim().toLowerCase())).size,
+    boards: new Set(approved.map((entry) => `${entry.provider}:${entry.board_id}`.toLowerCase())).size,
+  });
+
+  // 3. Achieved + shortfall reconciles with the frozen target, bucket by bucket.
+  assert.equal(record.shortfall.approved, FROZEN_TARGET.approved - approved.length, "total shortfall");
+  for (const [bucket, target] of Object.entries(FROZEN_TARGET.providers)) {
+    const achieved = providers[bucket] ?? 0;
+    const declared = record.shortfall.providers[bucket] ?? 0;
+    assert.equal(achieved + declared, target, `provider ${bucket}: achieved + declared shortfall`);
+  }
+  for (const [bucket, target] of Object.entries(FROZEN_TARGET.sectors)) {
+    const achieved = sectors[bucket] ?? 0;
+    const declared = record.shortfall.sectors[bucket] ?? 0;
+    assert.equal(achieved + declared, target, `sector ${bucket}: achieved + declared shortfall`);
+  }
+
+  // 4. The honest verdict language follows the numbers (never a quiet success).
+  assert.equal(
+    record.verdict,
+    approved.length === FROZEN_TARGET.approved ? "CONVERGED" : "NOT CONVERGED",
+    "the record's verdict matches the achieved count",
+  );
+});
+
+test("every short bucket is declared with a reason and evidence — no slot silently absent (VAL-MAN-034)", () => {
+  const record = readShortfallRecord();
+  const declared = new Set(record.slots.map((slot) => `${slot.kind}:${slot.bucket}`));
+  const shortProviders = Object.keys(record.shortfall.providers);
+  const shortSectors = Object.keys(record.shortfall.sectors);
+  for (const bucket of shortProviders) {
+    assert.ok(declared.has(`provider:${bucket}`), `provider ${bucket} is short but not declared`);
+  }
+  for (const bucket of shortSectors) {
+    assert.ok(declared.has(`sector:${bucket}`), `sector ${bucket} is short but not declared`);
+  }
+  for (const slot of record.slots) {
+    assert.ok(slot.shortfall > 0, `${slot.kind}:${slot.bucket}: only short buckets are listed`);
+    assert.equal(slot.target, slot.achieved + slot.shortfall, `${slot.kind}:${slot.bucket}: target arithmetic`);
+    assert.ok(slot.reason.trim().length >= 40, `${slot.kind}:${slot.bucket}: the reason is written out, not a placeholder`);
+    assert.ok(slot.evidence.length > 0, `${slot.kind}:${slot.bucket}: the claim carries evidence`);
+  }
+  // Every provider bucket the record leaves at zero is declared — including the
+  // two that could not be sourced honestly (structured, personio).
+  for (const bucket of MANIFEST_PROVIDERS) {
+    const achieved = record.achieved.providers[bucket] ?? 0;
+    if (achieved === 0) assert.ok(declared.has(`provider:${bucket}`), `provider ${bucket} has no approved entry and no declaration`);
+  }
+});
+
+test("pending and retired entries stay listed — never silently absent (VAL-MAN-028 conservation)", () => {
+  const manifest = readManifestEntries();
+  const counts = countBy(manifest, (entry) => String(entry.review_status));
+  assert.equal(manifest.length, (counts.approved ?? 0) + (counts.pending ?? 0) + (counts.retired ?? 0));
+  assert.ok((counts.pending ?? 0) > 0, "unresolved employers stay visible in the manifest");
 });
