@@ -5,6 +5,47 @@ cleared indexes and datasets whose leads carry hiring evidence, permission-revie
 `manifest/boards.json`, ingested in full into Cloudflare D1, and served through a read-only
 Cloudflare Worker API (no query-time crawling).
 
+## Final state (2026-09-24)
+
+What was built, end to end:
+
+- **Hiring-signal cohort.** A 46-employer signal cohort, of which 39 have canonical boards with
+  complete permission receipts in `manifest/boards.json` (39 `approved`, 88 `pending` — pending
+  entries stay listed, never silently absent). The shortfall is evidence-backed and declared,
+  never guessed: 9 approved slots below the frozen 48-entry target (structured 5, personio 4),
+  recorded per the 2026-09-24 user-authorized amendment in
+  `reports/discovery/cohort-shortfall.json`.
+- **Manifest + permission receipts.** `manifest/boards.json` holds the 39 approved boards (the
+  ingest set) plus the prove-or-retire receipts under `manifest/receipts/`;
+  `pnpm manifest:validate` checks schema and receipts. A `pending` or `retired` board is never
+  auto-ingested.
+- **Full-board ingest — 2 real cycles** over the whole 39-board manifest (network access was
+  authorized for these two runs only; everything else is offline on fixtures):
+  - cycle 1 — key `cycle1-20260924T055508Z`, 2026-09-24 05:55→06:31 UTC — 2,342 verified / 2,250 opened / 0 closed
+  - cycle 2 — key `cycle2-20260924T070543Z`, 2026-09-24 07:05→07:39 UTC — 2,342 verified / 0 opened / 0 closed
+  - both cycles: 39/39 boards `ok`, zero failed/partial/quarantined boards, zero retirements,
+    strict timestamped freshness advance on every board; start-to-start gap 70m29s (inside the
+    ≥30 min / ≤~2 h bounds). Live corpus after cycle 2: **2,342 jobs / 2,342 changes** (plus
+    2,342 `job_observations`).
+- **Compact read API.** 5 routes — `GET /api/v1/search`, `GET /api/v1/jobs/:id`,
+  `GET /api/v1/changes`, `GET /api/v1/coverage`, `GET /llms.txt` — on the `gji.v1` envelope with
+  strong per-representation `ETag`s and `If-None-Match` → 304. Live at
+  `https://general-jobs-index.lpbangun.workers.dev`, backed by the remote D1 database
+  `general-jobs-index` (id `c91f7a0a-9609-4f74-b65a-a0a3c1f8ebe1`). No query-time crawling:
+  `src/serve/` never fetches.
+- **Atomic snapshot publishing + exports.** `pnpm publish:snapshot` (mechanism below) published
+  `exports/jobs.jsonl` (2,342 lines) and `exports/changes.json` (2,342 entries) from the live D1
+  snapshot via the build → verify → rename publish.
+- **Frozen D1–D6 checks.** All ran against the frozen acceptance surface;
+  `reports/d5-report.md` is the honest D5 evidence report and is deliberately **NOT CONVERGED**
+  where reality did not reach the frozen targets (39 of 48 cohort slots with the declared
+  shortfall of 9; one review-minutes component reconstructed and disclosed) — it reports what did
+  not converge instead of smoothing it over. Everything else in D5 scope converged.
+- **Consumer adapter.** The Jobsss `generalindex` consumer adapter lives in
+  `/home/logani/projects/jobsss` (separate repository): it consumes only the capped
+  `GET /api/v1/search` slice of this API with CC BY 4.0 attribution and never mirrors the
+  published bulk exports.
+
 ## Layout
 
 ```
@@ -13,17 +54,17 @@ src/db/         schema of record + D1 driver seam (miniflare local | wrangler re
 src/ingest/     one ingest cycle: manifest -> fetch -> completeness gate -> plan -> persist
 src/serve/      Cloudflare Worker read API (search, job detail, changes, coverage, llms.txt)
 src/publish/    atomic export publisher (exports/jobs.jsonl, exports/changes.json)
-manifest/       employer registry (boards.json) + receipts/ for prove-or-retire decisions
+manifest/       employer registry (boards.json: 39 approved + 88 pending) + receipts/ for prove-or-retire decisions
 fixtures/       offline fixture data (fetch jail: tests never touch the network)
 evals/          golden-query evaluation gate (pnpm eval): evals/golden-queries.json + evals/run.ts
 exports/        generated published snapshots
-reports/        cycle evidence (reports/cycle-<N>/)
+reports/        evidence: d5-report.md, cycle-1/, cycle-2/, d5/, deploy/, discovery/, upstream/
 deploy/systemd/ checked-in scheduled-unit documentation (never enabled by this repo)
 scripts/        repo invariant checks (pnpm lint)
 tests/          node:test suites (offline)
 ```
 
-## Setup
+## Setup and required environment
 
 Node 22 is required (`.nvmrc`); use the nvm prefix on every command.
 
@@ -31,7 +72,21 @@ Node 22 is required (`.nvmrc`); use the nvm prefix on every command.
 PATH=/home/logani/.nvm/versions/node/v22.23.2/bin:$PATH pnpm install
 ```
 
+Required environment:
+
+- **Node 22 + pnpm** — every command below runs with the prefix
+  `PATH=/home/logani/.nvm/versions/node/v22.23.2/bin:$PATH` (or an equivalent Node 22 on PATH).
+  `pnpm install` is the only setup-time network step; tests, evals, lint and build then run
+  offline.
+- **Cloudflare account + `wrangler login`** (or `CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID`)
+  — needed for deploy, remote D1 access and the real ingest cycles. The D1 database is
+  `general-jobs-index`, id `c91f7a0a-9609-4f74-b65a-a0a3c1f8ebe1` (retained, never deleted).
+- Local development (`pnpm dev:serve`, `pnpm test`, `pnpm eval`) needs no Cloudflare account —
+  local D1 comes from miniflare.
+
 ## Gates
+
+The nine canonical commands (each with the Node 22 PATH prefix):
 
 | script | what it runs |
 |---|---|
@@ -95,6 +150,25 @@ invariants: the exact ported header line on every `src/lib/*.ts`, the
 forbidden-host literal only in `tests/fixtures/forbidden-hosts.json`, no
 forbidden-tech tokens under `src/`, and no secret patterns. Repo-local rules
 for contributors live in `AGENTS.md`.
+
+## Evidence
+
+Where the mission evidence lives (all committed):
+
+- `reports/d5-report.md` — the D5 evidence report: the two real cycles, the live cross-check, and
+  the honest **NOT CONVERGED** verdict on the cohort target and one review-minutes component.
+- `reports/cycle-1/` — cycle 1 run receipts, board-level results, pre/post counts, freshness and
+  replay receipts.
+- `reports/cycle-2/` — cycle 2 equivalents plus the prove-or-retire snapshots and the
+  conservation/freshness proofs.
+- `reports/deploy/` — deploy transcripts, live verification (incl. ETag/304 and error-envelope
+  checks) and the deploy identity rules.
+- `reports/discovery/cohort-shortfall.json` — the evidence-backed declared cohort shortfall
+  (structured 5 / personio 4) per the 2026-09-24 user-authorized amendment (surrounding files in
+  `reports/discovery/` hold the cohort research and curation record).
+- `reports/upstream/` — provenance evidence for the MIT-ported oh-shi core.
+
+Raw D5 transcripts are under `reports/d5/`; the cycle run book is `docs/runbook.md`.
 
 ## Scheduling
 
