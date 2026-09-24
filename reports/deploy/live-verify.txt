@@ -1,0 +1,128 @@
+== LIVE_URL: https://general-jobs-index.lpbangun.workers.dev
+== deployed_sha expected: 34eaf29e0c40049eed78a627f4cfba3cf6b031ef
+
+== 1) GET /api/v1/search?limit=20 ==
+status=200
+{
+  "keys": [
+    "data",
+    "page",
+    "schema_version"
+  ],
+  "count": 20,
+  "total": 92,
+  "has_next_cursor": true,
+  "generated_at": "2026-09-24T05:11:17.414Z",
+  "schema_version": "gji.v1",
+  "first_row": {
+    "id": "job_greenhouse_duolingo_8318257002_666f9edf7e854bf3",
+    "title": "Senior iOS Engineer",
+    "summary": "&lt;p&gt;Our mission at Duolingo is to develop the best education in the world and make it universally available. It’s a big mission, and that’s where you come in!&lt;/p&gt; &lt;p&gt;At Duolingo, you’ll join a team that ",
+    "location": "New York, NY",
+    "remote_status": "See posting",
+    "employment_type": "See posting",
+    "role_family": "Engineering",
+    "sector": "education",
+    "status": "open",
+    "closed_at": null,
+    "compensation": "See posting",
+    "canonical_url": "https://careers.duolingo.com/jobs/8318257002?gh_jid=8318257002",
+    "apply_url": "https://careers.duolingo.com/jobs/8318257002?gh_jid=8318257002",
+    "provider": "greenhouse",
+    "board_id": "duolingo",
+    "evidence_url": "https://careers.duolingo.com/jobs/8318257002?gh_jid=8318257002",
+    "parser_version": "1.0",
+    "snapshot_run_id": "deploy-smoke-20260924T050935Z",
+    "geography_status": "us_location",
+    "published_at": "2026-08-27T13:58:08.000Z",
+    "first_seen_at": "2026-09-24T05:10:25.234Z",
+    "last_seen_at": "2026-09-24T05:10:25.234Z",
+    "last_verified_at": "2026-09-24T05:10:25.234Z"
+  }
+}
+true
+compact_rules_exit=0
+
+== 2) GET /api/v1/jobs/:id ==
+id=job_greenhouse_duolingo_8318257002_666f9edf7e854bf3
+status=200
+{
+  "id": "job_greenhouse_duolingo_8318257002_666f9edf7e854bf3",
+  "status": "open",
+  "provider": "greenhouse",
+  "board_id": "duolingo",
+  "canonical_url": "https://careers.duolingo.com/jobs/8318257002?gh_jid=8318257002",
+  "evidence_url": "https://careers.duolingo.com/jobs/8318257002?gh_jid=8318257002",
+  "parser_version": "1.0",
+  "snapshot_run_id": "deploy-smoke-20260924T050935Z",
+  "last_verified_at": "2026-09-24T05:10:25.234Z",
+  "geography_status": "us_location",
+  "summary_len": 220,
+  "description_null": true
+}
+
+== 3) GET /api/v1/changes?limit=20 ==
+status=200
+{
+  "count": 20,
+  "total": 92,
+  "first": {
+    "id": "change_open_job_lever_arrivelogistics_0317f22a-e6b5-4dc2-bdf8-f294f283c183_2082e3f58d3b9409_989fb33d5d375149",
+    "occurred_at": "2026-09-24T04:56:09.071Z",
+    "kind": "job_opened",
+    "job_id": "job_lever_arrivelogistics_0317f22a-e6b5-4dc2-bdf8-f294f283c183_2082e3f58d3b9409",
+    "title": "Mexico Account Representative opened",
+    "description": "Canonical lever posting verified open.",
+    "source_url": "https://jobs.lever.co/arrivelogistics/0317f22a-e6b5-4dc2-bdf8-f294f283c183"
+  },
+  "ordered": true
+}
+
+== 4) GET /api/v1/coverage ==
+status=200
+{
+  "data": {
+    "distinct_boards": 3,
+    "boards_by_review_status": {
+      "approved": 3,
+      "pending": 0,
+      "retired": 0
+    },
+    "jobs_by_sector": {
+      "education": 37,
+      "finance": 18,
+      "logistics": 37
+    },
+    "jobs_by_provider": {
+      "ashby": 18,
+      "greenhouse": 37,
+      "lever": 37
+    },
+    "prove_or_retire": [],
+    "geography_label": "US-eligible postings, including global/unspecified remote",
+    "deployed_sha": "34eaf29e0c40049eed78a627f4cfba3cf6b031ef"
+  },
+  "page": {
+    "next_cursor": null,
+    "total": 3,
+    "generated_at": "2026-09-24T05:11:17.414Z"
+  },
+  "schema_version": "gji.v1"
+}
+
+== 5) GET /llms.txt ==
+status=200 bytes=2057
+# general-jobs-index
+
+Hiring-signal-first index of US-eligible job postings, served as a read-only JSON API on
+Cloudflare Workers with D1 as the single store.
+
+Dataset label: "US-eligible postings, including global/unspecified remote".
+
+## Endpoints
+
+- `GET /api/v1/search`: full-text search with facets `q, limit, cursor, role_family, sector,
+  remote_status, employment_type, provider, board_id, status, new_since, location, fields`.
+  Any other query parameter is rejected with 400.
+-- license scope line present --
+1

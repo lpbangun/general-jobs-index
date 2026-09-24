@@ -1,0 +1,6 @@
+$ tsx src/ingest/run.ts -- --run-key deploy-smoke-20260924T045507Z --manifest /tmp/gji-deploy-smoke-manifest.json
+ingest: driver=wrangler d1 execute general-jobs-index --remote
+ingest: board middesk (ashby) -> failed requests=1 bytes=203081 excluded_non_us=0 error=spawn E2BIG
+ingest: board duolingo (greenhouse) -> failed requests=1 bytes=996843 excluded_non_us=46 error=spawn E2BIG
+ingest: board arrivelogistics (lever) -> ok requests=1 bytes=924701 excluded_non_us=38
+ingest: cycle deploy-smoke-20260924T045507Z failed: boards=3 ok=1 quarantined=0 failed=2 skipped=0 requests=3 bytes=2124625

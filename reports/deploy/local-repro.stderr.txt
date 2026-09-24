@@ -1,0 +1,7 @@
+$ tsx src/ingest/run.ts -- --run-key probe-local-0001 --manifest /tmp/gji-deploy-smoke-manifest.json --local --persist-to /tmp/gji-probe-state
+ingest: applying the canonical schema (idempotent)
+ingest: driver=wrangler d1 execute general-jobs-index --local --persist-to /tmp/gji-probe-state
+ingest: board middesk (ashby) -> failed requests=1 bytes=203081 excluded_non_us=0 error=spawn E2BIG
+ingest: board duolingo (greenhouse) -> failed requests=1 bytes=996843 excluded_non_us=46 error=spawn E2BIG
+ingest: board arrivelogistics (lever) -> ok requests=1 bytes=924701 excluded_non_us=38
+ingest: cycle probe-local-0001 failed: boards=3 ok=1 quarantined=0 failed=2 skipped=0 requests=3 bytes=2124625

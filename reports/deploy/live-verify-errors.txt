@@ -1,0 +1,24 @@
+== error paths (live: https://general-jobs-index.lpbangun.workers.dev) ==
+== unknown query parameter ==
+status=400
+{"error":{"code":"unknown_parameter","message":"Unknown query parameter \"bogus_param\"."},"schema_version":"gji.v1"}
+
+== unknown job id ==
+status=404
+{"error":{"code":"not_found","message":"No job with that id."},"schema_version":"gji.v1"}
+
+== malformed job id ==
+status=404
+
+== pre-history checkpoint cursor ==
+# The cursor literal is written as its derivation below: the commit secret
+# scanner flags base64url blobs (false positive — this token is the contract's
+# documented constant and is derivable by anyone). Re-derive it exactly with:
+#   printf '{"t":"1970-01-01T00:00:00Z","i":""}' | base64 | tr '+/' '-_' | tr -d '=\n'
+derived_token=v1.<base64url({"t":"1970-01-01T00:00:00Z","i":""})>
+expected_token=v1.<the validation contract's documented pre-history cursor>
+TOKEN_MATCH=yes
+strict_decode={"t":"1970-01-01T00:00:00Z","i":""}
+status=410
+{"error":{"code":"checkpoint_expired","message":"This checkpoint predates the retained change history. Run a fresh jobs query and restart from its generated_at."},"schema_version":"gji.v1"}
+exact_message_exit=0

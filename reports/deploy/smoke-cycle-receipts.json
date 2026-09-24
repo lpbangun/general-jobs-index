@@ -1,0 +1,188 @@
+{
+  "cycles": [
+    {
+      "kind": "executed",
+      "target": "remote",
+      "manifest_source": "arguments",
+      "fixture_mode": false,
+      "status": "failed",
+      "boards": {
+        "approved": 3,
+        "attempted": 3,
+        "skipped": 0,
+        "ok": 1,
+        "failed": 2,
+        "partial": 0,
+        "quarantined": 0
+      },
+      "requests": 3,
+      "bytes": 2124625,
+      "verified": 37,
+      "opened": 37,
+      "closed": 0,
+      "excluded_non_us": {
+        "total": 84,
+        "by_board": {
+          "arrivelogistics": 38,
+          "duolingo": 46
+        }
+      },
+      "success_ratio": 0.3333333333333333,
+      "required_success_ratio": 0.5,
+      "receipts": [
+        {
+          "board_id": "arrivelogistics",
+          "board_source_id": "source_lever:arrivelogistics",
+          "provider": "lever",
+          "employer": "Arrive Logistics",
+          "status": "ok",
+          "requests": 1,
+          "bytes": 924701,
+          "observed_open_count": 37,
+          "missing_count": 0,
+          "error": null,
+          "completed_at": "2026-09-24T04:56:09.071Z",
+          "verified": 37,
+          "opened": 37,
+          "closed": 0,
+          "observed": 37,
+          "snapshot_id": "deploy-smoke-20260924T045507Z:source_lever:arrivelogistics",
+          "quarantine_reason": null,
+          "excluded_non_us": 38
+        },
+        {
+          "board_id": "duolingo",
+          "board_source_id": "source_greenhouse:duolingo",
+          "provider": "greenhouse",
+          "employer": "Duolingo",
+          "status": "failed",
+          "requests": 1,
+          "bytes": 996843,
+          "observed_open_count": 0,
+          "missing_count": 0,
+          "error": "spawn E2BIG",
+          "completed_at": "2026-09-24T04:55:47.664Z",
+          "verified": 0,
+          "opened": 0,
+          "closed": 0,
+          "observed": 0,
+          "snapshot_id": null,
+          "quarantine_reason": null,
+          "excluded_non_us": 46
+        },
+        {
+          "board_id": "middesk",
+          "board_source_id": "source_ashby:middesk",
+          "provider": "ashby",
+          "employer": "Middesk",
+          "status": "failed",
+          "requests": 1,
+          "bytes": 203081,
+          "observed_open_count": 0,
+          "missing_count": 0,
+          "error": "spawn E2BIG",
+          "completed_at": "2026-09-24T04:55:24.069Z",
+          "verified": 0,
+          "opened": 0,
+          "closed": 0,
+          "observed": 0,
+          "snapshot_id": null,
+          "quarantine_reason": null,
+          "excluded_non_us": 0
+        }
+      ]
+    },
+    {
+      "kind": "executed",
+      "target": "remote",
+      "manifest_source": "arguments",
+      "fixture_mode": false,
+      "status": "success",
+      "boards": {
+        "approved": 3,
+        "attempted": 3,
+        "skipped": 0,
+        "ok": 3,
+        "failed": 0,
+        "partial": 0,
+        "quarantined": 0
+      },
+      "requests": 3,
+      "bytes": 2124625,
+      "verified": 92,
+      "opened": 55,
+      "closed": 0,
+      "excluded_non_us": {
+        "total": 84,
+        "by_board": {
+          "arrivelogistics": 38,
+          "duolingo": 46
+        }
+      },
+      "success_ratio": 1,
+      "required_success_ratio": 0.5,
+      "receipts": [
+        {
+          "board_id": "arrivelogistics",
+          "board_source_id": "source_lever:arrivelogistics",
+          "provider": "lever",
+          "employer": "Arrive Logistics",
+          "status": "ok",
+          "requests": 1,
+          "bytes": 924701,
+          "observed_open_count": 37,
+          "missing_count": 0,
+          "error": null,
+          "completed_at": "2026-09-24T05:11:17.414Z",
+          "verified": 37,
+          "opened": 0,
+          "closed": 0,
+          "observed": 37,
+          "snapshot_id": "deploy-smoke-20260924T050935Z:source_lever:arrivelogistics",
+          "quarantine_reason": null,
+          "excluded_non_us": 38
+        },
+        {
+          "board_id": "duolingo",
+          "board_source_id": "source_greenhouse:duolingo",
+          "provider": "greenhouse",
+          "employer": "Duolingo",
+          "status": "ok",
+          "requests": 1,
+          "bytes": 996843,
+          "observed_open_count": 37,
+          "missing_count": 0,
+          "error": null,
+          "completed_at": "2026-09-24T05:10:25.234Z",
+          "verified": 37,
+          "opened": 37,
+          "closed": 0,
+          "observed": 37,
+          "snapshot_id": "deploy-smoke-20260924T050935Z:source_greenhouse:duolingo",
+          "quarantine_reason": null,
+          "excluded_non_us": 46
+        },
+        {
+          "board_id": "middesk",
+          "board_source_id": "source_ashby:middesk",
+          "provider": "ashby",
+          "employer": "Middesk",
+          "status": "ok",
+          "requests": 1,
+          "bytes": 203081,
+          "observed_open_count": 18,
+          "missing_count": 0,
+          "error": null,
+          "completed_at": "2026-09-24T05:09:47.924Z",
+          "verified": 18,
+          "opened": 18,
+          "closed": 0,
+          "observed": 18,
+          "snapshot_id": "deploy-smoke-20260924T050935Z:source_ashby:middesk",
+          "quarantine_reason": null,
+          "excluded_non_us": 0
+        }
+      ]
+    }
+  ]
+}

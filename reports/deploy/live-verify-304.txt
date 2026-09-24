@@ -1,0 +1,29 @@
+== ETag / If-None-Match round-trips (id=job_greenhouse_duolingo_8318257002_666f9edf7e854bf3) ==
+URL /api/v1/search?limit=20
+  200 etag="6dac51cddb824153f10f9084dc5cfba4a6a6fd34c240db550b676faed68bbd2a"
+  strong-quoted
+  conditional status=304 size_download=0
+  304 etag: "6dac51cddb824153f10f9084dc5cfba4a6a6fd34c240db550b676faed68bbd2a"
+URL /api/v1/jobs/job_greenhouse_duolingo_8318257002_666f9edf7e854bf3
+  200 etag="fa6094b0d8253aac3fb70528a847da9e9a1f3f7cd38776fea5c83a18bd203462"
+  strong-quoted
+  conditional status=304 size_download=0
+  304 etag: "fa6094b0d8253aac3fb70528a847da9e9a1f3f7cd38776fea5c83a18bd203462"
+URL /api/v1/changes?limit=20
+  200 etag="dff4397a09cb65f189606ca7de39393d06c89df179640dc31e2b5b6c1210fdf0"
+  strong-quoted
+  conditional status=304 size_download=0
+  304 etag: "dff4397a09cb65f189606ca7de39393d06c89df179640dc31e2b5b6c1210fdf0"
+URL /api/v1/coverage
+  200 etag="6f5cd94292d6d28962034c8b38dc6346d5cdd66f07077f9a0b847122f0ee521d"
+  strong-quoted
+  conditional status=304 size_download=0
+  304 etag: "6f5cd94292d6d28962034c8b38dc6346d5cdd66f07077f9a0b847122f0ee521d"
+URL /llms.txt
+  200 etag="72af70d3c509bb1431d058f6c70c28345d240dec480888d81114f56ae1ad985a"
+  strong-quoted
+  conditional status=304 size_download=0
+  304 etag: "72af70d3c509bb1431d058f6c70c28345d240dec480888d81114f56ae1ad985a"
+
+== mismatched validator must NOT 304 ==
+foreign etag status=200

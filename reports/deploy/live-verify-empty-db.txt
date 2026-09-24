@@ -1,0 +1,52 @@
+== coverage (deployed_sha must equal 34eaf29e0c40049eed78a627f4cfba3cf6b031ef) ==
+{
+  "data": {
+    "distinct_boards": 0,
+    "boards_by_review_status": {
+      "approved": 0,
+      "pending": 0,
+      "retired": 0
+    },
+    "jobs_by_sector": {},
+    "jobs_by_provider": {},
+    "prove_or_retire": [],
+    "geography_label": "US-eligible postings, including global/unspecified remote",
+    "deployed_sha": "34eaf29e0c40049eed78a627f4cfba3cf6b031ef"
+  },
+  "page": {
+    "next_cursor": null,
+    "total": 0,
+    "generated_at": "1970-01-01T00:00:00.000Z"
+  },
+  "schema_version": "gji.v1"
+}
+== search (empty db) ==
+{
+  "keys": [
+    "data",
+    "page",
+    "schema_version"
+  ],
+  "count": 0,
+  "page": {
+    "next_cursor": null,
+    "total": 0,
+    "generated_at": "1970-01-01T00:00:00.000Z"
+  },
+  "schema_version": "gji.v1"
+}
+== changes ==
+{
+  "count": 0,
+  "page": {
+    "next_cursor": null,
+    "total": 0,
+    "generated_at": "1970-01-01T00:00:00.000Z"
+  }
+}
+== llms.txt (head) ==
+status=200 bytes=2057
+== unknown param ==
+status=400
+== unknown id ==
+status=404

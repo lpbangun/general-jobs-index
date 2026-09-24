@@ -1,0 +1,6 @@
+$ node scripts/check-invariants.mjs
+check-invariants: OK
+  (a) MIT header: exact line 1 on 18 src/lib/*.ts files
+  (b) forbidden host literal: 253 files scanned, confined to tests/fixtures/forbidden-hosts.json
+  (c) forbidden tech: 58 src/ files scanned, none present
+  (d) secrets: 254 files scanned, no token patterns
