@@ -62,3 +62,27 @@ site, robots, terms per candidate) — all single-page, paced, robots-checked.
 - Requests: 10 HTTP GETs for the cycle (6 cleared sources; 4 gated sources were
   never fetched). Requests-per-reviewed-employer ≈ 0.10. The board-review pass
   adds ≈45 GETs for 9 boards (≈5 per board).
+
+## Cohort curation review (`cohort-48-curation`) — NOT captured as wall-clock minutes
+
+The curation session did the review work for the 39-entry cohort but did **not**
+record wall-clock minutes per employer, so no measured figure exists for this
+leg. This is stated here so M3's cost-per-employer report does not assume one
+exists (VAL-CYC-029 requires minutes *actually* spent — do not invent them).
+
+What IS recorded, and verifiable from the artifacts:
+
+- 32 reviewed selections with their verification records
+  (`reports/discovery/cohort-selection.json`), on top of the 7 approvals the
+  board-resolution pass above already measured;
+- the bounded probe passes (`cohort-research.json` 142 seeds → 125 candidates →
+  104 verified; `structured-probe-pass.json` 164 seeds → 25 candidates;
+  `personio-probe.json` 6 boards);
+- three identity corrections recorded with their evidence;
+- 39 reviewer records in `manifest/reviews.json`.
+
+Measured basis if M3 needs a reconstruction: the board-resolution pass measured
+≈5.8 min/board for binding + robots/terms policy + US-yield review using the same
+method; a 32-board curation pass at that rate is ≈185 min. Any use of that figure
+in the D5 report must be **disclosed as a reconstruction**, not presented as
+measured operator time.
