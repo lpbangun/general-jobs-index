@@ -18,6 +18,7 @@
     "deploy:worker": "wrangler deploy --define __DEPLOYED_SHA__:\"\\\"$(git rev-parse HEAD)\\\"\"",
     "ingest": "tsx src/ingest/run.ts",
     "discovery:collect": "tsx src/discovery/run.ts",
+    "discovery:staged": "tsx src/discovery/staged-feed-collection.ts",
     "publish:snapshot": "tsx src/publish/snapshot.ts",
     "manifest:validate": "node manifest/validate.mjs"
   },
