@@ -50,7 +50,7 @@ export type LeadCandidate = {
   employer: string;
   /** Employer domain (apex or any host form; normalized at admission). */
   domain?: string;
-  /** Manifest-taxonomy sector when the source states one; "" when unresolved. */
+  /** Employer-level legacy manifest sector only; this is not a jobs-row sector. */
   sector?: string;
   /** Non-authoritative keyword hint kept for review (never a committed sector). */
   sector_hint?: string;
@@ -75,6 +75,7 @@ export type DiscoveryLead = {
   employer: string;
   /** Normalized apex domain ("" when the source states none). */
   domain: string;
+  /** Employer-level seven-value manifest taxonomy; job rows use SectorName instead. */
   sector: ManifestSector | "";
   sector_hint?: string;
   role_function?: string;
@@ -157,6 +158,17 @@ export type SourceCycleOutcome = {
   error?: string;
 };
 
+export type WikidataEmployerEvidence = {
+  source_id: string;
+  qid: string;
+  entity_url: string;
+  employer_label: string;
+  official_website: string;
+  domain: string;
+  industry_labels?: string[];
+  country_qid?: string;
+};
+
 export type DiscoveryCycleResult = {
   collected_at: string;
   outcomes: SourceCycleOutcome[];
@@ -165,6 +177,8 @@ export type DiscoveryCycleResult = {
   entries: EmployerEntry[];
   /** Every URL the cycle actually fetched (the never-fetched assertions read this). */
   fetches: string[];
+  /** Directory records only corroborate exact-domain matches from hiring leads. */
+  supporting_evidence?: Array<WikidataEmployerEvidence & { matched_leads: number }>;
 };
 
 /** Thrown by the manifest validator path when a manifest entry is unusable. */

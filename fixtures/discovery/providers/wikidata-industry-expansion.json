@@ -1,0 +1,231 @@
+{
+  "head": {
+    "vars": [
+      "company",
+      "companyLabel",
+      "officialWebsite",
+      "country",
+      "industryLabel"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "company": {
+          "type": "uri",
+          "value": "https://www.wikidata.org/entity/Q730001"
+        },
+        "companyLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Northfield Medical"
+        },
+        "officialWebsite": {
+          "type": "uri",
+          "value": "https://industry-01.example/careers"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30"
+        },
+        "industryLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Healthcare services"
+        }
+      },
+      {
+        "company": {
+          "type": "uri",
+          "value": "https://www.wikidata.org/entity/Q730002"
+        },
+        "companyLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Atlas Biosciences"
+        },
+        "officialWebsite": {
+          "type": "uri",
+          "value": "https://industry-02.example/careers"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30"
+        },
+        "industryLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Biotechnology and life sciences"
+        }
+      },
+      {
+        "company": {
+          "type": "uri",
+          "value": "https://www.wikidata.org/entity/Q730003"
+        },
+        "companyLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Harbor Financial"
+        },
+        "officialWebsite": {
+          "type": "uri",
+          "value": "https://industry-03.example/careers"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30"
+        },
+        "industryLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Financial technology"
+        }
+      },
+      {
+        "company": {
+          "type": "uri",
+          "value": "https://www.wikidata.org/entity/Q730004"
+        },
+        "companyLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Juniper Learning"
+        },
+        "officialWebsite": {
+          "type": "uri",
+          "value": "https://industry-04.example/careers"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30"
+        },
+        "industryLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Education technology"
+        }
+      },
+      {
+        "company": {
+          "type": "uri",
+          "value": "https://www.wikidata.org/entity/Q730005"
+        },
+        "companyLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Foundry Robotics"
+        },
+        "officialWebsite": {
+          "type": "uri",
+          "value": "https://industry-05.example/careers"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30"
+        },
+        "industryLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Industrial robotics"
+        }
+      },
+      {
+        "company": {
+          "type": "uri",
+          "value": "https://www.wikidata.org/entity/Q730006"
+        },
+        "companyLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Townline Retail"
+        },
+        "officialWebsite": {
+          "type": "uri",
+          "value": "https://industry-06.example/careers"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30"
+        },
+        "industryLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Retail"
+        }
+      },
+      {
+        "company": {
+          "type": "uri",
+          "value": "https://www.wikidata.org/entity/Q730007"
+        },
+        "companyLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Waypoint Logistics"
+        },
+        "officialWebsite": {
+          "type": "uri",
+          "value": "https://industry-07.example/careers"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30"
+        },
+        "industryLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Logistics and mobility"
+        }
+      },
+      {
+        "company": {
+          "type": "uri",
+          "value": "https://www.wikidata.org/entity/Q730008"
+        },
+        "companyLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Wellness Marketplace"
+        },
+        "officialWebsite": {
+          "type": "uri",
+          "value": "https://industry-08.example/careers"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30"
+        },
+        "industryLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Consumer wellness products"
+        }
+      },
+      {
+        "company": {
+          "type": "uri",
+          "value": "https://www.wikidata.org/entity/Q730009"
+        },
+        "companyLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Unclassified Services"
+        },
+        "officialWebsite": {
+          "type": "uri",
+          "value": "https://industry-09.example/careers"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30"
+        },
+        "industryLabel": {
+          "type": "literal",
+          "xml:lang": "en",
+          "value": "Unclassified services"
+        }
+      }
+    ]
+  }
+}

@@ -20,6 +20,8 @@
 import type { D1Driver } from "../db/d1-driver";
 import { ChangeFeedError, readChangeFeed } from "../lib/change-feed";
 import { readWatermark } from "./search";
+import { POLICY_DERIVED_METADATA_ONLY_SQL, SOURCE_ATTRIBUTION_SQL, projectedSourceAttribution } from "./rows";
+import type { SourceAttribution } from "../discovery/source-attribution";
 
 /** One event as the API serves it (decision #14 mapping applied). */
 export type ChangeApiRow = {
@@ -30,6 +32,7 @@ export type ChangeApiRow = {
   title: string;
   description: string;
   source_url: string;
+  discovery_source?: SourceAttribution;
 };
 
 /** The ported reader's row shape (its SQL aliases the snake_case columns). */
@@ -87,15 +90,16 @@ export function mapChangeFeedError(error: ChangeFeedError): ChangeFeedFailure {
 }
 
 /** Map one ported change row onto the API shape (decision #14). */
-export function projectChangeRow(row: PortedChangeRow): ChangeApiRow {
+export function projectChangeRow(row: PortedChangeRow, withholdDescription = false, credit: SourceAttribution | null = null): ChangeApiRow {
   return {
     id: row.id,
     occurred_at: row.occurredAt,
     kind: row.changeType,
     job_id: row.entityId,
     title: row.title,
-    description: row.description,
+    description: withholdDescription ? "" : row.description,
     source_url: row.sourceUrl,
+    ...(credit ? { discovery_source: credit } : {}),
   };
 }
 
@@ -108,10 +112,24 @@ export function projectChangeRow(row: PortedChangeRow): ChangeApiRow {
  */
 export async function readChanges(db: D1Driver, params: URLSearchParams): Promise<ChangesResult> {
   const feed = await readChangeFeed(db, params);
+  const changeRows = feed.data as PortedChangeRow[];
+  const jobIds = [...new Set(changeRows.filter((row) => row.entityType === "job").map((row) => row.entityId))];
+  const rightsRows = jobIds.length ? await db.query<{
+    jobId: string; metadata_only: number; source_attribution_json: string | null;
+  }>(`SELECT jobs.id AS jobId, ${POLICY_DERIVED_METADATA_ONLY_SQL} AS metadata_only,
+       ${SOURCE_ATTRIBUTION_SQL} AS source_attribution_json
+     FROM jobs WHERE jobs.id IN (${jobIds.map(() => "?").join(", ")})`, jobIds) : [];
+  const rightsById = new Map(rightsRows.map((row) => [row.jobId, row]));
   const [countRow] = await db.query<{ total: number }>("SELECT COUNT(*) AS total FROM changes");
   const generatedAt = await readWatermark(db);
   return {
-    rows: (feed.data as PortedChangeRow[]).map(projectChangeRow),
+    // Keep the ported/history rows intact in D1; only the public projection
+    // withholds change text for policy-derived metadata-only jobs.
+    rows: changeRows.map((row) => {
+      const rights = rightsById.get(row.entityId);
+      return projectChangeRow(row, rights?.metadata_only === 1,
+        projectedSourceAttribution(rights?.source_attribution_json));
+    }),
     total: Number(countRow?.total ?? 0),
     nextCursor: feed.page.has_more ? feed.page.next_cursor : null,
     generatedAt,

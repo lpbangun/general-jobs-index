@@ -31,7 +31,11 @@ import type { D1Driver } from "../db/d1-driver";
 import { WranglerRemoteDriver } from "../db/d1-driver";
 import { applySchema } from "../db/schema-loader";
 import { readChangeFeed } from "../lib/change-feed";
-import { JOB_COLUMNS, type JobRow } from "../serve/rows";
+import {
+  JOB_COLUMNS,
+  POLICY_DERIVED_METADATA_ONLY_SQL,
+  type JobRow,
+} from "../serve/rows";
 import { projectChangeRow, type ChangeApiRow } from "../serve/changes";
 import {
   EXPORT_LICENSE,
@@ -72,7 +76,9 @@ export const CHANGE_PAGE_LIMIT = 100;
 const MAX_CHANGE_PAGES = 10_000;
 
 /** Every job column the export projects, in one place (the API's own list). */
-export const JOB_SELECT = `SELECT ${JOB_COLUMNS.join(", ")} FROM jobs ORDER BY id ASC`;
+export const JOB_SELECT = `SELECT ${JOB_COLUMNS.join(", ")},
+  ${POLICY_DERIVED_METADATA_ONLY_SQL} AS policy_derived_metadata_only
+  FROM jobs ORDER BY id ASC`;
 
 export type SnapshotSource = {
   driver: D1Driver;
@@ -121,7 +127,19 @@ export async function readChangeRows(driver: D1Driver): Promise<ChangeApiRow[]> 
     const params = new URLSearchParams({ limit: String(CHANGE_PAGE_LIMIT) });
     if (cursor) params.set("cursor", cursor);
     const feed = await readChangeFeed(driver, params);
-    rows.push(...(feed.data as PortedChangeRow[]).map(projectChangeRow));
+    const pageRows = feed.data as PortedChangeRow[];
+    const jobIds = [...new Set(pageRows
+      .filter((row) => row.entityType === "job")
+      .map((row) => row.entityId))];
+    const metadataOnlyJobIds = jobIds.length
+      ? new Set((await driver.query<{ jobId: string }>(
+        `SELECT jobs.id AS jobId FROM jobs WHERE jobs.id IN (${jobIds.map(() => "?").join(", ")})
+           AND ${POLICY_DERIVED_METADATA_ONLY_SQL}`,
+        jobIds,
+      )).map((row) => row.jobId))
+      : new Set<string>();
+    rows.push(...pageRows.map((row) =>
+      projectChangeRow(row, row.entityType === "job" && metadataOnlyJobIds.has(row.entityId))));
     if (!feed.page.has_more) return rows;
     cursor = feed.page.next_cursor;
   }

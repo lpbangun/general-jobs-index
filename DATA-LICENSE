@@ -13,7 +13,10 @@ Suggested attribution: "general-jobs-index — hiring-signal-first jobs index, b
 Third-party material is NOT relicensed by this project. Upstream job descriptions, titles,
 employer names, brand assets, and logos remain the property of their respective owners; this
 project claims no rights over them and grants none. Canonical source URLs are included for
-verification and attribution only.
+verification and attribution only. For the applicable publicly available Arbeitnow API data, the
+platform-level backlink term is met by the visible named link to https://www.arbeitnow.com in the
+public homepage footer. This site-level attribution is not a per-listing license or global source
+clearance; individual source rights remain with their owners.
 
 `permission` and `redistribution` blocks in `manifest/boards.json` record what each board's owner
 allows. Where a board is recorded as `metadata_only`, its free-text descriptions are withheld from

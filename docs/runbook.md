@@ -21,7 +21,119 @@ are never enabled; cycles run explicitly from the operator machine.
   `ingest:<date>:<attempt>`, and both satisfy the runner's key regex
   `/^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/`.
 
-## 2. How to run a cycle
+## 2. Safe-disabled discovery scheduler
+
+The new `pnpm discovery:schedule` command advances durable discovery source
+checkpoints to completion and then delegates approved-board refresh to the existing
+complete-board ingest runner. A default invocation resumes the oldest interrupted
+cycle; `--cycle-key` selects an explicit idempotent cycle. It always targets
+Wrangler's local D1 and does not configure a cron or enable any systemd unit.
+With `--fixtures`, source and board payloads are read only from checked-in fixtures
+and any unexpected source URL fails closed. The `discovery_control` row is created with
+`automation_enabled=0`, `admission_enabled=0`, and `stopped=0`; with the default
+values a tick records a terminal refusal before any upstream request or board
+refresh. `pnpm discovery:sync-receipts` copies the complete current
+`manifest/sources.json` receipt records and their canonical SHA-256 values into
+local D1 only. A partial mirror/checksum mismatch is a refusal, not permission.
+
+The safe defaults are fixed in `src/db/schema.sql`; stored hard caps include 24
+requests, 10 MB fetched response bytes, 50 minutes per scheduled cycle, 100
+candidate records per cycle, 10,000 retained request rows and opaque operation
+handles. Public request limits are 5 new operations per client/minute and 50
+across all clients/minute. The client identifier is hashed from Cloudflare's
+edge-provided address header; untrusted forwarding headers are ignored. One
+verbatim terminal permission-denial receipt can pass the per-client work limit
+so the caller sees why it was refused; the shared limit still applies and the
+same client can store only one such denial per minute.
+
+No live collection, new-board admission, remote D1 migration, deployment or
+permanent schedule is authorized here. Do not change `automation_enabled` or
+`admission_enabled` while operating this preparation candidate.
+
+A later single approved v3 activation envelope can run the finite remote pilot with
+`pnpm discovery:pilot -- --envelope <approved-envelope.json>`. Its exact file
+SHA-256 must be supplied as `GJI_DISCOVERY_ACTIVATION_ENVELOPE_SHA256`. The
+versioned envelope binds the immutable base commit, uncommitted source/configuration
+hash, normalized deployable-bundle hash, target account/database/Worker, complete
+admission policy and hash, all 13 baseline source receipts plus at most one complete
+approved Wikidata directory receipt, the exact action list, cadence and cumulative
+budgets. Local candidate identity, policy and full merged receipt-set checks happen
+before any target probe or D1 open. The actions then run in order: apply schema,
+sync all bound source receipts, grant exactly the bound policy while default-disabled
+controls remain off, deploy the identity-bound candidate, verify deployed Worker
+identity, enable controls for the finite window, run scheduled cycles, and disable
+controls/release the window and lease on exit. The runner also verifies
+`wrangler whoami --json` and `wrangler d1 list --json` against the approved account
+and `wrangler.toml` D1 ID. Supplemental receipt URLs are fixed to the Wikidata
+employer directory; neither source confidence nor a public URL creates permission,
+and the activation envelope is not a substitute for actual rights review. No
+pending/manual source is promoted and no per-board receipt is seeded. A bounded
+window uses generated deterministic cycle keys, a durable runner lease, per-cycle
+and cumulative D1 request/byte/runtime/candidate/storage/retention limits, durable
+stop checks, and a seven-day maximum; it exits at the earlier deadline or cycle
+cap. Interrupted source cycles resume from their D1 checkpoints. This is only the
+implemented contract; no real approval, remote target, source permission, or live
+execution has been authorized or exercised in this run.
+
+### Bounded independent pilot stop (same issuing host only)
+
+`pnpm discovery:pilot-stop -- --envelope <exact-approved-envelope.json>` is the
+supported independent **global pilot** stop. It requires the same explicit
+`GJI_DISCOVERY_ACTIVATION_ENVELOPE_SHA256`, original host and working directory,
+and the retained `.wrangler/pilot-emergency/<account>/<database>/<activation>/`
+issuance journal. It does not bootstrap, deploy, fetch sources, probe accounts,
+or steal/release another process's pilot/scheduler leases. It atomically guards
+control/window writes by activation/envelope/policy hashes and verifies controls
+disabled, stopped, and window closed. The current lease owners must observe that
+stop and release their own resources; the command does not claim they have exited.
+
+The emergency reserve is **inside**, never on top of, the approved aggregate
+(for a 1000-call/8MB/8MB envelope, ordinary work gets at most 952 calls and
+7,936,000 command/result bytes before emergency escrow). Initialization books all
+48 calls, 64,000 command bytes and 64,000 logical result bytes conservatively,
+even if unused. Durable D1 emergency counters enforce the 16-target-statement /
+48-logical-call sub-cap, including admission UPDATEs. Normal source-slice lease
+cleanup uses ordinary accounting; only a target that was refused *before execution*
+can be admitted in the emergency lane. Transport/readback failures are not retried.
+
+A D1 ledger alone cannot bound infinitely many failed ledger UPDATEs. Ordinary
+admission therefore also precharges its complete calls/SQL and 256 logical
+ledger-result bytes in an atomic, fsynced same-host `ordinary.json` journal
+**before** its first D1 enforcing write. Refused/failed targets do not refund this
+conservative debit. The five-call/16KB/32KB bootstrap allowance is included in
+this journal too. Ordinary result accounting poisons further admission on overflow;
+cadence receipts use the authoritative shared issuance totals, not instance memory.
+Ordinary admission owns that lock across SQL and result accounting; a competing
+ordinary instance is refused before any D1 write. A crash/accounting-failure-held
+lock fails closed and is never auto-broken; the independent emergency seam does
+not use that lock and remains available.
+Before each emergency admission, an atomic, fsynced, non-reusable same-host issuance ticket is
+burned. Each of 16 tickets covers at most 3 logical D1 calls (including enforcing
+writes), 4000 SQL/result bytes and one bounded operation's runtime allowance.
+A stop allocates all four target-statement tickets before opening D1. Concurrent
+instances and fresh processes share this journal; failed/partial/crashed attempts
+burn capacity, never refund it. Exhaustion or missing/corrupt journal fails closed
+without a new D1 admission attempt. The full CLI bootstrap is single-issuance for
+an activation: do not rebootstrap it on restart; use the supported stop command.
+Library cadence/checkpoint resume retains the existing D1 budget and journal.
+Do not delete, relocate, recreate or replace the journal to reset capacity.
+
+This is deliberately a **same-host supported-seam guarantee**, not an account-wide
+Cloudflare billing cap, raw transport/output-byte cap, or a multi-host coordinator.
+SQL/result bytes are measured at the logical D1Driver seam; an oversized ordinary
+result poisons durable ordinary admission (including across competing instances),
+not a claim that D1 never returned those bytes. The public per-operation stop route
+(`POST /api/v1/discovery/operations/:id/stop`) requests a handle's stop, uses the
+Worker's D1 seam, and is **not** this global pilot/operator budgeted stop. Public
+API D1 reads/writes, raw Wrangler/console SQL, other hosts and manually changed
+state bypass the application guarantee. Raw-console global stops cannot be
+meter-enforced; do not claim otherwise or silently fall back to one. Repeated
+stops are bounded, not unlimited: once tickets are exhausted the command returns
+an error and cannot claim a newly verified stop. This candidate requires the new
+budget schema; an old unbooked ledger is refused, not silently reinitialized.
+Nothing here authorizes live execution, enabling controls or paid fallback.
+
+## 3. How to run a cycle
 
 All commands need Node 22:
 

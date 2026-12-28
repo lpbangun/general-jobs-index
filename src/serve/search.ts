@@ -14,10 +14,13 @@
 // Facets are plain WHERE filters — no per-family branching anywhere: a role
 // family, sector or employment type is just a value in a column.
 import type { D1Driver } from "../db/d1-driver";
-import { JOB_COLUMNS, type JobRow } from "./rows";
+import { CONFIRMED_US_CONDITION, JOB_COLUMNS, POLICY_DERIVED_METADATA_ONLY_SQL, SOURCE_ATTRIBUTION_SQL, type JobRow } from "./rows";
 import type { SearchQuery } from "./params";
+import { coverageMeasurementTime, FRESH_VERIFIED_OPEN_CONDITION, freshnessParameters } from "./coverage";
 
-const SELECT_COLUMNS = JOB_COLUMNS.map((column) => `jobs.${column}`).join(", ");
+const SELECT_COLUMNS = `${JOB_COLUMNS.map((column) => `jobs.${column}`).join(", ")},
+  ${POLICY_DERIVED_METADATA_ONLY_SQL} AS policy_derived_metadata_only,
+  ${SOURCE_ATTRIBUTION_SQL} AS source_attribution_json`;
 
 /** Stable ordering for offset pagination: newest first, identity as tiebreak. */
 const ORDER_BY = "ORDER BY jobs.first_seen_at DESC, jobs.id ASC";
@@ -52,6 +55,12 @@ export function isFtsSyntaxError(error: unknown): boolean {
 /** WHERE fragments for every facet except `q`. */
 function facetPredicates(query: SearchQuery): Predicate[] {
   const predicates: Predicate[] = [];
+  if (query.usEligibility) {
+    predicates.push({
+      sql: query.usEligibility === "confirmed" ? CONFIRMED_US_CONDITION : `NOT COALESCE((${CONFIRMED_US_CONDITION}),0)`,
+      params: [],
+    });
+  }
   if (query.status !== "all") {
     predicates.push({ sql: "jobs.status = ?", params: [query.status] });
   }
@@ -90,6 +99,7 @@ export type SearchResult = {
   total: number;
   nextCursor: string | null;
   generatedAt: string;
+  freshnessMeasuredAt?: string;
 };
 
 /** `v2.jobs.N` cursor for the page that starts at `offset` (decision #3). */
@@ -119,6 +129,8 @@ async function queryPage(
   match: string | null,
   limit: number,
   offset: number,
+  freshness?: Predicate,
+  freshFirst = false,
 ): Promise<{ rows: JobRow[]; total: number }> {
   const scoped: Predicate[] = match
     ? [
@@ -135,9 +147,11 @@ async function queryPage(
     `SELECT COUNT(*) AS total FROM jobs ${where}`,
     params,
   );
+  const selection = freshness ? `${SELECT_COLUMNS}, ${freshness.sql} AS currently_verified_open` : SELECT_COLUMNS;
+  const ordering = freshFirst ? "ORDER BY currently_verified_open DESC, jobs.first_seen_at DESC, jobs.id ASC" : ORDER_BY;
   const rows = await db.query<JobRow>(
-    `SELECT ${SELECT_COLUMNS} FROM jobs ${where} ${ORDER_BY} LIMIT ? OFFSET ?`,
-    [...params, limit, offset],
+    `SELECT ${selection} FROM jobs ${where} ${ordering} LIMIT ? OFFSET ?`,
+    [...(freshness?.params ?? []), ...params, limit, offset],
   );
   return { rows, total: Number(countRow?.total ?? 0) };
 }
@@ -148,12 +162,23 @@ async function queryPage(
  * The FTS retry ladder never surfaces FTS/SQLite text: a rejected raw query is
  * retried as a literal phrase, and a rejected phrase yields an empty page.
  */
-export async function runSearch(db: D1Driver, query: SearchQuery): Promise<SearchResult> {
+export async function runSearch(
+  db: D1Driver, query: SearchQuery, measuredAt = coverageMeasurementTime(),
+): Promise<SearchResult> {
+  // Indexed board lookup per matching job. The SAME predicate/clock as coverage,
+  // evaluated in SQL before pagination, never a sort of an already-limited page.
+  const freshness: Predicate | undefined = query.freshness ? {
+    sql: `EXISTS (SELECT 1 FROM board_sources
+      WHERE board_sources.provider=jobs.provider AND board_sources.board_id=jobs.board_id
+        AND ${FRESH_VERIFIED_OPEN_CONDITION})`,
+    params: freshnessParameters(measuredAt),
+  } : undefined;
   const predicates = facetPredicates(query);
+  if (query.freshness === "only" && freshness) predicates.push(freshness);
   const page = await (async (): Promise<{ rows: JobRow[]; total: number }> => {
-    if (!query.q) return queryPage(db, predicates, null, query.limit, query.offset);
+    if (!query.q) return queryPage(db, predicates, null, query.limit, query.offset, freshness, query.freshness === "first");
     try {
-      return await queryPage(db, predicates, query.q, query.limit, query.offset);
+      return await queryPage(db, predicates, query.q, query.limit, query.offset, freshness, query.freshness === "first");
     } catch (error) {
       if (!isFtsSyntaxError(error)) throw error;
       try {
@@ -163,6 +188,8 @@ export async function runSearch(db: D1Driver, query: SearchQuery): Promise<Searc
           escapeFtsLiteral(query.q),
           query.limit,
           query.offset,
+          freshness,
+          query.freshness === "first",
         );
       } catch (literalError) {
         if (!isFtsSyntaxError(literalError)) throw literalError;
@@ -178,6 +205,7 @@ export async function runSearch(db: D1Driver, query: SearchQuery): Promise<Searc
     total: page.total,
     nextCursor: consumed < page.total ? jobsCursor(consumed) : null,
     generatedAt,
+    ...(query.freshness ? { freshnessMeasuredAt: measuredAt } : {}),
   };
 }
 

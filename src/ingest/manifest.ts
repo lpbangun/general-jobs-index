@@ -65,6 +65,7 @@ export type ManifestBoard = {
   employer: string;
   domain: string;
   sector: string;
+  sector_basis?: "source_stated" | "source_hint" | "reviewed";
   careers_url: string;
   /**
    * The board's ATS family — `null` while the entry is `pending` and carries no

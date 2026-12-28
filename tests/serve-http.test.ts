@@ -112,7 +112,7 @@ test("VAL-API-036 GET and HEAD only; other methods answer 405", async () => {
 });
 
 test("unknown paths answer 404 with the error envelope", async () => {
-  for (const path of ["/", "/api/v1/unknown", "/api/v1/jobs"]) {
+  for (const path of ["/this-route-does-not-exist", "/api/v1/unknown", "/api/v1/jobs"]) {
     const response = await fixture.call(path);
     assert.equal(response.status, 404, path);
     const body = response.json<{ error: { code: string }; schema_version: string }>();

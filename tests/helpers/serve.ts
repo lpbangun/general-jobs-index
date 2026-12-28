@@ -6,12 +6,15 @@
 // the non-tech archetypes). Requests go through the real Worker handler, so the
 // tests exercise the same router, allowlist, SQL and ETag logic the dev server
 // serves.
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { convertV4MiniflareOptions, Miniflare } from "miniflare";
 import { MiniflareD1Driver, type D1BindingLike } from "../../src/db/d1-driver";
 import { applySchema } from "../../src/db/schema-loader";
 import { FIXTURE_LIFECYCLE_MANIFEST_PATH, runIngestCycle } from "../../src/ingest/run";
 import { seedSearchCorpus } from "../../src/ingest/search-corpus";
 import worker from "../../src/serve/worker";
+import { persistReviewedSourceReceipts } from "../../src/discovery/operations";
 
 const SIMULATED_SCRIPT = "export default { fetch() { return new Response('ok') } }";
 
@@ -70,10 +73,19 @@ export async function createServeFixture(options: ServeFixtureOptions = {}): Pro
   const binding = (await miniflare.getD1Database("DB")) as unknown as D1BindingLike;
   const driver = MiniflareD1Driver.fromBinding(binding);
   await applySchema(driver);
+  const sourceReceipts = JSON.parse(readFileSync(
+    fileURLToPath(new URL("../../manifest/sources.json", import.meta.url)),
+    "utf8",
+  )) as Record<string, unknown>[];
+  await persistReviewedSourceReceipts(driver, sourceReceipts, "2026-09-20T09:00:00.000Z");
   // Stand in for the bundler define (`wrangler.toml [define]`): the coverage
   // surface reports the build identity the bundle carries, and a test bundle
-  // would otherwise carry none.
-  (globalThis as unknown as Record<string, unknown>).__DEPLOYED_SHA__ = FIXTURE_DEPLOYED_SHA;
+  // would otherwise carry none. The fixture clock keeps freshness checks
+  // deterministic against the fixed offline cycle receipts.
+  const fixtureGlobals = globalThis as unknown as Record<string, unknown>;
+  const previousFixtureNow = fixtureGlobals.__GJI_FIXTURE_NOW__;
+  fixtureGlobals.__DEPLOYED_SHA__ = FIXTURE_DEPLOYED_SHA;
+  fixtureGlobals.__GJI_FIXTURE_NOW__ = FIXTURE_CORPUS_TIME;
   const runCycle = async (cycle: { runKey?: string; at?: string } = {}) => {
     await runIngestCycle({
       driver,
@@ -105,7 +117,11 @@ export async function createServeFixture(options: ServeFixtureOptions = {}): Pro
         json: <T = Record<string, unknown>>() => JSON.parse(body) as T,
       };
     },
-    dispose: () => miniflare.dispose(),
+    async dispose() {
+      if (previousFixtureNow === undefined) delete fixtureGlobals.__GJI_FIXTURE_NOW__;
+      else fixtureGlobals.__GJI_FIXTURE_NOW__ = previousFixtureNow;
+      await miniflare.dispose();
+    },
   };
 }
 

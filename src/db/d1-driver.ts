@@ -199,6 +199,10 @@ export type WranglerRemoteOptions = {
   cwd?: string;
   /** Injectable process runner (offline tests supply a fake). */
   spawn?: WranglerSpawn;
+  /** Kill an owned Wrangler child if the command exceeds this duration. */
+  commandTimeoutMs?: number;
+  /** v4 supervised collector commands stay inside its absolute-lifetime process group. */
+  detachedCommands?: boolean;
   /** Target database (default `remote` — real cycles never write local by accident). */
   mode?: WranglerDriverMode;
   /**
@@ -311,6 +315,8 @@ export class WranglerRemoteDriver implements D1Driver {
   private readonly spawn: WranglerSpawn;
   private readonly mode: WranglerDriverMode;
   private readonly persistTo: string | undefined;
+  private readonly commandTimeoutMs: number | undefined;
+  private readonly detachedCommands: boolean;
 
   constructor(options: WranglerRemoteOptions = {}) {
     this.database = options.database ?? "general-jobs-index";
@@ -319,6 +325,12 @@ export class WranglerRemoteDriver implements D1Driver {
     this.spawn = options.spawn ?? this.defaultSpawn;
     this.mode = options.mode ?? "remote";
     this.persistTo = options.persistTo;
+    if (options.commandTimeoutMs !== undefined &&
+        (!Number.isSafeInteger(options.commandTimeoutMs) || options.commandTimeoutMs < 1)) {
+      throw new Error("Wrangler command timeout must be a positive safe integer.");
+    }
+    this.commandTimeoutMs = options.commandTimeoutMs;
+    this.detachedCommands = options.detachedCommands ?? true;
   }
 
   /** Which D1 this driver writes: the live database or wrangler's local state. */
@@ -326,19 +338,52 @@ export class WranglerRemoteDriver implements D1Driver {
     return this.mode;
   }
 
+  private signalOwnedProcessGroup(child: ReturnType<typeof nodeSpawn>, signal: NodeJS.Signals): void {
+    if (this.detachedCommands && process.platform !== "win32" && child.pid) {
+      try { process.kill(-child.pid, signal); return; } catch { /* fall through to the direct child */ }
+    }
+    child.kill(signal);
+  }
+
   private defaultSpawn: WranglerSpawn = (args) =>
     new Promise((resolve, reject) => {
-      const child = nodeSpawn(this.binary, [...args], { cwd: this.cwd });
+      const child = nodeSpawn(this.binary, [...args], {
+        cwd: this.cwd,
+        ...(this.commandTimeoutMs !== undefined ? { detached: this.detachedCommands } : {}),
+      });
       let stdout = "";
       let stderr = "";
+      let timedOut = false;
+      let timeout: ReturnType<typeof setTimeout> | undefined;
+      let forceKill: ReturnType<typeof setTimeout> | undefined;
+      if (this.commandTimeoutMs !== undefined) {
+        timeout = setTimeout(() => {
+          timedOut = true;
+          this.signalOwnedProcessGroup(child, "SIGTERM");
+          forceKill = setTimeout(() => this.signalOwnedProcessGroup(child, "SIGKILL"), 1_000);
+          forceKill.unref();
+        }, this.commandTimeoutMs);
+        timeout.unref();
+      }
+      const clearTimers = () => {
+        if (timeout) clearTimeout(timeout);
+        if (forceKill) clearTimeout(forceKill);
+      };
       child.stdout?.on("data", (chunk) => {
         stdout += String(chunk);
       });
       child.stderr?.on("data", (chunk) => {
         stderr += String(chunk);
       });
-      child.on("error", reject);
-      child.on("close", (code) => resolve({ code: code ?? 1, stdout, stderr }));
+      child.on("error", (error) => { clearTimers(); reject(error); });
+      child.on("close", (code, signal) => {
+        clearTimers();
+        const timeoutNote = timedOut
+          ? `Wrangler child was terminated after ${this.commandTimeoutMs}ms (signal=${signal ?? "none"}, exit=${code ?? "unknown"}).`
+          : "";
+        resolve({ code: timedOut ? 1 : code ?? 1, stdout,
+          stderr: timeoutNote ? `${stderr}${stderr ? "\n" : ""}${timeoutNote}` : stderr });
+      });
     });
 
   async query<T = Record<string, unknown>>(

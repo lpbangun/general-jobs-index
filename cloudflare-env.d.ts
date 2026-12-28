@@ -10,6 +10,10 @@ declare global {
    * `refresh-contract.deployedSha()` reads it and requires a full 40-hex value.
    */
   const __DEPLOYED_SHA__: string;
+  /** Full SHA-256 of all tracked and untracked source/config content. */
+  const __DEPLOYED_CONTENT_SHA256__: string;
+  /** Normalized SHA-256 of the built Worker bundle. */
+  const __DEPLOYED_BUNDLE_SHA256__: string;
 
   namespace Cloudflare {
     interface Env {

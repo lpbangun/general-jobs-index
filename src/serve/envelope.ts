@@ -41,6 +41,7 @@ export function errorEnvelope(code: string, message: string): ErrorEnvelope {
 
 const JSON_CONTENT_TYPE = "application/json; charset=utf-8";
 const TEXT_CONTENT_TYPE = "text/plain; charset=utf-8";
+const HTML_CONTENT_TYPE = "text/html; charset=utf-8";
 
 /** Strong ETag over the exact response body bytes. */
 export async function strongEtag(body: string): Promise<string> {
@@ -110,6 +111,26 @@ export function respondWithError(
  * a strong ETag over the exact bytes, 304 with an empty body on a matching
  * `If-None-Match`, and an empty body for HEAD with GET's headers.
  */
+export async function respondWithHtml(
+  request: Request,
+  body: string,
+  status = 200,
+): Promise<Response> {
+  const etag = await strongEtag(body);
+  if (status === 200 && ifNoneMatchSelects(request.headers.get("if-none-match"), etag)) {
+    return new Response(null, { status: 304, headers: { etag } });
+  }
+  const headers = new Headers({
+    "content-type": HTML_CONTENT_TYPE,
+    etag,
+    "content-length": String(new TextEncoder().encode(body).length),
+    "x-content-type-options": "nosniff",
+    "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  });
+  const isHead = request.method.toUpperCase() === "HEAD";
+  return new Response(isHead ? null : body, { status, headers });
+}
+
 export async function respondWithText(
   request: Request,
   body: string,

@@ -10,6 +10,7 @@
 // The jail also reads the forbidden-host fixture (`tests/fixtures/forbidden-hosts.json`,
 // the single sanctioned home of those literals — decision #66) so callers can
 // assert that what a run recorded never targets a forbidden host.
+import "./native-network-jail.mjs";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 

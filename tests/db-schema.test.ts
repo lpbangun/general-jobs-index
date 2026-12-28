@@ -57,9 +57,13 @@ const EXPECTED_JOBS_COLUMNS = [
 
 test("splitSqlStatements keeps trigger bodies whole and drops comments", () => {
   const statements = splitSqlStatements(readSchemaSql());
-  // One statement per CREATE ... — no fragment may be left behind.
+  // One statement per schema object or seed insert — no fragment may be left behind.
   for (const statement of statements) {
-    assert.match(statement, /^CREATE (?:UNIQUE )?(?:VIRTUAL TABLE|TABLE|TRIGGER|INDEX)/);
+    if (statement.startsWith("WITH ")) {
+      assert.match(statement, /^WITH launch_status\(manifest_index,review_status\) AS \(VALUES[\s\S]*\)\s*INSERT OR IGNORE INTO discovery_launch_registry_metadata\b/);
+    } else {
+      assert.match(statement, /^(?:CREATE (?:UNIQUE )?(?:VIRTUAL TABLE|TABLE|TRIGGER|INDEX)|INSERT OR IGNORE INTO)\b/);
+    }
   }
   const triggers = statements.filter((statement) => /^CREATE TRIGGER/i.test(statement));
   assert.equal(triggers.length, 3);

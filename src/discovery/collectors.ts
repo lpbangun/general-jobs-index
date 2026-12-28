@@ -7,27 +7,46 @@
 // them; otherwise a NON-AUTHORITATIVE `sector_hint` is attached for review and
 // the committed `sector` stays "" (unknown sectors are never bucketed —
 // VAL-MAN-020 is enforced on the manifest entry, not guessed here).
-import type { LeadCandidate, SourceReceipt } from "./types";
-import { isBlockedEmployerHost } from "./leads";
+import { lookup as nodeLookup } from "node:dns/promises";
+import { isIP } from "node:net";
+import { request as httpsRequest, type RequestOptions } from "node:https";
+import { Readable } from "node:stream";
+import type { LeadCandidate, SourceReceipt, WikidataEmployerEvidence } from "./types";
+import { isBlockedEmployerHost, normalizeDomain } from "./leads";
+import { sourceAttribution } from "./source-attribution";
 
-export type DiscoveryResponse = { status: number; body: string };
+export type DiscoveryResponse = { status: number; statusText?: string; body: string; headers?: Headers };
 
 export type DiscoveryTransport = {
-  /** Every URL this transport was asked for, in order. */
+  /** Every HTTP request attempt (including redirects), in order. */
   readonly requests: string[];
+  /** Response bytes consumed, including redirects and failed bounded reads. */
+  readonly bytesRead?: number;
   get(url: string): Promise<DiscoveryResponse>;
 };
 
-export type DiscoveryFetch = (
-  input: string,
-  init?: { headers?: Record<string, string>; signal?: AbortSignal },
-) => Promise<{ status: number; text(): Promise<string> }>;
+export type DiscoveryFetch = typeof fetch;
+export type DiscoveryAddressLookup = (hostname: string) => Promise<string[]>;
 
 export type HttpTransportOptions = {
+  /** Test-only fake response transport; requires an injected resolver and never opens a socket. */
   fetchImpl?: DiscoveryFetch;
+  /** Offline test seam for the pinned request (receives the exact validated socket IP). */
+  requestPinned?: (url: URL, address: string, init: { headers: Record<string, string>; signal: AbortSignal }) => Promise<Response>;
   userAgent?: string;
   /** Minimum spacing between requests to the same host (politeness). */
   minIntervalMs?: number;
+  /** Per-document and cycle-wide byte limits are enforced while reading. */
+  maxResponseBytes?: number;
+  maxTotalBytes?: number;
+  maxRequests?: number;
+  timeoutMs?: number;
+  maxRedirects?: number;
+  /** Exact receipt-approved collector hosts; no caller URL or implicit subdomain is allowed. */
+  allowedHosts?: readonly string[];
+  resolveAddresses?: DiscoveryAddressLookup;
+  /** Recheck durable stop and shared budgets immediately before each HTTP hop. */
+  onRequestAttempt?: (url: string, requestCount: number, responseBytes: number) => Promise<void>;
   /** Injectable clock/sleeper for offline tests. */
   sleep?: (ms: number) => Promise<void>;
 };
@@ -39,35 +58,319 @@ export const DISCOVERY_USER_AGENT =
  * The real transport: one HTTP GET per call, identifying itself, never
  * retrying a non-2xx into a "success", and pacing requests per host.
  */
+const COLLECTOR_HOSTS = [
+  "hn.algolia.com",
+  "himalayas.app",
+  "www.arbeitnow.com",
+  "remoteok.com",
+  "data.cityofnewyork.us",
+  "data.cambridgema.gov",
+  "query.wikidata.org",
+] as const;
+
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+
+function isPublicAddress(address: string): boolean {
+  const version = isIP(address);
+  if (version === 4) {
+    const octets = address.split(".").map(Number);
+    if (octets.length !== 4 || octets.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) return false;
+    const [a, b, c] = octets as [number, number, number, number];
+    return !(
+      a === 0 || a === 10 || a === 127 || a >= 224 ||
+      (a === 100 && b >= 64 && b <= 127) ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && (b === 0 || b === 168)) ||
+      (a === 192 && b === 88 && c === 99) ||
+      (a === 198 && (b === 18 || b === 19)) ||
+      (a === 198 && b === 51 && c === 100) ||
+      (a === 203 && b === 0 && c === 113)
+    );
+  }
+  if (version !== 6) return false;
+  const lower = address.toLowerCase();
+  if (lower.startsWith("::ffff:")) {
+    const mapped = lower.slice("::ffff:".length);
+    return isIP(mapped) === 4 && isPublicAddress(mapped);
+  }
+  const segments = lower.split(":");
+  const first = Number.parseInt(segments[0] || "0", 16);
+  const second = Number.parseInt(segments[1] || "0", 16);
+  if (first === 0x2001 && second <= 0x01ff) return false;
+  if (first === 0x2002 || first === 0x3fff || lower.startsWith("2001:db8:")) return false;
+  return first >= 0x2000 && first <= 0x3fff;
+}
+
+export function validateDiscoveryTarget(
+  rawUrl: string,
+  allowedHosts: readonly string[] = COLLECTOR_HOSTS,
+): URL {
+  let url: URL;
+  try { url = new URL(rawUrl); } catch { throw new Error("discovery_url_invalid"); }
+  const host = url.hostname.toLowerCase();
+  if (url.protocol !== "https:" || (url.port !== "" && url.port !== "443") || url.username || url.password ||
+      host.endsWith(".") || !host.includes(".") || host === "localhost" || host.endsWith(".localhost") ||
+      host.endsWith(".local") || host.endsWith(".internal") || isIP(host)) {
+    throw new Error("discovery_ssrf_private_target_refused");
+  }
+  if (!allowedHosts.some((allowed) => host === allowed.toLowerCase())) {
+    throw new Error("discovery_host_not_receipt_approved");
+  }
+  return url;
+}
+
+async function withinDeadline<T>(
+  operation: Promise<T>,
+  deadline: number,
+  onTimeout?: () => void,
+): Promise<T> {
+  const remaining = deadline - Date.now();
+  if (remaining <= 0) {
+    onTimeout?.();
+    throw new Error("discovery_request_timeout");
+  }
+  let expired = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      expired = true;
+      onTimeout?.();
+      reject(new Error("discovery_request_timeout"));
+    }, remaining);
+  });
+  try {
+    const result = await Promise.race([operation, timeout]);
+    if (expired) throw new Error("discovery_request_timeout");
+    return result;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function boundedResponseText(
+  response: Response,
+  maxBytes: number,
+  deadline: number,
+  onBytes: (bytes: number) => void,
+): Promise<{ body: string; bytes: number }> {
+  const declared = Number(response.headers.get("content-length") ?? 0);
+  if (declared > maxBytes) {
+    void response.body?.cancel("discovery response too large").catch(() => undefined);
+    throw new Error("discovery_response_too_large");
+  }
+  if (!response.body) return { body: "", bytes: 0 };
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let bytes = 0;
+  try {
+    while (true) {
+      const part = await withinDeadline(reader.read(), deadline, () => {
+        void reader.cancel("discovery response read timed out").catch(() => undefined);
+      });
+      if (part.done) break;
+      bytes += part.value.byteLength;
+      onBytes(part.value.byteLength);
+      if (bytes > maxBytes) {
+        void reader.cancel("discovery response too large").catch(() => undefined);
+        throw new Error("discovery_response_too_large");
+      }
+      chunks.push(part.value);
+    }
+  } finally {
+    try { reader.releaseLock(); } catch { /* A timed-out read is cancelled and its body discarded. */ }
+  }
+  const output = new Uint8Array(bytes);
+  let offset = 0;
+  for (const chunk of chunks) { output.set(chunk, offset); offset += chunk.byteLength; }
+  return { body: new TextDecoder().decode(output), bytes };
+}
+
+function responseHeaders(raw: Record<string, string | string[] | number | undefined>): Headers {
+  const headers = new Headers();
+  for (const [name, value] of Object.entries(raw)) {
+    if (value === undefined) continue;
+    if (Array.isArray(value)) for (const item of value) headers.append(name, item);
+    else headers.set(name, String(value));
+  }
+  return headers;
+}
+
+function pinnedHttpsGet(url: URL, address: string, signal: AbortSignal, userAgent: string): Promise<Response> {
+  const family = isIP(address);
+  if (family !== 4 && family !== 6) return Promise.reject(new Error("discovery_ssrf_private_or_unresolved_target_refused"));
+  return new Promise((resolve, reject) => {
+    const lookup = ((_: string, options: unknown, callback: unknown) => {
+      const complete = callback as (
+        error: NodeJS.ErrnoException | null,
+        addressOrAll: string | Array<{ address: string; family: number }>,
+        family?: number,
+      ) => void;
+      if (typeof options === "object" && options !== null && "all" in options && options.all === true) {
+        complete(null, [{ address, family }]);
+      } else {
+        complete(null, address, family);
+      }
+    }) as NonNullable<RequestOptions["lookup"]>;
+    const headers = {
+      "user-agent": userAgent,
+      accept: "application/json, text/html;q=0.9",
+      "accept-encoding": "identity",
+    };
+    const request = httpsRequest(url, {
+      method: "GET",
+      headers,
+      lookup,
+      servername: url.hostname.replace(/^\[|\]$/g, ""),
+      rejectUnauthorized: true,
+      signal,
+    }, (incoming) => {
+      const status = incoming.statusCode ?? 502;
+      const headers = responseHeaders(incoming.headers);
+      const body = [204, 205, 304].includes(status)
+        ? (incoming.resume(), null)
+        : Readable.toWeb(incoming) as ReadableStream<Uint8Array>;
+      resolve(new Response(body, { status, headers }));
+    });
+    request.once("error", reject);
+    request.end();
+  });
+}
+
 export function createHttpTransport(options: HttpTransportOptions = {}): DiscoveryTransport {
-  const fetchImpl = options.fetchImpl ?? (globalThis.fetch as unknown as DiscoveryFetch);
+  if ((options.fetchImpl || options.requestPinned) && !options.resolveAddresses) {
+    throw new Error("Injected discovery transports must also inject DNS answers; real DNS is never implicit in tests.");
+  }
+  if (options.fetchImpl && options.requestPinned) {
+    throw new Error("Configure only one injected discovery transport.");
+  }
   const userAgent = options.userAgent ?? DISCOVERY_USER_AGENT;
   const minInterval = options.minIntervalMs ?? 1_000;
+  const maxResponseBytes = options.maxResponseBytes ?? 2_000_000;
+  const maxTotalBytes = options.maxTotalBytes ?? 10_000_000;
+  const maxRequests = options.maxRequests ?? 30;
+  const timeoutMs = Math.max(1, options.timeoutMs ?? 10_000);
+  const maxRedirects = options.maxRedirects ?? 3;
+  const allowedHosts = options.allowedHosts ?? COLLECTOR_HOSTS;
+  const resolveAddresses = options.resolveAddresses ?? (async (hostname) =>
+    (await nodeLookup(hostname, { all: true, verbatim: true })).map((row) => row.address));
   const sleep = options.sleep ?? ((ms: number) => new Promise((resolve) => setTimeout(resolve, ms)));
   const requests: string[] = [];
   const lastHit = new Map<string, number>();
+  const hostTails = new Map<string, Promise<void>>();
+  let requestReservations = 0;
+  let totalBytes = 0;
+  let responseBytesRead = 0;
+  let reservedBytes = 0;
+
+  async function paceHost(host: string, deadline: number): Promise<void> {
+    const previous = hostTails.get(host) ?? Promise.resolve();
+    let release: () => void = () => {};
+    const turn = new Promise<void>((resolve) => { release = resolve; });
+    const tail = previous.then(() => turn);
+    hostTails.set(host, tail);
+    try {
+      await withinDeadline(previous, deadline);
+      const hit = lastHit.get(host);
+      const remaining = hit === undefined ? 0 : minInterval - (Date.now() - hit);
+      if (remaining > 0) await withinDeadline(sleep(remaining), deadline);
+      lastHit.set(host, Date.now());
+    } finally {
+      release();
+      if (hostTails.get(host) === tail) hostTails.delete(host);
+    }
+  }
+
   return {
     requests,
-    async get(url: string) {
-      requests.push(url);
-      const host = new URL(url).hostname;
-      const previous = lastHit.get(host);
-      const now = Date.now();
-      if (previous !== undefined && now - previous < minInterval) {
-        await sleep(minInterval - (now - previous));
+    get bytesRead() { return responseBytesRead; },
+    async get(rawUrl: string) {
+      let current = validateDiscoveryTarget(rawUrl, allowedHosts);
+      const deadline = Date.now() + timeoutMs;
+      for (let redirect = 0; redirect <= maxRedirects; redirect += 1) {
+        if (requests.length + requestReservations >= maxRequests) {
+          throw new Error("discovery_request_budget_exhausted");
+        }
+        await options.onRequestAttempt?.(current.href, requests.length + requestReservations + 1, responseBytesRead);
+        const responseAllowance = Math.min(maxResponseBytes, maxTotalBytes - totalBytes - reservedBytes);
+        if (responseAllowance <= 0) throw new Error("discovery_cycle_byte_budget_exhausted");
+        requestReservations += 1;
+        reservedBytes += responseAllowance;
+        let requestReserved = true;
+        let bytesReserved = true;
+        try {
+          const host = current.hostname.toLowerCase();
+          const addresses = await withinDeadline(Promise.resolve().then(() => resolveAddresses(host)), deadline);
+          if (!addresses.length || addresses.some((address) => !isPublicAddress(address))) {
+            throw new Error("discovery_ssrf_private_or_unresolved_target_refused");
+          }
+          await paceHost(host, deadline);
+          const address = addresses[0]!;
+          const headers = {
+            "user-agent": userAgent,
+            accept: "application/json, text/html;q=0.9",
+            "accept-encoding": "identity",
+          };
+          const remainingMs = Math.max(1, deadline - Date.now());
+          const signal = AbortSignal.timeout(remainingMs);
+          requests.push(current.href);
+          requestReservations -= 1;
+          requestReserved = false;
+          const responsePromise = options.fetchImpl
+            ? options.fetchImpl(current, { redirect: "manual", headers, signal })
+            : options.requestPinned
+              ? options.requestPinned(current, address, { headers, signal })
+              : pinnedHttpsGet(current, address, signal, userAgent);
+          const response = await withinDeadline(responsePromise, deadline);
+          if (REDIRECT_STATUSES.has(response.status)) {
+            const location = response.headers.get("location");
+            const encoding = response.headers.get("content-encoding");
+            if (encoding && encoding.toLowerCase() !== "identity") {
+              void response.body?.cancel("unsupported content encoding").catch(() => undefined);
+              throw new Error("discovery_content_encoding_unsupported");
+            }
+            await boundedResponseText(response, responseAllowance, deadline, (size) => {
+              responseBytesRead += size;
+              totalBytes += size;
+            });
+            reservedBytes -= responseAllowance;
+            bytesReserved = false;
+            if (!location) throw new Error("discovery_redirect_missing_location");
+            if (redirect === maxRedirects) throw new Error("discovery_redirect_limit_exceeded");
+            let next: URL;
+            try { next = new URL(location, current); } catch { throw new Error("discovery_redirect_invalid"); }
+            validateDiscoveryTarget(next.href, allowedHosts);
+            if (next.hostname.toLowerCase() !== new URL(rawUrl).hostname.toLowerCase()) {
+              throw new Error("discovery_redirect_host_changed");
+            }
+            current = next;
+            continue;
+          }
+          const encoding = response.headers.get("content-encoding");
+          if (encoding && encoding.toLowerCase() !== "identity") {
+            void response.body?.cancel("unsupported content encoding").catch(() => undefined);
+            throw new Error("discovery_content_encoding_unsupported");
+          }
+          const responseText = await boundedResponseText(response, responseAllowance, deadline, (size) => {
+            responseBytesRead += size;
+            totalBytes += size;
+          });
+          reservedBytes -= responseAllowance;
+          bytesReserved = false;
+          return { status: response.status, statusText: response.statusText, body: responseText.body, headers: response.headers };
+        } finally {
+          if (requestReserved) requestReservations -= 1;
+          if (bytesReserved) reservedBytes -= responseAllowance;
+        }
       }
-      lastHit.set(host, Date.now());
-      const response = await fetchImpl(url, {
-        headers: { "user-agent": userAgent, accept: "application/json, text/html;q=0.9" },
-      });
-      return { status: response.status, body: await response.text() };
+      throw new Error("discovery_redirect_limit_exceeded");
     },
   };
 }
 
 /** Offline transport backed by fixture pages (keyed by exact URL). */
 export function createFixtureTransport(
-  pages: Record<string, { status?: number; body: string }>,
+  pages: Record<string, { status?: number; statusText?: string; body: string; headers?: Record<string, string> }>,
 ): DiscoveryTransport {
   const requests: string[] = [];
   return {
@@ -78,16 +381,29 @@ export function createFixtureTransport(
       if (!page) {
         throw new TypeError(`fixture transport: unexpected_request ${url}`);
       }
-      return { status: page.status ?? 200, body: page.body };
+      return { status: page.status ?? 200, statusText: page.statusText, body: page.body, headers: new Headers(page.headers) };
     },
   };
 }
+
+export type SourceCollectorResult = {
+  leads: LeadCandidate[];
+  supportingEvidence: WikidataEmployerEvidence[];
+};
 
 export type SourceCollector = (
   receipt: SourceReceipt,
   transport: DiscoveryTransport,
   context: { collectedAt: string },
 ) => Promise<LeadCandidate[]>;
+
+export type SupportingEvidenceCollector = (
+  receipt: SourceReceipt,
+  transport: DiscoveryTransport,
+  context: { collectedAt: string },
+) => Promise<SourceCollectorResult>;
+
+type DiscoveryCollector = SourceCollector | SupportingEvidenceCollector;
 
 // ---------------------------------------------------------------------------
 // Small parsing helpers (HTML/JSON shapes of the public sources)
@@ -224,6 +540,102 @@ function jsonBody(response: DiscoveryResponse, url: string): unknown {
   return JSON.parse(response.body) as unknown;
 }
 
+export const WIKIDATA_EMPLOYER_SOURCE_ID = "wikidata-employer-directory";
+const WIKIDATA_EMPLOYER_QUERY = `SELECT ?company ?companyLabel ?officialWebsite ?country ?industryLabel WHERE {
+  ?company wdt:P31/wdt:P279* wd:Q4830453;
+    wdt:P856 ?officialWebsite.
+  OPTIONAL { ?company wdt:P17 ?country. }
+  OPTIONAL { ?company wdt:P452 ?industry. }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+LIMIT 100`;
+
+/** Build one fixed, result-bounded Wikidata SPARQL query at the cleared endpoint. */
+export function wikidataEmployerRequestUrl(rawUrl: string): string {
+  let url: URL;
+  try { url = new URL(rawUrl); } catch { throw new Error("wikidata_directory_endpoint_invalid"); }
+  if (url.protocol !== "https:" || url.hostname !== "query.wikidata.org" || url.port ||
+      url.username || url.password || url.pathname !== "/sparql") {
+    throw new Error("wikidata_directory_endpoint_not_approved");
+  }
+  url.searchParams.set("query", WIKIDATA_EMPLOYER_QUERY);
+  url.searchParams.set("format", "json");
+  return url.href;
+}
+
+function record(value: unknown): Record<string, unknown> | null {
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+    ? value as Record<string, unknown> : null;
+}
+
+function bindingText(bindings: Record<string, unknown>, key: string): string {
+  const binding = record(bindings[key]);
+  return typeof binding?.value === "string" ? binding.value.trim() : "";
+}
+
+/** Parse compact entity, label, official-site, country and source-stated industry evidence (never descriptions). */
+export function parseWikidataEmployerEvidence(raw: unknown, sourceId = WIKIDATA_EMPLOYER_SOURCE_ID): WikidataEmployerEvidence[] {
+  const results = record(record(raw)?.results);
+  const bindings = results?.bindings;
+  if (!Array.isArray(bindings)) throw new Error("wikidata_directory_results_invalid");
+  if (bindings.length > 100) throw new Error("wikidata_directory_result_limit_exceeded");
+  const candidates = new Map<string, WikidataEmployerEvidence[]>();
+  for (const item of bindings) {
+    const row = record(item);
+    if (!row) continue;
+    const entity = bindingText(row, "company");
+    const qidMatch = entity.match(/^https?:\/\/www\.wikidata\.org\/entity\/(Q[0-9]+)$/i);
+    const label = bindingText(row, "companyLabel");
+    const website = bindingText(row, "officialWebsite");
+    const industryLabel = bindingText(row, "industryLabel");
+    if (!qidMatch || !label || label.length > 160 || !website || website.length > 2048) continue;
+    let officialUrl: URL;
+    try { officialUrl = new URL(website); } catch { continue; }
+    if (officialUrl.protocol !== "https:" || officialUrl.port || officialUrl.username || officialUrl.password ||
+        officialUrl.hostname.endsWith(".") || officialUrl.hostname.endsWith(".local") ||
+        officialUrl.hostname.endsWith(".localhost") || officialUrl.hostname.endsWith(".internal") ||
+        isIP(officialUrl.hostname) || officialUrl.hostname === "localhost") continue;
+    const domain = normalizeDomain(officialUrl.href);
+    if (!domain || isBlockedEmployerHost(domain)) continue;
+    const qid = qidMatch[1]!.toUpperCase();
+    const country = bindingText(row, "country").match(/^https?:\/\/www\.wikidata\.org\/entity\/(Q[0-9]+)$/i)?.[1]?.toUpperCase();
+    const evidence: WikidataEmployerEvidence = {
+      source_id: sourceId,
+      qid,
+      entity_url: `https://www.wikidata.org/entity/${qid}`,
+      employer_label: label,
+      official_website: officialUrl.href,
+      domain,
+      ...(industryLabel && industryLabel.length <= 160 ? { industry_labels: [industryLabel] } : {}),
+      ...(country ? { country_qid: country } : {}),
+    };
+    const bucket = candidates.get(domain);
+    if (bucket) bucket.push(evidence);
+    else candidates.set(domain, [evidence]);
+  }
+  return [...candidates.values()]
+    .filter((matches) => new Set(matches.map((match) => match.qid)).size === 1)
+    .map((matches) => {
+      const first = matches[0]!;
+      const industries = [...new Set(matches.flatMap((match) => match.industry_labels ?? []))].sort().slice(0, 8);
+      return industries.length ? { ...first, industry_labels: industries } : first;
+    });
+}
+
+/**
+ * Wikidata's employer directory is evidence-only: its records enrich exact
+ * domains already present in hiring leads and never create a standalone lead.
+ * This collector is usable only after the normal source-receipt gate clears.
+ */
+export const collectWikidataEmployerDirectory: SupportingEvidenceCollector = async (receipt, transport) => {
+  const url = wikidataEmployerRequestUrl(receipt.url);
+  const payload = jsonBody(await transport.get(url), url);
+  return {
+    leads: [],
+    supportingEvidence: parseWikidataEmployerEvidence(payload, receipt.source_id),
+  };
+};
+
 // ---------------------------------------------------------------------------
 // Collectors
 // ---------------------------------------------------------------------------
@@ -292,40 +704,56 @@ export const collectHnWhoIsHiring: SourceCollector = async (receipt, transport) 
   return leads;
 };
 
-/** Himalayas' documented public jobs feed (cursor-paged; first page only here). */
+/** Sanctioned API only: max20/page, at most five cursor pages, original source credit retained. */
 export const collectHimalayasJobs: SourceCollector = async (receipt, transport) => {
-  const url = "https://himalayas.app/jobs/api?limit=100";
-  const payload = jsonBody(await transport.get(url), url) as {
-    jobs?: {
-      title?: string;
-      companyName?: string;
-      companySlug?: string;
-      applicationLink?: string;
-      guid?: string;
-      description?: string;
-      locationRestrictions?: string[];
-    }[];
-  };
   const leads: LeadCandidate[] = [];
-  for (const job of payload.jobs ?? []) {
-    const company = (job.companyName ?? "").trim();
-    if (!company) continue;
-    const links = [job.applicationLink, job.guid].filter(
-      (link): link is string => typeof link === "string" && /^https?:\/\//i.test(link),
-    );
-    const evidence = links[0] ?? (job.guid ? job.guid : "");
-    if (!evidence) continue;
-    leads.push({
-      source_id: receipt.source_id,
-      employer: company,
-      domain: employerDomainFrom(links, ["himalayas"]),
-      sector_hint: sectorHintFor(company, job.title, job.description),
-      title: job.title,
-      location: (job.locationRestrictions ?? []).join(", "),
-      links,
-      evidence_url: evidence,
-      payload: { companySlug: job.companySlug },
-    });
+  const seenCursors = new Set<string>();
+  let cursor: string | null = null;
+  for (let page = 0; page < 5; page += 1) {
+    const requestUrl = new URL("https://himalayas.app/jobs/api");
+    requestUrl.searchParams.set("limit", "20");
+    if (cursor !== null) requestUrl.searchParams.set("cursor", cursor);
+    const url = requestUrl.href;
+    const payload = jsonBody(await transport.get(url), url) as {
+      nextCursor?: unknown;
+      jobs?: {
+        title?: string;
+        companyName?: string;
+        companySlug?: string;
+        applicationLink?: string;
+        guid?: string;
+        description?: string;
+        locationRestrictions?: string[];
+      }[];
+    };
+    if (!Array.isArray(payload.jobs) || payload.jobs.length > 20) {
+      throw new Error("himalayas_source_page_invalid");
+    }
+    for (const job of payload.jobs) {
+      const company = (job.companyName ?? "").trim();
+      const credit = sourceAttribution(receipt.source_id, job.guid) ??
+        sourceAttribution(receipt.source_id, job.applicationLink);
+      if (!company || !credit) continue;
+      const links = [job.applicationLink, job.guid].filter(
+        (link): link is string => typeof link === "string" && /^https?:\/\//i.test(link),
+      );
+      leads.push({
+        source_id: receipt.source_id,
+        employer: company,
+        domain: employerDomainFrom(links, ["himalayas"]),
+        sector_hint: sectorHintFor(company, job.title, job.description),
+        title: job.title,
+        location: (job.locationRestrictions ?? []).join(", "),
+        links,
+        evidence_url: credit.url,
+        payload: { companySlug: job.companySlug },
+      });
+    }
+    if (payload.nextCursor === undefined || payload.nextCursor === null || payload.nextCursor === "") break;
+    if (typeof payload.nextCursor !== "string" || payload.nextCursor.length > 1024 ||
+        seenCursors.has(payload.nextCursor)) throw new Error("himalayas_source_cursor_invalid");
+    cursor = payload.nextCursor;
+    seenCursors.add(cursor);
   }
   return leads;
 };
@@ -381,7 +809,7 @@ export const collectRemoteOkJobs: SourceCollector = async (receipt, transport) =
       location?: string;
       legal?: string;
     };
-    if (job.legal || !job.company || !job.url) continue;
+    if (job.legal || !job.company || !job.url || !sourceAttribution(receipt.source_id, job.url)) continue;
     const links = [job.apply_url, job.url].filter(
       (link): link is string => typeof link === "string" && /^https?:\/\//i.test(link),
     );
@@ -456,7 +884,8 @@ export const collectCambridgeLcaExtract: SourceCollector = async (receipt, trans
   return [];
 };
 
-export const BUILT_IN_COLLECTORS: Record<string, SourceCollector> = {
+export const BUILT_IN_COLLECTORS: Record<string, DiscoveryCollector> = {
+  [WIKIDATA_EMPLOYER_SOURCE_ID]: collectWikidataEmployerDirectory,
   "hn-who-is-hiring": collectHnWhoIsHiring,
   "himalayas-remote-jobs": collectHimalayasJobs,
   "arbeitnow-job-board": collectArbeitnowJobs,

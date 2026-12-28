@@ -1,0 +1,13 @@
+[
+  {
+    "source_id": "wikidata-employer-directory",
+    "kind": "sector_directory",
+    "url": "https://query.wikidata.org/sparql",
+    "robots_url": null,
+    "terms_url": null,
+    "access_mode": "awaiting_permission",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": "Fixture-only endpoint shape; no live permission review, collection, or source receipt is supplied."
+  }
+]

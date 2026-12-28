@@ -13,11 +13,10 @@ binding = "DB"
 database_name = "general-jobs-index"
 database_id = "c91f7a0a-9609-4f74-b65a-a0a3c1f8ebe1"
 
-# Build identity for `refresh-contract.deployedSha()` (declared in cloudflare-env.d.ts).
-# Define values are raw JS source, so a string constant needs escaped quotes.
-# Real deploys must carry the built commit, e.g.
-#   wrangler deploy --define __DEPLOYED_SHA__:"\"$(git rev-parse HEAD)\""
-# The placeholder below keeps `wrangler dev` / `--dry-run` bundles self-describing
-# locally; it is not a build identity and is never what the live worker reports.
+# `__DEPLOYED_SHA__` retains the immutable base Git commit for compatibility.
+# Candidate identity additionally binds the exact source/config tree and the
+# normalized bundle. Local placeholders deliberately fail their SHA-256 readers.
 [define]
 __DEPLOYED_SHA__ = "\"0000000000000000000000000000000000000000\""
+__DEPLOYED_CONTENT_SHA256__ = "\"local-content-unpinned\""
+__DEPLOYED_BUNDLE_SHA256__ = "\"gji-candidate-bundle-id-v1\""

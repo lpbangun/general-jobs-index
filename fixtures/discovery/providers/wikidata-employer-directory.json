@@ -1,0 +1,39 @@
+{
+  "head": { "vars": ["company", "companyLabel", "officialWebsite", "country"] },
+  "results": {
+    "bindings": [
+      {
+        "company": { "type": "uri", "value": "http://www.wikidata.org/entity/Q120001" },
+        "companyLabel": { "type": "literal", "xml:lang": "en", "value": "Northfield Medical" },
+        "officialWebsite": { "type": "uri", "value": "https://northfield.example/careers" },
+        "country": { "type": "uri", "value": "http://www.wikidata.org/entity/Q30" }
+      },
+      {
+        "company": { "type": "uri", "value": "https://www.wikidata.org/entity/Q120002" },
+        "companyLabel": { "type": "literal", "xml:lang": "en", "value": "Marina Research" },
+        "officialWebsite": { "type": "uri", "value": "https://marina.example/about" },
+        "country": { "type": "uri", "value": "http://www.wikidata.org/entity/Q142" }
+      },
+      {
+        "company": { "type": "uri", "value": "https://www.wikidata.org/entity/Q120003" },
+        "companyLabel": { "type": "literal", "xml:lang": "en", "value": "Shared Domain One" },
+        "officialWebsite": { "type": "uri", "value": "https://shared.example/" }
+      },
+      {
+        "company": { "type": "uri", "value": "https://www.wikidata.org/entity/Q120004" },
+        "companyLabel": { "type": "literal", "xml:lang": "en", "value": "Shared Domain Two" },
+        "officialWebsite": { "type": "uri", "value": "https://www.shared.example/company" }
+      },
+      {
+        "company": { "type": "uri", "value": "https://www.wikidata.org/entity/Q120005" },
+        "companyLabel": { "type": "literal", "xml:lang": "en", "value": "Local Private Address" },
+        "officialWebsite": { "type": "uri", "value": "https://127.0.0.1/careers" }
+      },
+      {
+        "company": { "type": "uri", "value": "https://www.wikidata.org/entity/Q120006" },
+        "companyLabel": { "type": "literal", "xml:lang": "en", "value": "Plain HTTP Website" },
+        "officialWebsite": { "type": "uri", "value": "http://plain.example/" }
+      }
+    ]
+  }
+}

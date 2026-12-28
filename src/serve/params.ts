@@ -3,7 +3,7 @@
 //
 // Two rules shape this module:
 //
-//   * the allowlist is STRICT — a parameter outside the 13 known names makes the
+//   * the allowlist is STRICT — a parameter outside the known names makes the
 //     whole request a 400, never a silently ignored filter; and
 //   * facet vocabularies are DATA. `role_family`, `sector`, `remote_status` and
 //     `employment_type` are accepted when the value exists in the index (or, for
@@ -20,7 +20,7 @@ import { ROLE_FAMILIES } from "../lib/job-normalization";
 import type { AtsProvider } from "../lib/provider-types";
 import { SECTOR_TAXONOMY } from "../lib/types";
 
-/** The 13 allowed search parameters (decision #7). Anything else is a 400. */
+/** Strict search allowlist; freshness is an opt-in extension to the frozen default. */
 export const SEARCH_PARAMS = [
   "q",
   "limit",
@@ -35,6 +35,8 @@ export const SEARCH_PARAMS = [
   "new_since",
   "location",
   "fields",
+  "freshness",
+  "us_eligibility",
 ] as const;
 
 export type SearchParam = (typeof SEARCH_PARAMS)[number];
@@ -75,6 +77,10 @@ export type SearchQuery = {
   offset: number;
   status: SearchStatus;
   fields: SearchFields;
+  /** Absent preserves the frozen ordering; first ranks fresh before stale, only excludes stale. */
+  freshness?: "first" | "only";
+  /** Independent of lifecycle/freshness; absent retains unknown rows. */
+  usEligibility?: "confirmed" | "unknown";
   newSince: string | null;
   facets: SearchFacets;
 };
@@ -232,6 +238,16 @@ export function parseSearchParams(url: URL): ParamParse {
     fields = "full";
   }
 
+  const rawFreshness = read("freshness");
+  if (rawFreshness !== null && rawFreshness !== "first" && rawFreshness !== "only") {
+    return failure("invalid_parameter", 'The freshness parameter accepts only "first" or "only".');
+  }
+
+  const rawUsEligibility = read("us_eligibility");
+  if (rawUsEligibility !== null && rawUsEligibility !== "confirmed" && rawUsEligibility !== "unknown") {
+    return failure("invalid_parameter", 'The us_eligibility parameter accepts only "confirmed" or "unknown".');
+  }
+
   // `new_since` — ISO-8601; compared strictly greater against first_seen_at.
   const rawNewSince = read("new_since");
   let newSince: string | null = null;
@@ -309,6 +325,8 @@ export function parseSearchParams(url: URL): ParamParse {
       offset,
       status,
       fields,
+      ...(rawFreshness === null ? {} : { freshness: rawFreshness }),
+      ...(rawUsEligibility === null ? {} : { usEligibility: rawUsEligibility }),
       newSince,
       facets: { roleFamily, sector, remoteStatus, employmentType, provider, boardId, location },
     },

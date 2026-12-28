@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "id": 730002,
+      "title": "Synthetic fixture role 2",
+      "absolute_url": "https://job-boards.greenhouse.io/industry-02/jobs/730002",
+      "location": {
+        "name": "Austin, TX"
+      },
+      "departments": [
+        {
+          "name": "Engineering"
+        }
+      ],
+      "content": "Synthetic offline fixture posting; not live employer or job evidence.",
+      "metadata": [
+        {
+          "name": "Employment Type",
+          "value": "Full-time"
+        }
+      ],
+      "updated_at": "2026-09-30T12:00:00.000Z"
+    }
+  ]
+}

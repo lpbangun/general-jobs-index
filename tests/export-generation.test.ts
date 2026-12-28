@@ -13,10 +13,13 @@ import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { runIngestCycle } from "../src/ingest/run";
 import { seedSearchCorpus } from "../src/ingest/search-corpus";
+import { grantDiscoveryAdmissionPolicy, DISCOVERY_ADMISSION_POLICY_VERSION, type DiscoveryAdmissionPolicy } from "../src/discovery/admission";
+import { canonicalJson, sha256 } from "../src/discovery/operations";
+import { canonicalEndpoint } from "../src/lib/ats-adapters";
 import { readChangeFeed } from "../src/lib/change-feed";
 import { checkExportConsistency, LICENSE_NOTICE, LICENSE_SCOPE } from "../src/publish/exports";
 import { publishPaths } from "../src/publish/paths";
-import { parseScopeSource } from "../src/publish/scope";
+import { ATTRIBUTION_SCOPE, parseScopeSource } from "../src/publish/scope";
 import {
   buildSnapshot,
   countBuiltRows,
@@ -644,4 +647,178 @@ test("the snapshot the exports came from matches what the builder produces", asy
   assert.deepEqual(countBuiltRows(built), built.meta.counts);
   const snapshot = await liveSnapshot();
   assert.equal(snapshot.jobs.length, built.jobs.length);
+});
+
+test("snapshot projections withhold policy-derived source text and retain metadata and history", async () => {
+  const [closedJob] = await fixture.driver.query<{
+    id: string; canonical_url: string; apply_url: string; closed_at: string | null;
+  }>("SELECT id, canonical_url, apply_url, closed_at FROM jobs WHERE status='closed' AND EXISTS (SELECT 1 FROM changes WHERE entity_type='job' AND entity_id=jobs.id AND change_type='job_closed') ORDER BY id LIMIT 1");
+  assert.ok(closedJob, "the lifecycle fixture has a retained confirmed-closed posting");
+  const [legacyJob] = await fixture.driver.query<{
+    id: string; board_id: string; summary: string | null; description: string | null;
+  }>("SELECT id, board_id, summary, description FROM jobs WHERE board_id='corpus-health' AND status='open' AND summary<>'' ORDER BY id LIMIT 1");
+  assert.ok(legacyJob, "the fixture has a lawful legacy attribution row for the unchanged control");
+  assert.equal(fixture.scopes.get(legacyJob.board_id), ATTRIBUTION_SCOPE);
+
+  const [publicSource] = await fixture.driver.query<{ source_id: string }>(
+    "SELECT source_id FROM discovery_source_receipts WHERE access_mode='public_page' ORDER BY source_id LIMIT 1",
+  );
+  assert.ok(publicSource?.source_id, "the test grants its local policy over a real reviewed fixture source receipt");
+  const policyApprovedAt = "2026-09-30T12:30:00.000Z";
+  const policyOrigin = new URL(canonicalEndpoint("greenhouse", "snapshot-policy-projection")).origin;
+  const policy = {
+    version: DISCOVERY_ADMISSION_POLICY_VERSION,
+    max_admissions_per_cycle: 1,
+    minimum_us_eligible_jobs: 1,
+    permitted_sources: [publicSource.source_id],
+    permitted_providers: ["greenhouse"],
+    provider_rules: {
+      greenhouse: {
+        api_scope: "canonical_public_job_postings",
+        api_origin: policyOrigin,
+        robots_url: `${policyOrigin}/robots.txt`,
+        terms_url: "https://boards.greenhouse.io/terms",
+        redistribution: "metadata_only",
+        permitted_fields: ["apply_url", "canonical_url", "employment_type", "location", "published_at", "remote_status", "sector", "title"],
+        evidence_rule: "approved_source_receipt_plus_employer_domain_evidence_plus_complete_us_canonical_snapshot",
+        max_rps: 0.5,
+        honor_retry_after: true,
+      },
+    },
+  } satisfies DiscoveryAdmissionPolicy;
+  const policyHash = await grantDiscoveryAdmissionPolicy(
+    fixture.driver,
+    policy,
+    "synthetic local publisher-test reviewer",
+    policyApprovedAt,
+  );
+  const policyBoardId = `snapshot-policy-${closedJob.id}`;
+  const sourceTextSentinel = "GJI_SNAPSHOT_POLICY_SOURCE_SENTINEL_20261002_94c78f81";
+  await fixture.driver.run(
+    "UPDATE jobs SET provider='greenhouse', board_id=?, summary=?, description=? WHERE id=?",
+    [policyBoardId, sourceTextSentinel, sourceTextSentinel, closedJob.id],
+  );
+  const [closedChange] = await fixture.driver.query<{
+    id: string; title: string; source_url: string; description: string;
+  }>("SELECT id, title, source_url, description FROM changes WHERE entity_type='job' AND entity_id=? AND change_type='job_closed' ORDER BY occurred_at DESC, id DESC LIMIT 1", [closedJob.id]);
+  assert.ok(closedChange, "the retained closed job has a canonical close-history event");
+  await fixture.driver.run("UPDATE changes SET description=? WHERE id=?", [sourceTextSentinel, closedChange.id]);
+
+  const boardReceipt = {
+    employer: "Synthetic local snapshot test employer",
+    domain: "snapshot-policy-fixture.example",
+    sector: "Healthcare",
+    sector_basis: "source_stated",
+    careers_url: "https://snapshot-policy-fixture.example/careers",
+    provider: "greenhouse",
+    board_id: policyBoardId,
+    review_status: "approved",
+    permission: {
+      access_mode: "public_page",
+      robots_url: `${policyOrigin}/robots.txt`,
+      terms_url: "https://boards.greenhouse.io/terms",
+      reviewed_by: "synthetic local publisher-test reviewer",
+      reviewed_at: policyApprovedAt,
+      policy_sha256: policyHash,
+      api_scope: "canonical_public_job_postings",
+      rights_scope: "metadata_only",
+      evidence_rule: "approved_source_receipt_plus_employer_domain_evidence_plus_complete_us_canonical_snapshot",
+    },
+    redistribution: "metadata_only",
+    rate_limit: { max_rps: 0.5, honor_retry_after: true },
+    discovery: {
+      kind: "cleared_index",
+      evidence_url: "https://snapshot-policy-fixture.example/listing",
+      source_id: publicSource.source_id,
+    },
+    policy_derivation: { policy_version: DISCOVERY_ADMISSION_POLICY_VERSION, policy_sha256: policyHash },
+  };
+  const receiptJson = canonicalJson(boardReceipt);
+  const receiptHash = await sha256(receiptJson);
+  await fixture.driver.run(
+    `INSERT INTO discovery_board_receipts
+       (provider, board_id, employer, domain, careers_url, receipt_json, receipt_sha256,
+        receipt_origin, policy_sha256, reviewed_by, reviewed_at, review_status)
+     VALUES (?, ?, ?, ?, ?, ?, ?, 'admission_policy', ?, ?, ?, 'approved')`,
+    ["greenhouse", policyBoardId, boardReceipt.employer, boardReceipt.domain, boardReceipt.careers_url,
+      receiptJson, receiptHash, policyHash, "synthetic local publisher-test reviewer", policyApprovedAt],
+  );
+  await fixture.driver.run(
+    `INSERT INTO discovery_admissions
+       (provider, board_id, employer_domain, cohort, source_id, receipt_json, receipt_sha256, policy_version, admitted_at)
+     VALUES (?, ?, ?, 'net_new', ?, ?, ?, ?, ?)`,
+    ["greenhouse", policyBoardId, boardReceipt.domain, publicSource.source_id, receiptJson, receiptHash,
+      DISCOVERY_ADMISSION_POLICY_VERSION, policyApprovedAt],
+  );
+  const [storedReceipt] = await fixture.driver.query<{
+    receipt_json: string; receipt_sha256: string; receipt_origin: string; policy_sha256: string;
+  }>("SELECT receipt_json, receipt_sha256, receipt_origin, policy_sha256 FROM discovery_board_receipts WHERE provider=? AND board_id=?", ["greenhouse", policyBoardId]);
+  assert.equal(storedReceipt?.receipt_origin, "admission_policy");
+  assert.equal(storedReceipt?.policy_sha256, policyHash);
+  assert.equal(await sha256(canonicalJson(JSON.parse(storedReceipt!.receipt_json))), storedReceipt?.receipt_sha256,
+    "the local D1 metadata-only policy receipt has its real canonical receipt digest");
+  const [storedPolicy] = await fixture.driver.query<{ policy_json: string; policy_version: string }>(
+    "SELECT policy_json, policy_version FROM discovery_policy_grants WHERE policy_sha256=?", [policyHash],
+  );
+  assert.equal(storedPolicy?.policy_version, DISCOVERY_ADMISSION_POLICY_VERSION);
+  assert.equal(await sha256(canonicalJson(JSON.parse(storedPolicy!.policy_json))), policyHash,
+    "the receipt references the actual locally granted policy hash");
+
+  const [rawJob] = await fixture.driver.query<{
+    summary: string; description: string; status: string; closed_at: string | null; canonical_url: string; apply_url: string;
+  }>("SELECT summary, description, status, closed_at, canonical_url, apply_url FROM jobs WHERE id=?", [closedJob.id]);
+  const [rawChange] = await fixture.driver.query<{ description: string; title: string; source_url: string }>(
+    "SELECT description, title, source_url FROM changes WHERE id=?", [closedChange.id],
+  );
+  assert.equal(rawJob?.summary, sourceTextSentinel);
+  assert.equal(rawJob?.description, sourceTextSentinel);
+  assert.equal(rawChange?.description, sourceTextSentinel);
+
+  // Give the explicit fixture scope the most permissive export treatment so only
+  // the policy receipt can explain source-text withholding in this regression.
+  const scopes = new Map(fixture.scopes);
+  scopes.set(policyBoardId, ATTRIBUTION_SCOPE);
+  const snapshot = await buildSnapshot({
+    driver: fixture.driver,
+    scopes,
+    generatedAt: "2026-09-30T12:31:00.000Z",
+    runId: "publish:local-policy-projection-probe",
+  });
+  const projectedJob = snapshot.jobs.find((row) => row.id === closedJob.id);
+  assert.ok(projectedJob, "the policy-derived closed row remains in the canonical snapshot");
+  const projectedChange = snapshot.changes.find((row) => row.id === closedChange.id);
+  assert.ok(projectedChange, "the policy-derived canonical close event remains in snapshot history");
+  assert.deepEqual({
+    summary: projectedJob.summary,
+    description: projectedJob.description,
+    changeDescription: projectedChange.description,
+  }, {
+    summary: "",
+    description: undefined,
+    changeDescription: "",
+  }, "a real metadata-only policy receipt withholds source text from both public projections");
+  assert.equal(projectedJob.status, "closed");
+  assert.equal(projectedJob.closed_at, closedJob.closed_at);
+  assert.equal(projectedJob.canonical_url, closedJob.canonical_url);
+  assert.equal(projectedJob.apply_url, closedJob.apply_url);
+  assert.equal(projectedChange.title, rawChange?.title);
+  assert.equal(projectedChange.source_url, rawChange?.source_url);
+  assert.equal(JSON.stringify(snapshot).includes(sourceTextSentinel), false,
+    "the unique source-text sentinel is absent from all public snapshot projections");
+
+  const projectedLegacy = snapshot.jobs.find((row) => row.id === legacyJob.id);
+  assert.ok(projectedLegacy);
+  assert.equal(projectedLegacy.summary, legacyJob.summary, "the lawful legacy summary remains unchanged");
+  assert.equal(projectedLegacy.description, legacyJob.description,
+    "the lawful legacy full description remains unchanged on its attributed board");
+  const [internalJobAfter] = await fixture.driver.query<{ summary: string; description: string }>(
+    "SELECT summary, description FROM jobs WHERE id=?", [closedJob.id],
+  );
+  const [internalChangeAfter] = await fixture.driver.query<{ description: string }>(
+    "SELECT description FROM changes WHERE id=?", [closedChange.id],
+  );
+  assert.deepEqual(internalJobAfter, { summary: sourceTextSentinel, description: sourceTextSentinel },
+    "withholding is projection-only and does not rewrite canonical job storage");
+  assert.deepEqual(internalChangeAfter, { description: sourceTextSentinel },
+    "withholding is projection-only and does not rewrite retained change history");
 });

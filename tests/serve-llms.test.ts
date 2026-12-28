@@ -59,6 +59,7 @@ test("VAL-READ-033 the document lists the real endpoints and nothing fictitious"
     "/api/v1/jobs/",
     "/api/v1/changes",
     "/api/v1/coverage",
+    "/api/v1/discovery/requests",
     "/llms.txt",
   ]) {
     assert.ok(body.includes(endpoint), `the document must name ${endpoint}`);
@@ -68,7 +69,7 @@ test("VAL-READ-033 the document lists the real endpoints and nothing fictitious"
   assert.ok(documented.length >= 4);
   for (const path of documented) {
     assert.ok(
-      ["/api/v1/search", "/api/v1/jobs", "/api/v1/changes", "/api/v1/coverage"].includes(path),
+      ["/api/v1/search", "/api/v1/jobs", "/api/v1/changes", "/api/v1/coverage", "/api/v1/discovery"].includes(path),
       `fictitious endpoint documented: ${path}`,
     );
   }

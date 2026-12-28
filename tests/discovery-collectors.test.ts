@@ -24,6 +24,8 @@ import { runDiscoveryCycle } from "../src/discovery/pipeline";
 import { indexSourceReceipts } from "../src/discovery/sources";
 import { installFetchThrower, type FetchJail } from "../tests/helpers/fetch-jail";
 import { discoveryFixtureJson } from "../tests/helpers/discovery";
+import { MANIFEST_SECTORS } from "../manifest/schema";
+import { SECTOR_TAXONOMY } from "../src/lib/types";
 
 const MANIFEST_SOURCES = new URL("../manifest/sources.json", import.meta.url).pathname;
 const receipts = indexSourceReceipts(loadSourceReceipts(MANIFEST_SOURCES));
@@ -94,13 +96,14 @@ test("HN company extraction drops discussion noise and role-only segments", () =
   assert.equal(hnCompanyFromSegment("- JavaScript (React, Node.js)"), "");
 });
 
-test("Himalayas collector keeps the employer's application link as evidence", async () => {
+test("Himalayas collector retains source credit and the employer's application link", async () => {
   const leads = await collect("himalayas-remote-jobs", collectHimalayasJobs, {
-    "https://himalayas.app/jobs/api?limit=100": providerBody("himalayas"),
+    "https://himalayas.app/jobs/api?limit=20": providerBody("himalayas"),
   });
   assert.equal(leads.length, 2);
   assert.equal(leads[0].employer, "Harborview Medical Center");
-  assert.equal(leads[0].evidence_url, "https://jobs.ashbyhq.com/harborviewmed/1a2b3c4d");
+  assert.equal(leads[0].evidence_url, "https://himalayas.app/companies/harborview-medical-center/jobs/registered-nurse-telehealth");
+  assert.ok(leads[0].links?.includes("https://jobs.ashbyhq.com/harborviewmed/1a2b3c4d"), "employer application link stays available for canonical resolution");
   assert.equal(leads[0].domain, "", "the source's own host is never the employer's domain");
   assert.equal(leads[1].sector_hint, "logistics");
 });
@@ -197,6 +200,14 @@ test("every collector lead passes admission (no domain-only or evidence-less row
   const admitted = admitLeads(hn, receipts, { collectedAt: "2026-09-23T22:00:00Z" });
   assert.equal(admitted.rejected.length, 0);
   assert.equal(admitted.leads.length, hn.length);
+});
+
+test("employer manifest sectors stay separate from the 20-value job-row taxonomy", () => {
+  assert.equal(MANIFEST_SECTORS.length, 7);
+  assert.equal((MANIFEST_SECTORS as readonly string[]).includes("Artificial Intelligence"), false);
+  assert.ok(SECTOR_TAXONOMY.includes("Artificial Intelligence"));
+  assert.equal(sectorHintFor("Artificial Intelligence employer"), "",
+    "an unsupported employer industry is not coerced into a legacy manifest bucket");
 });
 
 test("host helpers behave (ATS hosts are not employer domains; hints are advisory)", () => {

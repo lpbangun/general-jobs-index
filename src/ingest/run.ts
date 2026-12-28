@@ -18,6 +18,7 @@
 import { existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dedupeNormalizedJobs, paceCanonicalProviderRequest } from "../lib/ats-adapters";
+import { paceReviewedHost } from "../discovery/host-pacing";
 import { retryCanonicalFetch } from "../lib/canonical-fetch-retry";
 import {
   persistCanonicalFailure,
@@ -38,6 +39,7 @@ import { D1RefreshRunStore } from "../db/refresh-run-store";
 import { applySchema } from "../db/schema-loader";
 import { measureFetch, type FetchCounters } from "./counters";
 import type { GeographyRejectionCounter } from "../lib/job-normalization";
+import type { AtsProvider } from "../lib/provider-types";
 import {
   FixtureModeError,
   fixtureStepFetcher,
@@ -173,6 +175,10 @@ export type IngestCycleOptions = {
   fixtures?: boolean;
   /** Run clock (injectable for deterministic receipts). */
   clock?: () => string;
+  /** Fencing proof for whole-board work owned by one bounded discovery pilot. */
+  pilotExecution?: { activationSha256: string; owner: string; deadlineAt: string };
+  /** Optional approved scope caps; oversized complete boards fail, never truncate. */
+  maxCanonicalPostingsByProvider?: Partial<Record<AtsProvider, number>>;
   /** Progress lines go here (stderr in the CLI) — never to stdout. */
   logger?: (line: string) => void;
 };
@@ -234,6 +240,7 @@ type CycleContext = {
   manifestSource: ManifestSource;
   writeBackManifest: boolean;
   fixtureMode: boolean;
+  maxCanonicalPostingsByProvider?: IngestCycleOptions["maxCanonicalPostingsByProvider"];
   fetcher: typeof fetch;
   clock: () => string;
   logger: (line: string) => void;
@@ -336,21 +343,33 @@ async function runBoardSteps(
   const steps = refreshSteps(context, entry);
   let last: SourceRefreshResult | null = null;
   for (const [index, step] of steps.entries()) {
-    // Offline seeding serves the checked-in fixture; a real cycle fetches live.
-    const fetchImpl = step.kind === "live" ? context.fetcher : fixtureStepFetcher(step);
+    // Offline seeding serves the checked-in fixture; live requests share the
+    // reviewed per-host limit across boards and each paginated fetch.
+    const baseFetch = step.kind === "live" ? context.fetcher : fixtureStepFetcher(step);
+    const fetchImpl = step.kind === "live" ? ((async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+      const rawUrl = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      const hostname = new URL(rawUrl).hostname.toLowerCase();
+      const [cooldown] = await context.driver.query<{ cooldown_until: string }>(
+        "SELECT cooldown_until FROM discovery_host_cooldowns WHERE hostname=?", [hostname],
+      );
+      if (cooldown && cooldown.cooldown_until > context.clock()) {
+        throw new Error("reviewed_provider_retry_after_cooldown");
+      }
+      if (entry.provider === "workable" && baseFetch === fetch) {
+        await paceCanonicalProviderRequest(entry.provider, fetch);
+      }
+      await paceReviewedHost(hostname, entry.rate_limit?.max_rps ?? 1);
+      return baseFetch(input, init);
+    }) as typeof fetch) : baseFetch;
     const measured = measureFetch(fetchImpl, counters);
-    // Pacing-gate fidelity: the ported workable gate is `fetcher === fetch`, and
-    // neither a measuring wrapper nor a fixture stub satisfies it. When the
-    // runner measures the REAL global fetch it paces explicitly, exactly as the
-    // ported `fetchCanonicalBoard` would have; injected stubs (and fixture mode)
-    // keep the port's bypass.
-    if (entry.provider === "workable" && fetchImpl === fetch) {
-      await paceCanonicalProviderRequest(entry.provider, fetch);
-    }
     const complete = await retryCanonicalFetch(fetchSourceFor(entry, source), measured, 3, undefined, geography);
     // The ported adapters already dedupe their own output; the explicit second
     // pass documents the pipeline order and is a no-op on deduped rows.
     const jobs = dedupeNormalizedJobs(complete.jobs);
+    const postingLimit = context.maxCanonicalPostingsByProvider?.[entry.provider];
+    if (postingLimit !== undefined && jobs.length > postingLimit) {
+      throw new Error("canonical_board_posting_limit_exceeded");
+    }
     const identity = stepIdentity(context, steps.length, index, now);
     last = await persistCanonicalSource(context.driver, source, jobs, identity.at, identity.runId);
     // A baseline step's derived run id produced rows too, so it gets its own
@@ -616,9 +635,43 @@ async function runCycle(
  * summary (`kind: "replayed"`) without fetching or writing anything; a key whose
  * first run is still in flight reports `duplicate_in_progress`.
  */
+async function assertIngestPilotFence(
+  driver: D1Driver,
+  pilotExecution: IngestCycleOptions["pilotExecution"],
+  now: () => string = () => new Date().toISOString(),
+): Promise<void> {
+  const at = now();
+  const [window] = await driver.query<{ activation_sha256: string; window_active: number }>(
+    "SELECT activation_sha256, window_active FROM discovery_pilot_budget WHERE id=1",
+  );
+  const [pilot] = await driver.query<{ activation_sha256: string; owner: string | null; lease_until: string | null; deadline_at: string | null }>(
+    "SELECT activation_sha256, owner, lease_until, deadline_at FROM discovery_pilot_lock WHERE id=1",
+  );
+  const windowActive = Number(window?.window_active ?? 0) === 1;
+  const leaseActive = Boolean(pilot?.owner && pilot.lease_until && Date.parse(pilot.lease_until) > Date.parse(at));
+  if ((windowActive || leaseActive) && (!pilotExecution || !window || !pilot ||
+      pilotExecution.activationSha256 !== window.activation_sha256 ||
+      pilotExecution.activationSha256 !== pilot.activation_sha256 ||
+      pilotExecution.owner !== pilot.owner || !leaseActive ||
+      Date.parse(at) >= Date.parse(pilotExecution.deadlineAt))) {
+    throw new Error("ingest_pilot_window_reserved");
+  }
+  if (pilotExecution && (!windowActive || !leaseActive ||
+      pilotExecution.activationSha256 !== window?.activation_sha256 ||
+      pilotExecution.activationSha256 !== pilot?.activation_sha256 ||
+      pilotExecution.owner !== pilot?.owner)) throw new Error("activation_pilot_lease_lost");
+}
+
 export async function runIngestCycle(options: IngestCycleOptions): Promise<IngestCycleExecution> {
   const runKey = options.runKey;
   if (!validRunKey(runKey)) throw new Error("Invalid Idempotency-Key.");
+  for (const limit of Object.values(options.maxCanonicalPostingsByProvider ?? {})) {
+    if (!Number.isInteger(limit) || Number(limit) < 1 || Number(limit) > 2000) {
+      throw new Error("canonical_board_posting_limit_invalid");
+    }
+  }
+  const cycleClock = options.clock ?? (() => new Date().toISOString());
+  await assertIngestPilotFence(options.driver, options.pilotExecution, cycleClock);
   const manifest = resolveManifest({
     manifestEntries: options.manifestEntries,
     manifestPath: options.manifestPath,
@@ -637,6 +690,11 @@ export async function runIngestCycle(options: IngestCycleOptions): Promise<Inges
     );
   }
   const entries = manifest.entries;
+  const baseFetcher = options.fetcher ?? fetch;
+  const fencedFetcher = (async (request: Parameters<typeof fetch>[0], init?: RequestInit) => {
+    await assertIngestPilotFence(options.driver, options.pilotExecution, cycleClock);
+    return baseFetcher(request, init);
+  }) as typeof fetch;
   // Approved-only selection (decision #25): `review_status === "approved"` is the
   // ONLY entry that reaches the fetch path — pending/retired boards are recorded
   // as skipped:not_approved and are never fetched or receipted.
@@ -656,8 +714,9 @@ export async function runIngestCycle(options: IngestCycleOptions): Promise<Inges
     // never as a rewrite of a checked-in fixture file.
     writeBackManifest: manifest.fixtureMode ? false : options.writeBackManifest !== false,
     fixtureMode: manifest.fixtureMode,
-    fetcher: options.fetcher ?? fetch,
-    clock: options.clock ?? (() => new Date().toISOString()),
+    maxCanonicalPostingsByProvider: options.maxCanonicalPostingsByProvider,
+    fetcher: fencedFetcher,
+    clock: cycleClock,
     logger: options.logger ?? (() => undefined),
   };
   const execution = await executeRefreshOnce<IngestRunSummary>(storageKey, store, () =>

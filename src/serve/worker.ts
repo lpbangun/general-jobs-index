@@ -18,7 +18,9 @@ import { respondWithEnvelope, respondWithError, respondWithText, successEnvelope
 import { ChangeFeedError } from "../lib/change-feed";
 import { LLMS_TXT } from "./llms";
 import { mapChangeFeedError, readChanges } from "./changes";
-import { readCoverage } from "./coverage";
+import { coverageMeasurementTime, readCoverage } from "./coverage";
+import { handleDiscoveryOperation, handleDiscoveryRequest } from "./discovery";
+import { handleHome } from "./home";
 import {
   facetValueAllowed,
   OPEN_VOCABULARY_PARAMS,
@@ -87,8 +89,14 @@ async function handleSearch(request: Request, url: URL, env: Cloudflare.Env): Pr
   const invalid = await facetFailure(db, parsed.query);
   if (invalid) return respondWithError(400, invalid.code, invalid.message);
   const result = await runSearch(db, parsed.query);
-  const data = result.rows.map((row) => projectJobRow(row, parsed.query.fields));
-  return respondWithEnvelope(
+  const data = result.rows.map((row) => ({
+    ...projectJobRow(row, parsed.query.fields),
+    ...(parsed.query.freshness ? {
+      currently_verified_open: row.currently_verified_open === 1,
+      freshness_measured_at: result.freshnessMeasuredAt,
+    } : {}),
+  }));
+  const response = await respondWithEnvelope(
     request,
     successEnvelope(data, {
       next_cursor: result.nextCursor,
@@ -96,6 +104,12 @@ async function handleSearch(request: Request, url: URL, env: Cloudflare.Env): Pr
       generated_at: result.generatedAt,
     }),
   );
+  if (parsed.query.freshness) {
+    // Clock-dependent claims must be re-evaluated, even for HEAD/304/empty sets.
+    response.headers.set("cache-control", "no-store");
+    response.headers.set("x-freshness-measured-at", result.freshnessMeasuredAt!);
+  }
+  return response;
 }
 
 async function handleJobDetail(
@@ -191,7 +205,7 @@ async function handleCoverage(request: Request, url: URL, env: Cloudflare.Env): 
   const rejected = rejectUnknownParam(url, []);
   if (rejected) return rejected;
   const db = createWorkerDb(env.DB);
-  const result = await readCoverage(db, await readWatermark(db));
+  const result = await readCoverage(db, await readWatermark(db), coverageMeasurementTime());
   return respondWithEnvelope(
     request,
     successEnvelope(result.coverage, {
@@ -213,6 +227,20 @@ async function handleLlms(request: Request, url: URL): Promise<Response> {
 const handler = async (request: Request, env: Cloudflare.Env): Promise<Response> => {
   const url = new URL(request.url);
   const path = normalizePath(url.pathname);
+  if (path === "/") return handleHome(request, url, env);
+  if (path === "/api/v1/discovery/requests") return handleDiscoveryRequest(request, url, env);
+  const operationPrefix = "/api/v1/discovery/requests/";
+  if (path.startsWith(operationPrefix)) {
+    const raw = path.slice(operationPrefix.length).split("/");
+    if (raw.length > 2 || !raw[0]) return respondWithError(404, "not_found", "No discovery operation with that id.");
+    let operationId = raw[0]!;
+    try { operationId = decodeURIComponent(operationId); } catch {
+      return respondWithError(404, "not_found", "No discovery operation with that id.");
+    }
+    const action = raw.length === 1 ? "status" : raw[1] === "results" ? "results" : raw[1] === "stop" ? "stop" : null;
+    if (!action) return respondWithError(404, "not_found", "No discovery operation with that action.");
+    return handleDiscoveryOperation(request, url, env, operationId, action);
+  }
   if (path === "/api/v1/search") return handleSearch(request, url, env);
   if (path === "/api/v1/changes") return handleChanges(request, url, env);
   if (path === "/api/v1/coverage") return handleCoverage(request, url, env);

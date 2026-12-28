@@ -2,8 +2,11 @@
 
 An independent, hiring-signal-first index of US-eligible job postings. Boards are discovered from
 cleared indexes and datasets whose leads carry hiring evidence, permission-reviewed into
-`manifest/boards.json`, ingested in full into Cloudflare D1, and served through a read-only
-Cloudflare Worker API (no query-time crawling).
+`manifest/boards.json`, ingested in full into Cloudflare D1, and served through a
+Cloudflare Worker API (search/status reads never crawl). A bounded discovery-request ledger,
+server-rendered search page, thin CLI and stdio MCP adapter share the same HTTP contract.
+Live discovery, automatic net-new admission and scheduling remain safe-disabled until a
+separately approved activation envelope is installed; preparation does not deploy or mutate live D1.
 
 ## Final state (2026-09-24)
 
@@ -27,9 +30,11 @@ What was built, end to end:
     strict timestamped freshness advance on every board; start-to-start gap 70m29s (inside the
     ≥30 min / ≤~2 h bounds). Live corpus after cycle 2: **2,342 jobs / 2,342 changes** (plus
     2,342 `job_observations`).
-- **Compact read API.** 5 routes — `GET /api/v1/search`, `GET /api/v1/jobs/:id`,
-  `GET /api/v1/changes`, `GET /api/v1/coverage`, `GET /llms.txt` — on the `gji.v1` envelope with
-  strong per-representation `ETag`s and `If-None-Match` → 304. Live at
+- **Agent-first HTTP surface.** Search/detail/changes/coverage/`llms.txt`, a measured
+  server-rendered `/` search page, and bounded discovery request/status/results/stop routes use
+  the `gji.v1` envelope with strong per-representation `ETag`s and `If-None-Match` → 304. Routes
+  and caller-mapped structured criteria are documented in `llms.txt`. Search/status reads never
+  trigger upstream work. The public Worker is live at
   `https://general-jobs-index.lpbangun.workers.dev`, backed by the remote D1 database
   `general-jobs-index` (id `c91f7a0a-9609-4f74-b65a-a0a3c1f8ebe1`). No query-time crawling:
   `src/serve/` never fetches.
@@ -52,7 +57,8 @@ What was built, end to end:
 src/lib/        ported core: ATS adapters, normalization, retry/pace, idempotency, guards
 src/db/         schema of record + D1 driver seam (miniflare local | wrangler remote)
 src/ingest/     one ingest cycle: manifest -> fetch -> completeness gate -> plan -> persist
-src/serve/      Cloudflare Worker read API (search, job detail, changes, coverage, llms.txt)
+src/serve/      Cloudflare Worker (search, detail, changes, measured coverage, safe request API, home page)
+src/clients/    thin HTTP CLI + stdio MCP clients (same routes, no extra dependency)
 src/publish/    atomic export publisher (exports/jobs.jsonl, exports/changes.json)
 manifest/       employer registry (boards.json: 39 approved + 88 pending) + receipts/ for prove-or-retire decisions
 fixtures/       offline fixture data (fetch jail: tests never touch the network)
@@ -93,20 +99,55 @@ The nine canonical commands (each with the Node 22 PATH prefix):
 | `pnpm typecheck` | `tsc --noEmit` |
 | `pnpm eval` | golden-query evaluation (`evals/run.ts`) |
 | `pnpm build` | `wrangler deploy --dry-run` — bundles only, publishes nothing |
-| `pnpm test` | `node:test` offline suite (concurrency capped at 2) |
+| `pnpm candidate:identity` | dry-run bundle plus a content-derived SHA-256; deployed Git SHA remains null |
+| `pnpm test` | `node:test` offline suite (DNS/native HTTPS jailed, concurrency capped at 2) |
 | `pnpm lint` | repo invariants (`scripts/check-invariants.mjs`) |
 | `pnpm dev:serve` | local Worker on port 8787 |
 | `pnpm ingest` | one ingest cycle against the manifest |
 | `pnpm publish:snapshot` | build/verify/rename publish of `exports/` |
 | `pnpm manifest:validate` | manifest schema + permission-receipt checks |
 
+## Bounded fixture-only localhost demo
+
+This starts a temporary local D1 database, seeds one checked-in fixture board, syncs reviewed source receipts locally, and binds Wrangler to `127.0.0.1` only. Discovery automation remains safe-disabled; the demo does not fetch public source data. The worker stops after 15 minutes by default (Ctrl-C stops it sooner), and its temporary database is removed.
+
+```sh
+export PATH=/home/logani/.nvm/versions/node/v22.23.2/bin:$PATH
+pnpm demo:serve -- --port 8787 --duration-seconds 900
+```
+
+Open the printed copyable homepage URL (`http://127.0.0.1:8787/`) in a browser. In another terminal, use the exact loopback base URL for every client call; do not omit `--base-url`:
+
+```sh
+export PATH=/home/logani/.nvm/versions/node/v22.23.2/bin:$PATH
+pnpm gji -- search --base-url http://127.0.0.1:8787 --q "Clinical Nurse"
+pnpm gji -- coverage --base-url http://127.0.0.1:8787
+pnpm gji -- changes --base-url http://127.0.0.1:8787 --limit 5
+pnpm mcp -- --base-url http://127.0.0.1:8787
+```
+
+For request/status/results/stop, submit a fixture-safe request; automation is disabled, so it is durably refused without source collection. Copy the returned `operation_id` into each later command to inspect its terminal state and stop behavior:
+
+```sh
+pnpm gji -- request --base-url http://127.0.0.1:8787 --source remoteok-api --max-operations 1 --criteria-json '{"q":"nurse"}'
+pnpm gji -- status --base-url http://127.0.0.1:8787 --operation-id <operation-id>
+pnpm gji -- results --base-url http://127.0.0.1:8787 --operation-id <operation-id>
+pnpm gji -- stop --base-url http://127.0.0.1:8787 --operation-id <operation-id>
+```
+
 ## Run
 
 ```sh
 export PATH=/home/logani/.nvm/versions/node/v22.23.2/bin:$PATH
 
-pnpm dev:serve                        # read API on http://localhost:8787 (Ctrl-C to stop)
+pnpm dev:serve                        # Worker API and accessible home on http://localhost:8787
 curl -s "http://localhost:8787/api/v1/search?limit=1" | jq
+pnpm gji -- search --q nursing          # lifecycle open is not a freshness guarantee
+pnpm gji -- job --id <job-id> --fields full
+pnpm gji -- changes --limit 50
+pnpm mcp -- --base-url https://general-jobs-index.lpbangun.workers.dev
+pnpm discovery:schedule -- --fixtures  # one local scheduled step; safe-disabled by default
+pnpm discovery:sync-receipts            # complete source receipts → local D1 only
 
 pnpm ingest -- --run-key "cycle-$(date -u +%Y%m%dT%H%M%SZ)" --fixtures   # one cycle, offline fixtures
 pnpm manifest:validate                # manifest schema + permission receipts
@@ -114,7 +155,19 @@ pnpm publish:snapshot                 # build -> verify -> rename exports/
 ```
 
 Every cycle takes a run key matching `/^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/`;
-re-running the same key replays the stored response instead of fetching again.
+re-running the same key replays the stored response instead of fetching again. Search filters are
+identical in HTTP, CLI and MCP. `status=open|closed|all` filters lifecycle only; current verified-open
+freshness is shown separately in row annotations and coverage and is not asserted by a lifecycle filter.
+Use `--freshness only --us_eligibility confirmed` for current positively US-eligible matches.
+Bare/global-unspecified remote rows remain stored and searchable as `us_eligibility: "unknown"`;
+they are held, not counted as confirmed US matches. Coverage reports open/fresh confirmed and
+unknown row counts separately; permission and cross-board unique-posting evidence are still
+required for qualifying growth claims.
+
+`pnpm deploy:worker` refuses any staged, modified or untracked worktree and labels a deployment only
+with the full Git SHA of its clean HEAD. For an uncommitted candidate, `pnpm candidate:identity`
+reports a separate content-derived bundle fingerprint and leaves `deployed_git_sha` null; it does not
+turn the unchanged base commit into an identity for modified content.
 
 ## Published exports
 
@@ -136,6 +189,10 @@ serving byte-identically.
   DATA-LICENSE line verbatim.
 - Re-publishing with no intervening ingest keeps counts, fingerprint and both
   files byte-identical apart from `meta.generated_at` / `snapshot_run_id`.
+
+HTTP search, details, and change responses retain `discovery_source` name/URL credits for admitted discovery leads; the home page links to the original lead with no `nofollow`. This credits employer discovery, not a claim that all canonical postings were syndicated from that feed. Metadata-only text withholding stays in force.
+
+A pinned admission policy can explicitly opt into `refresh_launch_providers` (a subset of permitted providers), but only with `max_postings_per_board` caps (1–2000) on those provider rules. Without this extension pilots remain net-new-only. Approved/public-page launch refresh never counts as net-new; oversized complete boards fail without truncation, freshness advance, or manufactured closure. Himalayas uses its sanctioned max20/cursor API in a bounded five-page sample, not unrestricted scraping.
 
 Publishing is offline and read-only against D1 (the one write is its own
 `ingestion_runs` receipt row); it never fetches and never crawls.

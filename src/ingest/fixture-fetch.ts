@@ -10,13 +10,14 @@
 // A fixture entry may name its own payload sequence (or a permanent failure
 // status) — see `fixtureSteps`. Fixture payloads are read-only: the runner never
 // writes a manifest back while a fixture lifecycle is in play.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { AtsProvider } from "../lib/provider-types";
 import type { ManifestBoard } from "./manifest";
 
 const REPO_ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const FIXTURES_ROOT = fileURLToPath(new URL("../../fixtures/providers/", import.meta.url));
+const DISCOVERY_BOARD_FIXTURES_ROOT = fileURLToPath(new URL("../../fixtures/discovery/boards/", import.meta.url));
 
 /** Provider → fixture file (+ the content type the adapter gates on). */
 const FIXTURE_FILES: Partial<Record<AtsProvider, { file: string; contentType: string }>> = {
@@ -74,6 +75,12 @@ export function fixtureSteps(entry: ManifestBoard, runKey: string): FixtureStep[
   const payloads = scoped ?? declaration?.payloads;
   if (payloads?.length) {
     return payloads.map((path) => ({ kind: "payload", path }));
+  }
+  if (entry.provider && /^[a-z0-9-]+$/i.test(entry.board_id ?? "")) {
+    const path = `${entry.provider}/${entry.board_id}.json`;
+    if (existsSync(`${DISCOVERY_BOARD_FIXTURES_ROOT}${path}`)) {
+      return [{ kind: "payload", path: `fixtures/discovery/boards/${path}` }];
+    }
   }
   // Only approved boards are ever refreshed, and an approved entry always
   // commits its provider; a fixture declaration without payloads needs it to

@@ -1,26 +1,63 @@
 # general-jobs-index
 
-Hiring-signal-first index of US-eligible job postings, served as a read-only JSON API on
-Cloudflare Workers with D1 as the single store.
+Hiring-signal-first index of US-eligible job postings. Search and status reads are database-backed
+on Cloudflare Workers with D1 as the single store; a separate bounded request API persists
+operations and never crawls during a read.
 
 Dataset label: "US-eligible postings, including global/unspecified remote".
+
+Attribution: the visible homepage links to [Arbeitnow.com](https://www.arbeitnow.com) to satisfy the platform-level backlink term for publicly available Arbeitnow API data. This platform-level link is not a per-listing license, global source clearance or a claim that every listing comes from Arbeitnow; individual source rights remain with their owners.
 
 ## Endpoints
 
 - `GET /api/v1/search`: full-text search with facets `q, limit, cursor, role_family, sector,
-  remote_status, employment_type, provider, board_id, status, new_since, location, fields`.
-  Any other query parameter is rejected with 400.
-- `GET /api/v1/jobs/{id}`: one job posting with its provenance fields.
+  remote_status, employment_type, provider, board_id, status, new_since, location, fields, freshness, us_eligibility`.
+  Use `us_eligibility=confirmed` together with `freshness=only` for current positively
+  US-eligible matches; `us_eligibility=unknown` retrieves held rows. Without this filter both
+  remain searchable. `us_location` and `remote_us` are confirmed; bare/global-unspecified
+  remote and unrecognized geography are unknown, never imputed or counted as confirmed.
+  Every search/detail row carries `us_eligibility` separately from lifecycle/freshness.
+  Any other query parameter is rejected with 400. `status=open|closed|all` is lifecycle state;
+  open results can be stale. Use `freshness=first` to rank currently verified-open jobs ahead
+  of stale jobs across the full matching set before pagination, or `freshness=only` to exclude
+  stale/unverified/closed rows. Without this option, the original newest-first ordering is unchanged.
+  Explicit modes return `currently_verified_open` and `freshness_measured_at` on each row,
+  and `X-Freshness-Measured-At` even for empty/HEAD/304 responses. The exact coverage rules apply:
+  an enabled approved active source with a successful snapshot and no later failed/quarantined
+  attempt, within the two-hour window, and job verification at/after that success. Freshness is
+  measured at minute precision; do not turn an expired historical count into a current claim.
+  Freshness modes and the homepage use `Cache-Control: no-store`; revalidate on each retrieval.
+  Offset cursors are not snapshots: restart pagination if the measurement time or index changes.
+  `page.generated_at` remains the index watermark, not the freshness clock. An empty fresh-only
+  result is honest insufficient current coverage, not proof that no jobs exist outside the index.
+- `GET /api/v1/jobs/{id}`: one job posting with its provenance fields; `fields=full` includes the
+  stored full description when board rights allow it.
 - `GET /api/v1/changes`: change feed (`job_opened | job_closed | job_updated`) with exclusive
-  cursors; expired checkpoints answer 410.
-- `GET /api/v1/coverage`: coverage counts (distinct boards, boards by review status, jobs by sector
-  and provider) plus the geography label.
+  `cursor` or `after` checkpoint and `limit=1..100`; expired checkpoints answer 410.
+- `GET /api/v1/coverage`: measured verified-open freshness (fresh/stale), retained closures,
+  `us_eligibility` open/fresh confirmed/unknown row counts (basis `explicit_us_row_geography_v1`).
+  These counts are not a rights audit or a cross-board deduped acceptance claim; unknowns
+  remain held and are not qualifying. Each qualifying-growth claim additionally needs
+  permission and unique-posting evidence.
+  launch/net-new/unattributed cohort attribution, sector/provider/board concentration and
+  employer-size buckets. Verified-open sector values come from the stable 20-value job-row
+  taxonomy (`job_sector_taxonomy`), not the legacy 7-sector employer-manifest label. Size is
+  small/large only with recorded receipt-backed evidence; otherwise the bucket is unknown.
 - `GET /llms.txt`: this document.
+- `GET /`: accessible live search and measured coverage page (database-backed).
+- `POST /api/v1/discovery/requests`: create a bounded asynchronous discovery request; body is strict JSON `{ "criteria": { ... }, "sources": ["reviewed-source-id"], "max_operations": 1 }`. Supported criteria are the explicit search fields `q, role_family, sector, remote_status, employment_type, provider, board_id, location, status`; `status` must be `open`. The caller's agent maps natural language to these fields. Unknown fields and bare natural-language bodies answer 400; arbitrary upstream URLs are refused.
+- `GET /api/v1/discovery/requests/{operation_id}`: read the persisted operation state, progress, results and refusals. Status reads never start work or fetch an upstream source.
+- `GET /api/v1/discovery/requests/{operation_id}/results`: read the operation result/refusal summary.
+- `POST /api/v1/discovery/requests/{operation_id}/stop`: request a durable stop for queued/running work.
 
 Responses carry the envelope
 `{"data": ..., "page": {"next_cursor": ..., "total": ..., "generated_at": ...}, "schema_version": "gji.v1"}`;
 errors use `{"error": {"code": ..., "message": ...}, "schema_version": "gji.v1"}`. Every 200
 response carries a strong ETag, and a matching `If-None-Match` answers 304.
+
+Discovery requests require complete synchronized source receipts, an idempotency key may be supplied as the `Idempotency-Key` header, and the service applies per-client, global and durable-storage limits. A request can be accepted as a terminal policy refusal. Live collection and automatic net-new board admission are currently safe-disabled pending a separately approved activation envelope. Unsupported constraints are never silently removed: map NL to supported search criteria, or report them explicitly unsupported. `no_matches` is a search result; `stale`, `pending`, `uncovered`, `refused` and `failed` are distinct operational states.
+
+The thin local clients use the same HTTP contract: `pnpm gji -- search --q nursing --freshness only`, `pnpm gji -- job --id <job-id> --fields full`, and `pnpm gji -- changes --limit 50`; MCP exposes matching `search_jobs`, `get_job_details`, and `read_changes` tools. Both clients report freshness separately from lifecycle status and use the same route validation; neither has its own search or discovery policy. Run `pnpm mcp -- --base-url https://general-jobs-index.lpbangun.workers.dev` for MCP over stdio.
 
 ## Scope
 

@@ -15,13 +15,16 @@ import {
   BUILT_IN_COLLECTORS,
   type DiscoveryTransport,
   type SourceCollector,
+  type SourceCollectorResult,
 } from "./collectors";
 import type {
   DiscoveryCycleResult,
   DiscoveryLead,
+  LeadCandidate,
   LeadRejection,
   SourceCycleOutcome,
   SourceReceipt,
+  WikidataEmployerEvidence,
 } from "./types";
 
 export type DiscoveryCycleOptions = {
@@ -46,8 +49,9 @@ export async function runDiscoveryCycle(
   );
 
   const outcomes: SourceCycleOutcome[] = [];
-  const leads: DiscoveryLead[] = [];
+  let leads: DiscoveryLead[] = [];
   const rejected: LeadRejection[] = [];
+  const supportingEvidence: WikidataEmployerEvidence[] = [];
 
   for (const receipt of ordered) {
     if (only && !only.has(receipt.source_id)) continue;
@@ -82,15 +86,17 @@ export async function runDiscoveryCycle(
       continue;
     }
     const before = options.transport.requests.length;
-    let candidates: Awaited<ReturnType<SourceCollector>> = [];
+    let collected: LeadCandidate[] | SourceCollectorResult = [];
     let error: string | undefined;
     try {
-      candidates = await collector(receipt, options.transport, {
+      collected = await collector(receipt, options.transport, {
         collectedAt: options.collectedAt,
       });
     } catch (caught) {
       error = caught instanceof Error ? caught.message : String(caught);
     }
+    const candidates = Array.isArray(collected) ? collected : (collected as SourceCollectorResult).leads;
+    if (!Array.isArray(collected)) supportingEvidence.push(...((collected as SourceCollectorResult).supportingEvidence ?? []));
     const fetched = options.transport.requests.length > before;
     const admitted = admitLeads(candidates, index, { collectedAt: options.collectedAt });
     leads.push(...admitted.leads);
@@ -106,11 +112,36 @@ export async function runDiscoveryCycle(
       leads_rejected: admitted.rejected.length,
       notes: error
         ? `collector failed: ${error}`
-        : `${admitted.leads.length} lead(s) admitted from ${candidates.length} source row(s)`,
+        : supportingEvidence.some((evidence) => evidence.source_id === receipt.source_id)
+          ? `${supportingEvidence.filter((evidence) => evidence.source_id === receipt.source_id).length} directory record(s) collected as supporting evidence only; no standalone leads admitted`
+          : `${admitted.leads.length} lead(s) admitted from ${candidates.length} source row(s)`,
       ...(error ? { error } : {}),
     });
   }
 
+  const matchedEvidence = supportingEvidence.map((evidence) => {
+    let matchedLeads = 0;
+    leads = leads.map((lead) => {
+      if (lead.domain !== evidence.domain) return lead;
+      matchedLeads += 1;
+      return {
+        ...lead,
+        payload: {
+          ...(lead.payload ?? {}),
+          wikidata_employer_support: {
+            source_id: evidence.source_id,
+            qid: evidence.qid,
+            entity_url: evidence.entity_url,
+            official_website: evidence.official_website,
+            exact_domain_match: true,
+            ...(evidence.industry_labels?.length ? { industry_labels: evidence.industry_labels } : {}),
+            ...(evidence.country_qid ? { country_qid: evidence.country_qid } : {}),
+          },
+        },
+      };
+    });
+    return { ...evidence, matched_leads: matchedLeads };
+  });
   const { entries } = dedupeLeads(leads, index);
   return {
     collected_at: options.collectedAt,
@@ -119,6 +150,7 @@ export async function runDiscoveryCycle(
     rejected,
     entries,
     fetches: [...options.transport.requests],
+    ...(matchedEvidence.length ? { supporting_evidence: matchedEvidence } : {}),
   };
 }
 

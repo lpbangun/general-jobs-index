@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "id": 730001,
+      "title": "Synthetic fixture role 1",
+      "absolute_url": "https://job-boards.greenhouse.io/industry-01/jobs/730001",
+      "location": {
+        "name": "Austin, TX"
+      },
+      "departments": [
+        {
+          "name": "Engineering"
+        }
+      ],
+      "content": "GJI_LOCAL_CLOSEOUT_METAONLY_SOURCE_SENTINEL_20261001_6d9acb19",
+      "metadata": [
+        {
+          "name": "Employment Type",
+          "value": "Full-time"
+        }
+      ],
+      "updated_at": "2026-09-30T12:00:00.000Z"
+    }
+  ]
+}
