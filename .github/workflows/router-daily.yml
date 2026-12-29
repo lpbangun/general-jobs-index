@@ -1,0 +1,67 @@
+# Builds and publishes the job router's index (scripts/router/publish.mjs holds the steps).
+# Manual start only. At launch the owner adds the daily schedule, the secret
+# CLOUDFLARE_API_TOKEN and the repository variable ROUTER_URL (the live address).
+name: router-daily
+
+on:
+  workflow_dispatch:
+    inputs:
+      init_ledger:
+        description: First run only. Start an empty ledger when there is none.
+        type: boolean
+        default: false
+      no_deploy:
+        description: Build and validate only; upload and deploy nothing.
+        type: boolean
+        default: false
+      summary:
+        description: Employer summary style.
+        type: choice
+        options: [a, b]
+        default: a
+
+# contents: write is what creating the release and its files needs.
+permissions:
+  contents: write
+
+concurrency:
+  group: router-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.5.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm router:setup
+      # Only the pinned files are reused; fetch.py checks their hashes and always downloads the job file anew.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: dist-router/cache
+          key: router-inputs-${{ hashFiles('scripts/router/fetch.py') }}
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ROUTER_URL: ${{ vars.ROUTER_URL }}
+          INIT_LEDGER: ${{ inputs.init_ledger }}
+          NO_DEPLOY: ${{ inputs.no_deploy }}
+          SUMMARY: ${{ inputs.summary || 'a' }}
+        run: |
+          args=(--summary "$SUMMARY")
+          if [ "$INIT_LEDGER" = true ]; then args+=(--init-ledger); fi
+          if [ "$NO_DEPLOY" = true ]; then args+=(--no-deploy); fi
+          pnpm router:deploy "${args[@]}"
