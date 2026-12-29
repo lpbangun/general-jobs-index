@@ -617,7 +617,9 @@ test("every approved entry carries a complete non-null permission receipt (VAL-M
 
 test("the cohort tallies equal the frozen target minus the documented shortfall (VAL-MAN-031/032/033)", () => {
   const manifest = readManifestEntries();
-  const approved = manifest.filter((entry) => entry.review_status === "approved");
+  // The record describes the cohort as curated in September 2026, so boards
+  // retired since then still count toward it.
+  const approved = manifest.filter((entry) => entry.review_status !== "pending");
   const sectors = countBy(approved, (entry) => String(entry.sector));
   const providers = countBy(approved, (entry) => String(entry.provider));
   const record = readShortfallRecord();

@@ -349,8 +349,8 @@ test("geography pin: isUsEligible gate, geography_status on every jobs write, ho
 test("lint pin: check-invariants.mjs has the four rule groups and no force-push check", () => {
   const checker = source("scripts/check-invariants.mjs");
   assert.ok(checker.includes("Ported from oh-shi"), "(a) MIT header rule missing");
-  assert.ok(checker.includes("tests/fixtures/forbidden-hosts.json"), "(b) forbidden host rule missing");
-  assert.ok(checker.includes("linkedin"), "(c) forbidden-tech rule missing");
+  assert.ok(checker.includes("tests/fixtures/forbidden-hosts.json"), "(b) link-only host rule missing");
+  assert.ok(checker.includes("fit[-_ ]?score"), "(c) forbidden-tech rule missing");
   assert.ok(checker.includes("AKIA"), "(d) secret rule missing");
   // Decision #58: the checker documents the decision and never inspects history.
   assert.match(checker, /no force[- ]?push checking/i);

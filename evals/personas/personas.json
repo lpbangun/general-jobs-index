@@ -1,0 +1,243 @@
+[
+  {
+    "id": "nurse-columbus",
+    "name": "Denise Whitlock",
+    "age": 41,
+    "location": "Columbus, OH",
+    "resume": "nurse-columbus.md",
+    "request": "I'm burned out on nights at the hospital. I still want to use my nursing licence but maybe not at a bedside. Days only, around Columbus.",
+    "pay": "$78k+",
+    "work": "full-time, days",
+    "must": [
+      "no night shifts",
+      "within 30 miles of Columbus or remote for Ohio residents"
+    ],
+    "adjacent_titles_expected": [
+      "case manager",
+      "utilization review nurse",
+      "clinic nurse",
+      "school nurse"
+    ]
+  },
+  {
+    "id": "warehouse-dayton",
+    "name": "Marcus Ellery",
+    "age": 29,
+    "location": "Dayton, OH",
+    "resume": "warehouse-dayton.md",
+    "request": "need warehouse work near dayton, i got my forklift cert, want better than 19 an hr. no temp agencies",
+    "pay": "$19/hour+",
+    "work": "full-time, any shift",
+    "must": [
+      "pay at least $19/hour",
+      "no staffing agencies",
+      "within 25 miles of Dayton"
+    ],
+    "adjacent_titles_expected": [
+      "forklift operator",
+      "material handler",
+      "shipping and receiving clerk",
+      "inventory clerk"
+    ]
+  },
+  {
+    "id": "cashier-parttime-tucson",
+    "name": "Rosa Imperial",
+    "age": 19,
+    "location": "Tucson, AZ",
+    "resume": "cashier-parttime-tucson.md",
+    "request": "I'm in college until 2 every day. Something part time after that, on the bus line if possible.",
+    "pay": "$15/hour+",
+    "work": "part-time, evenings and weekends",
+    "must": [
+      "part-time only",
+      "not before 3 pm on weekdays",
+      "Tucson"
+    ],
+    "adjacent_titles_expected": [
+      "retail associate",
+      "barista",
+      "front desk",
+      "campus jobs"
+    ]
+  },
+  {
+    "id": "electrician-boise",
+    "name": "Tom Garrity",
+    "age": 52,
+    "location": "Boise, ID",
+    "resume": "electrician-boise.md",
+    "request": "My knees are done with ladders all day. What can a journeyman do that's less climbing but still pays?",
+    "pay": "$38/hour+",
+    "work": "full-time or contract",
+    "must": [
+      "Boise area",
+      "no work mainly on ladders"
+    ],
+    "adjacent_titles_expected": [
+      "electrical inspector",
+      "maintenance electrician",
+      "estimator",
+      "trade instructor"
+    ]
+  },
+  {
+    "id": "customer-success-austin",
+    "name": "Priya Raman",
+    "age": 34,
+    "location": "Austin, TX",
+    "resume": "customer-success-austin.md",
+    "request": "Here's my resume. Find me things posted this week that fit, and not only 'customer success' titles.",
+    "pay": "$110k+",
+    "work": "full-time, remote or hybrid",
+    "must": [
+      "posted in the last 7 days",
+      "remote in Texas or hybrid in Austin"
+    ],
+    "adjacent_titles_expected": [
+      "implementation manager",
+      "renewals manager",
+      "account manager",
+      "onboarding manager"
+    ]
+  },
+  {
+    "id": "teacher-career-change",
+    "name": "Alan Whitmore",
+    "age": 38,
+    "location": "Sacramento, CA",
+    "resume": "teacher-career-change.md",
+    "request": "I want out of the classroom but I don't know what jobs I'm even qualified for.",
+    "pay": "$75k+",
+    "work": "full-time, remote or local",
+    "must": [
+      "not classroom teaching",
+      "Sacramento or remote"
+    ],
+    "adjacent_titles_expected": [
+      "instructional designer",
+      "curriculum developer",
+      "learning and development specialist",
+      "education software trainer"
+    ]
+  },
+  {
+    "id": "software-contract-remote",
+    "name": "Jordan Achebe",
+    "age": 45,
+    "location": "Raleigh, NC",
+    "resume": "software-contract-remote.md",
+    "request": "Contract only, W2 or 1099, no full-time conversions. Python backend. Newest first.",
+    "pay": "$85/hour+",
+    "work": "contract, remote",
+    "must": [
+      "contract only",
+      "remote in the US"
+    ],
+    "adjacent_titles_expected": [
+      "data engineer",
+      "platform engineer",
+      "API developer"
+    ]
+  },
+  {
+    "id": "veteran-logistics-elpaso",
+    "name": "Hector Villanueva",
+    "age": 31,
+    "location": "El Paso, TX",
+    "resume": "veteran-logistics-elpaso.md",
+    "request": "Getting out in two months. Civilian titles confuse me. Federal jobs are fine too.",
+    "pay": "$60k+",
+    "work": "full-time",
+    "must": [
+      "El Paso, or willing to move within Texas",
+      "include federal jobs"
+    ],
+    "adjacent_titles_expected": [
+      "supply chain coordinator",
+      "inventory manager",
+      "operations supervisor",
+      "logistics management specialist"
+    ]
+  },
+  {
+    "id": "home-health-rural",
+    "name": "Loretta Banks",
+    "age": 58,
+    "location": "Hazard, KY",
+    "resume": "home-health-rural.md",
+    "request": "There's not much out here. I can drive about 40 minutes. Anything steady.",
+    "pay": "$16/hour+",
+    "work": "part-time or full-time",
+    "must": [
+      "within 40 minutes of Hazard, KY"
+    ],
+    "adjacent_titles_expected": [
+      "personal care aide",
+      "dietary aide",
+      "school cafeteria worker",
+      "patient transporter"
+    ]
+  },
+  {
+    "id": "new-grad-visa-boston",
+    "name": "Wei-Ling Hsu",
+    "age": 23,
+    "location": "Boston, MA",
+    "resume": "new-grad-visa-boston.md",
+    "request": "Entry level data jobs. I'm on OPT so I need a company that sponsors.",
+    "pay": "$70k+",
+    "work": "full-time",
+    "must": [
+      "entry level",
+      "do not show jobs that refuse sponsorship",
+      "say when a posting is silent on sponsorship"
+    ],
+    "adjacent_titles_expected": [
+      "business intelligence analyst",
+      "reporting analyst",
+      "operations analyst",
+      "healthcare data analyst"
+    ]
+  },
+  {
+    "id": "deaf-designer-chicago",
+    "name": "Samira Kowalski",
+    "age": 36,
+    "location": "Chicago, IL",
+    "resume": "deaf-designer-chicago.md",
+    "request": "I'm Deaf, so no phone-heavy roles. I'm open to things next to graphic design.",
+    "pay": "$65k+",
+    "work": "full-time, hybrid",
+    "must": [
+      "Chicago hybrid or remote",
+      "no phone-based work"
+    ],
+    "adjacent_titles_expected": [
+      "packaging designer",
+      "brand designer",
+      "production designer",
+      "presentation designer"
+    ]
+  },
+  {
+    "id": "returning-parent-tampa",
+    "name": "Grace Oduya",
+    "age": 43,
+    "location": "Tampa, FL",
+    "resume": "returning-parent-tampa.md",
+    "request": "I took six years off with my kids. Part time, school hours. Will anyone look at me?",
+    "pay": "$24/hour+",
+    "work": "part-time, remote or local",
+    "must": [
+      "part-time, school hours",
+      "Tampa or remote in Florida"
+    ],
+    "adjacent_titles_expected": [
+      "accounts payable clerk",
+      "payroll clerk",
+      "accounting assistant",
+      "office administrator"
+    ]
+  }
+]

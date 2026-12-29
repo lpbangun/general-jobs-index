@@ -204,7 +204,7 @@ for the run — nothing touches the network), and
 `pnpm exec tsx --test evals/*.test.ts` runs the eval gate's `node:test` leg
 (the same frozen queries and invariant pins). `pnpm lint` enforces four repo
 invariants: the exact ported header line on every `src/lib/*.ts`, the
-forbidden-host literal only in `tests/fixtures/forbidden-hosts.json`, no
+link-only hosts (LinkedIn, Indeed and others) never used as a manifest source, no
 forbidden-tech tokens under `src/`, and no secret patterns. Repo-local rules
 for contributors live in `AGENTS.md`.
 

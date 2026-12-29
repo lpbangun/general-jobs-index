@@ -6,11 +6,11 @@
 // README.md — never a monitoring subsystem):
 //
 //   (a) MIT header — the exact ported header line is line 1 of every src/lib/*.ts
-//   (b) forbidden host literal — the literal (the one listed in
-//       tests/fixtures/forbidden-hosts.json) may appear in exactly one file, that
-//       fixture; everything else in the repository must be clean (D6 leg 1)
-//   (c) forbidden tech — social/forbidden-source tokens and scoring/vector/LLM
-//       tokens must not appear anywhere under src/ (decision #68)
+//   (b) link-only hosts — tests/fixtures/forbidden-hosts.json lists the sites we
+//       may link to but never fetch, and no manifest entry may point at one
+//       (owner decision 2026-12-29; naming or linking to them is allowed)
+//   (c) forbidden tech — login, fit-scoring and vector/LLM tokens must not appear
+//       under src/: the user's own agent does the reasoning
 //   (d) secrets — no credential/token patterns (assigned literals included) in
 //       any repository file
 //
@@ -26,23 +26,12 @@ const HEADER_LINE =
   "// Ported from oh-shi (MIT). Copyright (c) 2026 Logani Paguh Bangun. See LICENSE.";
 const FORBIDDEN_HOST_FIXTURE = "tests/fixtures/forbidden-hosts.json";
 
-// Built from two pieces on purpose: this checker itself must not carry the
-// literal, because rule (b) scans every repository file and the literal is
-// allowed in exactly ONE file — the fixture above (VAL-INV-001).
-const FORBIDDEN_HOST_LITERAL = ["ohshi", "work"].join(".");
+const LINK_ONLY_REQUIRED = ["linkedin.com", "indeed.com"];
 
 const LIB_FILE = /^src\/lib\/[^/]+\.ts$/;
 
-// Group (c): forbidden sources and forbidden capability tokens (decisions
-// #18/#68 — no LinkedIn/Glassdoor/social, no profile/scoring/vector/LLM/quota).
+// Group (c): no sign-in, no fit scoring, no inference we would have to fund.
 const FORBIDDEN_TECH = [
-  { label: "linkedin", pattern: /linkedin/i },
-  { label: "glassdoor", pattern: /glassdoor/i },
-  { label: "facebook", pattern: /facebook/i },
-  { label: "instagram", pattern: /instagram/i },
-  { label: "twitter.com", pattern: /twitter\.com/i },
-  { label: "x.com intent", pattern: /(^|[^a-z])x\.com/i },
-  { label: "t.co shortener", pattern: /(^|[^a-z])t\.co\//i },
   {
     label: "auth-social",
     pattern: /oauth|passport|client_secret|sign[- ]in[- ]with|auth0|social[-_ ]?login|session[_-]?cookie/i,
@@ -116,26 +105,22 @@ function checkMitHeader(files) {
   return libFiles.length;
 }
 
-/** (b) the forbidden host literal lives in exactly one file: the fixture. */
-function checkForbiddenHost(files) {
-  const fixture = files.includes(FORBIDDEN_HOST_FIXTURE) ? readText(FORBIDDEN_HOST_FIXTURE) : null;
-  if (fixture === null || !fixture.includes(FORBIDDEN_HOST_LITERAL)) {
-    fail(`(b) forbidden host: ${FORBIDDEN_HOST_FIXTURE} must exist and list the literal`);
+/** (b) link-only hosts are listed, and no manifest URL points at one. */
+function checkLinkOnlyHosts(files) {
+  const text = files.includes(FORBIDDEN_HOST_FIXTURE) ? readText(FORBIDDEN_HOST_FIXTURE) : null;
+  const hosts = text === null ? [] : JSON.parse(text).hosts;
+  for (const host of LINK_ONLY_REQUIRED) {
+    if (!hosts.includes(host)) fail(`(b) link-only hosts: ${FORBIDDEN_HOST_FIXTURE} must list ${host}`);
   }
-  let scanned = 0;
-  for (const file of files) {
-    if (file === FORBIDDEN_HOST_FIXTURE) continue;
-    const text = readText(file);
-    if (text === null) continue;
-    scanned += 1;
-    const index = text.indexOf(FORBIDDEN_HOST_LITERAL);
-    if (index >= 0) {
-      fail(
-        `(b) forbidden host: ${file}:${lineOf(text, index)}: the literal may live only in ${FORBIDDEN_HOST_FIXTURE}`
-      );
+  for (const file of files.filter((name) => /^manifest\/[^/]+\.json$/.test(name))) {
+    for (const match of readText(file).matchAll(/https?:\/\/([^/"\s:?#]+)/gi)) {
+      const hostname = match[1].toLowerCase();
+      if (hosts.some((host) => hostname === host || hostname.endsWith(`.${host}`))) {
+        fail(`(b) link-only hosts: ${file}: ${hostname} must never be a fetch source`);
+      }
     }
   }
-  return scanned;
+  return hosts.length;
 }
 
 /** (c) forbidden-tech tokens absent from src/. */
@@ -179,7 +164,7 @@ function checkSecrets(files) {
 
 const files = repositoryFiles();
 const libCount = checkMitHeader(files);
-const hostScanned = checkForbiddenHost(files);
+const linkOnlyCount = checkLinkOnlyHosts(files);
 const srcCount = checkForbiddenTech(files);
 const secretScanned = checkSecrets(files);
 
@@ -187,13 +172,13 @@ if (failures.length > 0) {
   console.error(`check-invariants: FAILED (${failures.length} finding${failures.length === 1 ? "" : "s"})`);
   for (const failure of failures) console.error(`  ${failure}`);
   console.error(
-    "rule groups: (a) MIT header (b) forbidden host literal (c) forbidden tech under src/ (d) secrets — no force-push checking (decision #58)"
+    "rule groups: (a) MIT header (b) link-only hosts (c) forbidden tech under src/ (d) secrets — no force-push checking (decision #58)"
   );
   process.exit(1);
 }
 
 console.log("check-invariants: OK");
 console.log(`  (a) MIT header: exact line 1 on ${libCount} src/lib/*.ts files`);
-console.log(`  (b) forbidden host literal: ${hostScanned} files scanned, confined to ${FORBIDDEN_HOST_FIXTURE}`);
+console.log(`  (b) link-only hosts: ${linkOnlyCount} listed, none used as a manifest source`);
 console.log(`  (c) forbidden tech: ${srcCount} src/ files scanned, none present`);
 console.log(`  (d) secrets: ${secretScanned} files scanned, no token patterns`);

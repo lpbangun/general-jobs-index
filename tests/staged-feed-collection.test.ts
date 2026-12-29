@@ -21,7 +21,7 @@ const ashbyBoard = repositoryManifest.find((board) =>
   board.permission?.access_mode === "public_page"
 )!;
 const smartRecruitersBoard = repositoryManifest.find((board) =>
-  board.review_status === "approved" && board.provider === "smartrecruiters" &&
+  board.provider === "smartrecruiters" &&
   board.permission?.access_mode === "public_page"
 )!;
 const jsonResponse = (value: unknown, status = 200, headers: Record<string, string> = {}) =>
@@ -375,7 +375,8 @@ function smartPage(boardId: string, offset: number, total: number, count: number
 test("SmartRecruiters pagination and detail budgets leave raw identities but no complete/job rows", async () => {
   const root = temporaryDirectory();
   try {
-    const board = cloneBoard(smartRecruitersBoard);
+    // The real boards are retired; the pagination code is still covered with an approved copy.
+    const board = cloneBoard(smartRecruitersBoard, { review_status: "approved" });
     const listPath = `/v1/companies/${board.board_id}/postings`;
     const paginationStub = responseFetcher((url) => {
       if (url.endsWith("/robots.txt")) return robotsResponse();

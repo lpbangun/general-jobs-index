@@ -30,16 +30,21 @@ the same frozen-query cases and the same invariant pins as the other gates.
 - **Offline by default.** Tests, evals and builds must run with no network
   access (fixture data only; `tests/helpers/fetch-jail.ts` installs the
   thrower). A gate that needs the network is a defect, not a convenience.
-- **`pnpm lint` is never weakened.** `scripts/check-invariants.mjs` enforces
-  exactly four rule groups: (a) the exact ported header line as line 1 of every
-  `src/lib/*.ts`, (b) the forbidden-host literal only in
-  `tests/fixtures/forbidden-hosts.json`, (c) no forbidden-tech tokens under
-  `src/`, (d) no secret patterns. If it is red, fix the code — not the rule.
+- **`pnpm lint` changes only on the owner's decision.** `scripts/check-invariants.mjs`
+  enforces four rule groups: (a) the exact ported header line as line 1 of every
+  `src/lib/*.ts`, (b) link-only hosts are listed and never used as a manifest
+  source, (c) no login, fit-scoring or vector/LLM tokens under `src/`, (d) no
+  secret patterns. If it is red, fix the code — not the rule.
+- **This is a router (owner decision, 2026-12-29).** The server may fetch permitted
+  sources while answering a question, with timeouts, caching and rate limits. Check
+  that a posting is still live before presenting it as open.
+- **LinkedIn and Indeed are links only.** Give agents searches and links to them;
+  never fetch, scrape or store their pages.
 - **Ported behavior is verbatim.** Guards, regexes, error strings and formulas
   copied from the port source keep their exact semantics; never weaken an
   assertion or a guard to make a test pass.
 - **Never auto-ingest a `pending` or `retired` manifest board**, and never fetch
-  a host from `tests/fixtures/forbidden-hosts.json`.
+  a link-only host from `tests/fixtures/forbidden-hosts.json`.
 - **No secrets** in code, fixtures, logs or commits.
 - **`deploy/systemd/` is documentation.** The units are checked in and are
   never enabled on any host from this repository.
@@ -58,10 +63,9 @@ the same frozen-query cases and the same invariant pins as the other gates.
   guards). Every file's line 1 is the MIT header.
 - `src/db/` — `schema.sql` is the schema of record; `d1-driver.ts` is the only
   DB seam (miniflare local | batched `wrangler d1 execute --remote`).
-- `src/ingest/`, `src/serve/`, `src/publish/` — the cycle runner, the read API
-  (no `fetch()` anywhere under `src/serve/`), and the atomic publisher.
-- `tests/` — offline suites; `tests/fixtures/forbidden-hosts.json` is the
-  single allowed home of the forbidden-host literals; `tests/helpers/` holds the
+- `src/ingest/`, `src/serve/`, `src/publish/` — the cycle runner, the read API, and the atomic publisher.
+- `tests/` — offline suites; `tests/fixtures/forbidden-hosts.json` lists
+  the link-only hosts; `tests/helpers/` holds the
   fetch jail, D1 bootstrapping and lifecycle harnesses.
 - `evals/` — the frozen golden queries (`pnpm eval`) and the invariant pins
   (`evals/invariants-pin.test.ts`, also run by `pnpm test` through the

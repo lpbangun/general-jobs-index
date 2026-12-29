@@ -70,26 +70,20 @@ export function normalizeDomain(value: unknown): string {
 // The employer domain is derived from source links, and a source link can point
 // at a social/media platform instead of the employer's own site. On 2026-09-24 a
 // pending entry's domain had been mis-derived that way as a fixture-forbidden
-// host, which trips the VAL-INV-011 code+data sweep on `manifest/` — so the
-// derivation REFUSES those hosts here, and the defect cannot come back on a
-// manifest regeneration.
-//
-// The names are assembled from fragments at runtime ON PURPOSE: the sweep
-// requires `src/` to stay free of social-source tokens, and the fixture-jail
-// literal may live only in `tests/fixtures/forbidden-hosts.json` (VAL-INV-001) —
-// the same technique `scripts/check-invariants.mjs` uses for its own literal.
-const assembleHost = (...parts: string[]): string => parts.join("");
+// host — so the derivation REFUSES those hosts here, and the defect cannot come
+// back on a manifest regeneration.
 
 /** Social/media platforms and link shorteners: never an employer's own domain. */
 const SOCIAL_MEDIA_HOSTS: readonly string[] = [
-  assembleHost("link", "edin.com"), // the professional network
+  "linkedin.com",
+  "indeed.com",
   "lnkd.in", // its link shortener
-  assembleHost("glass", "door.com"), // employer-review platform
-  assembleHost("twit", "ter.com"),
-  assembleHost("x", ".com"),
+  "glassdoor.com",
+  "twitter.com",
+  "x.com",
   "t.co", // the microblog shortener
-  assembleHost("face", "book.com"),
-  assembleHost("insta", "gram.com"),
+  "facebook.com",
+  "instagram.com",
   "youtube.com",
   "youtu.be",
   "tiktok.com",
@@ -97,10 +91,8 @@ const SOCIAL_MEDIA_HOSTS: readonly string[] = [
   "pinterest.com",
 ];
 
-/** The fixture-jail host itself (assembled for the same reason, VAL-INV-001). */
-const FIXTURE_JAIL_HOST = assembleHost("oh", "shi.work");
-
-const BLOCKED_EMPLOYER_HOSTS: readonly string[] = [FIXTURE_JAIL_HOST, ...SOCIAL_MEDIA_HOSTS];
+/** A job index republishes employers' roles; it is never the employer. */
+const BLOCKED_EMPLOYER_HOSTS: readonly string[] = ["ohshi.work", ...SOCIAL_MEDIA_HOSTS];
 
 /**
  * True when a host is a social/media platform or a fixture-jail host — a host

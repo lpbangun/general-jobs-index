@@ -3620,7 +3620,7 @@
       "max_rps": 0.5,
       "honor_retry_after": true
     },
-    "review_status": "approved",
+    "review_status": "retired",
     "discovery": {
       "kind": "manual",
       "evidence_url": "https://jobs.smartrecruiters.com/Experian",
@@ -3650,7 +3650,7 @@
       "max_rps": 0.5,
       "honor_retry_after": true
     },
-    "review_status": "approved",
+    "review_status": "retired",
     "discovery": {
       "kind": "manual",
       "evidence_url": "https://jobs.smartrecruiters.com/Lakeshore",
@@ -3680,7 +3680,7 @@
       "max_rps": 0.5,
       "honor_retry_after": true
     },
-    "review_status": "approved",
+    "review_status": "retired",
     "discovery": {
       "kind": "manual",
       "evidence_url": "https://jobs.smartrecruiters.com/NationalVision1",
@@ -3710,7 +3710,7 @@
       "max_rps": 0.5,
       "honor_retry_after": true
     },
-    "review_status": "approved",
+    "review_status": "retired",
     "discovery": {
       "kind": "manual",
       "evidence_url": "https://jobs.smartrecruiters.com/MotelOne",
