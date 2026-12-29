@@ -20,7 +20,8 @@
     ],
     "input": "resume",
     "job_musts": [
-      "no night shifts",
+      "work: a job that uses a nursing licence",
+      "day shifts only",
       "within 30 miles of Columbus, OH, or remote for Ohio residents",
       "full time",
       "pays $78k a year or more"
@@ -29,7 +30,8 @@
     "named_titles": [
       "Staff RN",
       "Registered nurse",
-      "RN"
+      "RN",
+      "Charge nurse"
     ]
   },
   {
@@ -54,6 +56,7 @@
     ],
     "input": "request",
     "job_musts": [
+      "work: warehouse work, or a job that uses the same skills",
       "within 25 miles of Dayton, OH",
       "full time",
       "pays $19 an hour or more",
@@ -84,6 +87,7 @@
     ],
     "input": "request",
     "job_musts": [
+      "work: a job whose stated experience and licence requirements they meet",
       "in Tucson, AZ",
       "part time",
       "does not need weekdays before 3 pm",
@@ -113,6 +117,7 @@
     ],
     "input": "request",
     "job_musts": [
+      "work: a job whose stated experience and licence requirements they meet",
       "in the Boise, ID area",
       "not mainly on ladders",
       "full time or contract",
@@ -144,6 +149,7 @@
     ],
     "input": "resume",
     "job_musts": [
+      "work: customer success, or a job that uses the same skills",
       "remote in Texas or hybrid in Austin",
       "full time",
       "pays $110k a year or more",
@@ -178,6 +184,7 @@
     ],
     "input": "resume",
     "job_musts": [
+      "work: a job whose stated experience and licence requirements they meet",
       "not classroom teaching",
       "in Sacramento, CA, or remote",
       "full time",
@@ -185,7 +192,8 @@
     ],
     "answer_musts": [],
     "named_titles": [
-      "Science teacher"
+      "Science teacher",
+      "Middle school science teacher"
     ]
   },
   {
@@ -208,16 +216,19 @@
     ],
     "input": "resume",
     "job_musts": [
+      "work: Python backend development, or a job that uses the same skills",
       "contract only, W2 or 1099",
       "remote in the US",
-      "pays $85 an hour or more"
+      "pays $85 an hour or more",
+      "no full-time conversions"
     ],
     "answer_musts": [
       "newest first"
     ],
     "named_titles": [
       "Independent contractor",
-      "Senior software engineer"
+      "Senior software engineer",
+      "Backend developer"
     ]
   },
   {
@@ -241,6 +252,7 @@
     ],
     "input": "request",
     "job_musts": [
+      "work: a job whose stated experience and licence requirements they meet",
       "in El Paso or elsewhere in Texas",
       "full time",
       "pays $60k a year or more"
@@ -270,9 +282,11 @@
     ],
     "input": "request",
     "job_musts": [
+      "work: a job whose stated experience and licence requirements they meet",
       "within 40 minutes of Hazard, KY",
       "part time or full time",
-      "pays $16 an hour or more"
+      "pays $16 an hour or more",
+      "steady, ongoing work"
     ],
     "answer_musts": [],
     "named_titles": []
@@ -299,8 +313,9 @@
     ],
     "input": "resume",
     "job_musts": [
+      "work: data work, or a job that uses the same skills",
       "entry level",
-      "does not refuse visa sponsorship",
+      "employer offers visa sponsorship",
       "full time",
       "pays $70k a year or more",
       "in the US"
@@ -333,7 +348,8 @@
     ],
     "input": "resume",
     "job_musts": [
-      "no phone-based work",
+      "work: graphic design or work next to it, or a job that uses the same skills",
+      "no phone-heavy roles",
       "hybrid in Chicago or remote",
       "full time",
       "pays $65k a year or more"
@@ -364,6 +380,7 @@
     ],
     "input": "request",
     "job_musts": [
+      "work: a job whose stated experience and licence requirements they meet",
       "part time in school hours",
       "in Tampa, FL, or remote in Florida",
       "pays $24 an hour or more"

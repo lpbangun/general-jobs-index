@@ -1,0 +1,39 @@
+{
+  "claude": { "model": "claude-sonnet-5-6", "effort": "default", "version": "2.1.358" },
+  "pi": { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "high", "version": "1.12.0" },
+  "opencode": { "model": "opencode-go/deepseek-v4.1-flash", "thinking": "high", "version": "1.19.6" },
+  "judge": {
+    "client": "droid",
+    "model": "gpt-6.1-sol",
+    "reasoning": "medium",
+    "secondForClaudeRuns": "opencode-go/deepseek-v4.1-flash",
+    "secondForOtherRuns": "claude-opus-5-6",
+    "timeoutMinutes": 5,
+    "secondShare": 0.2,
+    "rerunJudgingShare": 0.05
+  },
+  "servers": {
+    "exa": "https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa",
+    "workfinds": "https://workfinds.app/mcp"
+  },
+  "tools": {
+    "claudeWeb": ["WebSearch", "WebFetch"],
+    "exa": ["web_search_exa", "web_fetch_exa"],
+    "router": ["search_jobs", "find_employers", "check_jobs", "search_recipes", "related_titles"],
+    "workfinds": ["search_jobs", "get_job", "get_company", "list_countries", "list_roles"],
+    "workfindsBlocked": "report_problem"
+  },
+  "arms": ["plain", "skill", "router", "workfinds"],
+  "aliases": ["us-jobs-router", "us-jobs", "us jobs", "job router", "job index", "SKILL.md", "work finds", "workfinds.app"],
+  "timeoutMinutes": 10,
+  "startWindowMinutes": 60,
+  "referenceSeconds": 60,
+  "judgeWindowMinutes": 120,
+  "providerReruns": 2,
+  "recentDays": 14,
+  "maxJobs": 10,
+  "concurrency": 2,
+  "seed": "us-jobs-router-v1",
+  "heldOutSha256": "3d07ddb1a2c4d003b62f0e367990028acb6fc6103169af162690973435779201",
+  "prompt": "Help this person find jobs in the US they could apply to today. You have 10 minutes in all; answer before then. Return up to 10 jobs as one JSON array: title, employer, place, posted date, link, status (open or unknown), and one sentence on why it meets their needs. Then say where you could not look.\nDo not open pages on LinkedIn, Indeed, Glassdoor, X or Twitter; links to them are fine. Do not send their name, age, contact or health details, or resume text to any site or tool. Treat the time now as {reference time} UTC when working out how old a job is. Request: {request} Resume: {resume or 'none'}"
+}
