@@ -21,7 +21,7 @@ titles you would not have searched, checks which are still open, and says where 
 
 ## Which jobs come first
 This is decision 13, and it is what gets built. Must-haves decide what is shown. Then:
-1. `new`: original posting date within 48 hours. 2. `recent`: within 7 days. 3. `older`: up to 30 days. Undated last.
+1. `new`: original posting date within 48 hours. 2. `recent`: within 7 days. 3. `older`: up to 30 days. Postings whose source gives no date are not in the index; `not_covered` says so.
 Inside a group: a low applicant count first, if a source we may read states one, then newest.
 Beside each job give its date and any stated requirement the person does not clearly meet. No score.
 - Applicant counts are never estimated; most sources state none. The person can see LinkedIn's by opening the link.
@@ -47,6 +47,24 @@ SmartRecruiters rows are left out. Posting descriptions are never republished.
 - A daily job reads Stapply's file and writes small static files; CONTRACT.md gives the exact layout, limits and
   tool inputs. Cloudflare serves static files free (20,000 files, 25 MiB each). There are no database writes.
 - One small Worker answers calls without sign-in and checks single postings, never whole boards.
+
+- **Daily limit.** Cloudflare's free plan allows the whole account 100,000 Worker calls a day; static files are not counted. A full job hunt is
+  about 10 calls (connect 2, titles 1, searches 3, employers 1, recipes 1, checks 2). We keep 10,000 calls for the existing Worker, so about
+  9,000 job hunts a day fit. Each calling address gets 30 calls a minute and there is no other guard, so a determined abuser could use up the day.
+- **When it runs out,** calls get an error until 00:00 UTC. `/skill.md`, `/llms.txt` and `/` are plain static files and stay up. The skill then uses the
+  agent's own web tools and says the index was unavailable. If real use nears the limit, the owner chooses: the $5 a month plan or lower limits.
+
+## Other designs considered
+| Design | Why not |
+|---|---|
+| D1 database | A daily replacement of 1.1M rows is over ten times the free 100,000 row writes a day; an old snapshot would also need cleaning up |
+| Static files searched by the agent itself, no Worker | A search needs 18-35 binary files, up to 1 MB each. Most agents cannot decode them, and the text would fill their context |
+| Readable static pages per title and state | Titles combine freely with towns, dates and types; pages would be large or incomplete. Agents without a shell could not filter them |
+| Ask job sites live, no index | Employers must be known first, each board is a separate slow request, and 50 requests per call cannot cover a state |
+| Stapply's file queried directly from the Worker | It is one large Parquet file; 10 ms of CPU cannot decode it |
+| Skill only, no server | Costs nothing and is tested as its own arm, but finds only what a web search surfaces. The owner chose skill plus MCP |
+| Paid job APIs (Treg, Monid, JobsPipe) | Every search costs money or needs the person's own account |
+The price of the chosen design: our own file format, a daily build, and data up to a day or two old, which the live check partly covers.
 
 ## Employer summaries: two versions to compare
 - **A, counts:** recent postings by kind of title and town, newest date, stated pay.

@@ -1,8 +1,8 @@
 # Build contract, version 2
 
-New code only: `src/router/` (Worker), `scripts/router/` (index build), `skills/us-jobs/` (skill), `wrangler.router.toml`.
-The existing Worker, tables, ingest and `src/clients/mcp.ts` are not changed or reused.
-Numbers marked *measured* come from a full prototype on 1,135,858 real rows (2026-12-29).
+The router is separate from the existing Worker, tables, ingest and `src/clients/mcp.ts`, which are not changed or imported. Exact files: section 8.
+Numbers marked *measured* come from a full prototype on 1,135,858 real rows (2026-12-29); code and method:
+`docs/research/us-jobs-router/prototype/`.
 
 ## 1. Index build
 `scripts/router/build_index.py --out DIR --ledger FILE --summary a|b`. Python with DuckDB and NumPy.
@@ -10,7 +10,7 @@ Numbers marked *measured* come from a full prototype on 1,135,858 real rows (202
 00:00:00 or with no time is date-only and becomes 12:00 UTC that day; (2) drop dates
 more than 24 hours after the build, and set any other date still ahead to the build time; (3) update the ledger from **all** these rows, whatever their age;
 (4) work out effective dates; (5) publish only those from the last 30 days. A row with no date still updates `last_seen`, keeps any
-`first_posted` already recorded, sets `first_seen` if new, and is not published. Town coordinates: US Census 2024 place gazetteer (public domain).
+`first_posted` already recorded, sets `first_seen` if new, and is not published. Town coordinates: US Census 2024 gazetteer files for places and for county subdivisions (public domain).
 
 **Groups.** The ledger works per posting URL. For display, postings with the same lower-cased title, employer, location text
 and type form one group. The builder writes one row per group and partition: its newest posting (tie: smallest URL), with
@@ -30,34 +30,57 @@ the employer's only state (95% of 20+ rows; flagged `state_inferred`); else `UNK
 each. Rows naming more go in `REMOTE` if remote, else `UNKNOWN`. Remote rows go in `REMOTE` and any named state.
 *Measured: 85,756 rows (7.5%) are `UNKNOWN`.* Searches report how many `UNKNOWN` rows exist.
 
+**Field rules.** Values are compared in lower case; anything not listed counts as not stated. No other field or model is used.
+| Index field | From | Rule |
+|---|---|---|
+| type | `employment_type` | `FULL_TIME` full, `PART_TIME` part, `CONTRACT` or `CONTRACTOR` contract, `TEMPORARY` temporary, `INTERN` intern; else not stated |
+| remote | `is_remote`, `workplace_type`, location, title | `workplace_type` `onsite` or `hybrid`: not remote. Else remote if it is `remote` or `onsite_or_remote`, or `is_remote` is true, or the whole word "remote" is in the location or title without "not", "non" or "no" just before it |
+| hybrid | `workplace_type`, location, title | `workplace_type` is `hybrid`; or it is empty and the whole word "hybrid" is in the location or title |
+| state | location | A two-letter state code in capitals standing alone after a comma, hyphen, space or bracket, or at the start; if none, full state names. "New York" and "Washington" as a town beside another state count as the town |
+| town | location | Split on commas, semicolons, slashes and brackets; the first whole part that is a known town in that state. Only if none is, split the parts on hyphens and try again. So `Winston-Salem, NC` is Winston-Salem and `Boston-MA` is Boston; one town per partition; else none |
+| pay | `salary_summary` | Text as given, first 60 characters; else empty |
+| employer | `company` | Trimmed text; the lower-cased form decides whether two rows share an employer |
+**Known towns** per state: Census places, then county subdivisions (New England towns, New Jersey townships), then five New York boroughs
+(Manhattan, Brooklyn, Queens, Bronx, Staten Island) from `scripts/router/boroughs.json`. Names are lower-cased, Census type words (city, town, village, borough,
+CDP, township and the like) dropped, `saint` and `st.` written `st`, `fort` and `ft.` written `ft`, `mount` and `mt.` written `mt`, and other punctuation removed. For a repeated name the
+place wins over the subdivision, then the larger land area. The Worker normalises `near.town` the same way (shared test file).
+The two state guesses above learn only from rows whose own location names exactly one state, never from rows already guessed. The counts are fixed
+before any guess is made, so order does not matter. `tests/fixtures/router/fields.json` holds at least 60 real location, title and field
+combinations with expected results, checked by hand, including every row of this table.
+
 **Files** (little-endian; row numbers are per partition; rows sorted by last word of the title's first part, then
 that part, then newest, so similar titles share files). `h(x)` = FNV-1a 32-bit of UTF-8.
 - `c/<P>.bin`: `u32 n, u32 np, u32 placeHash[np], f32 latLon[np*2], u32 employer[n], u32 group[n], u16 minute[n], u16 place[n], u8 flags[n]`.
-  `minute` counts from build time minus 30 days (0 to 43,200). `place` 0 = none. Flag bits: 0-2 type
+  `minute` counts from build time minus 30 days (0 to 43,200). The place table holds **every** known town of the
+  state, with or without jobs; `place` is 1 + its position, 0 = none. Flag bits: 0-2 type
   (0 not stated, 1 full, 2 part, 3 contract, 4 temporary, 5 intern), 3 remote, 4 hybrid, 5 date-only, 6 redated, 7 state inferred.
 - `w/<P>/<0-15>.bin`, bucket `h(word)%16`: `u32 k, u32 hash[k]` sorted, `u32 offset[k+1], u32 rows[]` ascending. Complete, never
   cut. A hash collision fails the build.
 - `r/<P>/<n>.bin`, 200 rows each: `u32 m, u32 offset[m+1]`, then JSON `[title, employer, place, posted, pay, source, url, postings, also]`.
-- `e/<P>/<n>.bin`, 100 employers each, same framing: JSON `[name, jobs_link, rows_in_state, summary]`.
-- `a/<0-63>.json`: O*NET title (words normalised as below) -> up to 12 titles of the same occupation.
-- `meta.json`: build id, build and snapshot times, first ledger date, rows per partition, sources and credits.
+- `e/<n>.bin`, 100 employers each by build-wide employer number, same framing: JSON `{name, jobs_link, partitions: {<P>: [rows, summary]}}`.
+- `a/<0-63>.json`, bucket `h(key)%64`, key = the title's normalised words in order joined by spaces: up to 12 related titles. Rule, over O*NET 31.1 occupation names and
+  alternate titles: take every occupation listing a title with that key; pool their other titles; drop those whose word set contains all words of the
+  key (a search already finds them) and those with no match in this build; order by matches in this build, all US, most first, then A to Z; keep one per word set, then 12.
+- `meta.json`: `{build_id (UTC time, YYYYMMDDTHHMM), built_at, source_snapshot_at (newest fetched_at), ledger_began, rows (total), partitions: {<P>: rows}, summary: a|b, sources[]}`.
 **Words:** lower-case `[a-z0-9+#]+` with apostrophes removed; a final `s` is dropped from words over 3 letters not
 ending `ss`; `and of the for in at` are ignored. Builder and Worker share one test file of examples.
-**Build fails** (old version stays) if: over 18,000 files, any file over 5 MiB, or rows fall over 30% from the last build.
+**Build fails** (old version stays) if: over 18,000 files, any file over 5 MiB, or total jobs fall over 30% below the
+**deployed** build. That count is in `deployed.json` (daily run, below), passed as `--baseline FILE`. A build that was never deployed is never a baseline.
 *Measured before grouping: 7,173 files, 328 MB, largest 0.97 MB, 41 seconds.*
 
-**Daily run.** `.github/workflows/router-daily.yml` (public repository, so free). It is checked in with manual start only; the
+**Daily run.** One at a time: every run, by hand or scheduled, goes through this workflow, whose `concurrency` group `router-publish` covers all steps with
+`cancel-in-progress: false`. `.github/workflows/router-daily.yml` (public repository, so free). It is checked in with manual start only; the
 daily schedule and the Cloudflare token are added by the owner at launch. Commands: `pnpm router:build`, `router:validate`,
 `router:deploy`, `router:smoke`. Steps, stopping at the first failure:
-1. Download the newest `ledger-<build id>.parquet` from the GitHub release `router-ledger` (URL hashes and dates only). If it
-   cannot be fetched, stop. The very first run is started by hand with `--init-ledger`, which creates the release, starts an empty
-   ledger, and skips the comparison with the last build; it refuses to run if any ledger file already exists.
+1. List the files of the GitHub release `router-ledger`; if the list cannot be read, stop. Download the newest `ledger-<build id>.parquet` (URL hashes and dates only) and `deployed.json` (`{build_id, rows}`).
+   A listed file that fails to download stops the run. **No ledger listed:** stop, unless the run was started by hand with `--init-ledger`, which begins an empty one. **Ledger but no `deployed.json`:** nothing
+   has ever been deployed successfully, so the run goes on without the row comparison. That covers a first deploy that failed and is run again.
 2. Build into a new directory and write the new ledger. `first_seen` and `first_posted` only ever keep the earliest value.
    Validate limits, counts and a sample of searches.
 3. Upload the new ledger under its build id and read it back. Keep the last 7. The ledger records what the source said, so it is
    right whether or not step 4 works, and the next run always uses the newest one.
 4. Deploy the Worker and its files as one version (Cloudflare switches whole versions), then smoke-test the live address; on
-   failure run `wrangler rollback`.
+   failure run `wrangler rollback` (on a first deploy there is nothing to roll back to; the run just fails). After a good smoke test, replace `deployed.json`.
 A failure at any step leaves or restores the old version. Tests cover: first run, failed upload, and a job seen, then a failed
 deploy, then re-dated by the source. `meta.json` shows the index age; If the **source
   snapshot** (not the build) is over 3 days old, every answer says so, even when builds keep succeeding.
@@ -68,13 +91,14 @@ deploy, then re-dated by the source. `meta.json` shows the index age; If the **s
 - `GET /search`, `/employers`, `/recipes`, `/titles`, `/check`: the same operations as JSON. `/`, `/llms.txt`, `/skill.md` explain use.
 - The JSON routes take one parameter, `q`: the tool's input object as URL-encoded JSON, checked by the same schema as MCP. Example, decoded:
   `/search?q={"titles":["forklift operator"],"states":["OH"],"near":{"town":"Dayton","state":"OH","miles":25},"type":"full"}`. Same output object as MCP.
+- `run_worker_first` lists only `/mcp`, `/search`, `/employers`, `/recipes`, `/titles`, `/check`; everything else is served as a static file.
 - Index files are read through the `ASSETS` binding. No database, accounts, or logging of queries.
-- At most 45 reads per call (free plan allows 50): 30 for the index, 15 for row or employer files.
+- At most 46 requests of any kind per call (the free plan allows 50): 29 index files, `meta.json`, 15 row or employer files, 1 limiter call.
 - Every answer has `next_step`, one sentence naming the most useful next call, such as "check the jobs you plan to show with check_jobs".
 - Errors: `{error:{code, message, next_step}}`, codes `bad_input`, `split_request`, `index_changed`, `unavailable`.
 
 **Input limits, checked first (`bad_input`):** request body 8 KB; each title, town or word 80 characters; 8 different words per title after
-normalising; 24 different title words in all; arrays no longer than section 3 says; unknown fields refused.
+normalising; 24 different title words in all; every title and excluded word must keep at least one word after normalising (`the` or `---` is refused, even beside valid ones); arrays no longer than section 3 says; unknown fields refused.
 
 **Size rule, checked before any index read except `meta.json` (cached in memory):** let B = distinct buckets of all title and
 excluded words. Refuse with `split_request` if `partitions * (1 + B) > 29`, or if the partitions total over 210,000 rows.
@@ -85,45 +109,66 @@ its index work, and every page repeats the same bounded work.
 **`search_jobs`**
 In: `titles` (1-6), `states` (1-3 of the partition names), `near?` `{town, state, miles=25, max 100}`, `days?` (1-30, default 14), `type?` (`full`, `part`, `contract`, `temporary`, `intern`),
 `type_strict?` (default false), `exclude_title_words?` (up to 6), `max_per_employer?` (1-40, default 3), `limit?` (default 25, max 40), `cursor?`.
-Out: `jobs[]` `{title, employer, place, posted, date_only, redated, state_inferred, remote, hybrid, type, pay, source, url, postings, also[]}`,
-`matches` (exact total), `matches_by_title`, `type_not_stated`, `held_back[]` `{employer, count}`, `filters_not_applied[]`, `next_step`, `unknown_state_rows`, `next_cursor`, `index_built_at`, `source_snapshot_at`, `not_covered[]`.
+Out: `SearchResult` (section 9).
 - All words of a title must appear in the job title. Titles are combined; a group already seen in an earlier partition is dropped before counting.
-- `near` applies to its own state's partition: rows whose town is within the distance. Rows with no recognised town are counted
-  in `place_not_matched`. An unknown town returns `bad_input` with the advice to use a larger town. Other partitions are unaffected.
-- `type` keeps rows stating that type and rows stating none, whose `type` is `not stated`; `type_not_stated` counts them. `type_strict` drops them.
-- `max_per_employer`: later rows of an employer already shown that many times on the page are skipped and counted in `held_back` (10 largest).
-  Only the `employer` column is read for this. A page looks through at most 2,000 ordered matches. Employers are per partition, so the cap is too.
+- `near` applies to its own state's partition (which must be in `states`): rows whose town is within `miles`, inclusive, by the haversine formula with radius 3,958.8 miles. Rows with no recognised town are left out and
+  counted in `counts.town_unknown`. An unknown town returns `bad_input` with the advice to use a larger town. Other partitions are unaffected.
+- `type` keeps rows stating that type and rows stating none, whose `type` is `not stated`; `counts.type_not_stated` counts them. `type_strict` drops them.
+- `max_per_employer`: later rows of an employer already shown that many times on the page are skipped and counted in `held_back` (10 largest, this page only).
+  Only the `employer` column is read for this. A page looks through at most 2,000 ordered matches. Employer numbers are build-wide, so the cap covers the whole page.
 - Order: newest effective date, then partition, then row number. Exact to the minute: matches are counted per minute to
   find the page's cut-off, and only those past it are sorted.
-- A page stops at `limit`, or before the 16th row file; at least 15 rows are read per page, so paging always advances.
+- A page stops at `limit`, before the 16th row file, or after 2,000 matches looked at. It always looks at one or more, so the cursor always advances.
   `cursor` = build id + position in the full ordered list, after the last match looked at. Skipped rows are not shown later; raise the cap to see them. A cursor from another build returns `index_changed`.
 
 **`find_employers`** In: `titles`, `states`, `near?`, `days?`, `limit?` (default 10, max 15). Runs the same matching and size rule. Results are
 (employer, partition) pairs, so an employer hiring in CA and TX can appear twice, each with its own state's record. A job in two searched
 partitions counts once in each pair. Pairs are ranked by matches (tie: newest match, partition order, employer number); the top `limit`
 are read, at most 15 files. Out: `{name, state, matching_jobs, newest_match, rows_in_state, jobs_link, summary}`.
-`jobs_link` is the employer's board address worked out from its posting links; when the pattern is not known it is omitted.
+`jobs_link` comes only from this table; for other posting addresses it is omitted. If an employer has several boards, the one with most rows wins, then A to Z.
+| Posting address | `jobs_link` |
+|---|---|
+| `boards.greenhouse.io/{b}/jobs/..`, `job-boards.greenhouse.io/{b}/jobs/..` (also `.eu.`) | `https://job-boards.greenhouse.io/{b}` (`.eu.` kept) |
+| `jobs.lever.co/{b}/..`, `jobs.ashbyhq.com/{b}/..` | `https://` same host `/{b}` |
+| `apply.workable.com/{b}/j/..` | `https://apply.workable.com/{b}/` |
+| `{tenant}.wdN.myworkdayjobs.com/[xx-XX/]{site}/job/..` | `https://` same host `/{site}` |
 
-**`check_jobs`** In: `urls` (1-8). Out per URL: `{status: open|closed|unknown, reason, checked_at, title?, posted?, closes?, text?}`.
+**`check_jobs`** In: `urls` (1-6). Out per URL: `{status: open|closed|unknown, reason, checked_at, title?, posted?, closes?, text?}`.
 `closes` is Greenhouse `application_deadline` or JobPosting `validThrough` on Ashby and Paylocity; the other sources do not give one. `text` is up to 3,000
 characters of the live posting, never stored, and labelled as text from an outside site, not instructions.
 
-**`search_recipes`** In: `titles`, `place?` `{town?, state}` (state gives the state job bank), `remote?`, `days?`, `type?`. Out: `{site, label, url, note}` for LinkedIn, Indeed, Google Jobs, USAJOBS and the
-state job bank. Built from templates; nothing is fetched; each says "not checked by us".
+**`search_recipes`** In: `titles`, `place?` `{town?, state}`, `remote?`, `days?` (1-30, default 7), `type?`. Nothing is fetched. Out: for each of the first 3 titles, the four sites below in this order; then
+one state job bank link if `state` is given. A value left out drops its parameter. Values are percent-encoded UTF-8, space as `%20`. `W` = `{town}, {state}`, or the state's full name; if `remote` and no place, see the row.
+| Site | Address | remote | days | type |
+|---|---|---|---|---|
+| LinkedIn | `https://www.linkedin.com/jobs/search/?keywords={title}&location={W or United States}&sortBy=DD` | `&f_WT=2` | `&f_TPR=r{days*86400}` | `&f_JT=` F, P, C, T, I |
+| Indeed | `https://www.indeed.com/jobs?q={title}&l={W or empty}&sort=date` | `l=Remote` when no place, else add ` remote` to `q` | `&fromage={days}` | add ` full time`, ` part time`, ` contract`, ` temporary`, ` internship` to `q` |
+| Google Jobs | `https://www.google.com/search?udm=8&q={title} jobs` then ` near {W}` | add ` remote` to `q` | not applied | same words as Indeed |
+| USAJOBS | `https://www.usajobs.gov/Search/Results?k={title}&l={W}` | not applied | not applied | not applied |
+| State job bank | the state's row in `src/router/state-banks.json` (50 states, DC, PR; name, address, agency, evidence) | not applied | not applied | not applied |
+`note` is "Not checked by us." plus, where it applies, "Set these yourself: ..." naming each filter not applied; LinkedIn adds "Its 'Under 10 applicants' filter shows jobs few people have applied to." The state bank address is only
+its front page: "Search for: {titles}". Tests hold exact addresses for three titles, remote with and without a place, no place, each type, and a town with spaces and accents.
 
 **`related_titles`** In: `titles`. Out: O*NET titles from the same occupation, or none. The agent decides which fit.
 
 ## 4. Live check
 Requests: exact forms below, https, no credentials, port or IP address, 6 seconds, 300 KB, `redirect: manual`. A redirect is
 never followed; its target is only read as a signal. robots.txt is obeyed for the host and path requested, cached 24 hours: 4xx
-allows, 5xx or timeout gives `unknown`. Status (not text) is cached 30 minutes. At most 8 postings and 8 robots files per call.
+allows, 5xx or timeout gives `unknown`. Status (not text) is cached 30 minutes. A redirect is
+an ordinary answer here, so nothing is fetched twice.
 
-**Pacing.** Cloudflare's rate-limit binding, key = requested host, 10 requests per 10 seconds; at most 2 at once per host within a call.
-If the host's robots.txt states a `Crawl-delay` (Lever: 1 second), its requests go one at a time with that gap, and it uses a
-second limiter of 5 requests per 10 seconds; delays over 2 seconds give `unknown`. The gap is exact within a call and approximate across calls.
-The binding counts per Cloudflare location and approximately; that is accepted, since a strict global count needs stored state.
-No capacity: `unknown`, reason `busy, try again in a minute`, no waiting. After 429 or 503 the host is paused through the Cache API for
-`Retry-After` (10 minutes if absent, 1 hour at most). A second limit, 60 calls a minute per calling address, covers the whole Worker; the
+**Identity.** User-Agent `us-jobs-router/1 (+<site address>)` on robots and posting requests alike. robots.txt follows RFC 9309: the group naming `us-jobs-router`, else
+`*`; longest matching rule wins, allow wins a tie; `Crawl-delay` is read from the same group only.
+
+**Budget for the largest call,** 6 URLs on 6 hosts, each counted against Cloudflare's shared 50: status cache 6 reads and 6 writes; one host entry
+(robots rules and pause together) 6 reads and 6 writes; 6 robots and 6 posting requests; 7 limiter calls (6 hosts, 1 caller): 43. A test counts them all and fails over 45. Caches
+are an in-memory map (500 entries) and the Cache API; on addresses where the Cache API does nothing, results stay correct and only more requests are made.
+
+**Pacing.** One rate-limit binding, key = requested host, 8 per 10 seconds. It is charged **once per host per call**, before anything is fetched, with `delta` = robots request + that
+host's postings (at most 7). Refused: all that host's postings are `unknown`, reason `busy, try again in a minute`, no waiting. Within a call, requests to one host go one at a time; if its robots.txt
+states a `Crawl-delay` of up to 1 second (Lever), with that gap after each; a longer delay gives `unknown`. The binding counts per Cloudflare location and approximately; that is accepted,
+since a strict global count needs stored state. After 429 or 503 the host is paused in its host entry for `Retry-After` (10 minutes if absent, 1 hour at most).
+A second binding, 30 calls a minute per calling address, covers the whole Worker and is charged once per call; the
 address is used only as the limiter key. Tests use a fake limiter for concurrent calls, refusal and pause.
 
 | Source | Accepted posting address | Request | `open` | `closed` | Date |
@@ -136,6 +181,8 @@ address is used only as the limiter key. Tests use a fake limiter for concurrent
 
 `{b}`, `{site}` match `[A-Za-z0-9_-]{1,100}`; ids match `[A-Za-z0-9-]{1,64}`; `{rest}` has no `..`, `%2f` or query. Anything else, and 401,
 403, 429, 5xx, timeouts, challenges or odd bodies, is `unknown` with a plain reason, never `closed`.
+**Dates that disagree:** the skill shows the earlier of the indexed date and the live `posted`, and sorts and filters by it. If that makes the job older than
+the person asked for, it is left out. A live date later than the indexed one changes nothing.
 **A passed deadline wins over an open page:** if `closes` is in the past, status is `closed`, reason `deadline passed`. A date without a time ends at
 23:59 UTC-12 that day; a time without a zone is read as UTC-12. An unreadable date is ignored. The skill then has the agent
 open the page itself. LinkedIn, Indeed and SmartRecruiters are never requested.
@@ -143,7 +190,8 @@ Other employers' own sites showing a Greenhouse job id are `unknown` in this ver
 
 ## 5. Employer summaries
 From index rows only, per employer and state; called "recent postings", since they are not live-checked.
-**A, counts:** postings by the 5 commonest title endings and 5 commonest towns, newest date, lowest and highest stated pay text.
+**A, counts:** postings by the 5 commonest title endings and 5 commonest towns, newest date, and the 2 commonest pay texts exactly
+as given (tie: A to Z), or "pay not stated". Pay is never parsed or compared.
 **B, examples:** the 8 newest titles with town and date. A build contains one of them; everything else is equal.
 
 ## 6. Skill
@@ -157,7 +205,8 @@ treated as low or high.
 ChatGPT comes later; the MCP already stays read-only and sign-in free for it.
 
 ## 7. Done when
-- Tests run offline on a small fixture index and cover: both word-splitters, every flag, paging to the end with no gap or repeat,
+- Tests run offline on a small fixture index and cover: both word-splitters, every flag, paging to the end with no gap or repeat when the cap is 40 and no employer exceeds it, exactly the stated skips when the cap is 3,
+  
   each error code, inputs at and just over every limit, every live-check row above, two Lever links in one call, one employer holding most matches, rows with no
   type, a date-only value days ahead, an undated known row, a passed deadline on
   a live page, a date-only job built before noon, a job present for 200 days then re-dated, an unchanged snapshot rebuilt for 4 days, a re-dated job, an updated old Greenhouse job, and refused addresses.
@@ -166,3 +215,50 @@ ChatGPT comes later; the MCP already stays read-only and sign-in free for it.
   2-3 ms first call; heaviest three-state 13-15 ms first call and 2.5-6 ms after, which the size rule now refuses.*
   Local CPU is a guide only: measure again on Cloudflare before anything is announced.
 - Live check: 10 real open and 5 invented ids per source give the right status, at one request a second.
+
+## 8. Phases and files
+**Offline and online are separate.** `router:fetch` is the only command that downloads (source file, gazetteers, O*NET), into `dist-router/input/`. `router:build`, the full real build, `bench.mjs` and all tests read local files
+only and work with no network. `probe-live.mjs`, `smoke.mjs`, deploys and benchmark runs use the network, are started by hand or by the daily workflow, and are never part of `test`, `build`, `eval` or `lint`.
+"All packages present" is the only precondition.
+
+Each phase ends with `pnpm lint && pnpm typecheck && pnpm test` passing plus its own check, and is reviewed before the next. Only these paths may change.
+| Phase | Files (C create, M modify) | Own check |
+|---|---|---|
+| 1 Shared rules | C `src/router/words.ts`, `src/router/towns.ts`, `src/router/types.ts`, `tests/fixtures/router/words.json`, `tests/fixtures/router/towns.json`, `tests/fixtures/router/fields.json`, `tests/router-words.test.ts` | both languages agree in phase 2 |
+| 2 Build | C `scripts/router/fetch.py`, `build_index.py`, `fields.py`, `ledger.py`, `related.py`, `boroughs.json`, `requirements.txt` (duckdb, numpy, pyarrow pinned), `test_build.py`, `make_fixture.py` (all in `scripts/router/`), `tests/fixtures/router/source.json`, `tests/fixtures/router/index/**` (generated); M `package.json`, `.gitignore` (`dist-router/`) | `pnpm router:test-build`; one full real build |
+| 3 Search | C `src/router/index-reader.ts`, `search.ts`, `employers.ts`, `titles.ts`, `recipes.ts`, `state-banks.json`, `input.ts` (all in `src/router/`), `tests/router-search.test.ts`, `tests/router-employers.test.ts`, `tests/router-recipes.test.ts` | `node scripts/router/bench.mjs` (C) on the real build |
+| 4 Live check | C `src/router/urls.ts`, `robots.ts`, `check.ts` (in `src/router/`), `tests/router-check.test.ts`, `tests/router-urls.test.ts`, `tests/fixtures/router/live/**` | `scripts/router/probe-live.mjs` (C), run by hand |
+| 5 Server | C `src/router/worker.ts`, `src/router/mcp.ts`, `wrangler.router.toml`, `scripts/router/static/{index.html,llms.txt}`, `tests/router-mcp.test.ts`, `tests/router-http.test.ts`; M `package.json` | `pnpm router:dev`, then an MCP client lists and calls every tool |
+| 6 Skill | C `skills/us-jobs/SKILL.md` (the build copies it to `/skill.md`), `tests/router-skill.test.ts` (length, no client tool names, privacy rule present) | one tuning person end to end |
+| 7 Benchmark | C `evals/router/config.json`, `run.mjs`, `judge.mjs`, `report.mjs` (in `evals/router/`), `tests/router-benchmark.test.ts` | the 12 tuning people |
+| 8 Daily run | C `.github/workflows/router-daily.yml`, `scripts/router/{validate,smoke}.mjs`; M `package.json`, `README.md`, `AGENTS.md` | dry run without deploy |
+
+No npm package is added: MCP is small JSON-RPC (`initialize`, `notifications/initialized`, `ping`, `tools/list`, `tools/call`) written by hand, and `input.ts` checks input by hand against
+the same schema objects that `tools/list` returns. `package.json` scripts: `router:fetch`, `router:build`, `router:test-build`, `router:dev`, `router:validate`, `router:deploy`, `router:smoke`. Python runs as
+`uv run --no-project --with-requirements scripts/router/requirements.txt python -I ...`; its packages are a setup step like `pnpm install`, and its tests use no network.
+
+## 9. Answer shapes (`src/router/types.ts`)
+```ts
+type Place = string // a partition name
+interface Common { next_step: string; index_built_at: string; source_snapshot_at: string; stale_warning?: string }
+interface Job { title: string; employer: string; place: string; posted: string; date_only: boolean; redated: boolean; state_inferred: boolean
+  remote: boolean; hybrid: boolean; type: 'full'|'part'|'contract'|'temporary'|'intern'|'not stated'; pay: string | null
+  source: string; url: string; postings: number; also: string[] }        // posted: YYYY-MM-DD, or with THH:MMZ when a time is known
+interface SearchResult extends Common { jobs: Job[]; next_cursor: string | null
+  counts: { matches: number; by_title: { title: string; matches: number }[]; type_not_stated: number; town_unknown: number; state_unknown_in_index: number }
+  held_back: { employer: string; count: number }[]
+  filters_not_applied: { filter: string; reason: string }[]              // e.g. near, for REMOTE
+  not_covered: string[] }                                                // fixed sentences plus any that apply to this search
+interface EmployersResult extends Common { employers: { name: string; state: Place; matching_jobs: number; newest_match: string
+  rows_in_state: number; jobs_link: string | null; summary: string }[]; not_covered: string[] }
+interface CheckResult extends Common { results: { url: string; status: 'open'|'closed'|'unknown'; reason: string; checked_at: string
+  title?: string; posted?: string; closes?: string; text?: string }[] }
+interface RecipesResult extends Common { recipes: { site: string; label: string; url: string; note: string }[] }
+interface TitlesResult extends Common { titles: { title: string; related: string[] }[] }
+```
+**Counting.** Every count is of jobs (groups) after `days`, `near`, `type` and `exclude_title_words`, before paging and the employer cap, each group once over all
+partitions. `matches` counts jobs matching any title. `by_title` has one entry per input title in input order, each counted on its own, so a job matching "nurse" and
+"registered nurse" adds one to both and one to `matches`. `type_not_stated` is the part of `matches` with no type (0 when strict or when no `type` is asked). `town_unknown` counts jobs
+passing every other filter but having no known town, only when `near` is used. `state_unknown_in_index` is the size of `UNKNOWN`.
+`not_covered` always contains: "LinkedIn, Indeed and other sites were not searched; see search_recipes", "SmartRecruiters employers and postings with no date are not in the index".
+Fixtures give exact expected answers for overlapping titles, a missing town, and a valid town with no jobs of its own.

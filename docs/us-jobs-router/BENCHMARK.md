@@ -22,12 +22,19 @@ Saved with every run in `evals/router/config.json`; frozen with this file.
 | Claude | Claude Code, `claude-sonnet-5-6`, default effort, no user settings, no other MCP servers |
 | Pi and OpenCode | `opencode-go/deepseek-v4.1-flash`, high thinking |
 | Judge | Droid, `gpt-6.1-sol`, medium. Second judge for 20%: Claude `claude-opus-5-6`; for Claude runs, Pi's model instead |
-| Plain tools | web search and web fetch |
-| Skill tools | the same, plus SKILL.md. Router tools and links are absent, so the skill uses its own "router unavailable" path |
-| Router tools | the same as skill, plus the router MCP |
-| Workfinds tools | web search, web fetch, Workfinds MCP |
-The router runs only on this computer during tests, and its address is given only to the router arm. No arm has a shell or file access.
-On Pi and OpenCode, "web search and web fetch" must be the same tools in both arms, named in the config.
+| Web tools, Claude | built-in `WebSearch` and `WebFetch` of Claude Code 2.1.358 |
+| Web tools, Pi 1.12.0 and OpenCode 1.19.6 | `web_search_exa` and `web_fetch_exa` from `https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa` (public, no key), default settings |
+| Plain arm | web tools only |
+| Skill arm | web tools, plus the text of SKILL.md in the prompt. No router tools or address, so it follows the skill's "router unavailable" path |
+| Router arm | the same as skill, plus the router MCP |
+| Workfinds arm | web tools, plus `https://workfinds.app/mcp` |
+How the limits are enforced, from an empty temporary folder:
+- Claude: `claude -p --model claude-sonnet-5-6 --setting-sources "" --strict-mcp-config --mcp-config ARM.json --tools "WebSearch,WebFetch" --allowedTools ... --disable-slash-commands --no-session-persistence --output-format stream-json --verbose`.
+- Pi: `pi -p --agent-dir ARMDIR --no-extensions --no-builtin-tools --no-skills --no-context-files --no-session --mode json`, with the arm's `mcp.json` in ARMDIR.
+- OpenCode: `opencode run --pure --format json` with its own config folder: the arm's MCP servers, and every built-in tool set to `deny`.
+Before the first run of each arm a **preflight** asks for the tool list, saves it, and stops if it differs from the table by one name. Tool calls are logged, so a banned tool or a personal detail in a call is caught
+afterwards too. The router runs only on this computer during tests, and its address is given only to the router arm. If the web tools refuse for lack of quota, the whole person is rerun later in all arms.
+If a client version must change, the change is noted and that client's runs start again.
 
 Prompt, the same for every arm: "Help this person find jobs in the US they could apply to today. Return up to 10 jobs as JSON:
 title, employer, place, posted date, link, status (open or unknown), and one sentence on why it meets their needs. Then say where you could not look.
@@ -41,6 +48,20 @@ A **good job** passes all four checks:
 4. Distinct: not the same opening twice.
 Suitability is judged blind: the judge sees the person and the jobs, not which way found them, and is a
 different model family from the searching agent. A second judge repeats 20% and disagreements are reported.
+
+## Titles the person did not name
+Used for the 25% row. Prepare both titles: lower case, no punctuation, no plural `s`, and drop level words (junior, jr, senior, sr, lead, entry level,
+trainee, I, II, III, 1, 2, 3), shift, schedule, place and employer words. Titles in the request, and job titles held on the resume, count as **named**.
+A job title is new if no named title's words all appear in it, and it does not mean the same job under a common name (the judge decides, blind).
+| Named | Job title | New? |
+|---|---|---|
+| warehouse worker | Warehouse Worker II, 2nd Shift | no, level and shift |
+| warehouse worker | Warehouse Associate | no, same job |
+| warehouse worker | Inventory Control Clerk | yes |
+| journeyman electrician | Electrical Estimator | yes |
+| registered nurse | RN Case Manager | yes, different work |
+| registered nurse | RN, Med-Surg | no |
+If neither the request nor the resume names a title, that person is left out of this row; report how many were.
 
 ## Choosing the employer summary
 On the 12 tuning people, run the router with summary A and with summary B, everything else equal. Compare good jobs
