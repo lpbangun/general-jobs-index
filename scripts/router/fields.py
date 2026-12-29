@@ -269,7 +269,8 @@ def partitions(states, remote):
 
 TYPE_OF = {"full_time": 1, "part_time": 2, "contract": 3, "contractor": 3, "temporary": 4, "intern": 5}
 REMOTE = re.compile(r"\bremote\b", re.I)
-DASHES = "\u00ad\u2043\u2212"  # soft hyphen, hyphen bullet, minus: dashes that Unicode does not class as "Pd"
+# With category "Pd", every character of Unicode's Dash property, and the soft hyphen and hyphen bullet.
+DASHES = "\u00ad\u2043\u2053\u207b\u208b\u2212"
 NEGATED = re.compile(r"\b(?:not|non|no)$", re.I)
 HYBRID = re.compile(r"\bhybrid\b", re.I)
 

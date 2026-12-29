@@ -3489,6 +3489,75 @@
     },
     {
       "location": "Dayton, OH",
+      "title": "Cashier (non₋remote)",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "Cashier (non⁻remote)",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "Cashier (non⁓remote)",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
       "title": "Cashier – remote",
       "is_remote": false,
       "workplace_type": null,
