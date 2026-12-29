@@ -8,7 +8,8 @@ Numbers marked *measured* come from a full prototype on 1,135,858 real rows (202
 `scripts/router/build_index.py --out DIR --ledger FILE --summary a|b`. Python with DuckDB and NumPy.
 **Input:** Stapply `all.parquet`, `country_iso='US'`, `ats_type <> 'smartrecruiters'`. Order of work: (1) read `posted_at`; a value at exactly
 00:00:00 or with no time is date-only and becomes 12:00 UTC that day; (2) drop dates
-more than 24 hours after the build, and set any other date still ahead to the build time; (3) update the ledger from **all** these rows, whatever their age;
+more than 24 hours after the build, and set any other **timed** value still ahead to the build time. A date-only value keeps its noon
+in the ledger; only the published `minute` is capped at the build time, so today's date-only jobs are searchable at once and later builds use noon; (3) update the ledger from **all** these rows, whatever their age;
 (4) work out effective dates; (5) publish only those from the last 30 days. A row with no date still updates `last_seen`, keeps any
 `first_posted` already recorded, sets `first_seen` if new, and is not published. Town coordinates: US Census 2024 gazetteer files for places and for county subdivisions (public domain).
 
@@ -67,7 +68,7 @@ by code point. Words and towns are matched on **both**, so a searched word that 
 - `a/<0-63>.json`, bucket `h(key)%64`, key = the title's normalised words in order joined by spaces: up to 12 related titles. Rule, over O*NET 31.1 occupation names and
   alternate titles: take every occupation listing a title with that key; pool their other titles; drop those whose word set contains all words of the
   key (a search already finds them) and those with no match in this build; order by matches in this build, all US, most first, then A to Z; keep one per word set, then 12.
-- `meta.json`: `{build_id (UTC time, YYYYMMDDTHHMM), built_at, source_snapshot_at (newest fetched_at), ledger_began, rows (total), partitions: {<P>: rows}, summary: a|b, sources[]}`.
+- `meta.json`: `{build_id (UTC time `YYYYMMDDTHHMMSS`, a hyphen, and the first 12 hex digits of the SHA-256 over all other published files' paths and hashes in path order), built_at, source_snapshot_at (newest fetched_at), ledger_began, rows (total), partitions: {<P>: rows}, summary: a|b, sources[]}`.
 **Title key,** used for row order and summary A. Lower-case the title and split it at any of `, ( | / :`, at en and em dashes, and at a hyphen that has a space on either side (`Part-Time Cashier` stays whole). The **first part** is the first piece that has a word after normalising; with none, the key is empty. Key = its last word; full key = its
 words in order. `Warehouse Associate - Nights` gives `associate`, `warehouse associate`; `(Remote) Data Analyst` has first part `remote) data analyst`, so `analyst`, `remote data analyst`; `Part-Time Cashier` gives `cashier`, `part time cashier`. `fields.json` pins ten such cases.
 **Numbers.** Employers are numbered from 0 in code-point order of employer key; groups from 0 in code-point order of (title, employer, location text, type), all lower-cased. Partitions have one fixed order everywhere: state codes A to Z including DC and PR, then
@@ -137,7 +138,7 @@ Out: `SearchResult` (section 9).
 - Order: newest effective date, then partition, then row number. Exact to the minute: matches are counted per minute to
   find the page's cut-off, and only those past it are sorted.
 - A page stops at `limit`, before the 16th row file, or after 2,000 matches looked at. It always looks at one or more, so the cursor always advances.
-  `cursor` = build id + cut-off minute + position in the full ordered list, after the last match looked at. Skipped rows are not shown later; raise the cap to see them. A cursor from another build returns `index_changed`.
+  `cursor` = build id + cut-off minute + position in the full ordered list, after the last match looked at. Skipped rows are not shown later; raise the cap to see them. A cursor from another build returns `index_changed`; a test makes two different indexes in the same second and refuses the first one's cursor.
 
 **`find_employers`** In: `titles`, `states`, `near?`, `days?`, `limit?` (default 10, max 15). Runs the same matching and size rule. Results are
 (employer, partition) pairs, so an employer hiring in CA and TX can appear twice, each with its own state's record. A job in two searched
@@ -233,7 +234,7 @@ ChatGPT comes later; the MCP already stays read-only and sign-in free for it.
   
   each error code, inputs at and just over every limit, every live-check row above, two Lever links in one call, one employer holding most matches, rows with no
   type, a date-only value days ahead, an undated known row, a job that passes the `days` limit between two requests, a deadline that passes while cached, a passed deadline on
-  a live page, a date-only job built before noon, a job present for 200 days then re-dated, an unchanged snapshot rebuilt for 4 days, a re-dated job, an updated old Greenhouse job, and refused addresses.
+  a live page, a date-only job built at 08:00 (searchable that day, ledger says 12:00, and still found 14 days later at 10:00 with `days: 14`), a job present for 200 days then re-dated, an unchanged snapshot rebuilt for 4 days, a re-dated job, an updated old Greenhouse job, and refused addresses.
 - `pnpm lint`, `typecheck`, `test`, `eval` pass; the full build meets section 1's limits within 15 minutes.
 - CPU: the heaviest accepted searches (largest partitions, most words, longest input) stay under 10 ms in local workerd, first call included. *Prototype in Node: typical
   2-3 ms first call; heaviest three-state 13-15 ms first call and 2.5-6 ms after, which the size rule now refuses.*
@@ -246,15 +247,16 @@ only and work with no network. `probe-live.mjs`, `smoke.mjs`, deploys and benchm
 "All packages present" is the only precondition.
 
 Each phase ends with `pnpm lint && pnpm typecheck && pnpm test` passing plus its own check, and is reviewed before the next. Only these paths may change.
+`scripts/router/town-names.json` and `src/router/state-banks.json` already exist, are complete for version 1, and are read only.
 | Phase | Files (C create, M modify) | Own check |
 |---|---|---|
 | 1 Shared rules | C `src/router/words.ts`, `src/router/towns.ts`, `src/router/types.ts`, `tests/fixtures/router/words.json`, `tests/fixtures/router/towns.json`, `tests/fixtures/router/fields.json`, `tests/router-words.test.ts` | both languages agree in phase 2 |
-| 2 Build | C `scripts/router/fetch.py`, `build_index.py`, `fields.py`, `ledger.py`, `related.py`, `town-names.json` (exists), `requirements.txt` (duckdb, numpy, pyarrow pinned), `test_build.py`, `make_fixture.py` (all in `scripts/router/`), `tests/fixtures/router/source.json`, `tests/fixtures/router/index/**` (generated); M `package.json`, `.gitignore` (`dist-router/`) | `pnpm router:test-build`; one full real build |
-| 3 Search | C `src/router/index-reader.ts`, `search.ts`, `employers.ts`, `titles.ts`, `recipes.ts`, `state-banks.json`, `input.ts` (all in `src/router/`), `tests/router-search.test.ts`, `tests/router-employers.test.ts`, `tests/router-recipes.test.ts` | `node scripts/router/bench.mjs` (C) on the real build |
+| 2 Build | C `scripts/router/fetch.py`, `build_index.py`, `fields.py`, `ledger.py`, `related.py`, `requirements.txt` (duckdb, numpy, pyarrow pinned), `test_build.py`, `make_fixture.py` (all in `scripts/router/`), `tests/fixtures/router/source.json`, `tests/fixtures/router/index/**` (generated); M `package.json`, `.gitignore` (`dist-router/`) | `pnpm router:test-build`; one full real build |
+| 3 Search | C `src/router/index-reader.ts`, `search.ts`, `employers.ts`, `titles.ts`, `recipes.ts`, `input.ts` (all in `src/router/`), `tests/router-search.test.ts`, `tests/router-employers.test.ts`, `tests/router-recipes.test.ts` | `node scripts/router/bench.mjs` (C) on the real build |
 | 4 Live check | C `src/router/urls.ts`, `robots.ts`, `check.ts` (in `src/router/`), `tests/router-check.test.ts`, `tests/router-urls.test.ts`, `tests/fixtures/router/live.json` (one file: named cases of request, status, headers, body and expected result) | `scripts/router/probe-live.mjs` (C), run by hand |
 | 5 Server | C `src/router/worker.ts`, `src/router/mcp.ts`, `wrangler.router.toml`, `scripts/router/static/{index.html,llms.txt}`, `tests/router-mcp.test.ts`, `tests/router-http.test.ts`; M `package.json` | `pnpm router:dev`, then an MCP client lists and calls every tool |
 | 6 Skill | C `skills/us-jobs/SKILL.md` (the build copies it to `/skill.md`), `tests/router-skill.test.ts` (length, no client tool names, privacy rule present) | one tuning person end to end |
-| 7 Benchmark | C `evals/router/config.json`, `run.mjs`, `judge.mjs`, `report.mjs` (in `evals/router/`), `tests/router-benchmark.test.ts` | the 12 tuning people |
+| 7 Benchmark | C `evals/router/config.json`, `run.mjs`, `web-proxy.mjs`, `judge.mjs`, `report.mjs` (in `evals/router/`), `tests/router-benchmark.test.ts`; generated, never committed: `dist-router/bench/<run id>/{preflight,attempts,judgments}/**` and `report.md` | the 12 tuning people |
 | 8 Daily run | C `.github/workflows/router-daily.yml`, `publish.mjs`, `validate.mjs`, `smoke.mjs` (in `scripts/router/`), `tests/router-publish.test.ts`; M `package.json`, `README.md`, `AGENTS.md` | the publish tests, then a manual run with `--no-deploy` |
 
 No npm package is added: MCP is small JSON-RPC (`initialize`, `notifications/initialized`, `ping`, `tools/list`, `tools/call`) written by hand, and `input.ts` checks input by hand against
