@@ -20,6 +20,7 @@ Owner decisions, 2026-12-29. Design direction approved by the owner; the local b
 | 14 | It must be considerably better than asking an agent in plain language, over at least 20 profiles. |
 | 15 | Claude (Opus, Sonnet) and Pi (DeepSeek V4.1 Flash) build. Droid reviews independently with the Elephant-Goldfish method; work repeats until Droid's bar is met. |
 | 16 | Newest first. Asked whether meeting the stated requirements should come before newness, the owner chose newest first (2026-12-29). Must-haves still decide what is shown. |
+| 17 | Start building (owner, 2026-12-29) after 13 plan reviews, although the plan never had two clean rounds in a row. Droid reviews each phase's code instead. Phases that do not depend on each other are built at once; none is accepted before its review passes. The benchmark rules are reviewed again before any scored run. |
 
 ## Licence notes
 - `kalil0321/ats-scrapers` / Stapply: code MIT; dataset CC0 except posting text, which must not be republished.

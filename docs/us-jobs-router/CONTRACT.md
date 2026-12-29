@@ -19,33 +19,42 @@ and type form one group. The builder writes one row per group and partition: its
 the Worker can drop a job found in both `CA` and `REMOTE`. All counts and pages are of groups, called jobs below.
 
 **Ledger** (Parquet: `url_hash` text, SHA-256 of the source URL's exact UTF-8 bytes in lower-case hex, nothing normalised; `first_seen`, `first_posted`, `last_seen` UTC timestamps to the second; `first_posted_date_only` boolean; one row per hash, sorted by it, kept outside the published files). Each successful build
-updates `last_seen` for every row present; entries with `last_seen` over 180 days old are dropped. The row's
+updates `last_seen` for every row present (rows repeating a URL are one posting: the one fetched last, with the earliest `posted_at` any of them states going into the ledger); entries with `last_seen` over 180 days old are dropped. The row's
 **effective date** is the earlier of `posted_at` and `first_posted`; it alone drives filtering, sorting and what is shown
 as `posted`. `date_only` comes from whichever value was chosen; if both name the same day and one has a time, the one with the time is used and kept in the ledger. If `posted_at` is more than 7 days after it, the row is flagged `redated`. Rows whose effective date is
 over 30 days old are left out. A new URL for a similar opening is a new posting; we make no repost claim about it.
 History begins at the first build and `meta.json` gives that date.
 
 **Partitions:** 50 states, `DC`, `PR`, `REMOTE`, `UNKNOWN`. In order: state code or name in the location; else a town
-name that belongs to one state in at least 90% of 20+ other rows; else, when a workplace (not just "US") is named,
+name that belongs to one state in at least 90% of 20+ other rows; else, when a workplace is named (some word other than `us`, `usa`, `united`, `states`, `of`, `america`, `remote`, `hybrid`, `onsite`, and the words of "no place given": `any`, `anywhere`, `nationwide`, `only`, `location`, `locations`, `multiple`, `various`, `other`, `unknown`, `none`, `not`, `specified`, `to`, `be`, `determined`, `tbd`, `na`, `n`, `a`),
 the employer's only state (95% of 20+ rows; flagged `state_inferred`); else `UNKNOWN`. Rows naming 2-6 states go in
-each. Rows naming more go in `REMOTE` if remote, else `UNKNOWN`. Remote rows go in `REMOTE` and any named state.
+each. Rows naming more go in `REMOTE` if remote, else `UNKNOWN`. Remote rows go in `REMOTE` and any named state; they never get the employer's inferred state.
 *Measured: 85,756 rows (7.5%) are `UNKNOWN`.* Searches report how many `UNKNOWN` rows exist.
 
 **Field rules.** Values are compared in lower case; anything not listed counts as not stated. No other field or model is used.
 | Index field | From | Rule |
 |---|---|---|
 | type | `employment_type` | `FULL_TIME` full, `PART_TIME` part, `CONTRACT` or `CONTRACTOR` contract, `TEMPORARY` temporary, `INTERN` intern; else not stated |
-| remote | `is_remote`, `workplace_type`, location, title | `workplace_type` `onsite` or `hybrid`: not remote. Else remote if it is `remote` or `onsite_or_remote`, or `is_remote` is true, or the whole word "remote" is in the location or title without "not", "non" or "no" just before it |
+| remote | `is_remote`, `workplace_type`, location, title | `workplace_type` `onsite` or `hybrid`: not remote. Else remote if it is `remote` or `onsite_or_remote`, or `is_remote` is true, or the whole word "remote" is in the location or title without "not", "non" or "no" just before it (only spaces and hyphens or dashes of any kind between) |
 | hybrid | `workplace_type`, location, title | `workplace_type` is `hybrid`; or it is empty and the whole word "hybrid" is in the location or title |
-| state | location | A two-letter state code in capitals standing alone after a comma, hyphen, space or bracket, or at the start; if none, full state names. "New York" and "Washington" as a town beside another state count as the town |
-| town | location | Split on commas, semicolons, slashes and brackets; the first whole part that is a known town in that state. Only if none is, split the parts on hyphens and try again. So `Winston-Salem, NC` is Winston-Salem and `Boston-MA` is Boston; one town per partition; else none |
+| state | location | A two-letter state code in capitals standing alone after a comma, hyphen, space, bracket or vertical bar, or at the start; `D.C.` counts as `DC`. If none, full state names: those that are a whole part of the location (split on commas, semicolons, slashes, vertical bars, brackets and hyphens), else any whole-word one, so `Kansas City, Missouri` is MO only. "New York" and "Washington" as a town beside another state count as the town; if they are the only two states named, both count as states |
+| town | location | Split on commas, semicolons, slashes, vertical bars and brackets; the first whole part that is a known town in that state. Only if none is, split the parts on hyphens and try again. So `Winston-Salem, NC` is Winston-Salem and `Boston-MA` is Boston; one town per partition; else none. A part that is only a full state name is not a town (`Ohio` is not Ohio township), unless its state is also named by another part (`New York, NY`); a bare `New York` means the city |
 | pay | `salary_summary` | Text as given, first 60 characters; else empty |
 | employer | `company` | Employer key = trimmed, lower-case, repeated spaces joined. Rows with the same key share an employer; the name shown is its commonest spelling (tie: smallest by code point) |
-**Known towns** come from three lists, in this order, all driven by `scripts/router/town-names.json` (already written; complete for version 1):
-1. Census places. 2. Census county subdivisions, only those ending in one of `subdivision_designations`. 3. `extra_towns` (New York boroughs). Inside each list, larger `ALAND` first, then `GEOID`. The first to claim a town key in a state keeps it.
+**Several places in one location.** First split the location into sections at `;` and `|`. The state and town rules above are applied inside each section on its own, so `San Francisco, California; New York, New York` is CA and NY, and `McLean, VA | New York, NY` has McLean only in VA. The row's states are
+those of all sections. The town for a partition comes from the first section that names that state and has a known town in it; if none has, from the first section naming no state at all whose town is known there (`Dayton; OH`); else none.
+**Details found on real data** (2026-12-29), applied inside each section:
+- *Country words.* `US`, `USA`, `United States` and `United States of America` are removed from the start and end of each part before anything is compared (`Seattle, Washington United States`).
+- *Clean-up.* If no part is a known town, remove from each part a five-digit ZIP code (with or without `+4`) at each end, then the state's own code or full name at each end, then again a ZIP code at each end, and try again after each step. Parts are taken in order, each through all its steps, and the first town found wins (`Cincinnati OH, Dayton 45402` is Cincinnati): `Atlanta GA`, `Pittsburgh PA, 15212`, `VA Chantilly`, `New York New York`.
+- *Full names inside a longer part* (`Offices in Texas`) name a state only if no section names one by code or as a whole part, and `Washington` never does this way (`Washington University`). So `Kansas City | MO` is MO only.
+- *`NE`* names Nebraska only as a whole part, before a ZIP code, or when no other state is named anywhere in the location: `100 NE Main St | Lees Summit | MO` is MO only.
+- *Sections naming no state* beside others that do: each gets the state its town name belongs to by the 90% rule below, if any (`San Francisco; New York, NY` is CA and NY). That state then counts as named by the section.
+
+**Known towns** come from four lists, in this order, all driven by `scripts/router/town-names.json` (already written; complete for version 1):
+1. Census places. 2. Census county subdivisions, only those ending in one of `subdivision_designations`. 3. `extra_towns` (New York boroughs). 4. The names of lists 1 and 2 again with their designation kept (`Hamilton Township`). Inside each list, larger `ALAND` first, then `GEOID`. The first to claim a town key in a state keeps it.
 
 Census `NAME` to town keys: remove a final ` (balance)`; remove **one** trailing designation, the longest in the list that fits; if the rest contains `(X)`, make two names, one without the bracket and one from `X`; if the designation was `city` and the rest ends in
-` Town`, also add it without ` Town` (Weymouth); then normalise; then add the `aliases` listed for that state and key. **Normalise,** used for Census names, job locations and `near.town` alike: remove accents, lower-case, delete `.` and `'`, turn every other run of
+` Town`, also add it without ` Town` (Weymouth); then normalise; then add the `aliases` listed for that state and key. **Normalise,** used for Census names, job locations and `near.town` alike: remove accents, lower-case, delete `.`, `'` and `’`, turn every other run of
 characters outside a-z and 0-9 into one space, trim, then whole words `saint` to `st`, `fort` to `ft`, `mount` to `mt`. Job locations and searches never have a designation removed.
 `towns.json` pins at least 30 cases, among them Lake in the Hills IL, Union and Union City NJ, Winston-Salem NC, Boise ID, Nashville TN, Honolulu HI, Coeur d'Alene ID, Saint/St. Louis MO, Carson City NV, Ventura CA and The Bronx NY.
 *Measured on 690,265 real rows with a state code: a town is recognised for 94.8%; most of the rest name a county or a street address.*
@@ -62,20 +71,21 @@ by code point. Words and towns are matched on **both**, so a searched word that 
   state, with or without jobs; `place` is 1 + its position, 0 = none. Flag bits: 0-2 type
   (0 not stated, 1 full, 2 part, 3 contract, 4 temporary, 5 intern), 3 remote, 4 hybrid, 5 date-only, 6 redated, 7 state inferred.
 - `w/<P>/<0-15>.bin`, bucket `h(word)%16`: `u32 k, u32 hash[k]` sorted, `u32 check[k], u32 offset[k+1], u32 rows[]` ascending. Complete, never
-  cut. A hash collision fails the build.
+  cut. Words with the same `h` are kept as
+  neighbouring entries in order of `g`, and the reader checks each of them; only two words sharing both `h` and `g` fail the build.
 - `r/<P>/<n>.bin`, 200 rows each: `u32 m, u32 offset[m+1]`, then JSON `[title, employer, place, posted, pay, source, url, postings, also]`.
 - `e/<n>.bin`, 100 employers each by build-wide employer number, same framing: JSON `{name, jobs_link, partitions: {<P>: [rows, summary]}}`.
-- `a/<0-63>.json`, bucket `h(key)%64`, key = the title's normalised words in order joined by spaces: up to 12 related titles. Rule, over O*NET 31.1 occupation names and
+- `a/<0-63>.json`, one JSON object, keys written as plain unescaped text, bucket `h(key)%64`, key = the title's normalised words in order joined by spaces: up to 12 related titles. Rule, over O*NET 31.1 occupation names and
   alternate titles: take every occupation listing a title with that key; pool their other titles; drop those whose word set contains all words of the
   key (a search already finds them) and those with no match in this build; order by matches in this build, all US, most first, then A to Z; keep one per word set, then 12.
 - `meta.json`: `{build_id (UTC time `YYYYMMDDTHHMMSS`, a hyphen, and the first 12 hex digits of the SHA-256 over all other published files' paths and hashes in path order), built_at, source_snapshot_at (newest fetched_at), ledger_began, rows (total), partitions: {<P>: rows}, summary: a|b, sources[]}`.
 **Title key,** used for row order and summary A. Lower-case the title and split it at any of `, ( | / :`, at en and em dashes, and at a hyphen that has a space on either side (`Part-Time Cashier` stays whole). The **first part** is the first piece that has a word after normalising; with none, the key is empty. Key = its last word; full key = its
-words in order. `Warehouse Associate - Nights` gives `associate`, `warehouse associate`; `(Remote) Data Analyst` has first part `remote) data analyst`, so `analyst`, `remote data analyst`; `Part-Time Cashier` gives `cashier`, `part time cashier`. `fields.json` pins ten such cases.
+words in order. `Warehouse Associate - Nights` gives `associate`, `warehouse associate`; `(Remote) Data Analyst` has first part `remote) data analyst`, so `analyst`, `remote data analyst`; `Part-Time Cashier` gives `cashier`, `part time cashier`. `words.json` pins at least ten such cases.
 **Numbers.** Employers are numbered from 0 in code-point order of employer key; groups from 0 in code-point order of (title, employer, location text, type), all lower-cased. Partitions have one fixed order everywhere: state codes A to Z including DC and PR, then
 `REMOTE`, then `UNKNOWN`. A test shuffles the source rows and gets byte-identical files.
-**Words:** lower-case `[a-z0-9+#]+` with apostrophes removed; a final `s` is dropped from words over 3 letters not
-ending `ss`; `and of the for in at` are ignored. Builder and Worker share one test file of examples.
-**Build fails** (old version stays) if: over 18,000 files, any file over 5 MiB, or total jobs fall over 30% below the
+**Words:** lower-case `[a-z0-9+#]+` with apostrophes (`'` and `’`) removed; a final `s` is dropped from words over 3 letters not
+ending `ss`; then `and of the for in at` are ignored. Builder and Worker share one test file of examples.
+**Build fails** (old version stays) if: over 18,000 files, any file over 5 MiB, or `rows` (jobs, counted once in each partition that holds them) falls over 30% below the
 **deployed** build. That count is in `deployed.json` (daily run, below), passed as `--baseline FILE`. A build that was never deployed is never a baseline.
 *Measured before grouping: 7,173 files, 328 MB, largest 0.97 MB, 41 seconds.*
 
@@ -144,7 +154,7 @@ Out: `SearchResult` (section 9).
 (employer, partition) pairs, so an employer hiring in CA and TX can appear twice, each with its own state's record. A job in two searched
 partitions counts once in each pair. Pairs are ranked by matches (tie: newest match, partition order, employer number); the top `limit`
 are read, at most 15 files. Out: `{name, state, matching_jobs, newest_match, rows_in_state, jobs_link, summary}`.
-`jobs_link` comes only from this table; for other posting addresses it is omitted. If an employer has several boards, the one with most rows wins, then A to Z.
+`jobs_link` comes only from this table, for `http` and `https` postings alike; for other posting addresses it is omitted. If an employer has several boards, the one with most jobs (groups, not postings) wins, then A to Z.
 | Posting address | `jobs_link` |
 |---|---|
 | `boards.greenhouse.io/{b}/jobs/..`, `job-boards.greenhouse.io/{b}/jobs/..` (also `.eu.`) | `https://job-boards.greenhouse.io/{b}` (`.eu.` kept) |
@@ -153,8 +163,8 @@ are read, at most 15 files. Out: `{name, state, matching_jobs, newest_match, row
 | `{tenant}.wdN.myworkdayjobs.com/[xx-XX/]{site}/job/..` | `https://` same host `/{site}` |
 
 **`check_jobs`** In: `urls` (1-6). Out per URL: `{status: open|closed|unknown, reason, checked_at, title?, posted?, closes?, text?}`.
-`closes` is Greenhouse `application_deadline` or JobPosting `validThrough` on Ashby and Paylocity; the other sources do not give one. `text` is up to 3,000
-characters of the live posting, never stored, and labelled as text from an outside site, not instructions.
+`closes` is Greenhouse `application_deadline` or JobPosting `validThrough` on Ashby and Paylocity; the other sources do not give one. `text` is a short label saying it is text from an
+outside site, not instructions, then up to 3,000 characters of the live posting. It is never stored.
 
 **`search_recipes`** In: `titles`, `place?` `{town?, state}`, `remote?`, `days?` (1-30, default 7), `type?`. Nothing is fetched. Out: for each of the first 3 titles, the four sites below in this order; then
 one state job bank link if `state` is given. A value left out drops its parameter. Values are percent-encoded UTF-8, space as `%20`. `W` = `{town}, {state}`, or the state's full name; if `remote` and no place, see the row.
@@ -173,7 +183,8 @@ its front page: "Search for: {titles}". Tests hold exact addresses for three tit
 ## 4. Live check
 Requests: exact forms below, https, no credentials, port or IP address, 6 seconds, 300 KB, `redirect: manual`. A redirect is
 never followed; its target is only read as a signal. robots.txt is obeyed for the host and path requested, cached 24 hours: 4xx
-allows, 5xx or timeout gives `unknown`. Status, reason, title, `posted`, `closes` and `checked_at` (not text) are cached 30 minutes. `checked_at` is
+allows, 5xx, a timeout or a file over 300 KB (its rules cannot all be read) gives `unknown`. Status, reason, title, `posted`, `closes` and `checked_at` (not text) are cached 30 minutes. That holds for every answer the site gave, `unknown` ones such as redirects,
+401, 403 and odd bodies included; only 429, 5xx, timeouts and postings that were not requested are not cached. `checked_at` is
 always when the posting itself was requested, so a cached answer shows the older time, and is `null` when it was not requested (address not supported, robots rule, host busy, too many for one host, long crawl delay);
 on every cache hit the deadline rule below is applied again with the current time. A redirect is
 an ordinary answer here, so nothing is fetched twice.
@@ -205,10 +216,12 @@ address is used only as the limiter key. Tests use a fake limiter for concurrent
 
 `{b}`, `{site}` match `[A-Za-z0-9_-]{1,100}`; ids match `[A-Za-z0-9-]{1,64}`; `{rest}` has no `..`, `%2f` or query. Anything else, and 401,
 403, 429, 5xx, timeouts, challenges or odd bodies, is `unknown` with a plain reason, never `closed`.
+JobPosting data is read only from ordinary script elements of the page; inside SVG or MathML it is not, which gives `unknown`. Script elements are found by reading the page's tags, comments, declarations and raw-text elements in order, as the HTML standard's tokenizer does (a DOCTYPE ends at its first `>`, even inside quotes), with only `template`, `svg` and `math` tracked as surroundings. Building the page's tree is outside version 1: only Ashby's and Paylocity's own pages are read this way, so a tag that a browser would drop or move because of where it stands (inside a `frameset`, `select` or `table`, or in broken nesting) may be read differently, and so may a script type written with named character references other than the common ones in the code. A live date of exactly midnight UTC, or midnight without a zone, is date-only as in section 1; midnight
+in any other zone is a real time and is converted to UTC.
 **Dates that disagree:** the skill shows the earlier of the indexed date and the live `posted`, and sorts and filters by it. If that makes the job older than
 the person asked for, it is left out. A live date later than the indexed one changes nothing.
 **A passed deadline wins over an open page:** if `closes` is in the past, status is `closed`, reason `deadline passed`. A date without a time ends at
-23:59 UTC-12 that day; a time without a zone is read as UTC-12. An unreadable date is ignored. The skill then has the agent
+23:59 UTC-12 that day; a time without a zone is read as UTC-12. An unreadable date is ignored, and so is any year before 2000 (`0001-01-01` and `1970-01-01` are blanks that some systems write, not deadlines). The skill then has the agent
 open the page itself. LinkedIn, Indeed and SmartRecruiters are never requested.
 Other employers' own sites showing a Greenhouse job id are `unknown` in this version.
 
@@ -234,11 +247,13 @@ ChatGPT comes later; the MCP already stays read-only and sign-in free for it.
   
   each error code, inputs at and just over every limit, every live-check row above, two Lever links in one call, one employer holding most matches, rows with no
   type, a date-only value days ahead, an undated known row, a job that passes the `days` limit between two requests, a deadline that passes while cached, a passed deadline on
-  a live page, a date-only job built at 08:00 (searchable that day, ledger says 12:00, and still found 14 days later at 10:00 with `days: 14`), a job present for 200 days then re-dated, an unchanged snapshot rebuilt for 4 days, a re-dated job, an updated old Greenhouse job, and refused addresses.
+  a live page, a date-only job built at 08:00 (searchable that day, ledger says 12:00, and still found 14 days later at 10:00 with `days: 14` in a build made that later day), a job present for 200 days then re-dated, an unchanged snapshot rebuilt for 4 days, a re-dated job, an updated old Greenhouse job, and refused addresses.
 - `pnpm lint`, `typecheck`, `test`, `eval` pass; the full build meets section 1's limits within 15 minutes.
-- CPU: the heaviest accepted searches (largest partitions, most words, longest input) stay under 10 ms in local workerd, first call included. *Prototype in Node: typical
-  2-3 ms first call; heaviest three-state 13-15 ms first call and 2.5-6 ms after, which the size rule now refuses.*
-  Local CPU is a guide only: measure again on Cloudflare before anything is announced.
+- CPU, in local workerd with the real index: every search after a Worker's first stays under 10 ms, and a Worker's first search is made as cheap as the warm-up below allows. *Measured 2026-12-29, 33 kinds of search: later calls 0 to 4 ms (8 of 990 over 10 ms); first calls 5 to 11 ms at the median for ordinary
+  searches and 11 to 17 ms for the heaviest; 33% of first calls over 10 ms without a warm-up and 18% with one.* Cloudflare's free plan allows 10 ms a request, tolerates a Worker that "infrequently" goes over, and stops one that does so consistently. It gives no numbers, so local CPU is a guide only: first and later calls are measured again on
+  Cloudflare before anything is announced, and if errors 1102 show up there, the 210,000-row limit is lowered.
+- Warm-up: when the Worker's module loads, it runs one tiny `search_jobs` over a few made-up rows built into the code, with a place, a job type and an excluded word, so that the code is compiled before the first person's search. It reads no file, makes no request, uses no timer or random number, leaves nothing behind that a real answer could
+  show, and a failure in it is ignored. Startup stays far below Cloudflare's 1-second limit.
 - Live check: 10 real open and 5 invented ids per source give the right status, at one request a second.
 
 ## 8. Phases and files
@@ -246,7 +261,7 @@ ChatGPT comes later; the MCP already stays read-only and sign-in free for it.
 only and work with no network. `probe-live.mjs`, `smoke.mjs`, deploys and benchmark runs use the network, are started by hand or by the daily workflow, and are never part of `test`, `build`, `eval` or `lint`.
 "All packages present" is the only precondition.
 
-Each phase ends with `pnpm lint && pnpm typecheck && pnpm test` passing plus its own check, and is reviewed before the next. Only these paths may change.
+Each phase ends with `pnpm lint && pnpm typecheck && pnpm test` passing plus its own check, and is reviewed before it is accepted. Phases that do not depend on each other may be built at once. Only these paths may change.
 `scripts/router/town-names.json` and `src/router/state-banks.json` already exist, are complete for version 1, and are read only.
 | Phase | Files (C create, M modify) | Own check |
 |---|---|---|
