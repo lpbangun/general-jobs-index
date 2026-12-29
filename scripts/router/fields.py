@@ -269,7 +269,7 @@ def partitions(states, remote):
 
 TYPE_OF = {"full_time": 1, "part_time": 2, "contract": 3, "contractor": 3, "temporary": 4, "intern": 5}
 REMOTE = re.compile(r"\bremote\b", re.I)
-DASHES = "-\u00ad\u2010\u2011\u2012\u2013\u2014\u2015\u2212\ufe63\uff0d"
+DASHES = "\u00ad\u2043\u2212"  # soft hyphen, hyphen bullet, minus: dashes that Unicode does not class as "Pd"
 NEGATED = re.compile(r"\b(?:not|non|no)$", re.I)
 HYBRID = re.compile(r"\bhybrid\b", re.I)
 
@@ -278,10 +278,14 @@ def job_type(employment_type):
     return TYPE_OF.get((employment_type or "").lower(), 0)
 
 
+def is_dash(char):
+    return unicodedata.category(char) == "Pd" or char in DASHES
+
+
 def says_remote(text):
     for found in REMOTE.finditer(text):
         end = found.start()
-        while end and (text[end - 1] in DASHES or text[end - 1].isspace()):
+        while end and (is_dash(text[end - 1]) or text[end - 1].isspace()):
             end -= 1
         if not NEGATED.search(text[max(0, end - 4) : end]):
             return True
