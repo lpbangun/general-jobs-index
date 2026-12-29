@@ -21,6 +21,8 @@ Owner decisions, 2026-12-29. Design direction approved by the owner; the local b
 | 15 | Claude (Opus, Sonnet) and Pi (DeepSeek V4.1 Flash) build. Droid reviews independently with the Elephant-Goldfish method; work repeats until Droid's bar is met. |
 | 16 | Newest first. Asked whether meeting the stated requirements should come before newness, the owner chose newest first (2026-12-29). Must-haves still decide what is shown. |
 | 17 | Start building (owner, 2026-12-29) after 13 plan reviews, although the plan never had two clean rounds in a row. Droid reviews each phase's code instead. Phases that do not depend on each other are built at once; none is accepted before its review passes. The benchmark rules are reviewed again before any scored run. |
+| 18 | Kimi K3.1 Pro, high reasoning (Droid Core) is the backup reviewer and judge when Droid's GPT allowance runs out, so that work is not interrupted (2026-12-29). Its reports are marked as such. Chosen from Artificial Analysis after the owner turned down GLM-5.3: the highest-scoring open model there, and not the model our workers and second judge use (DeepSeek). |
+| 19 | No Exa key. Agents are tested with their own web search: Claude, OpenCode, OMP. Pi has none, so it is tested with the router only (2026-12-29). |
 
 ## Licence notes
 - `kalil0321/ats-scrapers` / Stapply: code MIT; dataset CC0 except posting text, which must not be republished.

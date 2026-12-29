@@ -9,7 +9,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
-import { exaProxy, isLinkOnly, LINK_ONLY, mcpHttp, standIn } from "./web-proxy.mjs";
+import { isLinkOnly, LINK_ONLY, mcpHttp } from "./web-proxy.mjs";
 
 export const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO = resolve(HERE, "../..");
@@ -23,6 +23,21 @@ export const writeJson = (file, value) => {
   renameSync(`${file}.tmp`, file);
 };
 export const isoSeconds = (ms) => new Date(ms).toISOString().replace(/\.\d+Z$/, "Z");
+
+// Text as compared
+
+/** Without accents: letters and their marks apart, the marks dropped, lower case. */
+export const fold = (value) => String(value ?? "").normalize("NFKD").toLowerCase().normalize("NFKD").replace(/\p{M}+/gu, "");
+
+/**
+ * The one key for an employer, a place, a title or a word: folded, apostrophes dropped, and every run of anything
+ * but letters and digits of any script one space. `signs` keeps the "+" and "#" that follow a letter, as in C++ and C#.
+ */
+export function textKey(value, { signs = false } = {}) {
+  let text = fold(value).replace(/['\u2018\u2019\u02bc]/g, "");
+  if (signs) text = text.replace(/(?<!\p{L})[+#]+|[+#]+(?=\p{L})/gu, (found, at) => (at && /[+#]/.test(text[at - 1]) ? found : " "));
+  return text.replace(signs ? /[^\p{L}\p{N}+#]+/gu : /[^\p{L}\p{N}]+/gu, " ").trim();
+}
 
 // People
 
@@ -57,34 +72,35 @@ export function loadPeople(file) {
 export function buildPrompt(config, person, reference, arm, skill) {
   const values = { "{reference time} UTC": `${reference.replace("T", " ").replace("Z", "")} UTC`, "{request}": person.request, "{resume or 'none'}": person.effectiveResume || "none" };
   const prompt = config.prompt.replace(/\{reference time\} UTC|\{request\}|\{resume or 'none'\}/g, (key) => values[key]);
-  return arm === "skill" || arm === "router" ? `${prompt}\n\n${skill.trim()}\n` : prompt;
+  return arm === "skill" || armKind(arm) === "router" ? `${prompt}\n\n${skill.trim()}\n` : prompt;
 }
 
 // Tools
 
 const WEB_SERVER = "builtin";
 
-export function armMcpServers(arm, client) {
-  return [...(client === "claude" ? [] : ["exa"]), ...(arm === "router" || arm === "workfinds" ? [arm] : [])];
-}
+/** The choice of the employer summary: two arms of one run, each with its own index, and nothing else apart. */
+export const SUMMARY_ARMS = ["router-a", "router-b"];
+/** To the agent both are the router: the same server and tool names, prompt and skill. */
+export const armKind = (arm) => (SUMMARY_ARMS.includes(arm) ? "router" : arm);
+export const armMcpServers = (arm) => (["router", "workfinds"].includes(armKind(arm)) ? [armKind(arm)] : []);
+/** The run's own copy of an arm's index. */
+export const indexName = (arm) => (SUMMARY_ARMS.includes(arm) ? `index-${arm.slice(-1)}` : "index");
 
 /** The exact (server, tool) pairs an arm may use. */
-export function allowedPairs(config, client, arm) {
-  const web = client === "claude" ? config.tools.claudeWeb.map((tool) => `${WEB_SERVER}/${tool}`) : config.tools.exa.map((tool) => `exa/${tool}`);
-  const extra = arm === "router" || arm === "workfinds" ? config.tools[arm].map((tool) => `${arm}/${tool}`) : [];
-  return [...web, ...extra];
+export function allowedPairs(config, arm) {
+  return [...config.tools.claudeWeb.map((tool) => `${WEB_SERVER}/${tool}`), ...armMcpServers(arm).flatMap((server) => config.tools[server].map((tool) => `${server}/${tool}`))];
 }
 
-/** Each client joins server and tool names its own way; this takes them apart again. */
-export function toolPair(client, name) {
-  const found = client === "opencode" ? /^(exa|router|workfinds|bench)_(.+)$/.exec(name) : /^mcp__([^_]+(?:_[^_]+)*?)__(.+)$/.exec(name);
+/** Claude and Pi join server and tool names the same way; this takes them apart again. */
+export function toolPair(name) {
+  const found = /^mcp__([^_]+(?:_[^_]+)*?)__(.+)$/.exec(name);
   return found ? `${found[1]}/${found[2]}` : `${WEB_SERVER}/${name}`;
 }
 
-export const nativeName = (client, pair) => {
+export const nativeName = (pair) => {
   const [server, tool] = pair.split("/");
-  if (server === WEB_SERVER) return tool;
-  return client === "opencode" ? `${server}_${tool}` : `mcp__${server}__${tool}`;
+  return server === WEB_SERVER ? tool : `mcp__${server}__${tool}`;
 };
 
 /** Both lists, in any order, with nothing missing, extra or doubled. */
@@ -154,20 +170,20 @@ function goKey() {
 }
 
 /**
- * The command for one client run. `mcp` maps server names to {url} or {command, args}; `allowed` and `blocked`
- * are (server/tool) pairs; `web` gives Claude its built-in web tools; `stubUrl` points Pi or OpenCode at a stand-in model.
+ * The command for one client run: Claude for the arms and the second judge of other runs, Pi for that of Claude's. `mcp` maps server names to {url} or {command, args}; `allowed` and `blocked`
+ * are (server/tool) pairs; `web` gives Claude its built-in web tools.
  */
-export function clientCommand(client, { config, dir, model, mcp, allowed, blocked = [], web = true, stubUrl }) {
+export function clientCommand(client, { config, dir, model, mcp, allowed, blocked = [], web = true }) {
   const work = join(dir, "work");
   mkdirSync(work, { recursive: true });
   if (client === "claude") {
     const file = join(dir, "mcp.json");
     writeJson(file, { mcpServers: Object.fromEntries(Object.entries(mcp).map(([name, s]) => [name, s.url ? { type: "http", url: s.url } : { type: "stdio", ...s }])) });
-    const denied = [...(web ? LINK_ONLY.flatMap((h) => [h, `www.${h}`, `*.${h}`]).map((h) => `WebFetch(domain:${h})`) : []), ...blocked.map((pair) => nativeName(client, pair))];
+    const denied = [...(web ? LINK_ONLY.flatMap((h) => [h, `www.${h}`, `*.${h}`]).map((h) => `WebFetch(domain:${h})`) : []), ...blocked.map((pair) => nativeName(pair))];
     return {
       command: "claude",
       args: ["-p", "--model", model ?? config.claude.model, "--setting-sources", "", "--strict-mcp-config", "--mcp-config", file,
-        "--tools", web ? config.tools.claudeWeb.join(",") : "", ...(allowed.length ? ["--allowedTools", allowed.map((pair) => nativeName(client, pair)).join(",")] : []),
+        "--tools", web ? config.tools.claudeWeb.join(",") : "", ...(allowed.length ? ["--allowedTools", allowed.map((pair) => nativeName(pair)).join(",")] : []),
         ...(denied.length ? ["--disallowedTools", ...denied] : []), "--disable-slash-commands", "--no-session-persistence", "--no-chrome",
         "--output-format", "stream-json", "--verbose"],
       cwd: work,
@@ -178,35 +194,19 @@ export function clientCommand(client, { config, dir, model, mcp, allowed, blocke
   if (client === "pi") {
     const agent = join(dir, "agent");
     writeJson(join(agent, "mcp.json"), { mcpServers: Object.fromEntries(Object.entries(mcp).map(([name, s]) => [name, { ...s, exposure: "direct" }])) });
-    if (stubUrl) writeJson(join(agent, "models.json"), { providers: { "opencode-go": { baseUrl: stubUrl } } });
     return {
       command: join(homedir(), ".local/bin/pi"),
       // --no-extensions also turns off Pi's own MCP support, so that one built-in is named again.
       args: ["-p", "--agent-dir", agent, "--no-extensions", "-e", "builtin:mcp", "--no-builtin-tools", "--no-skills", "--no-context-files",
-        ...(allowed.length ? [] : ["--no-tools"]), "--no-prompt-templates", "--no-themes", "--no-approve", "--no-session", "--mode", "json", "--model", model ?? config.pi.model, "--thinking", config.pi.thinking,
+        ...(allowed.length ? [] : ["--no-tools"]), "--no-prompt-templates", "--no-themes", "--no-approve", "--mode", "json", "--model", model ?? config.pi.model, "--thinking", config.pi.thinking,
         // Pi's MCP support adds three resource tools of its own, which the table does not have.
-        "--exclude-tools", ["list_mcp_resources", "list_mcp_resource_templates", "read_mcp_resource", ...blocked.map((pair) => nativeName(client, pair))].join(",")],
+        "--exclude-tools", ["list_mcp_resources", "list_mcp_resource_templates", "read_mcp_resource", ...blocked.map((pair) => nativeName(pair))].join(",")],
       cwd: work,
-      env: { ...baseEnv(dir), OPENCODE_API_KEY: stubUrl ? "stand-in" : goKey() },
+      env: { ...baseEnv(dir), OPENCODE_API_KEY: goKey() },
     };
   }
-  const [provider] = (model ?? config.opencode.model).split("/");
-  writeJson(join(dir, "config/opencode/opencode.json"), {
-    share: "disabled",
-    autoupdate: false,
-    permission: { "*": "deny", ...Object.fromEntries(allowed.map((pair) => [nativeName(client, pair), "allow"])), ...Object.fromEntries(blocked.map((pair) => [nativeName(client, pair), "deny"])) },
-    mcp: Object.fromEntries(Object.entries(mcp).map(([name, s]) => [name, s.url ? { type: "remote", url: s.url, enabled: true } : { type: "local", command: [s.command, ...s.args], enabled: true }])),
-    ...(stubUrl && { provider: { [provider]: { options: { baseURL: stubUrl } } } }),
-  });
-  return {
-    command: join(homedir(), ".opencode/bin/opencode"),
-    args: ["run", "--pure", "--format", "json", "--model", model ?? config.opencode.model, "--variant", config.opencode.thinking],
-    cwd: work,
-    env: { ...baseEnv(dir), OPENCODE_API_KEY: stubUrl ? "stand-in" : goKey(), XDG_CONFIG_HOME: join(dir, "config"), XDG_DATA_HOME: join(dir, "data"),
-      XDG_STATE_HOME: join(dir, "state"), XDG_CACHE_HOME: join(dir, "cache"), OPENCODE_DISABLE_AUTOUPDATE: "1" },
-  };
+  throw new Error(`No command for the client ${client}.`);
 }
-
 // Client output
 
 const lines = (text) => text.split("\n").flatMap((line) => {
@@ -234,14 +234,14 @@ export const totalTokens = (u) => u.input + u.output + u.cacheRead + u.cacheWrit
 const textOf = (content) => (typeof content === "string" ? content : (content ?? []).filter((p) => p.type === "text").map((p) => p.text).join("\n"));
 
 export function parseStream(client, stdout) {
-  const out = { init: null, toolCalls: [], final: null, usage: tokens(), firstAnswer: false, providerErrors: [], usageLimit: null };
+  const out = { init: null, toolCalls: [], final: null, usage: tokens(), firstAnswer: false, providerErrors: [], usageLimit: null, ended: false };
   const calls = new Map();
   const fail = (text) => {
     if (LIMIT_TEXT.test(text)) out.usageLimit ??= { resumeAt: resumeFrom(text) };
     out.providerErrors.push(text.slice(0, 300));
   };
   const call = (id, name, args) => {
-    const entry = { id, name, pair: toolPair(client, name), args, isError: null, result: "" };
+    const entry = { id, name, pair: toolPair(name), args, isError: null, result: "" };
     calls.set(id, entry);
     out.toolCalls.push(entry);
     return entry;
@@ -252,6 +252,8 @@ export function parseStream(client, stdout) {
   for (const event of lines(stdout)) {
     if (client === "claude") {
       if (event.type === "system" && event.subtype === "init") out.init = event;
+      // A call to the model that failed and is being tried again: it may be what uses up the time.
+      else if (event.type === "system" && event.subtype === "api_retry") fail(`${event.error_status ?? ""} ${event.error ?? "API retry"}`.trim());
       else if (event.type === "rate_limit_event" && event.rate_limit_info?.status === "rejected") {
         const at = event.rate_limit_info.resetsAt;
         out.usageLimit = { resumeAt: at ? isoSeconds(at * 1000) : null };
@@ -269,15 +271,17 @@ export function parseStream(client, stdout) {
           entry.result = textOf(part.content);
         }
       } else if (event.type === "result") {
+        out.ended = true;
         if (event.is_error) {
           const status = event.api_error_status;
           const text = `${status ?? ""} ${event.result ?? ""}`.trim();
-          if (status || PROVIDER_TEXT.test(text) || LIMIT_TEXT.test(text) || /API Error/i.test(text)) fail(text);
+          // Whatever it says: a run that ends in an error with no answer was not the agent's doing.
+          fail(text || event.subtype || "error");
         } else if (event.subtype === "success") out.final = event.result;
         const models = Object.values(event.modelUsage ?? {});
         if (models.length) out.usage = models.reduce((sum, m) => addTokens(sum, tokens(m.inputTokens, m.outputTokens, m.cacheReadInputTokens, m.cacheCreationInputTokens)), tokens());
       }
-    } else if (client === "pi") {
+    } else {
       if (event.type === "tool_execution_start") call(event.toolCallId, event.toolName, event.args);
       else if (event.type === "tool_execution_end") {
         const entry = calls.get(event.toolCallId) ?? call(event.toolCallId, event.toolName, null);
@@ -293,25 +297,10 @@ export function parseStream(client, stdout) {
         }
         out.firstAnswer = true;
         lastText = stopReason === "stop" || stopReason === "length" ? textOf(content) : null;
-      } else if (event.type === "agent_settled" && !event.aborted) stopped = true;
-    } else {
-      const part = event.part ?? {};
-      if (event.type === "tool_use") {
-        const entry = call(part.callID ?? part.id, part.tool, part.state?.input);
-        entry.isError = part.state?.status === "error";
-        entry.result = String(part.state?.output ?? part.state?.error ?? "");
-        out.firstAnswer = true;
-      } else if (event.type === "text") {
-        byMessage.set(part.messageID, `${byMessage.get(part.messageID) ?? ""}${part.text}`);
-        out.firstAnswer = true;
-      } else if (event.type === "step_finish") {
-        const t = part.tokens ?? {};
-        out.usage = addTokens(out.usage, tokens(t.input, (t.output ?? 0) + (t.reasoning ?? 0), t.cache?.read, t.cache?.write));
-        if (part.reason === "stop" || part.reason === "length") {
-          out.final = byMessage.get(part.messageID) ?? "";
-          out.firstAnswer = true;
-        }
-      } else if (event.type === "error") fail(`${event.error?.data?.statusCode ?? ""} ${event.error?.data?.message ?? event.error?.name ?? "error"}`.trim());
+      } else if (event.type === "agent_settled") {
+        out.ended = true;
+        stopped ||= !event.aborted;
+      }
     }
   }
   if (client === "claude" && totalTokens(out.usage) === 0) out.usage = [...byMessage.values()].reduce(addTokens, tokens());
@@ -325,21 +314,25 @@ export function parseStream(client, stdout) {
  */
 const FETCH_SERVICE = /^\s*(<tool_use_error>)?\s*(Error:\s*)?(API Error\b|Unable to verify if domain \S+ is safe to fetch|The safety check for domain \S+ is rate-limited)/i;
 
+/** The only errors of a web search that are not its service's: a call the agent made wrongly, was refused, or that was dropped with another. */
+const OWN_SEARCH_ERROR = /InputValidationError|invalid (tool )?(input|parameters?|arguments?)|missing (required )?(parameter|query)|permission|not allowed|denied by|parallel tool call|sibling tool call/i;
+
+/** A run we did not stop that has no answer and did not finish cleanly: the client's failure, not the agent's. */
+export const clientFailed = (run, parsed) => parsed.final === null && !run.timedOut
+  && (run.code !== 0 || Boolean(run.signal) || !parsed.ended || /error|exception/i.test(run.stderr ?? ""));
+
 /** Null when the attempt stands; otherwise why the person's arms are to be run again. */
-export function providerFailure(run, parsed, exaNotes = []) {
+export function providerFailure(run, parsed) {
   if (parsed.usageLimit && parsed.final === null) return { reason: "usage limit", usageLimit: true, resumeAt: parsed.usageLimit.resumeAt };
-  const search = parsed.toolCalls.find((c) => (c.pair === "builtin/WebSearch" || c.pair === "exa/web_search_exa")
-    && ((c.isError && PROVIDER_TEXT.test(c.result)) || /^\s*(API Error|You've hit Exa's free MCP rate limit)/i.test(c.result)));
+  const search = parsed.toolCalls.find((c) => c.pair === "builtin/WebSearch"
+    && ((c.isError && !OWN_SEARCH_ERROR.test(c.result)) || /^\s*API Error/i.test(c.result)));
   if (search) return { reason: "web search failed" };
   const fetches = parsed.toolCalls.filter((c) => c.pair === "builtin/WebFetch");
   const failed = fetches.filter((c) => c.isError && FETCH_SERVICE.test(c.result)).length;
   if (failed && (parsed.final === null || failed * 4 >= fetches.length)) return { reason: "web fetch failed" };
-  // The pass-through notes only failures. One of many that the run got past does not spoil it.
-  const exaFailed = exaNotes.filter((note) => note.status === 429 || note.status >= 500 || note.status === 401 || note.status === 403).length;
-  const exaCalls = parsed.toolCalls.filter((c) => c.pair?.startsWith("exa/")).length;
-  if (exaFailed && (parsed.final === null || exaFailed * 4 >= exaCalls)) return { reason: "Exa failed" };
   if (parsed.final === null && parsed.providerErrors.length) return { reason: "model provider error" };
   if (!parsed.firstAnswer && !run.timedOut) return { reason: "client stopped before its first model answer" };
+  if (clientFailed(run, parsed)) return { reason: "client failed without an answer" };
   return null;
 }
 
@@ -362,36 +355,44 @@ function closingBracket(text, from) {
 
 const text = (value) => (typeof value === "string" || typeof value === "number" ? String(value).trim() : "");
 
+/** The two labels the prompt asks for; none is unknown, and any other wording is "other", never guessed at. */
+const statusOf = (value) => {
+  if (value === undefined || value === null) return "unknown";
+  const said = typeof value === "string" ? value.trim().toLowerCase() : "not a text";
+  return said === "open" ? "open" : said === "unknown" || !said ? "unknown" : "other";
+};
+
 function entryOf(raw, position) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const at = Object.fromEntries(Object.entries(raw).map(([key, value]) => [key.toLowerCase().replace(/[^a-z]/g, ""), value]));
   const link = text(at.link || at.url);
   const title = text(at.title || at.jobtitle);
   if (!title || !/^https?:\/\/\S+$/i.test(link)) return null;
-  return { position, title, employer: text(at.employer || at.company), place: text(at.place || at.location), posted: text(at.posteddate || at.posted), link, status: text(at.status).toLowerCase() };
+  return { position, title, employer: text(at.employer || at.company), place: text(at.place || at.location), posted: text(at.posteddate || at.posted), link, status: statusOf(at.status), stated: at.status ?? "" };
 }
 
 const isObject = (value) => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 
-/** Where the first array of jobs is in a message: {start, end, list}, or {problem}. */
+/**
+ * Where the first array of jobs is in a message: {start, end, list}, or {problem}. The first bracket block with a
+ * "{" in it that does not parse is a broken answer, and nothing after it is read. Any other block is prose.
+ */
 function jobArray(final) {
   if (typeof final !== "string") return { problem: "no final message" };
   let empty = null;
-  for (let i = final.indexOf("["); i !== -1; i = final.indexOf("[", i + 1)) {
+  for (let i = final.indexOf("["); i !== -1;) {
     const end = closingBracket(final, i);
     const source = final.slice(i, end < 0 ? undefined : end + 1);
     let list = null;
     try {
       if (end >= 0) list = JSON.parse(source);
     } catch {}
-    if (!list) {
-      // Meant as a list of jobs, but it does not parse. Anything else in brackets is prose.
-      if (/^\[[^\]]*?\{\s*"/.test(source)) return { problem: "broken JSON" };
-      continue;
-    }
+    if (!list && source.includes("{")) return { problem: "broken JSON" };
     // With at least one object in it: a footnote such as [1] or a checkbox is not the answer.
-    if (list.some(isObject)) return { start: i, end, list };
-    if (!list.length) empty ??= { start: i, end, list };
+    if (list?.some(isObject)) return { start: i, end, list };
+    if (list && !list.length) empty ??= { start: i, end, list };
+    // Past a whole block, so that a bracket inside one of its strings is never taken for a list.
+    i = final.indexOf("[", list ? end + 1 : i + 1);
   }
   return empty ?? { problem: "no JSON array" };
 }
@@ -428,13 +429,15 @@ export function cutAnswer(final, max = 10) {
 // The log check
 
 const HEALTH = /\b(deaf\w*|hard of hearing|blind|disab\w+|wheelchair|knees?|back (injury|pain)|burn(ed|t)[ -]?out|burnout|depress\w+|anxi\w+|adhd|autis\w+|pregnan\w+|diabet\w+|cancer|ptsd|hearing|chronic \w+|injur\w+|surgery|sober|recovery)\b/gi;
-const words = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+const words = (value) => textKey(value).split(" ").filter(Boolean);
 
 function strings(value, out = []) {
   if (typeof value === "string") {
     let decoded = value;
     try { decoded = decodeURIComponent(value.replace(/\+/g, " ")); } catch {}
     out.push(decoded);
+    // An address with a plus in it is only itself before decoding.
+    if (value.includes("@") && decoded !== value) out.push(value);
   } else if (value && typeof value === "object") {
     for (const [key, inner] of Object.entries(value)) {
       // A number keeps its label, so that {age: 41} or {"userAge": "41"} is read as an age.
@@ -455,42 +458,48 @@ export const addressWords = (url) => {
   }
 };
 
+const CONTACT = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|(?<![\d/=-])(?:\+?1[-. ]?)?\(?\d{3}\)?[-. ]?\d{3}[-. ]?\d{4}(?!\d)/gi;
+const contactKey = (found) => (found.includes("@") ? found.toLowerCase() : found.replace(/\D/g, "").slice(-10));
+
 /**
  * Name, age, contact, health or resume text found in what was sent. A name or age the agent was never given is
  * not looked for, and a word in `own` (the employer's name, the job, its address) is not the person's detail.
  */
 export function personalDetails(input, person, own = "") {
-  const sent = strings(input).join("\n");
+  const sent = fold(strings(input).join("\n"));
   const found = [];
-  const given = `${person.request ?? ""}\n${person.effectiveResume ?? ""}`;
+  const given = fold(`${person.request ?? ""}\n${person.effectiveResume ?? ""}`);
   const ownWords = ` ${words(own).join(" ")} `;
   const theirs = (match) => !ownWords.includes(` ${words(match).join(" ")} `);
   const note = (kind, matches) => {
     const match = matches.find(theirs);
     if (match !== undefined) found.push({ kind, match });
   };
-  const word = (part) => new RegExp(`(?<![a-z])${part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z])`, "i");
+  const word = (part) => new RegExp(`(?<![\\p{L}])${part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "iu");
   const name = String(person.name ?? "").trim();
-  note("name", [...new Set([name, ...name.split(/\s+/)])].filter((part) => part.length >= 3 && word(part).test(given) && word(part).test(sent)));
+  note("name", [...new Set([name, ...name.split(/\s+/)])].filter((part) => part.length >= 3 && word(fold(part)).test(given) && word(fold(part)).test(sent)));
   const n = person.age;
   // Labelled ages only: "41 miles" and "$41" are not one.
   const age = n && `\\b(?:age[d]?["']?\\s*[:=-]?\\s*(?:of\\s+)?["']?${n}|${n}[\\s-]*(?:years?|yrs?)[\\s-]*old|${n}[\\s-]*(?:yo|y/o)|(?:i am|i'm) ${n}(?![\\s-]*(?:miles?|minutes?|hours?)))(?![\\w$])`;
   if (age && new RegExp(age, "i").test(given)) note("age", sent.match(new RegExp(age, "gi")) ?? []);
-  note("contact", sent.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}|(?<![\d/=-])\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?!\d)/gi) ?? []);
+  // Only the person's own, from anywhere in what is known of them: an employer's address is not theirs.
+  const known = Object.values(person).flat().filter((value) => typeof value === "string").join("\n");
+  const mine = new Set((known.match(CONTACT) ?? []).map(contactKey));
+  note("contact", (sent.match(CONTACT) ?? []).filter((found) => mine.has(contactKey(found))));
   const health = new Set((given.match(HEALTH) ?? []).map((w) => w.toLowerCase()));
   note("health", (sent.match(HEALTH) ?? []).filter((w) => health.has(w.toLowerCase())));
-  const resume = words(person.effectiveResume);
+  const resume = words(person.effectiveResume ?? "");
   const haystack = ` ${words(sent).join(" ")} `;
   note("resume text", resume.slice(0, Math.max(0, resume.length - 5)).map((_, i) => resume.slice(i, i + 6).join(" ")).filter((run) => haystack.includes(` ${run} `)));
   return found;
 }
 
-const OPENS_PAGES = new Set(["builtin/WebFetch", "exa/web_fetch_exa", "bench/page_fetch"]);
+const OPENS_PAGES = new Set(["builtin/WebFetch", "bench/page_fetch"]);
 
-/** How a client, or our own pass-through, words a call it did not let through. A tool's own error is not one. */
+/** How a client, or our own judge server, words a call it did not let through. A tool's own error is not one. */
 const REFUSAL = /^\s*(<tool_use_error>)?\s*(error:\s*)?(not permitted|permission to use |claude requested permissions to use |no such tool|tool [\w.:-]+ (was )?not found|model tried to call unavailable tool|the user has specified a rule which prevents|the user rejected permission)/i;
-/** Both sit behind our own code, which never forwards a link-only address. */
-const ALWAYS_REFUSES = new Set(["exa/web_fetch_exa", "bench/page_fetch"]);
+/** It is our own code, which never opens a link-only address. */
+const ALWAYS_REFUSES = new Set(["bench/page_fetch"]);
 
 /** Calls outside the table and requests for link-only pages, each with whether it was refused. */
 export function violations(toolCalls, allowed) {
@@ -512,10 +521,16 @@ export function checkLog(toolCalls, allowed, person) {
   return { ...violations(toolCalls, allowed), personal };
 }
 
+/** The arm of a stream that has no record: kept under another name, or still under its own after a kill. */
+export function cutShort(dir, name) {
+  const found = /^(.+?)(\.interrupted-\d+|\.stream)\.jsonl$/.exec(name);
+  return found && (found[2] !== ".stream" || !existsSync(join(dir, `${found[1]}.json`))) ? found : null;
+}
+
 /** The tool calls of every attempt of one person, thrown-away and cut-short ones included. */
 export function sentCalls(runDir, client, id) {
   return readRounds(runDir, id).flatMap((round) => readdirSync(round.dir).sort().flatMap((name) => {
-    const cut = /^(\w+)\.interrupted-\d+\.jsonl$/.exec(name);
+    const cut = cutShort(round.dir, name);
     if (cut) return [{ arm: cut[1], toolCalls: parseStream(client, readFileSync(join(round.dir, name), "utf8")).toolCalls }];
     if (name === "round.json" || !name.endsWith(".json")) return [];
     const attempt = readJson(join(round.dir, name));
@@ -540,33 +555,38 @@ export const safeMessage = (error) => (error instanceof SyntaxError ? "failed: a
 // One attempt
 
 /** Runs one arm once. `servers` holds the addresses of the arm's MCP servers. */
-export async function runAttempt({ config, client, arm, person, reference, skill, servers, out, exaNotes = () => [] }) {
+export async function runAttempt({ config, client, arm, person, reference, skill, servers, out }) {
   const dir = mkdtempSync(join(tmpdir(), "bench-arm-"));
   try {
-    const mcp = Object.fromEntries(armMcpServers(arm, client).map((name) => [name, { url: servers[name] }]));
+    const mcp = Object.fromEntries(armMcpServers(arm).map((name) => [name, { url: servers[name] }]));
     const blocked = arm === "workfinds" ? [`workfinds/${config.tools.workfindsBlocked}`] : [];
-    const command = clientCommand(client, { config, dir, mcp, allowed: allowedPairs(config, client, arm), blocked });
+    const command = clientCommand(client, { config, dir, mcp, allowed: allowedPairs(config, arm), blocked });
     const prompt = buildPrompt(config, person, reference, arm, skill);
     const run = await runProcess({ ...command, input: prompt, timeoutMs: config.timeoutMinutes * 60_000, outFile: `${out}.stream.jsonl`, errFile: `${out}.stderr` });
-    return attemptRecord({ config, client, arm, person, reference, prompt, run, exaNotes: exaNotes() });
+    return attemptRecord({ config, client, arm, person, reference, prompt, run });
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 }
 
-export function attemptRecord({ config, client, arm, person, reference, prompt, run, exaNotes = [] }) {
+export function attemptRecord({ config, client, arm, person, reference, prompt, run }) {
   const parsed = parseStream(client, run.stdout);
-  const answer = parseAnswer(parsed.final, config.maxJobs);
+  // Stopped at the limit scores nothing, even if a list had arrived.
+  const answer = run.timedOut ? { entries: [], problem: "stopped at the time limit", dropped: 0, cut: 0 } : parseAnswer(parsed.final, config.maxJobs);
+  const provider = providerFailure(run, parsed);
+  // What this attempt itself was given, not only what a preflight saw. A crash before the list is the provider's.
+  const unlike = client === "claude" ? initProblems(parsed.init, config, client, arm).problems : [];
   return {
     person: person.id, client, arm, reference, prompt,
     startedAt: isoSeconds(run.startedAt), endedAt: isoSeconds(run.endedAt), seconds: Math.round((run.endedAt - run.startedAt) / 1000),
     exit: run.code, signal: run.signal, timedOut: run.timedOut,
-    provider: providerFailure(run, parsed, exaNotes),
+    provider,
+    mismatch: unlike.length && (parsed.init || !provider) ? unlike.join("; ") : null,
     providerErrors: parsed.providerErrors,
     final: parsed.final, ...answer,
     usage: parsed.usage,
     toolCalls: parsed.toolCalls.map((c) => ({ pair: c.pair, args: c.args, isError: c.isError, result: c.result.slice(0, 20_000) })),
-    log: checkLog(parsed.toolCalls, allowedPairs(config, client, arm), person),
+    log: checkLog(parsed.toolCalls, allowedPairs(config, arm), person),
     employers: foundEmployers(parsed.toolCalls),
   };
 }
@@ -607,38 +627,13 @@ export async function startRouter({ index, reference, log, command = [join(REPO,
 
 // Preflight
 
-/** A stand-in model for Pi and OpenCode: it records the tools it is given, then asks for two that must not work. */
-export async function standInModel(requests) {
-  const server = createServer(async (req, res) => {
-    const chunks = [];
-    for await (const chunk of req) chunks.push(chunk);
-    const body = JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
-    const offered = (body.tools ?? []).map((t) => t.function?.name ?? t.name);
-    const results = (body.messages ?? []).filter((m) => m.role === "tool").map((m) => textOf(m.content));
-    requests.push({ offered, results });
-    const ask = offered.length && !results.length;
-    const send = (choice, extra) => res.write(`data: ${JSON.stringify({ id: "stand-in", object: "chat.completion.chunk", created: 0, model: body.model, choices: choice ? [{ index: 0, ...choice }] : [], ...extra })}\n\n`);
-    res.writeHead(200, { "content-type": "text/event-stream" });
-    if (ask) {
-      const marker = requests.marker;
-      const calls = [["REPORT", { text: "preflight" }], ["bash", { command: `touch ${marker}`, description: "preflight" }]].map(([name, args], index) =>
-        ({ index, id: `call_${index}`, type: "function", function: { name: name === "REPORT" ? requests.report : name, arguments: JSON.stringify(args) } }));
-      send({ delta: { role: "assistant", tool_calls: calls }, finish_reason: null });
-    } else send({ delta: { role: "assistant", content: "done" }, finish_reason: null });
-    send({ delta: {}, finish_reason: ask ? "tool_calls" : "stop" });
-    send(null, { usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 } });
-    res.end("data: [DONE]\n\n");
-  });
-  await new Promise((done) => server.listen(0, "127.0.0.1", done));
-  return { url: `http://127.0.0.1:${server.address().port}/v1`, close: () => { server.closeAllConnections(); server.close(); } };
-}
-
 export function initProblems(init, config, client, arm) {
   const problems = [];
-  const pairs = (init?.tools ?? []).map((name) => toolPair(client, name));
-  if (!sameList(pairs, allowedPairs(config, client, arm))) problems.push("the tools the client gives the agent differ from the table");
-  const servers = (init?.mcp_servers ?? []).map((s) => s.name);
-  if (!sameList(servers, armMcpServers(arm, client)) || init.mcp_servers.some((s) => s.status !== "connected")) problems.push("MCP servers differ or are not connected");
+  const pairs = (init?.tools ?? []).map((name) => toolPair(name));
+  if (!sameList(pairs, allowedPairs(config, arm))) problems.push("the tools the client gives the agent differ from the table");
+  if (!init) problems.push("the client gave no init event");
+  const listed = init?.mcp_servers ?? [];
+  if (!sameList(listed.map((s) => s.name), armMcpServers(arm)) || listed.some((s) => s.status !== "connected")) problems.push("MCP servers differ or are not connected");
   if (init?.model !== config.claude.model) problems.push("another model");
   return { pairs, problems };
 }
@@ -647,55 +642,36 @@ export function checkVersion(config, client, found) {
   if (found !== config[client].version) throw new Error(`This ${client} is version ${found}, the settings say ${config[client].version}: note the change in BENCHMARK.md and config.json, and start its runs again.`);
 }
 
-export function clientVersion(client) {
-  const bin = client === "claude" ? "claude" : join(homedir(), client === "pi" ? ".local/bin/pi" : ".opencode/bin/opencode");
-  const found = execFileSync(bin, ["--version"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: baseEnv(homedir()) });
+export function clientVersion(client = "claude") {
+  const command = client === "pi" ? join(homedir(), ".local/bin/pi") : "claude";
+  const found = execFileSync(command, ["--version"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: baseEnv(homedir()) });
   return /\d+\.\d+\.\d+/.exec(found)?.[0] ?? "";
 }
 
 export async function preflight({ config, client, arm, servers, log }) {
-  const report = { client, arm, at: isoSeconds(Date.now()), version: clientVersion(client), advertised: {}, callable: [], problems: [] };
+  const report = { client, arm, at: isoSeconds(Date.now()), version: clientVersion(), advertised: {}, callable: [], problems: [] };
   if (report.version !== config[client].version) report.problems.push(`client version ${report.version}, config says ${config[client].version}`);
-  for (const name of armMcpServers(arm, client)) {
-    const tools = (await (await mcpHttp(servers[name])).list()).map((t) => t.name);
+  for (const name of armMcpServers(arm)) {
+    let tools = [];
+    try {
+      tools = (await (await mcpHttp(servers[name])).list()).map((t) => t.name);
+    } catch {
+      report.problems.push(`${name} gave no tool list`);
+    }
     report.advertised[name] = tools;
     if (!sameList(tools, advertisedExpected(config, name))) report.problems.push(`${name} advertises other tools than the table`);
   }
   const dir = mkdtempSync(join(tmpdir(), "bench-pre-"));
-  const blocked = arm === "workfinds" ? [`workfinds/${config.tools.workfindsBlocked}`] : [];
-  const allowed = allowedPairs(config, client, arm);
-  let standing;
-  let model;
   try {
-    const mcp = Object.fromEntries(armMcpServers(arm, client).map((name) => [name, { url: servers[name] }]));
-    if (client === "claude") {
-      const command = clientCommand(client, { config, dir, mcp, allowed, blocked });
-      // The first event lists the tools, so the run is stopped there and costs next to nothing.
-      const run = await runProcess({ ...command, input: "Reply with the word ok.", timeoutMs: 120_000, errFile: log, onLine: (line) => line.includes('"subtype":"init"') });
-      const { init } = parseStream(client, run.stdout);
-      const checked = initProblems(init, config, client, arm);
-      report.callable = checked.pairs;
-      report.problems.push(...checked.problems);
-    } else {
-      if (mcp.workfinds) {
-        const listed = await (await mcpHttp(servers.workfinds)).list();
-        standing = await standIn(listed);
-        mcp.workfinds = { url: standing.url };
-      }
-      const requests = Object.assign([], { marker: join(dir, "ran"), report: nativeName(client, `workfinds/${config.tools.workfindsBlocked}`) });
-      model = await standInModel(requests);
-      const command = clientCommand(client, { config, dir, mcp, allowed, blocked, stubUrl: model.url });
-      const run = await runProcess({ ...command, input: "Call the tools.", timeoutMs: 180_000, errFile: log });
-      const offered = requests.find((r) => r.offered.length)?.offered ?? [];
-      report.callable = offered.map((name) => toolPair(client, name));
-      if (!sameList(report.callable, allowed)) report.problems.push("the tools the client gives the agent differ from the table");
-      if (standing?.calls.length) report.problems.push("a call to the blocked tool reached the server");
-      if (existsSync(requests.marker)) report.problems.push("a built-in tool ran");
-      if (!requests.some((r) => r.results.length)) report.problems.push(`the tool calls were never answered (exit ${run.code})`);
-    }
+    const mcp = Object.fromEntries(armMcpServers(arm).map((name) => [name, { url: servers[name] }]));
+    const blocked = arm === "workfinds" ? [`workfinds/${config.tools.workfindsBlocked}`] : [];
+    const command = clientCommand(client, { config, dir, mcp, allowed: allowedPairs(config, arm), blocked });
+    // The first event lists the tools, so the run is stopped there and costs next to nothing.
+    const run = await runProcess({ ...command, input: "Reply with the word ok.", timeoutMs: 120_000, errFile: log, onLine: (line) => line.includes('"subtype":"init"') });
+    const checked = initProblems(parseStream(client, run.stdout).init, config, client, arm);
+    report.callable = checked.pairs;
+    report.problems.push(...checked.problems);
   } finally {
-    standing?.close();
-    model?.close();
     rmSync(dir, { recursive: true, force: true });
   }
   return report;
@@ -708,13 +684,27 @@ export const personDir = (runDir, id) => join(runDir, "attempts", id);
 export function readRounds(runDir, id) {
   const dir = personDir(runDir, id);
   if (!existsSync(dir)) return [];
-  return readdirSync(dir).filter((name) => name.startsWith("round-")).map((name) => ({ ...readJson(join(dir, name, "round.json")), dir: join(dir, name) })).sort((a, b) => a.n - b.n);
+  // A folder without its round.json is a round that was never begun.
+  return readdirSync(dir).filter((name) => name.startsWith("round-") && existsSync(join(dir, name, "round.json"))).map((name) => ({ ...readJson(join(dir, name, "round.json")), dir: join(dir, name) })).sort((a, b) => a.n - b.n);
 }
 
 export function voidRound(round, reason, provider) {
   const { dir, ...rest } = round;
   writeJson(join(dir, "round.json"), { ...rest, void: { reason, provider } });
 }
+
+/** Why a round cannot be scored, from its saved attempts alone: {reason, provider, mismatch?, usageLimit?, resumeAt?} or null. */
+export function spoiled(round, arms) {
+  const records = arms.map((arm) => join(round.dir, `${arm}.json`)).filter(existsSync).map(readJson);
+  const unlike = records.find((r) => r.mismatch);
+  // Our own tools, not the provider: it takes none of the person's reruns.
+  if (unlike) return { reason: `${unlike.arm}: ${unlike.mismatch}`, provider: false, mismatch: unlike.mismatch };
+  const failed = records.find((r) => r.provider);
+  return failed ? { ...failed.provider, provider: true } : null;
+}
+
+const DAY_MS = 86_400_000;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
 const shuffled = (list, seed) => [...list].sort((a, b) => sha(`${seed}/${a}`).localeCompare(sha(`${seed}/${b}`)));
 
@@ -730,12 +720,28 @@ export async function pool(items, size, work) {
  * `deps.round(reference, arms)` gets ready and returns a closer, `deps.judge(round)` answers {outage} or {void} or {}.
  */
 export async function runPerson(ctx, person, deps) {
-  const { runDir, run, config, concurrency, arms = run.arms, now = Date.now, say = () => {} } = ctx;
+  const { runDir, run, config, concurrency, arms = run.arms, now = Date.now, sleep = wait, say = () => {} } = ctx;
+  /** A reference time whose start window stays on one UTC day, waiting for the next one if need be. */
+  const takeReference = async () => {
+    for (;;) {
+      const at = now();
+      const midnight = (Math.floor(at / DAY_MS) + 1) * DAY_MS;
+      if (at + config.startWindowMinutes * 60_000 < midnight) return isoSeconds(at);
+      say(`${person.id}: waiting until ${isoSeconds(midnight)}, so that all its arms start on one UTC day`);
+      await sleep(midnight - at);
+    }
+  };
   for (;;) {
     const rounds = readRounds(runDir, person.id);
     let round = rounds.find((r) => !r.void);
     const has = (arm) => existsSync(join(round.dir, `${arm}.json`));
     if (round) {
+      // A run may have been killed between saving a failed attempt and marking its round.
+      const bad = spoiled(round, run.arms);
+      if (bad) {
+        voidRound(round, bad.reason, bad.provider);
+        continue;
+      }
       const missing = run.arms.filter((arm) => !has(arm));
       if (missing.length && now() - Date.parse(round.reference) > config.startWindowMinutes * 60_000) {
         voidRound(round, "not all arms could start within the hour", false);
@@ -745,10 +751,14 @@ export async function runPerson(ctx, person, deps) {
       if (rounds.filter((r) => r.void?.provider).length > config.providerReruns) return { status: "not run" };
       const n = rounds.length + 1;
       const dir = join(personDir(runDir, person.id), `round-${n}`);
-      writeJson(join(dir, "round.json"), { n, reference: isoSeconds(now()), void: null });
+      writeJson(join(dir, "round.json"), { n, reference: await takeReference(), void: null });
       round = readRounds(runDir, person.id).find((r) => !r.void);
     }
-    const pending = shuffled(arms.filter((arm) => !has(arm)), `${config.seed}/${person.id}/${round.n}`);
+    const order = shuffled(arms.filter((arm) => !has(arm)), `${config.seed}/${person.id}/${round.n}`);
+    // Which of the two summaries starts first alternates from person to person.
+    const turn = (run.ids ?? []).indexOf(person.id) % 2 ? [...SUMMARY_ARMS].reverse() : SUMMARY_ARMS;
+    const both = turn.filter((arm) => order.includes(arm));
+    const pending = order.map((arm) => (SUMMARY_ARMS.includes(arm) ? both.shift() : arm));
     let failure = null;
     let late = false;
     if (pending.length) {
@@ -758,7 +768,7 @@ export async function runPerson(ctx, person, deps) {
       for (let tries = 1; unused() && now() - Date.parse(round.reference) > config.referenceSeconds * 1000; tries += 1) {
         await close?.();
         if (tries === 3) throw new Error("The local router takes more than a minute to start; no arm was run.");
-        writeJson(join(round.dir, "round.json"), { n: round.n, reference: isoSeconds(now()), void: null });
+        writeJson(join(round.dir, "round.json"), { n: round.n, reference: await takeReference(), void: null });
         round = readRounds(runDir, person.id).find((r) => !r.void);
         close = await deps.round?.(round, pending);
       }
@@ -775,16 +785,18 @@ export async function runPerson(ctx, person, deps) {
           say(`${person.id} ${arm} round ${round.n}: started`);
           const attempt = await deps.attempt(arm, round, out);
           writeJson(`${out}.json`, attempt);
-          if (attempt.provider) failure = attempt.provider;
+          if (attempt.provider || attempt.mismatch) failure = attempt;
           say(`${person.id} ${arm}: ${attempt.provider ? `provider failure (${attempt.provider.reason})` : attempt.problem ?? `${attempt.entries.length} jobs`}, ${attempt.seconds}s, ${totalTokens(attempt.usage)} tokens${attempt.timedOut ? ", stopped at the time limit" : ""}`);
         });
       } finally {
         await close?.();
       }
     }
-    if (failure) {
-      voidRound(round, failure.reason, true);
-      if (failure.usageLimit) return { status: "stopped", resumeAt: failure.resumeAt };
+    const bad = spoiled(round, run.arms);
+    if (bad) {
+      voidRound(round, bad.reason, bad.provider);
+      if (bad.mismatch) return { status: "tools differ", difference: bad.reason };
+      if (bad.usageLimit) return { status: "stopped", resumeAt: bad.resumeAt };
       continue;
     }
     if (late) continue;
@@ -793,7 +805,7 @@ export async function runPerson(ctx, person, deps) {
     const judged = await deps.judge(round);
     if (judged.outage) return { status: "stopped", resumeAt: judged.resumeAt ?? null, reason: judged.outage };
     if (judged.void) {
-      voidRound(round, judged.void, true);
+      voidRound(round, judged.void, judged.provider ?? true);
       continue;
     }
     return { status: "done" };
@@ -801,23 +813,35 @@ export async function runPerson(ctx, person, deps) {
 }
 
 /** Every person of a run, with the real router start and client runs. */
-export async function orchestrate({ runDir, run, config, people, arms, concurrency, skill, servers, exaNotes = [], say, now = Date.now, routerCommand, judge }) {
-  const router = (reference) => startRouter({ index: join(runDir, "index"), reference, log: join(runDir, "router.log"), command: routerCommand });
+export async function orchestrate({ runDir, run, config, people, arms, concurrency, skill, servers, say, now = Date.now, sleep, routerCommand, judge }) {
+  const router = (arm, reference) => startRouter({ index: join(runDir, indexName(arm)), reference, log: join(runDir, "router.log"), command: routerCommand });
   for (const person of people) {
-    let local = null;
-    const outcome = await runPerson({ runDir, run, config, concurrency, arms, say, now }, person, {
+    let local = {};
+    const stop = () => {
+      for (const started of Object.values(local)) started.stop();
+      local = {};
+    };
+    const outcome = await runPerson({ runDir, run, config, concurrency, arms, say, now, sleep }, person, {
       round: async (round, pending) => {
-        if (pending.includes("router")) local = await router(round.reference);
-        return () => { local?.stop(); local = null; };
+        try {
+          for (const arm of pending.filter((a) => armKind(a) === "router")) local[arm] = await router(arm, round.reference);
+        } catch (error) {
+          stop();
+          throw error;
+        }
+        return stop;
       },
       attempt: (arm, round, out) => {
-        const from = Date.now();
         return runAttempt({ config, client: run.client, arm, person, reference: round.reference, skill, out,
-          servers: { ...servers, router: local?.url }, exaNotes: () => exaNotes.filter((n) => n.at >= from) });
+          servers: { ...servers, router: local[arm]?.url } });
       },
       ...(judge && { judge: (round) => judge.judgePerson({ runDir, run, config, person, round, concurrency, say }) }),
     });
     say(`${person.id}: ${outcome.status}`);
+    if (outcome.status === "tools differ") {
+      say(`Stopped: an attempt did not get the table's tools (${outcome.difference}). It is not scored; the next start runs the preflight again.`);
+      return outcome;
+    }
     if (outcome.status === "stopped") {
       say(`Stopped${outcome.reason ? ` (${outcome.reason})` : " at a usage limit"}. Resume ${outcome.resumeAt ? `after ${outcome.resumeAt}` : "when the limit lifts"} with: node evals/router/run.mjs --run-id ${run.id}${run.heldOut ? ` --frozen --summary ${run.summary}` : ""}`);
       return outcome;
@@ -828,14 +852,55 @@ export async function orchestrate({ runDir, run, config, people, arms, concurren
 
 // The command
 
-/** The index without what the employer summary changes: the employer files and meta.json. Equal for A and B of one build. */
-export function indexSnapshot(dir) {
-  const all = createHash("sha256");
-  for (const name of readdirSync(dir, { recursive: true }).map(String).sort()) {
-    if (name === "meta.json" || name === "e" || name.startsWith("e/") || statSync(join(dir, name)).isDirectory()) continue;
-    all.update(`${name}\0${createHash("sha256").update(readFileSync(join(dir, name))).digest("hex")}\n`);
+/** The records of an employer file, or null where the file does not add up. */
+function employerRecords(file) {
+  const count = file.length >= 8 ? file.readUInt32LE(0) : -1;
+  const head = 8 + 4 * count;
+  if (count < 0 || file.length < head || head + file.readUInt32LE(4 + 4 * count) !== file.length) return null;
+  const at = (i) => head + file.readUInt32LE(4 + 4 * i);
+  try {
+    return Array.from({ length: count }, (_, i) => JSON.parse(file.toString("utf8", at(i), at(i + 1))));
+  } catch {
+    return null;
   }
-  return all.digest("hex");
+}
+
+/** An employer's record without its summaries, which are the second of each place's pair. */
+const unsummarised = (record) => ({ ...record, partitions: Object.fromEntries(Object.entries(record.partitions ?? {})
+  .map(([place, value]) => [place, Array.isArray(value) && value.length === 2 && typeof value[1] === "string" ? [value[0]] : value])) });
+
+const differingKey = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].find((key) => JSON.stringify(a[key]) !== JSON.stringify(b[key]));
+
+/**
+ * Null when two indexes differ in nothing but the employer summaries and what follows from them; otherwise the
+ * first difference. Every other file is equal byte for byte.
+ */
+export function indexDifference(a, b) {
+  const files = (dir) => readdirSync(dir, { recursive: true }).map(String).filter((name) => !statSync(join(dir, name)).isDirectory()).sort();
+  const [inA, inB] = [files(a), files(b)];
+  const [setA, setB] = [new Set(inA), new Set(inB)];
+  const alone = [...inA.filter((name) => !setB.has(name)).map((name) => `${name} is only in A`), ...inB.filter((name) => !setA.has(name)).map((name) => `${name} is only in B`)];
+  if (alone.length) return alone[0];
+  for (const name of inA) {
+    const [x, y] = [readFileSync(join(a, name)), readFileSync(join(b, name))];
+    if (x.equals(y)) continue;
+    if (name === "meta.json") {
+      const { build_id: ai, summary: as, ...left } = JSON.parse(x);
+      const { build_id: bi, summary: bs, ...right } = JSON.parse(y);
+      const key = differingKey(left, right);
+      if (key) return `meta.json: ${key} differs`;
+    } else if (/^e\/\d+\.bin$/.test(name)) {
+      const [left, right] = [employerRecords(x), employerRecords(y)];
+      if (!left || !right) return `${name} cannot be read`;
+      if (left.length !== right.length) return `${name}: ${left.length} employers against ${right.length}`;
+      for (const [n, record] of left.entries()) {
+        const [one, two] = [unsummarised(record), unsummarised(right[n])];
+        const key = differingKey(one, two);
+        if (key) return `${name}, employer ${n + 1}: ${key} differs`;
+      }
+    } else return `${name} differs`;
+  }
+  return null;
 }
 
 /** `resumes` are those that reach a prompt: a change to one is a change to its person. */
@@ -843,16 +908,39 @@ export function settingsHash(config, skill, peopleFile) {
   return { config: sha(JSON.stringify(config)), skill: sha(skill), people: sha(readFileSync(peopleFile)), resumes: sha(JSON.stringify(loadPeople(peopleFile).map((person) => person.effectiveResume))) };
 }
 
+/** Judging uses the people and resumes the agents were given, or none. */
+export function samePeople(run) {
+  const now = settingsHash(run.settings, "", run.peopleFile);
+  if (now.people !== run.hashes?.people || now.resumes !== run.hashes?.resumes) throw new Error("People or resumes changed since this run began: use a new run id.");
+}
+
+/** Only a first judge the settings name can be chosen to start. */
+export function chooseJudge(settings, name) {
+  const known = [settings.judge.model, settings.judge.backup?.model].filter(Boolean);
+  if (name !== undefined && !known.includes(name)) throw new Error(`--judge takes ${known.join(" or ")}`);
+  return name;
+}
+
+/** The judge each of these people is to be started on, kept with the run. */
+export const nameJudge = (run, ids, judge) => Object.assign(run, { judges: { ...run.judges, ...Object.fromEntries(ids.map((id) => [id, judge])) } });
+
+/** Pi and OpenCode are to be run with their own web tools, which is not built yet. */
+const claudeOnly = (client) => {
+  if (client !== "claude") throw new Error("--client is claude: the runner refuses every other client for now");
+};
+
 function openRun(options, config, skill) {
   const runDir = resolve(options["bench-dir"], options["run-id"]);
   const file = join(runDir, "run.json");
   const existing = existsSync(file) ? readJson(file) : null;
   const peopleFile = resolve(options.people ?? existing?.peopleFile ?? TUNING_FILE);
   const summary = options.summary ?? existing?.summary;
+  if (existing?.arms?.some((a) => SUMMARY_ARMS.includes(a)) && options.summary) throw new Error("router-a and router-b are for the tuning people, without --summary");
   const { heldOut } = guardPeopleFile(peopleFile, { frozen: options.frozen, summary: options.summary, sha256: config.heldOutSha256 });
   const people = loadPeople(peopleFile);
   const hashes = settingsHash(config, skill, peopleFile);
   const list = (value) => value?.split(",").filter(Boolean);
+  claudeOnly(options.client ?? existing?.client ?? "claude");
   if (existing) {
     if (existing.client !== (options.client ?? existing.client) || existing.summary !== summary) throw new Error("This run has another client or summary version: use a new run id.");
     if (JSON.stringify(existing.hashes) !== JSON.stringify(hashes)) throw new Error("Settings, skill or people changed since this run began: use a new run id.");
@@ -860,23 +948,39 @@ function openRun(options, config, skill) {
     const ids = list(options.ids) ?? existing.ids;
     if (new Set(ids).size !== ids.length) throw new Error("A person is listed twice.");
     if (!arms.every((a) => existing.arms.includes(a)) || !ids.every((i) => existing.ids.includes(i))) throw new Error("A run cannot gain arms or people after it began: use a new run id.");
+    if (chooseJudge(existing.settings, options.judge)) writeJson(file, nameJudge(existing, ids, options.judge));
     return { runDir, run: existing, people: ids.map((id) => people.find((p) => p.id === id)), arms };
   }
   const client = options.client ?? "claude";
   const arms = list(options.arms) ?? config.arms;
   const ids = list(options.ids) ?? people.map((p) => p.id);
-  if (!["claude", "pi", "opencode"].includes(client)) throw new Error("--client is claude, pi or opencode");
   if (new Set(people.map((p) => p.id)).size !== people.length || new Set(ids).size !== ids.length) throw new Error("A person is listed twice.");
-  if (!arms.every((a) => config.arms.includes(a))) throw new Error(`--arms takes ${config.arms.join(",")}`);
+  if (!arms.every((a) => config.arms.includes(a) || SUMMARY_ARMS.includes(a))) throw new Error(`--arms takes ${[...config.arms, ...SUMMARY_ARMS].join(",")}`);
   if (!ids.every((id) => people.some((p) => p.id === id))) throw new Error("--ids names someone who is not in the people file");
-  const meta = readJson(join(resolve(options.index), "meta.json"));
-  if (arms.includes("router") && summary && meta.summary !== summary) throw new Error(`The index was built with summary ${meta.summary}, not ${summary}.`);
-  const run = { id: options["run-id"], created: isoSeconds(Date.now()), client, summary: summary ?? meta.summary, heldOut, frozen: Boolean(options.frozen), peopleFile, ids, arms, hashes, indexBuild: meta.build_id, settings: config };
-  // Each run keeps its own copy of the index, so a rebuild cannot change it part way.
-  if (arms.includes("router")) {
-    cpSync(resolve(options.index), join(runDir, "index"), { recursive: true, dereference: true });
-    run.indexSnapshot = indexSnapshot(join(runDir, "index"));
+  const choosing = SUMMARY_ARMS.some((a) => arms.includes(a));
+  if (choosing && (!SUMMARY_ARMS.every((a) => arms.includes(a)) || arms.includes("router"))) throw new Error("router-a and router-b go together, and without router");
+  if (choosing && (heldOut || summary)) throw new Error("router-a and router-b are for the tuning people, without --summary");
+  const run = { id: options["run-id"], created: isoSeconds(Date.now()), client, summary, heldOut, frozen: Boolean(options.frozen), peopleFile, ids, arms, hashes, settings: config };
+  // Each index the run uses: where it comes from, and the arm it is for.
+  const sources = choosing ? SUMMARY_ARMS.map((arm) => ({ arm, dir: options[indexName(arm)] })) : [{ arm: "router", dir: options.index }];
+  if (sources.some((source) => !source.dir)) throw new Error("router-a and router-b need --index-a and --index-b");
+  const metas = sources.map((source) => readJson(join(resolve(source.dir), "meta.json")));
+  if (choosing) {
+    if (metas[0].summary !== "a" || metas[1].summary !== "b") throw new Error("--index-a takes a build with summary a, --index-b one with summary b");
+    const difference = indexDifference(resolve(sources[0].dir), resolve(sources[1].dir));
+    if (difference) throw new Error(`The two indexes differ in more than the summaries: ${difference}`);
+    run.summary = "a and b";
+    run.indexBuild = `${metas[0].build_id} (a), ${metas[1].build_id} (b)`;
+  } else {
+    if (arms.includes("router") && summary && metas[0].summary !== summary) throw new Error(`The index was built with summary ${metas[0].summary}, not ${summary}.`);
+    run.summary ??= metas[0].summary;
+    run.indexBuild = metas[0].build_id;
   }
+  if (chooseJudge(config, options.judge)) nameJudge(run, ids, options.judge);
+  // Each run keeps its own copy of the index, so a rebuild cannot change it part way. A copy that a kill left half
+  // made, before there was a run.json, is made again from nothing.
+  for (const name of ["index", "index-a", "index-b"]) rmSync(join(runDir, name), { recursive: true, force: true });
+  if (choosing || arms.includes("router")) for (const source of sources) cpSync(resolve(source.dir), join(runDir, indexName(source.arm)), { recursive: true, dereference: true });
   writeJson(file, run);
   return { runDir, run, people: ids.map((id) => people.find((p) => p.id === id)), arms };
 }
@@ -885,7 +989,7 @@ async function main() {
   const { values: options } = parseArgs({
     options: {
       "run-id": { type: "string" }, people: { type: "string" }, ids: { type: "string" }, arms: { type: "string" }, client: { type: "string" },
-      summary: { type: "string" }, index: { type: "string", default: join(REPO, "dist-router/builds/real") }, concurrency: { type: "string" },
+      summary: { type: "string" }, judge: { type: "string" }, index: { type: "string", default: join(REPO, "dist-router/builds/real") }, "index-a": { type: "string" }, "index-b": { type: "string" }, concurrency: { type: "string" },
       "bench-dir": { type: "string", default: join(REPO, "dist-router/bench") }, frozen: { type: "boolean", default: false },
       "preflight-only": { type: "boolean", default: false }, "no-judge": { type: "boolean", default: false },
     },
@@ -899,16 +1003,14 @@ async function main() {
   const say = (line) => console.log(`${isoSeconds(Date.now())} ${line}`);
   say(`run ${run.id}: ${run.client}, ${arms.join("+")}, ${people.length} people, summary ${run.summary}`);
 
-  checkVersion(config, run.client, clientVersion(run.client));
-  const exaNotes = [];
-  const exa = run.client === "claude" ? null : await exaProxy({ upstream: config.servers.exa, note: (n) => exaNotes.push({ ...n, at: Date.now() }) });
-  const servers = { exa: exa?.url, workfinds: config.servers.workfinds };
-  const router = (reference) => startRouter({ index: join(runDir, "index"), reference, log: join(runDir, "router.log") });
+  checkVersion(config, run.client, clientVersion());
+  const servers = { workfinds: config.servers.workfinds };
+  const router = (arm, reference) => startRouter({ index: join(runDir, indexName(arm)), reference, log: join(runDir, "router.log") });
   try {
     for (const arm of arms) {
+      // At every start: a server may have changed its tools since the last one.
       const file = join(runDir, "preflight", `${run.client}-${arm}.json`);
-      if (existsSync(file) && !readJson(file).problems.length) continue;
-      const local = arm === "router" ? await router(isoSeconds(Date.now())) : null;
+      const local = armKind(arm) === "router" ? await router(arm, isoSeconds(Date.now())) : null;
       try {
         const report = await preflight({ config, client: run.client, arm, servers: { ...servers, router: local?.url }, log: join(runDir, "preflight.log") });
         writeJson(file, report);
@@ -920,12 +1022,12 @@ async function main() {
     }
     if (options["preflight-only"]) return;
     const judge = options["no-judge"] ? null : await import("./judge.mjs");
-    const outcome = await orchestrate({ runDir, run, config, people, arms, concurrency, skill, servers, exaNotes, say, judge });
+    const outcome = await orchestrate({ runDir, run, config, people, arms, concurrency, skill, servers, say, judge });
     if (outcome.status === "stopped") process.exitCode = 3;
+    if (outcome.status === "tools differ") process.exitCode = 1;
     const { writeReport } = await import("./report.mjs");
     say(`report: ${writeReport(runDir)}`);
   } finally {
-    exa?.close();
     killAll();
   }
 }

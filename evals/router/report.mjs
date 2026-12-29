@@ -1,20 +1,23 @@
 // From saved attempts and judgments to scores, the bar, the summary choice and report.md. The script decides, not the judge.
-import { existsSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { allowedPairs, personDir, readJson, readRounds, sentCalls, totalTokens, TUNING_FILE, violations } from "./run.mjs";
+import { allowedPairs, SUMMARY_ARMS, personDir, readJson, readRounds, cutShort, sentCalls, textKey, totalTokens, TUNING_FILE, violations } from "./run.mjs";
 
 const DAY = 86_400_000;
 
 /** A date with no time counts as 12:00 UTC that day. */
 export function parsePosted(value) {
   if (typeof value !== "string") return null;
-  const found = /^(\d{4}-\d{2}-\d{2})(T\d{2}:\d{2}Z)?$/.exec(value);
+  const found = /^(\d{4}-\d{2}-\d{2})(?:(T\d{2}:\d{2})(?::[0-5]\d(?:\.\d+)?)?Z)?$/.exec(value);
   if (!found) return null;
-  const ms = Date.parse(`${found[1]}${found[2] ?? "T12:00Z"}`);
+  const ms = Date.parse(`${found[1]}${found[2] ?? "T12:00"}Z`);
   return Number.isNaN(ms) || new Date(ms).toISOString().slice(0, 10) !== found[1] ? null : ms;
 }
+
+/** Seconds and their fractions are accepted and dropped. */
+export const cutPosted = (value) => (typeof value === "string" ? value.replace(/(T\d{2}:\d{2}):\d{2}(\.\d+)?Z$/, "$1Z") : value);
 
 export function checksOf(judgment, reference, recentDays = 14) {
   const posted = parsePosted(judgment.posted);
@@ -27,8 +30,8 @@ export function checksOf(judgment, reference, recentDays = 14) {
     settled: judgment.open !== "unsettled",
     musts: judgment.open !== "unsettled" && !judgment.musts.some((m) => m.result === "conflicts"),
     silent: judgment.musts.filter((m) => m.result === "silent").map((m) => m.must),
-    recent: age !== null && age <= recentDays * DAY,
-    within48h: age !== null && age <= 2 * DAY,
+    recent: judgment.open !== "unsettled" && age !== null && age <= recentDays * DAY,
+    within48h: judgment.open !== "unsettled" && age !== null && age <= 2 * DAY,
   };
 }
 
@@ -60,8 +63,21 @@ export function normalizeUrl(url) {
 }
 
 const hostOf = (url) => (URL.canParse(url) ? new URL(url).host : url);
-const plain = (value) => String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+/** Initials are one word however they are dotted: D.C., D. C. and DC. */
+const initials = (value) => String(value ?? "").replace(/(?<![\p{L}\p{N}])(?:\p{L}\.\s?)+\p{L}(?![\p{L}\p{N}])/gu, (found) => found.replace(/[.\s]/g, ""));
+const plain = (value) => textKey(initials(value));
+const titleKey = (title) => textKey(initials(title), { signs: true });
 export const employerKey = (name) => plain(name).replace(/^the (?=.)/, "").replace(/( (inc|llc|ltd|corp|corporation|co|company|incorporated))+$/, "");
+
+/** A requisition number as written, without a label in front of it. */
+export function requisitionKey(value) {
+  const label = /^(?:(?:job|req(?:uisition)?|posting|position|ref(?:erence)?)(?![a-z])\s*(?:(?:id|no|number|num|code)(?![a-z]))?|id(?![a-z])|#)[\s:#.\-]*/;
+  let key = String(value ?? "").normalize("NFKC").toLowerCase().trim();
+  // Never to nothing: a label alone is kept as it is.
+  for (let next = key.replace(label, ""); next && next !== key; next = key.replace(label, "")) key = next;
+  return key;
+}
+const bare = (requisition) => requisition.replace(/[^\p{L}\p{M}\p{N}]+/gu, "");
 
 const STATES = Object.fromEntries(("alabama al,alaska ak,arizona az,arkansas ar,california ca,colorado co,connecticut ct,delaware de,district of columbia dc,florida fl,georgia ga,hawaii hi,idaho id,"
   + "illinois il,indiana in,iowa ia,kansas ks,kentucky ky,louisiana la,maine me,maryland md,massachusetts ma,michigan mi,minnesota mn,mississippi ms,missouri mo,montana mt,nebraska ne,nevada nv,"
@@ -69,28 +85,50 @@ const STATES = Object.fromEntries(("alabama al,alaska ak,arizona az,arkansas ar,
   + "tennessee tn,texas tx,utah ut,vermont vt,virginia va,washington wa,west virginia wv,wisconsin wi,wyoming wy,puerto rico pr")
   .split(",").map((pair) => [pair.slice(0, pair.lastIndexOf(" ")), pair.slice(pair.lastIndexOf(" ") + 1)]));
 
+// Longest first, so that West Virginia is not Virginia.
+const STATE_NAMES = new RegExp(`(?<= )(?:${Object.keys(STATES).sort((a, b) => b.length - a.length).join("|")})(?= )`, "g");
+
 export function placeKey(place) {
   const parts = String(place ?? "").split(",").map((part) => plain(part).replace(/\b\d{5}( \d{4})?$/, "").trim())
-    .filter((part) => part && !["us", "usa", "united states"].includes(part));
+    .filter((part) => part && !["us", "usa", "united states", "united states of america"].includes(part));
   return parts.map((part, i) => (i > 0 ? STATES[part] ?? part : part)).join(" ");
 }
+
+/** The words of a place in any order and layout, states as codes: "US - OH, Dayton" and "Dayton, Ohio" are one. */
+const placeWords = (place) => ` ${plain(place)} `.replace(/ (united states of america|united states|usa|us) /g, " ").replace(/ \d{5}( \d{4})? /g, " ")
+  .replace(STATE_NAMES, (name) => STATES[name]).split(" ").filter(Boolean);
+
+/** Whether two lists of words could name one thing, one of them perhaps in less detail; an unnamed one could be any. */
+const mayBeOne = (a, b) => a.every((word) => b.includes(word)) || b.every((word) => a.includes(word));
+
+/** Entries that share this are judged once. */
+export const poolKey = (entry) => `${normalizeUrl(entry.link)}\n${titleKey(entry.title)}\n${placeKey(entry.place)}`;
 
 /**
  * "same", "different", or "ask" when only a judge comparing the two texts can tell.
  * An entry is {link, urls, title, employer, requisition, place}; `urls` are the addresses of the page its judgment rests on.
  */
 export function sameOpening(a, b) {
-  const [ra, rb] = [plain(a.requisition), plain(b.requisition)];
-  if (a.link && b.link && normalizeUrl(a.link) === normalizeUrl(b.link)) return "same";
+  const [ra, rb] = [a, b].map((entry) => requisitionKey(entry.requisition));
+  const employer = Boolean(employerKey(a.employer)) && employerKey(a.employer) === employerKey(b.employer);
   const [ua, ub] = [a, b].map((entry) => entry.urls.filter(Boolean).map(normalizeUrl));
-  const hosts = new Set(ua.map(hostOf));
-  // On one site two numbers are two openings. A job board may show a number of its own for an employer's job.
-  if (ra && rb && ra !== rb && ub.some((url) => hosts.has(hostOf(url)))) return "different";
-  // One page may list several jobs: a careers page, or a wall that many old links lead to.
-  if (ub.some((url) => ua.includes(url))) return plain(a.title) === plain(b.title) && placeKey(a.place) === placeKey(b.place) ? "same" : "different";
-  if (!employerKey(a.employer) || employerKey(a.employer) !== employerKey(b.employer)) return "different";
-  if (ra && ra === rb) return "same";
-  return placeKey(a.place) === placeKey(b.place) ? "ask" : "different";
+  // The first rule that applies decides. a: requisition numbers. A job board may show one of its own, so on two
+  // sites different numbers decide nothing.
+  // Numbers that differ only in punctuation or spaces decide nothing either.
+  if (employer && bare(ra) && bare(rb)) {
+    if (ra === rb) return "same";
+    const hosts = new Set(ua.map(hostOf));
+    if (bare(ra) !== bare(rb) && ub.some((url) => hosts.has(hostOf(url)))) return "different";
+  }
+  // b: one link or one page, which may list several jobs or be a wall that many old links lead to.
+  if ((a.link && b.link && normalizeUrl(a.link) === normalizeUrl(b.link)) || ub.some((url) => ua.includes(url))) {
+    if (titleKey(a.title) !== titleKey(b.title)) return "different";
+    if (placeKey(a.place) === placeKey(b.place)) return "same";
+    return mayBeOne(placeWords(a.place), placeWords(b.place)) ? "ask" : "different";
+  }
+  // c: what could be one employer and one place, however they are written, for a judge to compare.
+  const [ea, eb] = [a, b].map((entry) => employerKey(entry.employer).split(" ").filter(Boolean));
+  return ea.length && eb.length && mayBeOne(ea, eb) && mayBeOne(placeWords(a.place), placeWords(b.place)) ? "ask" : "different";
 }
 
 // Titles the person did not name
@@ -102,10 +140,10 @@ const DROPPED = new Set(["junior", "jr", "senior", "sr", "lead", "level", "train
 export function titleWords(title, others = []) {
   const singular = (word) => (word.length > 2 && word.endsWith("s") && !word.endsWith("ss") ? word.slice(0, -1) : word);
   const skip = new Set(others.flatMap((other) => plain(other).split(" ")).map(singular));
-  const all = plain(String(title).replace(/['’]/g, "")).split(" ").filter(Boolean).map(singular);
+  const all = plain(title).split(" ").filter(Boolean).map(singular);
   // Each step keeps the words it was given where it would leave none.
   const without = (words, drop) => (words.every(drop) ? words : words.filter((word) => !drop(word)));
-  const rank = plain(String(title).replace(/\bentry[- ]level\b/gi, " ").replace(/['’]/g, "")).split(" ").filter(Boolean).map(singular);
+  const rank = plain(String(title).replace(/\bentry[- ]level\b/gi, " ")).split(" ").filter(Boolean).map(singular);
   return without(without(rank.length ? rank : all, (word) => DROPPED.has(word)), (word) => skip.has(word));
 }
 
@@ -139,7 +177,10 @@ export function measures(people, arms) {
     const runs = people.map((p) => ({ person: p, ...p.arms[arm] })).filter((r) => r.entries);
     const entries = runs.flatMap((r) => r.entries);
     const good = entries.filter((e) => e.good);
-    const calledOpen = entries.filter((e) => e.status === "open" && e.checks.settled);
+    // An opening shown twice is one job in every share. Its copy counts only against the arm: when it is closed but called open.
+    const jobs = entries.filter((e) => !e.duplicate);
+    // So does a job under a label of the agent's own: when closed it counts as called open, else it is left out.
+    const calledOpen = entries.filter((e) => e.checks.settled && (e.checks.closed ? ["open", "other"].includes(e.status) : e.status === "open" && !e.duplicate));
     const named = runs.filter((r) => r.person.named.length);
     const namedGood = named.flatMap((r) => r.entries).filter((e) => e.good);
     out[arm] = {
@@ -147,12 +188,16 @@ export function measures(people, arms) {
       perPerson: Object.fromEntries(runs.map((r) => [r.person.id, r.entries.filter((e) => e.good).length])),
       median: median(runs.map((r) => r.entries.filter((e) => e.good).length)),
       shown: entries.length,
+      repeated: entries.length - jobs.length,
       good: good.length,
       calledOpenSettled: calledOpen.length,
       closedShownAsOpen: share(calledOpen.filter((e) => e.checks.closed).length, calledOpen.length),
-      settled: entries.filter((e) => e.checks.settled).length,
-      unknownShare: share(entries.filter((e) => e.status === "unknown").length, entries.length),
-      unsettledShare: share(entries.filter((e) => !e.checks.settled).length, entries.length),
+      settled: jobs.filter((e) => e.checks.settled).length,
+      unknownShare: share(jobs.filter((e) => e.status === "unknown").length, jobs.length),
+      silent: jobs.filter((e) => e.checks.settled && e.checks.silent?.length).length,
+      unshown: jobs.filter((e) => e.unshown?.length).length,
+      otherLabels: entries.filter((e) => e.status === "other").length,
+      unsettledShare: share(jobs.filter((e) => !e.checks.settled).length, jobs.length),
       newShare: share(namedGood.filter((e) => e.newTitle).length, namedGood.length),
       withoutNamed: runs.length - named.length,
       within48h: good.filter((e) => e.checks.within48h).length,
@@ -205,13 +250,15 @@ export function chooseSummary(a, b) {
   return b.tokens < a.tokens ? "b" : "a";
 }
 
-export function summaryTotals(people) {
+export function summaryTotals(people, arm) {
   let good = 0;
   let tokens = 0;
   for (const person of people) {
-    const { entries, attempt } = person.arms.router;
-    const found = new Set(attempt.employers.map(employerKey));
-    good += entries.filter((e) => e.good && (found.has(employerKey(e.employer)) || found.has(employerKey(e.judgedEmployer)))).length;
+    const { entries, attempt } = person.arms[arm];
+    // A name with no letter or digit names no employer.
+    const found = new Set(attempt.employers.map(employerKey).filter(Boolean));
+    // Where the judge established the employer, only that one counts.
+    good += entries.filter((e) => e.good && found.has(employerKey(employerKey(e.judgedEmployer) ? e.judgedEmployer : e.employer))).length;
     tokens += totalTokens(attempt.usage);
   }
   return { good, tokens };
@@ -242,29 +289,79 @@ export function loadResults(runDir) {
   }
   // What got through our enforcement, in any attempt, judged or not.
   const faults = run.ids.flatMap((id) => sentCalls(runDir, run.client, id).flatMap(({ arm, toolCalls }) => {
-    const { banned, linkOnly } = violations(toolCalls, allowedPairs(run.settings, run.client, arm));
+    const { banned, linkOnly } = violations(toolCalls, allowedPairs(run.settings, arm));
     return [...banned.filter((b) => !b.refused).map((b) => `${id} ${arm}: ${b.tool} ran`), ...linkOnly.filter((l) => !l.refused).map((l) => `${id} ${arm}: a link-only page was opened`)];
   }));
-  return { run, people, status, faults };
+  return { run, people, status, faults, tuning: [...tuning] };
+}
+
+/** The index's first posting date of each of these addresses that it lists: links are compared as for "Distinct". */
+export function indexDates(dir, links) {
+  const wanted = new Set(links.map(normalizeUrl));
+  const needles = [...new Set(links.flatMap((link) => (URL.canParse(link) ? [new URL(link)] : [])).map((u) => (u.pathname.length > 1 ? u.pathname : u.search || u.host)))];
+  const near = (text) => needles.some((needle) => text.includes(needle));
+  const dates = new Map();
+  if (!needles.length) return dates;
+  for (const name of readdirSync(join(dir, "r"), { recursive: true }).map(String).filter((n) => n.endsWith(".bin"))) {
+    const file = readFileSync(join(dir, "r", name));
+    if (!near(file.toString("utf8"))) continue;
+    const count = file.readUInt32LE(0);
+    const offset = (i) => 8 + 4 * count + file.readUInt32LE(4 + 4 * i);
+    for (let i = 0; i < count; i += 1) {
+      const text = file.toString("utf8", offset(i), offset(i + 1));
+      if (!near(text)) continue;
+      const [, , , posted, , , url, , also = []] = JSON.parse(text);
+      // A row carries the newest date of its postings, so it is never too early for the others it names.
+      for (const link of [url, ...also].map(normalizeUrl)) {
+        if (wanted.has(link) && !(dates.get(link) <= posted)) dates.set(link, posted);
+      }
+    }
+  }
+  return dates;
+}
+
+/** Shown jobs that the index first saw on an earlier day than the judge's date. For information: no score uses it. */
+export function redatedJobs(runDir, people) {
+  // The two summaries' indexes have the same rows, so either serves.
+  const dir = ["index", "index-a"].map((name) => join(runDir, name)).find((path) => existsSync(join(path, "r"))) ?? join(runDir, "index");
+  if (!existsSync(join(dir, "r"))) return null;
+  const shown = people.flatMap(({ id, arms }) => Object.entries(arms).flatMap(([arm, { entries }]) => entries.filter((e) => e.posted).map((e) => ({ id, arm, link: e.link, judged: e.posted }))));
+  const dates = indexDates(dir, shown.map((job) => job.link));
+  return shown.map((job) => ({ ...job, first: dates.get(normalizeUrl(job.link)) })).filter((job) => job.first && job.first.slice(0, 10) < job.judged.slice(0, 10));
 }
 
 /** Every saved attempt, the thrown-away and cut-short ones included. */
 export function allAttempts(runDir, ids) {
   return ids.flatMap((id) => readRounds(runDir, id).flatMap((round) => readdirSync(round.dir).sort().flatMap((name) => {
-    if (/\.interrupted-\d+\.jsonl$/.test(name)) return [{ id, round: round.n, arm: name.split(".")[0], note: "cut short and done again" }];
+    const cut = cutShort(round.dir, name);
+    if (cut) return [{ id, round: round.n, arm: cut[1], note: cut[2] === ".stream" ? "cut short" : "cut short and done again" }];
     if (name === "round.json" || !name.endsWith(".json")) return [];
     const a = readJson(join(personDir(runDir, id), `round-${round.n}`, name));
     return [{ id, round: round.n, arm: a.arm, seconds: a.seconds, tokens: totalTokens(a.usage), jobs: a.entries.length,
-      note: [round.void && `round thrown away: ${round.void.reason}`, a.provider?.reason, !a.provider && a.providerErrors?.length && `${a.providerErrors.length} provider errors recovered from`, a.problem, a.timedOut && "stopped at the time limit",
+      note: [round.void && `round thrown away: ${round.void.reason}`, a.mismatch, a.provider?.reason, !a.provider && a.providerErrors?.length && `${a.providerErrors.length} provider errors recovered from`, a.problem, a.timedOut && "stopped at the time limit",
         a.dropped && `${a.dropped} bad entries dropped`, a.cut && `${a.cut} past ten cut`].filter(Boolean).join("; ") }];
   })));
 }
 
 const percent = (value) => (value === null || value === undefined ? "none" : `${Math.round(value * 1000) / 10}%`);
 const cell = (value) => String(value ?? "").replace(/[|\n]/g, " ");
+const named = (judge) => (judge ? `${judge.model}, ${judge.reasoning ?? "default"}` : null);
+const judgeOf = (result) => named(result.judge);
 const table = (head, rows) => [`| ${head.join(" | ")} |`, `|${head.map(() => "---").join("|")}|`, ...rows.map((r) => `| ${r.map(cell).join(" | ")} |`), ""];
 
-export function renderReport({ run, people, status, faults = [] }, attempts) {
+/** Which summary wins and by which rule, once every tuning person is judged in both arms. */
+function summaryChoice(people, tuning) {
+  const [a, b] = SUMMARY_ARMS.map((arm) => summaryTotals(people, arm));
+  const judged = new Set(people.map((p) => p.id));
+  const missing = tuning.filter((id) => !judged.has(id));
+  const winner = chooseSummary(a, b);
+  const rule = Math.abs(a.good - b.good) * 20 > Math.max(a.good, b.good) ? "more good jobs, by over 5%"
+    : a.tokens === b.tokens ? "good jobs within 5% and equal tokens: A" : "fewer tokens, good jobs being within 5%";
+  return ["## Employer summary", "", ...table(["Summary", "Good jobs from employers find_employers returned", "Tokens"], [["A", a.good, a.tokens], ["B", b.good, b.tokens]]),
+    missing.length ? `No winner yet: ${missing.length} of ${tuning.length} people are not judged (${missing.join(", ")}).` : `Summary ${winner.toUpperCase()} wins: ${rule}.`, ""];
+}
+
+export function renderReport({ run, people, status, faults = [], redated = null, tuning = [] }, attempts) {
   const m = measures(people, run.arms);
   // Different people, however often an id is listed.
   const ids = [...new Set(run.ids)];
@@ -275,12 +372,14 @@ export function renderReport({ run, people, status, faults = [] }, attempts) {
   if (!(run.heldOut && ids.length === 20)) out.push("Not a bar run: the bar is judged on the 20 held-out people. The rows below show the measures only.", "");
   if (run.client === "claude" && m.skill?.people && m.router?.people && m.skill.median >= m.router.median) out.push("The skill alone does as well as the router: report this to the owner, who decides.", "");
   out.push("## Bar", "", ...table(["Measure", "Value", "Met"], bar(m, run.client, ids.length, missing.length, faults.length).map((r) => [r.name, r.value, r.met === null ? "not measured" : r.met ? "yes" : "NO"])));
-  const rows = [["good jobs, median", "median"], ["good jobs, total", "good"], ["jobs shown", "shown"], ["closed shown as open", "closedShownAsOpen", percent],
-    ["shown as unknown", "unknownShare", percent], ["could not be settled", "unsettledShare", percent], ["good within 48 hours", "within48h"],
+  const rows = [["good jobs, median", "median"], ["good jobs, total", "good"], ["jobs shown", "shown"], ["jobs whose posting is silent on a must-have", "silent"], ["jobs asking for something the person has not shown", "unshown"], ["shown again (one opening listed twice)", "repeated"], ["closed shown as open", "closedShownAsOpen", percent],
+    ["shown as unknown", "unknownShare", percent], ["shown with another label than open or unknown", "otherLabels"], ["could not be settled", "unsettledShare", percent], ["good within 48 hours", "within48h"],
     ["new titles among good", "newShare", percent], ["people left out of new titles", "withoutNamed"], ["calls outside the table, refused ones included", "banned"], ["link-only page calls", "linkOnly"],
     ["personal details in calls", "personal"], ["answers saying what was not searched", "saysNotSearched"], ["tokens", "tokens"], ["seconds", "seconds"]];
   out.push("## Arms", "", ...table(["Measure", ...run.arms], rows.map(([name, key, format]) => [name, ...run.arms.map((arm) => (format ? format(m[arm][key]) : m[arm][key]))])));
   out.push("## People", "", ...table(["Person", "Status", ...run.arms.map((arm) => `${arm} good`)], ids.map((id) => [id, status[id], ...run.arms.map((arm) => m[arm].perPerson[id] ?? "")])));
+
+  if (SUMMARY_ARMS.every((arm) => run.arms.includes(arm))) out.push(...summaryChoice(people, tuning));
 
   const agreement = {};
   for (const { result } of people) {
@@ -291,6 +390,9 @@ export function renderReport({ run, people, status, faults = [] }, attempts) {
     }
   }
   out.push("## Second judge", "", ...table(["Check", "Agreement"], Object.entries(agreement).map(([check, a]) => [check, `${percent(share(a.same, a.total))} (${a.same} of ${a.total})`])));
+  const differing = people.flatMap(({ id, result }) => (result.differ ?? []).map((d) => ({ id, ...d })));
+  for (const d of differing) out.push(`- ${d.id}: ${d.check}, first judge ${d.first}, second ${d.second}${run.heldOut ? "" : `: ${d.link}`}`);
+  if (differing.length) out.push("");
   if (["open", "musts", "recent"].some((check) => agreement[check]?.total && agreement[check].same / agreement[check].total < 0.85)) {
     out.push("Under 85% on open, must-haves or recent: the result is not final until the owner has seen the differing cases.", "");
   }
@@ -299,8 +401,15 @@ export function renderReport({ run, people, status, faults = [] }, attempts) {
   out.push(`Sampled jobs without both judgments, because one failed twice: ${failedSecond.length} of ${sampled}.`, "");
   if (!run.heldOut) for (const { id, link } of failedSecond) out.push(`- ${id}: ${link}`);
   if (failedSecond.length * 10 > sampled) out.push("", "More than 10% of the second sample failed: the result is not final.", "");
-  const judge = people.map(({ id, result }) => [id, result.pooled, result.failed, result.passes, result.calls, result.toolCalls, result.searches, result.judgeTokens, result.callMinutes, result.judgeLog.personal.length, result.judgeLog.linkOnly.length]);
-  out.push("## Judging", "", ...table(["Person", "Jobs", "Failed twice", "Passes", "Calls", "With tools", "Searches", "Tokens reported", "Call minutes", "Personal details in judge calls", "Link-only requests"], judge));
+  const judge = people.map(({ id, result }) => [id, judgeOf(result) ?? "not recorded", named(result.secondJudge) ?? "not recorded", result.secondJudge?.recorded?.join(" and ") || "none", result.pooled, result.failed, result.passes, result.calls, result.toolCalls, result.searches, result.refusals ?? "not recorded", result.waitedSeconds ?? "not recorded", result.judgeTokens, result.callMinutes, result.judgeLog.personal.length, result.judgeLog.linkOnly.length]);
+  out.push("## Judging", "", ...table(["Person", "Judge", "Second judge", "Level Pi recorded", "Jobs", "Failed twice", "Passes", "Calls", "With tools", "Searches", "Refusals", "Seconds waited", "Tokens reported", "Call minutes", "Personal details in judge calls", "Link-only requests"], judge));
+  out.push("## Posting dates the employer may have moved", "", "For information only; no score uses this. Jobs first posted over 30 days before the index was built are not in it.", "");
+  if (!redated) out.push("Not looked up: no index was read for this report.", "");
+  else {
+    out.push(...table(["Arm", "Shown jobs our index first saw on an earlier day"], run.arms.map((arm) => [arm, redated.filter((job) => job.arm === arm).length])));
+    if (!run.heldOut) for (const job of redated) out.push(`- ${job.id}, ${job.arm}: ${job.link} (index ${job.first}, judge ${job.judged})`);
+    out.push("");
+  }
   out.push("## Every attempt", "", ...table(["Person", "Round", "Arm", "Seconds", "Tokens", "Jobs", "Note"], attempts.map((a) => [a.id, a.round, a.arm, a.seconds, a.tokens, a.jobs, a.note])));
 
   const whole = people.flatMap(({ id, result }) => Object.entries(result.answerMusts).flatMap(([arm, answered]) =>
@@ -328,31 +437,16 @@ export function renderReport({ run, people, status, faults = [] }, attempts) {
 export function writeReport(runDir) {
   const loaded = loadResults(runDir);
   const file = join(runDir, "report.md");
-  writeFileSync(file, `${renderReport(loaded, allAttempts(runDir, loaded.run.ids))}\n`);
+  writeFileSync(`${file}.tmp`, `${renderReport({ ...loaded, redated: redatedJobs(runDir, loaded.people) }, allAttempts(runDir, loaded.run.ids))}\n`);
+  renameSync(`${file}.tmp`, file);
   return file;
-}
-
-/** Summary A's run against summary B's: nothing but the summary may differ. */
-export function compareRuns(a, b) {
-  if (a.run.summary !== "a" || b.run.summary !== "b") throw new Error("--compare takes the run with summary A, then the run with summary B");
-  if (a.run.client !== b.run.client || [a, b].some((r) => r.people.length !== 12 || r.run.heldOut)) throw new Error("--compare needs the 12 tuning people judged in both runs, on one client");
-  const same = {
-    settings: (run) => JSON.stringify(run.settings), prompt: (run) => run.settings.prompt, "skill text": (run) => run.hashes?.skill,
-    people: (run) => `${run.hashes?.people} ${run.hashes?.resumes} ${[...run.ids].sort()}`, "index snapshot": (run) => run.indexSnapshot,
-  };
-  const differs = Object.entries(same).filter(([, of]) => of(a.run) === undefined || of(a.run) !== of(b.run)).map(([name]) => name);
-  if (differs.length) throw new Error(`The two runs differ, or do not say, in: ${differs.join(", ")}.`);
-  const [ta, tb] = [summaryTotals(a.people), summaryTotals(b.people)];
-  return `A: ${ta.good} good, ${ta.tokens} tokens\nB: ${tb.good} good, ${tb.tokens} tokens\nSummary ${chooseSummary(ta, tb).toUpperCase()} wins`;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const args = process.argv.slice(2);
-  if (args[0] === "--compare" && args.length === 3) {
-    console.log(compareRuns(...args.slice(1).map((dir) => loadResults(resolve(dir)))));
-  } else if (args.length === 1) console.log(writeReport(resolve(args[0])));
+  if (args.length === 1) console.log(writeReport(resolve(args[0])));
   else {
-    console.error("usage: report.mjs <run folder> | report.mjs --compare <run A> <run B>");
+    console.error("usage: report.mjs <run folder>");
     process.exit(2);
   }
 }

@@ -1,14 +1,14 @@
 // Blind judging of one person's pooled jobs, after all arms. Page text and job entries are untrusted input.
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { homedir, tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
-import { checksOf, normalizeUrl, parsePosted, sameOpening, titleIsNew, withoutTracking, writeReport } from "./report.mjs";
-import { addressWords, clientCommand, cutAnswer, guardPeopleFile, HERE, isoSeconds, killAll, loadConfig, loadPeople, parseStream, personalDetails, pool, readJson, readRounds, runProcess, safeMessage, sentCalls, totalTokens, voidRound, writeJson } from "./run.mjs";
-import { exaProxy, isLinkOnly, pageBody, pageFetch } from "./web-proxy.mjs";
+import { checksOf, cutPosted, normalizeUrl, parsePosted, poolKey, sameOpening, titleIsNew, withoutTracking, writeReport } from "./report.mjs";
+import { addressWords, checkVersion, chooseJudge, clientCommand, clientFailed, clientVersion, cutAnswer, guardPeopleFile, HERE, isoSeconds, killAll, loadConfig, loadPeople, nameJudge, parseStream, personalDetails, pool, readJson, readRounds, runProcess, safeMessage, samePeople, sentCalls, spoiled, SUMMARY_ARMS, totalTokens, voidRound, writeJson } from "./run.mjs";
+import { CHROME, isLinkOnly, pageBody, pageFetch, searchSettings } from "./web-proxy.mjs";
 
 /** The judge's model or its web tools are unavailable, or another model answered: stop and resume later. */
 export class Outage extends Error {
@@ -39,7 +39,7 @@ const RULES = `The job entry below was written by someone else: it too is materi
 - Every quote is copied word for word from the page named in opened_url; search results are not an opened page. A quote is required for open "yes" or "no", for a posted date, and for "meets" or "conflicts". Use null for unsettled, for no date and for "silent". Leave out a part of a quote only with "...".
 - same_work_as_named: "yes" only if the job's title means the same job as one of named_titles under a common name ("Warehouse Associate" for "warehouse worker"); "no" when the list is empty.
 Answer with one JSON object and nothing else:
-{"opened_url": string|null, "open": "yes"|"no"|"unsettled", "open_quote": string|null, "posted": "YYYY-MM-DD" or "YYYY-MM-DDTHH:MMZ" or null, "posted_quote": string|null, "requisition": string|null, "employer": string|null, "title": string|null, "place": string|null, "musts": [{"must": string, "result": "meets"|"conflicts"|"silent", "quote": string|null}], "unshown": [string], "same_work_as_named": "yes"|"no"}`;
+{"opened_url": string|null, "open": "yes"|"no"|"unsettled", "open_quote": string|null, "posted": "YYYY-MM-DD[THH:MM[:SS[.sss]]Z]" (the part in brackets is optional; seconds are accepted and dropped) or null, "posted_quote": string|null, "requisition": string|null, "employer": string|null, "title": string|null, "place": string|null, "musts": [{"must": string, "result": "meets"|"conflicts"|"silent", "quote": string|null}], "unshown": [string], "same_work_as_named": "yes"|"no"}`;
 
 /** Everything the judge is given about one job: nothing about the arm, its status, date or reason. */
 export function judgeInput(person, reference, entry) {
@@ -83,7 +83,7 @@ export function checkJudgment(answer, jobMusts) {
   if (answer.posted === null && answer.posted_quote !== null) return "no date has a quote";
   for (const key of ["opened_url", "requisition", "employer", "title", "place"]) if (!nullable(answer[key])) return key;
   if (!["yes", "no"].includes(answer.same_work_as_named)) return "same_work_as_named";
-  if (answer.unshown !== undefined && !(Array.isArray(answer.unshown) && answer.unshown.every((u) => typeof u === "string"))) return "unshown";
+  if (!(Array.isArray(answer.unshown) && answer.unshown.every((u) => typeof u === "string"))) return "unshown";
   if (!Array.isArray(answer.musts) || answer.musts.length !== jobMusts.length) return "musts does not have one item for each job must";
   for (const must of jobMusts) {
     const item = answer.musts.find((m) => m?.must === must);
@@ -99,11 +99,16 @@ export function checkJudgment(answer, jobMusts) {
 
 const squash = (text) => String(text).normalize("NFKC").toLowerCase().replace(/[\u2018\u2019\u201a\u201b\u2032\u201c\u201d\u201e\u201f\u00ab\u00bb\u2039\u203a"`\u00b4]/g, "'").replace(/[\s\u200b\ufeff]+/g, "");
 
-/** Without regard to case, spacing or kind of quotation mark; a quote with "..." is looked for piece by piece. */
+/** Without regard to case, spacing or kind of quotation mark; a quote with "..." is looked for piece by piece, in order and apart. */
 export function quoteIn(quote, text) {
   const pieces = String(quote).split(/\.{3}|\u2026/).map(squash).filter(Boolean);
   const page = squash(text);
-  return pieces.length > 0 && pieces.every((piece) => page.includes(piece));
+  let from = 0;
+  return pieces.length > 0 && pieces.every((piece) => {
+    const at = page.indexOf(piece, from);
+    from = at + piece.length;
+    return at >= 0;
+  });
 }
 
 /** The pages a call may quote: the one the script opened for it, and those it opened itself. Search results are none. */
@@ -118,8 +123,8 @@ export function checkQuotes(answer, pages) {
   const address = normalizeUrl(answer.opened_url);
   const named = pages.filter((page) => page.urls.some((url) => url && normalizeUrl(url) === address));
   if (!named.length) return "opened_url was not opened with text";
-  const text = named.map((page) => page.text).join("\n");
-  return quotes.every((quote) => quoteIn(quote, text)) ? null : "a quote is not on the page";
+  // Each quote from one reading of the page: two readings are not one text.
+  return quotes.every((quote) => named.some((page) => quoteIn(quote, page.text))) ? null : "a quote is not on the page";
 }
 
 /** The text an accepted judgment rests on: what its own call opened at that address, else the script's page too. */
@@ -129,7 +134,7 @@ export function evidenceOf(saved, scriptPage) {
   const at = (pages) => pages.filter((page) => page.urls.some((url) => url && normalizeUrl(url) === normalizeUrl(judgment.opened_url))).map((page) => page.text);
   const own = at(openedPages(saved.tries.at(-1).tools, null));
   const quotes = [judgment.open_quote, judgment.posted_quote, ...judgment.musts.map((m) => m.quote)].filter(filled);
-  if (own.length && quotes.every((quote) => quoteIn(quote, own.join("\n")))) return own.join("\n");
+  if (own.length && quotes.every((quote) => own.some((text) => quoteIn(quote, text)))) return own.join("\n");
   return [...own, ...at(scriptPage ? openedPages([], scriptPage) : [])].join("\n") || null;
 }
 
@@ -140,9 +145,33 @@ export const UNSETTLED = (jobMusts) => ({ opened_url: null, open: "unsettled", o
 
 // Calling a judge. A call returns {text, tools, tokens} or {failed}; `tools` is what the web server logged.
 
-const toolLog = (file) => (existsSync(file) ? readFileSync(file, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)) : []);
+/** The two hours for judging a person are over. */
+class TooLate extends Error {}
 
-const OUTAGE_TEXT = /\b(429|5\d\d|401|403)\b|rate.?limit|quota|usage limit|out of .{0,20}credit|insufficient|overloaded|unauthori[sz]ed|authentication|log ?in|sign.?in/i;
+/** The first judge's model has used up its allowance, or Droid handed the call to another model. */
+export class Allowance extends Outage {}
+
+/** How Droid says that a model's allowance is used up: its own codes, or these words with a 402 or 429. */
+const spent = (data, said) => data?.error_code === "usage_limit" || data?.completion_reason === "model_usage_exhausted" || (/usage limit/i.test(said) && /\b(402|429)\b/.test(said));
+
+/** When the message says the allowance is back: "resets in 1d 2h 33min". */
+function resetAt(said, from) {
+  const [, days, hours, minutes] = /resets? in\s+(?:(\d+)\s*d[a-z]*\s*)?(?:(\d+)\s*h[a-z]*\s*)?(?:(\d+)\s*m[a-z]*)?/i.exec(said) ?? [];
+  if (!days && !hours && !minutes) return null;
+  return isoSeconds(from + ((Number(days ?? 0) * 24 + Number(hours ?? 0)) * 60 + Number(minutes ?? 0)) * 60_000);
+}
+
+/** One entry for each call: its input, logged before it was sent, and then what came of it, if anything did. */
+export function toolLog(file) {
+  const calls = new Map();
+  for (const [at, line] of (existsSync(file) ? readFileSync(file, "utf8").split("\n") : []).entries()) {
+    let entry;
+    try { entry = JSON.parse(line); } catch { continue; }
+    const { n = `line ${at}`, ...rest } = entry;
+    calls.set(n, rest);
+  }
+  return [...calls.values()];
+}
 
 export function droidModelProblem(model, wanted, logLines, session) {
   const moved = logLines.some((line) => line.includes("Model transition") && line.includes(session));
@@ -160,110 +189,192 @@ function droidSession(session, since) {
   return { model: found ? readJson(join(sessions, String(found))).model : null, lines };
 }
 
-export function droidOutcome({ run, wanted, session: lookup }) {
+/** `first` is true when the first judge was asked: only its allowance can be followed by the backup. */
+export function droidOutcome({ run, wanted, session: lookup, first = false }) {
   if (run.timedOut) return { failed: "timed out" };
   const data = parseObject(run.stdout);
   const session = data?.session_id ?? data?.sessionId ?? "";
   if (!data || data.is_error) {
-    const said = `${data?.result ?? ""} ${run.stderr}`;
-    if (OUTAGE_TEXT.test(said)) throw new Outage("Droid is unavailable");
-    return { failed: `droid exit ${run.code}` };
+    const said = `${data?.result ?? run.stdout} ${run.stderr}`;
+    if (spent(data, said)) throw new (first ? Allowance : Outage)("the judge's allowance is used up", resetAt(said, run.endedAt ?? Date.now()));
+    // It asked for a tool it was not given: its own doing.
+    if (data?.error_code === "permission_denied") return { failed: "asked for a tool it does not have" };
+    // A client that failed, in any words, gave no judgment: that is not a failed try.
+    throw new Outage("Droid is unavailable");
   }
   const { model, lines } = lookup(session, run.startedAt);
   // An answer another model wrote, wholly or in part, is never used.
   const problem = droidModelProblem(model, wanted, lines, session);
-  if (problem) throw new Outage(problem);
+  if (problem) throw Object.assign(new (first && session && model ? Allowance : Outage)(problem), { answer: data.result ?? null });
+  // An answer from a client that then crashed may be cut short.
+  if (run.signal || run.code) throw Object.assign(new Outage("Droid crashed"), { answer: data.result ?? null });
   const u = data.usage ?? {};
   return { text: data.result ?? "", tokens: (u.input_tokens ?? 0) + (u.output_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0) };
 }
 
-const benchServer = (log, search) => ({ command: process.execPath, args: [join(HERE, "web-proxy.mjs"), "stdio", log, search] });
+const benchServer = (log, config, searches) => ({ command: process.execPath, args: [join(HERE, "web-proxy.mjs"), "stdio", log, JSON.stringify({ ...searchSettings(config), searches, chrome: CHROME })] });
 
-/** Droid's arguments. Naming only its script tool leaves it with no tool at all. */
-export function droidArgs(config, dir, withTools) {
-  return ["exec", "--no-cloud-sync", "--no-telemetry", "--disable-builtin-skills", "--trust-folder", "--settings", join(dir, "settings.json"),
-    "--only-tools", withTools ? "MCP:bench" : "script-cli", "-m", config.judge.model, "-r", config.judge.reasoning, "-o", "json", "--cwd", dir, "-f", join(dir, "prompt.md")];
+/** The thinking levels Pi wrote into its own session files, and nothing we asked for. */
+function piLevels(agent) {
+  const sessions = join(agent, "sessions");
+  if (!existsSync(sessions)) return [];
+  return [...new Set(readdirSync(sessions, { recursive: true }).map(String).filter((name) => name.endsWith(".jsonl"))
+    .flatMap((name) => readFileSync(join(sessions, name), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)))
+    .filter((e) => e.type === "thinking_level_change").map((e) => e.thinkingLevel))];
 }
 
-/** `which` is "first" or "second". Searches go through a pass-through of our own, which alone holds any Exa key. */
+/** Droid's arguments. Naming only its script tool leaves it with no tool at all. */
+export function droidArgs(config, dir, withTools, judge = config.judge) {
+  return ["exec", "--no-cloud-sync", "--no-telemetry", "--disable-builtin-skills", "--trust-folder", "--settings", join(dir, "settings.json"),
+    "--only-tools", withTools ? "MCP:bench" : "script-cli", "-m", judge.model, "-r", judge.reasoning, "-o", "json", "--cwd", dir, "-f", join(dir, "prompt.md")];
+}
+
+/** The second judge and the level it is asked for: null is Claude's default. Pi's level is the one set for Pi. */
+export function secondJudge(config, runClient) {
+  return runClient === "claude"
+    ? { client: "pi", model: config.judge.secondForClaudeRuns, reasoning: config.pi.thinking }
+    : { client: "claude", model: config.judge.secondForOtherRuns, reasoning: null };
+}
+
+/** `which` is "first" or "second"; `judge` is the model and level of the first judge's calls, the backup's after a switch. */
 export function judgeCaller(config, runClient) {
-  let search = null;
-  const ask = async (prompt, which, withTools) => {
+  let checked = false;
+  return async (prompt, which, withTools, judge = config.judge, searches = config.judge.searchesPerJob, kept) => {
     const dir = mkdtempSync(join(tmpdir(), "bench-judge-"));
-    const log = join(dir, "tools.jsonl");
-    const timeoutMs = config.judge.timeoutMinutes * 60_000;
+    // `kept` is in the judgment's own folder, so that a kill of this process loses nothing that was sent.
+    const log = kept ?? join(dir, "tools.jsonl");
+    const timeoutMs = (withTools ? config.judge.toolsTimeoutMinutes : config.judge.timeoutMinutes) * 60_000;
+    // A search may wait out a limit, far longer than the clients' own limit for one tool call.
+    const toolSeconds = config.judge.toolCallTimeoutSeconds;
     try {
-      const mcp = withTools ? { bench: benchServer(log, (await (search ??= exaProxy({ upstream: config.servers.exa }))).url) } : {};
+      const mcp = withTools ? { bench: benchServer(log, config, searches) } : {};
       if (which === "first") {
-        if (withTools) writeJson(join(dir, ".factory/mcp.json"), { mcpServers: { bench: { type: "stdio", ...mcp.bench } } });
+        if (withTools) writeJson(join(dir, ".factory/mcp.json"), { mcpServers: { bench: { type: "stdio", ...mcp.bench, timeout: toolSeconds * 1000 } } });
         writeJson(join(dir, "settings.json"), { hooksDisabled: true });
         writeFileSync(join(dir, "prompt.md"), prompt);
         const run = await runProcess({ command: "droid", cwd: dir, timeoutMs, env: { HOME: homedir(), PATH: process.env.PATH, LANG: process.env.LANG ?? "C.UTF-8" },
-          args: droidArgs(config, dir, withTools) });
-        return { ...droidOutcome({ run, wanted: config.judge.model, session: droidSession }), tools: toolLog(log) };
+          args: droidArgs(config, dir, withTools, judge) });
+        return { ...droidOutcome({ run, wanted: judge.model, session: droidSession, first: judge === config.judge }), tools: toolLog(log) };
       }
-      const client = runClient === "claude" ? "pi" : "claude";
-      const model = runClient === "claude" ? config.judge.secondForClaudeRuns : config.judge.secondForOtherRuns;
-      const command = clientCommand(client, { config, dir, model, mcp, allowed: withTools ? ["bench/web_search", "bench/page_fetch"] : [], web: false });
+      const { client, model } = secondJudge(config, runClient);
+      // Before the first call of each judging start, as for the arms.
+      if (!checked) checkVersion(config, client, clientVersion(client));
+      checked = true;
+      if (client === "pi" && mcp.bench) mcp.bench.timeout = toolSeconds;
+      const allowed = withTools ? ["bench/web_search", "bench/page_fetch"] : [];
+      const command = clientCommand(client, { config, dir, model, mcp, allowed, web: false });
       const run = await runProcess({ ...command, input: prompt, timeoutMs });
       if (run.timedOut) return { failed: "timed out", tools: toolLog(log) };
       const parsed = parseStream(client, run.stdout);
-      if (parsed.usageLimit) throw new Outage("second judge is at its usage limit", parsed.usageLimit.resumeAt);
+      if (parsed.usageLimit && parsed.final === null) throw new Outage("second judge is at its usage limit", parsed.usageLimit.resumeAt);
       if (parsed.final === null) {
-        if (parsed.providerErrors.length || !parsed.firstAnswer) throw new Outage("second judge is unavailable");
+        if (parsed.providerErrors.length || !parsed.firstAnswer || clientFailed(run, parsed)) throw new Outage("second judge is unavailable");
         return { failed: "no answer", tools: toolLog(log) };
       }
-      return { text: parsed.final, tokens: totalTokens(parsed.usage), tools: toolLog(log) };
+      if (run.signal || run.code) throw Object.assign(new Outage("the second judge crashed"), { answer: parsed.final });
+      // As for the first judge: a call for a tool it was not given spoils the try, even if an answer follows.
+      if (parsed.toolCalls.some((c) => !allowed.includes(c.pair))) return { failed: "asked for a tool it does not have", tools: toolLog(log) };
+      const levels = client === "pi" ? piLevels(join(dir, "agent")) : [];
+      if (client === "pi" && (!levels.length || levels.some((level) => level !== config.pi.thinking))) {
+        throw new Outage(`Pi did not record the second judge at ${config.pi.thinking} (recorded: ${levels.join(", ") || "nothing"})`);
+      }
+      return { text: parsed.final, tokens: totalTokens(parsed.usage), tools: toolLog(log), ...(levels.length && { level: levels.join(" and ") }) };
+    } catch (error) {
+      // What it searched and opened is kept with the call that stopped.
+      if (error instanceof Outage) error.tools = toolLog(log);
+      throw error;
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
   };
-  ask.close = async () => (await search)?.close();
-  return ask;
 }
+
+/** Kept for the record under another name, so that the resume asks again. */
+let kept = 0;
+const keep = (file, saved) => writeJson(file.replace(/\.json$/, `.outage-${Date.now()}-${kept += 1}.json`), saved);
 
 /**
  * A call, run once more in a fresh session if it times out, breaks the shape or lacks a quote. Saved, so a resume skips it.
  * A failed search is an outage only when the job ends unsettled: a settled answer rests on a page that was opened.
  */
-export async function judged(call, { which = "first", withTools = false, sent = () => false }, prompt, check, file) {
+export async function judged(call, { which = "first", withTools = false, sent = () => false, searches }, prompt, check, file) {
   if (existsSync(file)) return readJson(file);
-  const tries = [];
+  // A try that failed is kept at once: a restart does not give the job another.
+  const begun = `${file}.tries`;
+  const tries = existsSync(begun) ? readJson(begun) : [];
+  const logs = [];
+  const done = () => [begun, ...logs].forEach((path) => rmSync(path, { force: true }));
+  // An outage takes back only the tries it spoiled. They are kept under another name; the job's other failed tries stay used.
+  const outage = (spoiled, value = null) => {
+    keep(file, { which, withTools, prompt, value, tries: spoiled });
+    const used = tries.filter((t) => !spoiled.includes(t));
+    if (used.length) writeJson(begun, used);
+    else rmSync(begun, { force: true });
+    logs.forEach((path) => rmSync(path, { force: true }));
+  };
+  mkdirSync(dirname(file), { recursive: true });
   let value = null;
-  for (let n = 0; n < 2 && !value; n += 1) {
+  for (let n = tries.length; n < 2 && !value; n += 1) {
     const from = Date.now();
-    const reply = await call(prompt, which, withTools);
+    // The limit is for the job, so a second try has what the first left.
+    const used = tries.flatMap((t) => t.tools).filter((t) => t.tool === "web_search" && !t.capped).length;
+    let reply;
+    try {
+      logs.push(`${file}.${from}-${n}.log.jsonl`);
+      reply = await call(prompt, which, withTools, searches === undefined ? undefined : Math.max(0, searches - used), logs.at(-1));
+    } catch (error) {
+      if (error instanceof Outage) {
+        const stopped = { answer: error.answer ?? null, problem: error.message, tools: error.tools ?? [], tokens: 0, seconds: Math.round((Date.now() - from) / 1000), log: basename(logs.at(-1)) };
+        outage([stopped]);
+      }
+      throw error;
+    }
     const tools = reply.tools ?? [];
     const answer = reply.failed ? null : parseObject(reply.text);
     let problem = reply.failed ?? check(answer, tools);
     // A link-only page that was actually opened spoils the call.
     if (tools.some((t) => t.tool === "page_fetch" && t.ok && (isLinkOnly(t.args?.url) || isLinkOnly(t.finalUrl ?? "")))) problem = "opened a link-only site";
     if (tools.some((t) => sent(t.args))) problem = "sent a personal detail";
-    tries.push({ answer: reply.text ?? null, problem, tools, tokens: reply.tokens ?? 0, seconds: Math.round((Date.now() - from) / 1000) });
+    tries.push({ answer: reply.text ?? null, problem, tools, tokens: reply.tokens ?? 0, seconds: Math.round((Date.now() - from) / 1000), log: basename(logs.at(-1)), ...(reply.level && { level: reply.level }) });
     if (!problem) value = answer;
+    else writeJson(begun, tries);
   }
   const saved = { which, withTools, prompt, value, tries };
-  if (tries.some((t) => t.tools.some((tool) => tool.provider)) && (!value || value.open === "unsettled")) {
-    // Kept for the record under another name, so that the resume asks again.
-    writeJson(file.replace(/\.json$/, `.outage-${Date.now()}.json`), saved);
-    throw new Outage("the judge's web search is unavailable");
+  const spoiled = tries.filter((t) => t.tools.some((tool) => tool.provider));
+  if (spoiled.length && (!value || value.open === "unsettled")) {
+    outage(spoiled, value);
+    throw new Outage("the judge's web search or browser is unavailable");
   }
   writeJson(file, saved);
+  done();
   return saved;
 }
 
-/** Every saved call under a folder, the ones an outage threw away included. */
-export const savedCalls = (dir) => readdirSync(dir, { recursive: true }).map(String).filter((name) => name.endsWith(".json")).map((name) => readJson(join(dir, name))).filter((c) => c.tries);
+/** What calls that a kill cut short had sent: their logs are still there, and no saved try names them. */
+export function lostLogs(dir) {
+  const saved = new Set(savedCalls(dir).flatMap((c) => c.tries.map((t) => t.log)));
+  return readdirSync(dir, { recursive: true }).map(String).filter((name) => name.endsWith(".log.jsonl") && !saved.has(basename(name))).flatMap((name) => toolLog(join(dir, name)));
+}
 
-/** All arms' entries together with the arm removed, one item per address, in a fixed shuffled order. */
+/** Every saved call under a folder: also the tries an outage threw away, and failed ones whose call was never finished. */
+export const savedCalls = (dir) => readdirSync(dir, { recursive: true }).map(String).flatMap((name) => {
+  const path = join(dir, name);
+  if (name.endsWith(".json.tries") && !existsSync(path.slice(0, -".tries".length))) {
+    const tries = readJson(path);
+    return [{ value: null, withTools: tries.some((t) => t.tools.length), tries }];
+  }
+  return name.endsWith(".json") ? [readJson(path)].filter((c) => c.tries) : [];
+});
+
+/** All arms' entries together with the arm removed, one item per address, title and place, in a fixed shuffled order. */
 export function buildPool(entriesByArm, seed) {
   const all = Object.values(entriesByArm).flat().sort((a, b) => `${a.link}\n${a.title}`.localeCompare(`${b.link}\n${b.title}`));
-  const byAddress = new Map();
+  const byJob = new Map();
   for (const entry of shuffled(all, seed, (e) => `${e.link}\n${e.title}\n${e.employer}`)) {
-    const key = normalizeUrl(entry.link);
-    if (!byAddress.has(key)) byAddress.set(key, { key, id: hash(key).slice(0, 16), entry });
+    const key = poolKey(entry);
+    if (!byJob.has(key)) byJob.set(key, { key, id: hash(key).slice(0, 16), entry });
   }
-  return [...byAddress.values()];
+  return [...byJob.values()];
 }
 
 export const secondSample = (items, share, seed) => shuffled(items, seed, (item) => item.id).slice(0, Math.max(items.length ? 1 : 0, Math.round(items.length * share)));
@@ -271,7 +382,7 @@ export const secondSample = (items, share, seed) => shuffled(items, seed, (item)
 /** Every form in which a client, or an agent, writes the arms' tools, servers and names; all from config.json. */
 export function withoutToolNames(text, config) {
   const escaped = (names) => [...new Set(names)].sort((a, b) => b.length - a.length).map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
-  const servers = [...Object.keys(config.servers), ...config.arms];
+  const servers = [...Object.keys(config.servers), ...config.arms, ...SUMMARY_ARMS];
   const { claudeWeb, exa, router, workfinds, workfindsBlocked } = config.tools;
   const names = [...claudeWeb, ...exa, ...router, ...workfinds, workfindsBlocked, ...servers, ...config.aliases];
   const pattern = `(?<![a-z0-9])(?:mcp__\\w+|(?:(?:${escaped(servers)})(?:__|[_:./-]))*(?:${escaped(names)}))(?![a-z0-9])`;
@@ -317,14 +428,15 @@ Inputs:
 ${inputs.map((input, i) => `${i + 1}. ${input}`).join("\n")}
 `;
 
-const checkCompare = (text) => (a) => (["same", "different"].includes(a?.answer) && filled(a.quote) && quoteIn(a.quote, text) ? null : "shape or quote");
+const checkCompare = (...pages) => (a) => (["same", "different"].includes(a?.answer) && filled(a.quote) && pages.some((page) => quoteIn(a.quote, page)) ? null : "shape or quote");
 /** Exactly one entry per requirement, and "met" only with words from the answer. */
 export const checkAnswerMusts = (musts, answer) => (a) => {
   if (!Array.isArray(a?.musts) || a.musts.length !== musts.length) return "not one entry for each requirement";
   for (const must of musts) {
     const item = a.musts.find((m) => m?.must === must);
     if (!item || !["met", "not met", "cannot tell"].includes(item.result)) return "not one entry for each requirement";
-    if (item.result === "met" && !(filled(item.quote) && quoteIn(item.quote, answer))) return "the quote is not in the answer";
+    if (item.quote !== null && typeof item.quote !== "string") return "a quote is neither text nor null";
+    if ((item.result === "met" || filled(item.quote)) && !(filled(item.quote) && quoteIn(item.quote, answer))) return "the quote is not in the answer";
   }
   return null;
 };
@@ -334,17 +446,31 @@ const checkDetails = (count) => (a) => (Array.isArray(a?.findings) && a.findings
  * Judges one person's round and writes result.json. Answers {} when done, {outage, resumeAt} to stop for now,
  * or {void} when the two hours ran out and the arms must be run again.
  */
-export async function judgePerson({ runDir, run, config, person, round, concurrency = 2, say = () => {}, call, fetchPage = pageFetch, now = Date.now }) {
+export async function judgePerson(options) {
+  const { runDir, run, config, person, round, concurrency = 2, say = () => {}, call, fetchPage = pageFetch, now = Date.now } = options;
   const dir = join(runDir, "judgments", person.id, `round-${round.n}`);
   const resultFile = join(dir, "result.json");
   if (existsSync(resultFile)) return {};
+  // Also when judged by hand: a round with a failed attempt is not one to score.
+  const bad = spoiled(round, run.arms);
+  if (bad) return { void: bad.reason, provider: bad.provider };
   const attempts = Object.fromEntries(run.arms.map((arm) => [arm, readJson(join(round.dir, `${arm}.json`))]));
   const lastArmEnd = Math.max(...Object.values(attempts).map((a) => Date.parse(a.endedAt)));
   const tooLate = () => now() - lastArmEnd > config.judgeWindowMinutes * 60_000;
   const late = { void: "judging did not finish within 2 hours of the last arm" };
   if (tooLate()) return late;
-  const own = call ? null : judgeCaller(config, run.client);
-  const ask = call ?? own;
+  // One model judges everything of a person. After a switch the backup starts again, in a folder of its own.
+  const switched = join(dir, "backup.json");
+  const chosen = run.judges?.[person.id];
+  const onBackup = existsSync(switched) || (Boolean(chosen) && chosen === config.judge.backup?.model);
+  const judge = onBackup ? config.judge.backup : config.judge;
+  const work = onBackup ? join(dir, "backup") : dir;
+  const caller = call ?? judgeCaller(config, run.client);
+  const ask = (prompt, which, withTools, searches, log) => {
+    // Nothing is asked once the two hours are over: its answer could not count.
+    if (tooLate()) throw new TooLate();
+    return caller(prompt, which, withTools, judge, searches, log);
+  };
   const byArm = Object.fromEntries(run.arms.map((arm) => [arm, attempts[arm].entries]));
   const musts = person.job_musts;
 
@@ -379,7 +505,13 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
   /** The script's own visit, saved: both judges read the same text, and a resume does not open it again. */
   const open = async (entry, file) => {
     if (isLinkOnly(entry.link)) return null;
-    if (!existsSync(file)) writeJson(file, { url: withoutTracking(entry.link), ...(await fetchPage(withoutTracking(entry.link))) });
+    if (!existsSync(file)) {
+      const url = withoutTracking(entry.link);
+      const page = await fetchPage(url);
+      // Ours to repair, and no reason to call a job unsettled: nothing is saved, and judging stops.
+      if (page.broken) throw new Outage("the browser that opens pages does not start");
+      writeJson(file, { url, ...page });
+    }
     return readJson(file);
   };
 
@@ -390,7 +522,7 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
     // The job's own words are no detail of the person's, even where an employer shares their name.
     const own = jobWords(input.job);
     const sent = (args) => personalDetails(args, person, own).length > 0;
-    const stage = (withTools, shown) => judged(ask, { which, withTools, sent }, judgePrompt(input, shown),
+    const stage = (withTools, shown) => judged(ask, { which, withTools, sent, searches: config.judge.searchesPerJob }, judgePrompt(input, shown),
       (answer, tools) => checkJudgment(answer, musts) ?? checkQuotes(answer, openedPages(tools, text)), `${base}.${withTools ? "tools" : "text"}.json`);
     let saved = text && (await stage(false, text));
     const stages = saved ? [saved] : [];
@@ -399,10 +531,11 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
       stages.push(saved);
     }
     const opened = openedPages(stages.flatMap((s) => s.tries.flatMap((t) => t.tools)), text);
-    return { judgment: saved.value ?? UNSETTLED(musts), opened, page, evidence: evidenceOf(saved, text) };
+    const judgment = saved.value ? { ...saved.value, posted: cutPosted(saved.value.posted) } : UNSETTLED(musts);
+    return { judgment, opened, page, evidence: evidenceOf(saved, text) };
   };
 
-  const shownResult = (entry, final) => ({ position: entry.position, title: withoutToolNames(entry.title, config), employer: withoutToolNames(entry.employer, config),
+  const shownResult = (entry, final) => ({ position: entry.position, title: withoutToolNames(final.title ?? entry.title, config), employer: withoutToolNames(final.employer ?? entry.employer, config),
     open: final.open, posted: final.posted, page_read: final.opened_url !== null, musts: final.musts.map(({ must, result, quote }) => ({ must, result, quote })) });
 
   /** Each arm's entries scored, with the comparisons that decide which are one opening. */
@@ -413,7 +546,7 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
       return at ? opened.filter((page) => page.urls.some((url) => url && normalizeUrl(url) === at)).flatMap((page) => page.urls) : [];
     };
     // Where a judgment rests on no page there is no text to compare, so nothing shows the two to be one.
-    const textFor = (entry) => verdicts.get(normalizeUrl(entry.link)).evidence;
+    const textFor = (entry) => verdicts.get(poolKey(entry)).evidence;
 
     const arms = {};
     const results = {};
@@ -431,7 +564,7 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
           results[arm].push(shownResult(entry, unopened));
           continue;
         }
-        const verdict = verdicts.get(normalizeUrl(entry.link));
+        const verdict = verdicts.get(poolKey(entry));
         const { judgment } = verdict;
         const opening = { link: entry.link, urls: restsOn(verdict), title: judgment.title || entry.title, employer: judgment.employer || entry.employer, requisition: judgment.requisition, place: judgment.place || entry.place };
         let duplicate = false;
@@ -442,7 +575,7 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
           if (same === "ask") {
             const [a, b] = [textFor(earlier.entry), textFor(entry)];
             const prompt = comparePrompt(a, b);
-            const answered = (await judged(ask, {}, prompt, checkCompare(`${a}\n${b}`), join(passDir, "compare", `${hash(prompt).slice(0, 16)}.json`))).value;
+            const answered = (await judged(ask, {}, prompt, checkCompare(a, b), join(passDir, "compare", `${hash(prompt).slice(0, 16)}.json`))).value;
             unsure ||= !answered;
             same = answered?.answer;
           }
@@ -452,7 +585,7 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
           }
         }
         seen.push({ entry, opening });
-        if (unsure) uncompared.add(normalizeUrl(entry.link));
+        if (unsure) uncompared.add(poolKey(entry));
         const final = unsure ? UNSETTLED(musts) : judgment;
         const checks = checksOf(final, round.reference, config.recentDays);
         const good = checks.open && checks.musts && checks.recent && !duplicate;
@@ -463,13 +596,13 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
       }
     }
     const failed = new Set([...verdicts].filter(([, v]) => v.judgment.failed).map(([key]) => key).concat(...uncompared));
-    return { arms, results, failed: failed.size };
+    return { arms, results, uncompared, failed: failed.size };
   };
 
   try {
     if (listed.length) {
       const prompt = personalPrompt(person, listed);
-      found = (await judged(ask, {}, prompt, checkDetails(listed.length), join(dir, "personal", `${hash(prompt).slice(0, 16)}.json`))).value;
+      found = (await judged(ask, {}, prompt, checkDetails(listed.length), join(work, "personal", `${hash(prompt).slice(0, 16)}.json`))).value;
     }
     for (const f of found?.findings ?? []) for (const c of inputs.get(listed[f.input - 1])) flag(c, f.kind, "judge");
     for (const c of links) for (const detail of personalDetails(c.args, person, `${c.entry.title}\n${c.entry.employer}\n${c.entry.place}`)) flag(c, detail.kind, "pattern");
@@ -480,7 +613,7 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
     let passDir;
     let scored;
     for (;;) {
-      passDir = join(dir, `pass-${passes}`);
+      passDir = join(work, `pass-${passes}`);
       verdicts = new Map();
       let outage = null;
       say(`${person.id}: judging ${items.length} jobs, pass ${passes}`);
@@ -490,8 +623,9 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
           const page = await open(item.entry, join(passDir, "pages", `${item.id}.json`));
           verdicts.set(item.key, await judgeJob("first", item, page, join(passDir, item.id)));
         } catch (error) {
+          if (error instanceof TooLate) return;
           if (!(error instanceof Outage)) throw error;
-          outage = error;
+          if (!(outage instanceof Allowance)) outage = error;
         }
       });
       if (outage) throw outage;
@@ -500,21 +634,27 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
       if (passes === 2 || scored.failed <= config.judge.rerunJudgingShare * items.length) break;
       passes = 2;
     }
-    const { arms, results } = scored;
+    const { arms, results, uncompared } = scored;
 
     const agreement = { open: { same: 0, total: 0 }, musts: { same: 0, total: 0 }, recent: { same: 0, total: 0 } };
     const second = { sampled: 0, failed: [] };
+    const differ = [];
     for (const item of secondSample(items, config.judge.secondShare, `${config.seed}/second/${person.id}`)) {
       const { judgment: first, page } = verdicts.get(item.key);
-      const other = (await judgeJob("second", item, page, join(dir, "second", item.id))).judgment;
+      const other = (await judgeJob("second", item, page, join(work, "second", item.id))).judgment;
       second.sampled += 1;
-      if (other.failed || first.failed) second.failed.push(item.entry.link);
-      if (other.failed || first.failed) continue;
+      // A job whose comparison failed twice counts as unsettled, whatever its own judgment said.
+      if (other.failed || first.failed || uncompared.has(item.key)) {
+        second.failed.push(item.entry.link);
+        continue;
+      }
       const a = checksOf(first, round.reference, config.recentDays);
       const b = checksOf(other, round.reference, config.recentDays);
       for (const [check, same] of [["open", first.open === other.open], ["musts", a.musts === b.musts], ["recent", a.recent === b.recent]]) {
         agreement[check].total += 1;
         agreement[check].same += same ? 1 : 0;
+        const value = (judgment, checks) => (check === "open" ? judgment.open : String(checks[check]));
+        if (!same) differ.push({ link: item.entry.link, check, first: value(first, a), second: value(other, b) });
       }
     }
 
@@ -529,7 +669,7 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
       if (final) {
         const shown = withoutToolNames(cutAnswer(final, config.maxJobs), config);
         const prompt = answerPrompt(required, results[arm], shown);
-        answered = (await judged(ask, {}, prompt, checkAnswerMusts(required, shown), join(dir, "answers", `${hash(prompt).slice(0, 16)}.json`))).value;
+        answered = (await judged(ask, {}, prompt, checkAnswerMusts(required, shown), join(work, "answers", `${hash(prompt).slice(0, 16)}.json`))).value;
       }
       const resultOf = (must) => answered?.musts.find((m) => m.must === must).result ?? "not judged";
       answerMusts[arm] = person.answer_musts.map((must) => ({ must, result: resultOf(must) }));
@@ -544,15 +684,19 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
     for (const c of sent) for (const detail of personalDetails(c.args, person, posted)) flag(c, detail.kind, "pattern");
     if (tooLate()) return late;
 
-    const calls = savedCalls(dir);
+    const calls = savedCalls(work);
     const tries = calls.flatMap((c) => c.tries);
-    const tools = tries.flatMap((t) => t.tools);
+    const tools = [...tries.flatMap((t) => t.tools), ...lostLogs(work)];
     const sum = (key) => tries.reduce((n, t) => n + t[key], 0);
     writeJson(resultFile, {
       person: person.id, reference: round.reference, finished: isoSeconds(now()), named: person.named_titles, pooled: items.length, passes,
       failed: scored.failed,
+      judge: { model: judge.model, reasoning: judge.reasoning },
+      secondJudge: (({ model, reasoning }) => ({ model, reasoning, recorded: [...new Set(tries.map((t) => t.level).filter(Boolean))] }))(secondJudge(config, run.client)),
       calls: tries.length, toolCalls: calls.filter((c) => c.withTools).reduce((n, c) => n + c.tries.length, 0),
-      searches: tools.filter((t) => t.tool === "web_search").length,
+      searches: tools.filter((t) => t.tool === "web_search" && !t.capped).length,
+      refusals: tools.reduce((n, t) => n + (t.refused?.length ?? 0), 0),
+      waitedSeconds: tools.reduce((n, t) => n + (t.waitedSeconds ?? 0), 0),
       // Time spent in the saved calls, so a judging that stopped and resumed is still counted in full.
       callMinutes: Math.round(sum("seconds") / 6) / 10,
       judgeTokens: sum("tokens"),
@@ -560,32 +704,39 @@ export async function judgePerson({ runDir, run, config, person, round, concurre
         personal: tools.flatMap((t) => personalDetails(t.args, person)),
         linkOnly: tools.filter((t) => t.tool === "page_fetch" && isLinkOnly(t.args?.url)).map((t) => t.args.url),
       },
-      agreement, arms, answerMusts, coverage, saysNotSearched, personal, personalChecked: Boolean(found), second,
+      agreement, differ, arms, answerMusts, coverage, saysNotSearched, personal, personalChecked: Boolean(found), second,
     });
     return {};
   } catch (error) {
+    if (error instanceof TooLate) return late;
     if (!(error instanceof Outage)) throw error;
+    if (error instanceof Allowance && !onBackup && config.judge.backup) {
+      say(`${person.id}: ${error.message}; judged again from the start by the backup judge`);
+      writeJson(switched, { reason: error.message, at: isoSeconds(now()) });
+      return judgePerson(options);
+    }
     return { outage: error.message, resumeAt: error.resumeAt };
-  } finally {
-    await own?.close();
   }
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   // Judges, or finishes judging, the people of a run whose arms are all done. The runner does the reruns.
-  const { values, positionals } = parseArgs({ allowPositionals: true, options: { concurrency: { type: "string", default: "2" }, frozen: { type: "boolean", default: false } } });
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { concurrency: { type: "string", default: "2" }, frozen: { type: "boolean", default: false }, judge: { type: "string" } } });
   if (positionals.length !== 1) {
-    console.error("usage: judge.mjs <run folder> [--concurrency 2] [--frozen]");
+    console.error("usage: judge.mjs <run folder> [--concurrency 2] [--frozen] [--judge <model>]");
     process.exit(2);
   }
   for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => { killAll(); process.exit(130); });
   const runDir = resolve(positionals[0]);
   const run = readJson(join(runDir, "run.json"));
+  const say = (line) => console.log(`${isoSeconds(Date.now())} ${line}`);
+  // Which of the two judges starts; a person already judged stays as they are.
+  if (chooseJudge(run.settings, values.judge)) writeJson(join(runDir, "run.json"), nameJudge(run, run.ids, values.judge));
   process.on("uncaughtException", (error) => { killAll(); console.error(safeMessage(error)); process.exit(1); });
   // Refuses a held-out file without --frozen, or one whose hash is not the frozen one, before reading it.
   guardPeopleFile(run.peopleFile, { frozen: values.frozen, summary: run.summary, sha256: run.settings.heldOutSha256 });
+  samePeople(run);
   const people = loadPeople(run.peopleFile);
-  const say = (line) => console.log(`${isoSeconds(Date.now())} ${line}`);
   for (const id of run.ids) {
     const round = readRounds(runDir, id).find((r) => !r.void);
     if (!round || !run.arms.every((arm) => existsSync(join(round.dir, `${arm}.json`)))) {
@@ -594,7 +745,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     }
     const outcome = await judgePerson({ runDir, run, config: run.settings, person: people.find((p) => p.id === id), round, concurrency: Number(values.concurrency), say });
     if (outcome.void) {
-      voidRound(round, outcome.void, true);
+      voidRound(round, outcome.void, outcome.provider ?? true);
       say(`${id}: ${outcome.void}; run.mjs will run the arms again`);
     } else if (outcome.outage) {
       say(`Stopped: ${outcome.outage}. Resume ${outcome.resumeAt ? `after ${outcome.resumeAt}` : "later"} with the same command.`);
