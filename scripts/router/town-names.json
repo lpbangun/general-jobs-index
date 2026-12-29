@@ -14,6 +14,7 @@
   "DC": {"washington": ["washington dc"]}
  },
  "extra_towns": {
-  "NY": {"manhattan": [40.7834, -73.9663], "brooklyn": [40.6501, -73.9496], "queens": [40.7498, -73.7976], "bronx": [40.8501, -73.8662], "the bronx": [40.8501, -73.8662], "staten island": [40.5834, -74.1496]}
+  "NY": {"manhattan": [40.7834, -73.9663], "brooklyn": [40.6501, -73.9496], "queens": [40.7498, -73.7976], "bronx": [40.8501, -73.8662], "the bronx": [40.8501, -73.8662], "staten island": [40.5834, -74.1496]},
+  "MD": {"annapolis junction": [39.1195, -76.7755]}
  }
 }

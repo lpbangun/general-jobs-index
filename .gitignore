@@ -4,6 +4,9 @@ node_modules/
 # build output (pnpm build = wrangler deploy --dry-run --outdir dist)
 dist/
 
+# router build input, output, Python environment and benchmark runs
+dist-router/
+
 # wrangler / miniflare local state (local D1 data, caches)
 .wrangler/
 .wrangler/cache/
@@ -24,3 +27,6 @@ exports/changes.json
 # digest reports/discovery/sources-report.json is committed instead)
 reports/discovery/leads.json
 reports/discovery/employers.json
+
+# Python bytecode
+__pycache__/

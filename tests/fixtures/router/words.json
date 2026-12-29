@@ -1,0 +1,709 @@
+{
+    "words": [
+        {
+            "text": "",
+            "words": []
+        },
+        {
+            "text": "   ",
+            "words": []
+        },
+        {
+            "text": "--- ... !!!",
+            "words": []
+        },
+        {
+            "text": "( ) [ ] { } , ; : / |",
+            "words": []
+        },
+        {
+            "text": "the and of for in at",
+            "words": []
+        },
+        {
+            "text": "THE AND OF FOR IN AT",
+            "words": []
+        },
+        {
+            "text": "nurse",
+            "words": [
+                "nurse"
+            ]
+        },
+        {
+            "text": "Nurse",
+            "words": [
+                "nurse"
+            ]
+        },
+        {
+            "text": "nurses",
+            "words": [
+                "nurse"
+            ]
+        },
+        {
+            "text": "NURSES",
+            "words": [
+                "nurse"
+            ]
+        },
+        {
+            "text": "manager",
+            "words": [
+                "manager"
+            ]
+        },
+        {
+            "text": "managers",
+            "words": [
+                "manager"
+            ]
+        },
+        {
+            "text": "jobs",
+            "words": [
+                "job"
+            ]
+        },
+        {
+            "text": "class",
+            "words": [
+                "class"
+            ]
+        },
+        {
+            "text": "classes",
+            "words": [
+                "classe"
+            ]
+        },
+        {
+            "text": "boss",
+            "words": [
+                "boss"
+            ]
+        },
+        {
+            "text": "bosses",
+            "words": [
+                "bosse"
+            ]
+        },
+        {
+            "text": "gas",
+            "words": [
+                "gas"
+            ]
+        },
+        {
+            "text": "bus",
+            "words": [
+                "bus"
+            ]
+        },
+        {
+            "text": "yes",
+            "words": [
+                "yes"
+            ]
+        },
+        {
+            "text": "its",
+            "words": [
+                "its"
+            ]
+        },
+        {
+            "text": "ass",
+            "words": [
+                "ass"
+            ]
+        },
+        {
+            "text": "ss",
+            "words": [
+                "ss"
+            ]
+        },
+        {
+            "text": "sss",
+            "words": [
+                "sss"
+            ]
+        },
+        {
+            "text": "sales",
+            "words": [
+                "sale"
+            ]
+        },
+        {
+            "text": "nurses nurses",
+            "words": [
+                "nurse",
+                "nurse"
+            ]
+        },
+        {
+            "text": "Nurse nurse NURSE",
+            "words": [
+                "nurse",
+                "nurse",
+                "nurse"
+            ]
+        },
+        {
+            "text": "registered nurses",
+            "words": [
+                "registered",
+                "nurse"
+            ]
+        },
+        {
+            "text": "don't",
+            "words": [
+                "dont"
+            ]
+        },
+        {
+            "text": "don’t",
+            "words": [
+                "dont"
+            ]
+        },
+        {
+            "text": "nurse's",
+            "words": [
+                "nurse"
+            ]
+        },
+        {
+            "text": "nurse’s",
+            "words": [
+                "nurse"
+            ]
+        },
+        {
+            "text": "it's",
+            "words": [
+                "its"
+            ]
+        },
+        {
+            "text": "o'clock",
+            "words": [
+                "oclock"
+            ]
+        },
+        {
+            "text": "'quoted'",
+            "words": [
+                "quoted"
+            ]
+        },
+        {
+            "text": "rock 'n' roll",
+            "words": [
+                "rock",
+                "n",
+                "roll"
+            ]
+        },
+        {
+            "text": "C++",
+            "words": [
+                "c++"
+            ]
+        },
+        {
+            "text": "C#",
+            "words": [
+                "c#"
+            ]
+        },
+        {
+            "text": "C++ and C# developer",
+            "words": [
+                "c++",
+                "c#",
+                "developer"
+            ]
+        },
+        {
+            "text": "A+B",
+            "words": [
+                "a+b"
+            ]
+        },
+        {
+            "text": "+",
+            "words": [
+                "+"
+            ]
+        },
+        {
+            "text": "#",
+            "words": [
+                "#"
+            ]
+        },
+        {
+            "text": "level 3",
+            "words": [
+                "level",
+                "3"
+            ]
+        },
+        {
+            "text": "24/7 support",
+            "words": [
+                "24",
+                "7",
+                "support"
+            ]
+        },
+        {
+            "text": "401(k) plan",
+            "words": [
+                "401",
+                "k",
+                "plan"
+            ]
+        },
+        {
+            "text": "2024",
+            "words": [
+                "2024"
+            ]
+        },
+        {
+            "text": "v2 jobs",
+            "words": [
+                "v2",
+                "job"
+            ]
+        },
+        {
+            "text": "café",
+            "words": [
+                "caf"
+            ]
+        },
+        {
+            "text": "naïve",
+            "words": [
+                "na",
+                "ve"
+            ]
+        },
+        {
+            "text": "jalapeño",
+            "words": [
+                "jalape",
+                "o"
+            ]
+        },
+        {
+            "text": "co-op",
+            "words": [
+                "co",
+                "op"
+            ]
+        },
+        {
+            "text": "full_time",
+            "words": [
+                "full",
+                "time"
+            ]
+        },
+        {
+            "text": "full.time",
+            "words": [
+                "full",
+                "time"
+            ]
+        },
+        {
+            "text": "the manager and the nurse",
+            "words": [
+                "manager",
+                "nurse"
+            ]
+        },
+        {
+            "text": "manager at hospital for nurses",
+            "words": [
+                "manager",
+                "hospital",
+                "nurse"
+            ]
+        },
+        {
+            "text": "in a team",
+            "words": [
+                "a",
+                "team"
+            ]
+        },
+        {
+            "text": "therapist in the clinic",
+            "words": [
+                "therapist",
+                "clinic"
+            ]
+        },
+        {
+            "text": "anderson",
+            "words": [
+                "anderson"
+            ]
+        },
+        {
+            "text": "hello@world.com",
+            "words": [
+                "hello",
+                "world",
+                "com"
+            ]
+        },
+        {
+            "text": "remote/work",
+            "words": [
+                "remote",
+                "work"
+            ]
+        },
+        {
+            "text": "A1B2",
+            "words": [
+                "a1b2"
+            ]
+        },
+        {
+            "text": "123abc",
+            "words": [
+                "123abc"
+            ]
+        },
+        {
+            "text": "buses",
+            "words": [
+                "buse"
+            ]
+        },
+        {
+            "text": "Temps",
+            "words": [
+                "temp"
+            ]
+        },
+        {
+            "text": "ands fors thes",
+            "words": []
+        },
+        {
+            "text": "The nurses' in's and outs",
+            "words": [
+                "nurse",
+                "ins",
+                "out"
+            ]
+        }
+    ],
+    "title_keys": [
+        {
+            "title": "Warehouse Associate - Nights",
+            "key": "associate",
+            "full": "warehouse associate"
+        },
+        {
+            "title": "(Remote) Data Analyst",
+            "key": "analyst",
+            "full": "remote data analyst"
+        },
+        {
+            "title": "Part-Time Cashier",
+            "key": "cashier",
+            "full": "part time cashier"
+        },
+        {
+            "title": "Registered Nurse",
+            "key": "nurse",
+            "full": "registered nurse"
+        },
+        {
+            "title": "Cashier",
+            "key": "cashier",
+            "full": "cashier"
+        },
+        {
+            "title": "Warehouse Associates",
+            "key": "associate",
+            "full": "warehouse associate"
+        },
+        {
+            "title": "Warehouse Associate, Nights",
+            "key": "associate",
+            "full": "warehouse associate"
+        },
+        {
+            "title": "Warehouse Associate / Nights",
+            "key": "associate",
+            "full": "warehouse associate"
+        },
+        {
+            "title": "Warehouse Associate|Nights",
+            "key": "associate",
+            "full": "warehouse associate"
+        },
+        {
+            "title": "Engineer: Nights",
+            "key": "engineer",
+            "full": "engineer"
+        },
+        {
+            "title": "Engineer:Nights",
+            "key": "engineer",
+            "full": "engineer"
+        },
+        {
+            "title": "Nurse (RN)",
+            "key": "nurse",
+            "full": "nurse"
+        },
+        {
+            "title": "((Senior)) Engineer",
+            "key": "engineer",
+            "full": "senior engineer"
+        },
+        {
+            "title": "Manager – Sales",
+            "key": "manager",
+            "full": "manager"
+        },
+        {
+            "title": "Manager—Sales",
+            "key": "manager",
+            "full": "manager"
+        },
+        {
+            "title": "Manager –Sales",
+            "key": "manager",
+            "full": "manager"
+        },
+        {
+            "title": "Manager– Sales",
+            "key": "manager",
+            "full": "manager"
+        },
+        {
+            "title": "Warehouse Associate -Nights",
+            "key": "associate",
+            "full": "warehouse associate"
+        },
+        {
+            "title": "Warehouse Associate- Nights",
+            "key": "associate",
+            "full": "warehouse associate"
+        },
+        {
+            "title": "Warehouse Associate-Nights",
+            "key": "night",
+            "full": "warehouse associate night"
+        },
+        {
+            "title": "Full-Stack Engineer",
+            "key": "engineer",
+            "full": "full stack engineer"
+        },
+        {
+            "title": "C++ Developer",
+            "key": "developer",
+            "full": "c++ developer"
+        },
+        {
+            "title": "C# Engineer",
+            "key": "engineer",
+            "full": "c# engineer"
+        },
+        {
+            "title": ":Cashier",
+            "key": "cashier",
+            "full": "cashier"
+        },
+        {
+            "title": ",Cashier",
+            "key": "cashier",
+            "full": "cashier"
+        },
+        {
+            "title": "| Cashier",
+            "key": "cashier",
+            "full": "cashier"
+        },
+        {
+            "title": "The and of",
+            "key": "",
+            "full": ""
+        },
+        {
+            "title": "the",
+            "key": "",
+            "full": ""
+        },
+        {
+            "title": "---",
+            "key": "",
+            "full": ""
+        },
+        {
+            "title": "...",
+            "key": "",
+            "full": ""
+        },
+        {
+            "title": "",
+            "key": "",
+            "full": ""
+        },
+        {
+            "title": "( ) , : | /",
+            "key": "",
+            "full": ""
+        },
+        {
+            "title": "Nurse - Nights",
+            "key": "nurse",
+            "full": "nurse"
+        },
+        {
+            "title": "Registered Nurses - Night Shift",
+            "key": "nurse",
+            "full": "registered nurse"
+        },
+        {
+            "title": "Sales Managers",
+            "key": "manager",
+            "full": "sale manager"
+        },
+        {
+            "title": "Cashier and Sales",
+            "key": "sale",
+            "full": "cashier sale"
+        },
+        {
+            "title": "Registered Nurse (RN) – Nights",
+            "key": "nurse",
+            "full": "registered nurse"
+        },
+        {
+            "title": "Driver / CDL - Local",
+            "key": "driver",
+            "full": "driver"
+        },
+        {
+            "title": "Cook (Part-Time)",
+            "key": "cook",
+            "full": "cook"
+        },
+        {
+            "title": "Registered Nurse — Nights",
+            "key": "nurse",
+            "full": "registered nurse"
+        },
+        {
+            "title": "A/B/C",
+            "key": "a",
+            "full": "a"
+        },
+        {
+            "title": "Night-Shift Supervisor",
+            "key": "supervisor",
+            "full": "night shift supervisor"
+        },
+        {
+            "title": "  ",
+            "key": "",
+            "full": ""
+        },
+        {
+            "title": "Engineer, Nights",
+            "key": "engineer",
+            "full": "engineer"
+        },
+        {
+            "title": "Respiratory Therapist (RRT) / Nights",
+            "key": "therapist",
+            "full": "respiratory therapist"
+        },
+        {
+            "title": "the's",
+            "key": "",
+            "full": ""
+        }
+    ],
+    "hashes": [
+        {
+            "text": "",
+            "h": 2166136261,
+            "g": 2166136261
+        },
+        {
+            "text": "nurse",
+            "h": 4154407338,
+            "g": 4251409526
+        },
+        {
+            "text": "café",
+            "h": 2821410889,
+            "g": 1443454589
+        },
+        {
+            "text": "😀",
+            "h": 866293256,
+            "g": 866293256
+        },
+        {
+            "text": "a💼b",
+            "h": 272596103,
+            "g": 2685531645
+        },
+        {
+            "text": "costarring",
+            "h": 1582148253,
+            "g": 118398601
+        },
+        {
+            "text": "liquid",
+            "h": 1582148253,
+            "g": 1823419765
+        },
+        {
+            "text": "C++",
+            "h": 783090960,
+            "g": 2218685424
+        },
+        {
+            "text": "C#",
+            "h": 2514109443,
+            "g": 919126659
+        },
+        {
+            "text": "Warehouse Associate",
+            "h": 3328228758,
+            "g": 1768906766
+        },
+        {
+            "text": "Saint-Joseph",
+            "h": 1015395926,
+            "g": 2892413260
+        },
+        {
+            "text": "Registered Nurses",
+            "h": 4089099601,
+            "g": 4240979853
+        }
+    ]
+}

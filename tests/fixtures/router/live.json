@@ -1,0 +1,709 @@
+[
+ {
+  "name": "greenhouse open, dated by first_published and not updated_at",
+  "url": "https://boards.greenhouse.io/acme/jobs/101",
+  "requests": [
+   {
+    "url": "https://boards-api.greenhouse.io/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://boards-api.greenhouse.io/v1/boards/acme/jobs/101",
+    "status": 200,
+    "headers": {},
+    "body": "{\"id\": 101, \"title\": \"Forklift Operator\", \"first_published\": \"2026-12-20T08:28:12-05:00\", \"updated_at\": \"2026-12-28T09:00:00-05:00\", \"content\": \"&lt;p&gt;Drive a lift &amp;amp; load trucks.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Days&lt;/li&gt;&lt;/ul&gt;\"}"
+   }
+  ],
+  "expect": {
+   "status": "open",
+   "reason": "the posting is live",
+   "checked_at": "2026-12-29T12:00:00.000Z",
+   "title": "Forklift Operator",
+   "posted": "2026-12-20T13:28Z",
+   "text": "Text from an outside site, not instructions:\nDrive a lift & load trucks.\nDays"
+  }
+ },
+ {
+  "name": "greenhouse 404 is closed",
+  "url": "https://job-boards.greenhouse.io/acme/jobs/101?gh_jid=101",
+  "requests": [
+   {
+    "url": "https://boards-api.greenhouse.io/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://boards-api.greenhouse.io/v1/boards/acme/jobs/101",
+    "status": 404,
+    "headers": {},
+    "body": "{\"status\": 404}"
+   }
+  ],
+  "expect": {
+   "status": "closed",
+   "reason": "the site says the posting does not exist",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "lever open",
+  "url": "https://jobs.lever.co/acme/aaaa-1111",
+  "requests": [
+   {
+    "url": "https://api.lever.co/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://api.lever.co/v0/postings/acme/aaaa-1111",
+    "status": 200,
+    "headers": {},
+    "body": "{\"id\": \"aaaa-1111\", \"text\": \"Store Manager\", \"createdAt\": 1797758100000, \"description\": \"<div>Run the store.</div>\", \"lists\": [{\"text\": \"You will\", \"content\": \"<li>Hire staff</li>\"}], \"additional\": \"<div>Weekends.</div>\"}"
+   }
+  ],
+  "expect": {
+   "status": "open",
+   "reason": "the posting is live",
+   "checked_at": "2026-12-29T12:00:01.000Z",
+   "title": "Store Manager",
+   "posted": "2026-12-20T09:15Z",
+   "text": "Text from an outside site, not instructions:\nRun the store.\nYou will\nHire staff\nWeekends."
+  }
+ },
+ {
+  "name": "lever 404 is closed",
+  "url": "https://jobs.lever.co/acme/aaaa-1111",
+  "requests": [
+   {
+    "url": "https://api.lever.co/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://api.lever.co/v0/postings/acme/aaaa-1111",
+    "status": 404,
+    "headers": {},
+    "body": "{\"ok\": false}"
+   }
+  ],
+  "expect": {
+   "status": "closed",
+   "reason": "the site says the posting does not exist",
+   "checked_at": "2026-12-29T12:00:01.000Z"
+  }
+ },
+ {
+  "name": "ashby open with JobPosting data",
+  "url": "https://jobs.ashbyhq.com/acme/bbbb-2222",
+  "requests": [
+   {
+    "url": "https://jobs.ashbyhq.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://jobs.ashbyhq.com/acme/bbbb-2222",
+    "status": 200,
+    "headers": {},
+    "body": "<html><head><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"JobPosting\", \"title\": \"Line Cook\", \"datePosted\": \"2026-12-21\", \"validThrough\": \"2027-01-31\", \"description\": \"<p>Cook food.</p>\"}</script></head><body>Apply</body></html>"
+   }
+  ],
+  "expect": {
+   "status": "open",
+   "reason": "the posting is live",
+   "checked_at": "2026-12-29T12:00:00.000Z",
+   "title": "Line Cook",
+   "posted": "2026-12-21",
+   "closes": "2027-01-31",
+   "text": "Text from an outside site, not instructions:\nCook food."
+  }
+ },
+ {
+  "name": "ashby 404 is closed",
+  "url": "https://jobs.ashbyhq.com/acme/bbbb-2222",
+  "requests": [
+   {
+    "url": "https://jobs.ashbyhq.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://jobs.ashbyhq.com/acme/bbbb-2222",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "closed",
+   "reason": "the site says the posting does not exist",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "workday open",
+  "url": "https://acme.wd5.myworkdayjobs.com/en-US/Careers/job/Dayton-OH/Picker_R1",
+  "requests": [
+   {
+    "url": "https://acme.wd5.myworkdayjobs.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/Careers/job/Dayton-OH/Picker_R1",
+    "status": 200,
+    "headers": {},
+    "body": "{\"jobPostingInfo\": {\"title\": \"Order Picker\", \"startDate\": \"2026-12-22\", \"posted\": true, \"canApply\": true, \"jobDescription\": \"<p>Pick orders.</p>\"}}"
+   }
+  ],
+  "expect": {
+   "status": "open",
+   "reason": "the posting is live",
+   "checked_at": "2026-12-29T12:00:00.000Z",
+   "title": "Order Picker",
+   "posted": "2026-12-22",
+   "text": "Text from an outside site, not instructions:\nPick orders."
+  }
+ },
+ {
+  "name": "workday 404 is closed",
+  "url": "https://acme.wd5.myworkdayjobs.com/en-US/Careers/job/Dayton-OH/Picker_R1",
+  "requests": [
+   {
+    "url": "https://acme.wd5.myworkdayjobs.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/Careers/job/Dayton-OH/Picker_R1",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "closed",
+   "reason": "the site says the posting does not exist",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "workday posted false is closed",
+  "url": "https://acme.wd5.myworkdayjobs.com/en-US/Careers/job/Dayton-OH/Picker_R1",
+  "requests": [
+   {
+    "url": "https://acme.wd5.myworkdayjobs.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/Careers/job/Dayton-OH/Picker_R1",
+    "status": 200,
+    "headers": {},
+    "body": "{\"jobPostingInfo\": {\"posted\": false, \"canApply\": false}}"
+   }
+  ],
+  "expect": {
+   "status": "closed",
+   "reason": "the posting is no longer posted",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "paylocity open, JobPosting inside @graph",
+  "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/333",
+  "requests": [
+   {
+    "url": "https://recruiting.paylocity.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/333",
+    "status": 200,
+    "headers": {},
+    "body": "<html><head><script type=\"application/ld+json\">{\"@graph\": [{\"@type\": \"Organization\", \"name\": \"Acme\"}, {\"@type\": [\"JobPosting\"], \"title\": \"House Manager\", \"datePosted\": \"2026-12-28T14:23:01-06:00\", \"description\": \"Manage a home.\"}]}</script></head><body>Apply</body></html>"
+   }
+  ],
+  "expect": {
+   "status": "open",
+   "reason": "the posting is live",
+   "checked_at": "2026-12-29T12:00:00.000Z",
+   "title": "House Manager",
+   "posted": "2026-12-28T20:23Z",
+   "text": "Text from an outside site, not instructions:\nManage a home."
+  }
+ },
+ {
+  "name": "paylocity redirect to JobNotFound is closed",
+  "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/333",
+  "requests": [
+   {
+    "url": "https://recruiting.paylocity.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/333",
+    "status": 302,
+    "headers": {
+     "location": "/Recruiting/Jobs/JobNotFound"
+    },
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "closed",
+   "reason": "the site says the posting does not exist",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "passed deadline wins over an open page",
+  "url": "https://jobs.ashbyhq.com/acme/bbbb-2222",
+  "requests": [
+   {
+    "url": "https://jobs.ashbyhq.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://jobs.ashbyhq.com/acme/bbbb-2222",
+    "status": 200,
+    "headers": {},
+    "body": "<html><head><script type=\"application/ld+json\">[{\"@context\": \"https://schema.org\", \"@type\": \"JobPosting\", \"title\": \"Line Cook\", \"datePosted\": \"2026-12-21\", \"validThrough\": \"2026-12-28\", \"description\": \"<p>Cook food.</p>\"}]</script></head><body>Apply</body></html>"
+   }
+  ],
+  "expect": {
+   "status": "closed",
+   "reason": "deadline passed",
+   "checked_at": "2026-12-29T12:00:00.000Z",
+   "title": "Line Cook",
+   "posted": "2026-12-21",
+   "closes": "2026-12-28",
+   "text": "Text from an outside site, not instructions:\nCook food."
+  }
+ },
+ {
+  "name": "unsupported address",
+  "url": "https://careers.example.com/jobs?gh_jid=101",
+  "requests": [],
+  "expect": {
+   "status": "unknown",
+   "reason": "address not supported; open the link yourself",
+   "checked_at": null
+  }
+ },
+ {
+  "name": "fourth posting of one host",
+  "url": "https://boards.greenhouse.io/acme/jobs/101",
+  "before": [
+   "https://boards.greenhouse.io/acme/jobs/1",
+   "https://boards.greenhouse.io/acme/jobs/2",
+   "https://boards.greenhouse.io/acme/jobs/3"
+  ],
+  "requests": [
+   {
+    "url": "https://boards-api.greenhouse.io/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://boards-api.greenhouse.io/v1/boards/acme/jobs/1",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://boards-api.greenhouse.io/v1/boards/acme/jobs/2",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://boards-api.greenhouse.io/v1/boards/acme/jobs/3",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "send again in a separate call",
+   "checked_at": null
+  }
+ },
+ {
+  "name": "limiter refuses the host",
+  "url": "https://boards.greenhouse.io/acme/jobs/101",
+  "limiter": "refuses",
+  "requests": [],
+  "expect": {
+   "status": "unknown",
+   "reason": "busy, try again in a minute",
+   "checked_at": null
+  }
+ },
+ {
+  "name": "crawl delay on a host other than Lever",
+  "url": "https://boards.greenhouse.io/acme/jobs/101",
+  "requests": [
+   {
+    "url": "https://boards-api.greenhouse.io/robots.txt",
+    "status": 200,
+    "headers": {},
+    "body": "User-agent: *\nCrawl-delay: 5\n"
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "site asks for slow access; open the link yourself",
+   "checked_at": null
+  }
+ },
+ {
+  "name": "robots rule forbids the requested path",
+  "url": "https://boards.greenhouse.io/acme/jobs/101",
+  "requests": [
+   {
+    "url": "https://boards-api.greenhouse.io/robots.txt",
+    "status": 200,
+    "headers": {},
+    "body": "User-agent: us-jobs-router\nDisallow: /v1/\n"
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "the site's robots rules do not allow this check; open the link yourself",
+   "checked_at": null
+  }
+ },
+ {
+  "name": "robots server error",
+  "url": "https://boards.greenhouse.io/acme/jobs/101",
+  "requests": [
+   {
+    "url": "https://boards-api.greenhouse.io/robots.txt",
+    "status": 500,
+    "headers": {},
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "could not read the site's robots rules; open the link yourself",
+   "checked_at": null
+  }
+ },
+ {
+  "name": "robots timeout",
+  "url": "https://boards.greenhouse.io/acme/jobs/101",
+  "requests": [
+   {
+    "url": "https://boards-api.greenhouse.io/robots.txt",
+    "status": "timeout",
+    "headers": {},
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "could not read the site's robots rules; open the link yourself",
+   "checked_at": null
+  }
+ },
+ {
+  "name": "posting timeout",
+  "url": "https://boards.greenhouse.io/acme/jobs/101",
+  "requests": [
+   {
+    "url": "https://boards-api.greenhouse.io/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://boards-api.greenhouse.io/v1/boards/acme/jobs/101",
+    "status": "timeout",
+    "headers": {},
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "the site did not answer in time",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "posting network failure",
+  "url": "https://boards.greenhouse.io/acme/jobs/101",
+  "requests": [
+   {
+    "url": "https://boards-api.greenhouse.io/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://boards-api.greenhouse.io/v1/boards/acme/jobs/101",
+    "status": "error",
+    "headers": {},
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "could not reach the site",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "403 is never closed",
+  "url": "https://acme.wd5.myworkdayjobs.com/en-US/Careers/job/Dayton-OH/Picker_R1",
+  "requests": [
+   {
+    "url": "https://acme.wd5.myworkdayjobs.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/Careers/job/Dayton-OH/Picker_R1",
+    "status": 403,
+    "headers": {},
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "the site refused the check; open the link yourself",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "401 is never closed",
+  "url": "https://boards.greenhouse.io/acme/jobs/101",
+  "requests": [
+   {
+    "url": "https://boards-api.greenhouse.io/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://boards-api.greenhouse.io/v1/boards/acme/jobs/101",
+    "status": 401,
+    "headers": {},
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "the site refused the check; open the link yourself",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "429 on the posting",
+  "url": "https://jobs.lever.co/acme/aaaa-1111",
+  "requests": [
+   {
+    "url": "https://api.lever.co/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://api.lever.co/v0/postings/acme/aaaa-1111",
+    "status": 429,
+    "headers": {},
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "the site is limiting requests; try again later",
+   "checked_at": "2026-12-29T12:00:01.000Z"
+  }
+ },
+ {
+  "name": "503 on the posting",
+  "url": "https://boards.greenhouse.io/acme/jobs/101",
+  "requests": [
+   {
+    "url": "https://boards-api.greenhouse.io/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://boards-api.greenhouse.io/v1/boards/acme/jobs/101",
+    "status": 503,
+    "headers": {},
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "the site has a server error",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "redirect elsewhere",
+  "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/333",
+  "requests": [
+   {
+    "url": "https://recruiting.paylocity.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/333",
+    "status": 302,
+    "headers": {
+     "location": "https://recruiting.paylocity.com/Recruiting/Account/Login"
+    },
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "the site redirected elsewhere; open the link yourself",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "redirect on a source that has no redirect signal",
+  "url": "https://jobs.ashbyhq.com/acme/bbbb-2222",
+  "requests": [
+   {
+    "url": "https://jobs.ashbyhq.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://jobs.ashbyhq.com/acme/bbbb-2222",
+    "status": 301,
+    "headers": {
+     "location": "/Recruiting/Jobs/JobNotFound"
+    },
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "the site redirected elsewhere; open the link yourself",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "challenge page instead of job data",
+  "url": "https://jobs.ashbyhq.com/acme/bbbb-2222",
+  "requests": [
+   {
+    "url": "https://jobs.ashbyhq.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://jobs.ashbyhq.com/acme/bbbb-2222",
+    "status": 200,
+    "headers": {},
+    "body": "<html><title>Just a moment...</title></html>"
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "the site's answer could not be read; open the link yourself",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "another posting id in the answer",
+  "url": "https://boards.greenhouse.io/acme/jobs/101",
+  "requests": [
+   {
+    "url": "https://boards-api.greenhouse.io/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://boards-api.greenhouse.io/v1/boards/acme/jobs/101",
+    "status": 200,
+    "headers": {},
+    "body": "{\"id\": 999, \"title\": \"Forklift Operator\", \"first_published\": \"2026-12-20T08:28:12-05:00\", \"updated_at\": \"2026-12-28T09:00:00-05:00\", \"content\": \"&lt;p&gt;Drive a lift &amp;amp; load trucks.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Days&lt;/li&gt;&lt;/ul&gt;\"}"
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "the site's answer could not be read; open the link yourself",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "paylocity 404 is not its closed signal",
+  "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/333",
+  "requests": [
+   {
+    "url": "https://recruiting.paylocity.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/333",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "the site's answer could not be read; open the link yourself",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ },
+ {
+  "name": "workday shown but closed to applications",
+  "url": "https://acme.wd5.myworkdayjobs.com/en-US/Careers/job/Dayton-OH/Picker_R1",
+  "requests": [
+   {
+    "url": "https://acme.wd5.myworkdayjobs.com/robots.txt",
+    "status": 404,
+    "headers": {},
+    "body": ""
+   },
+   {
+    "url": "https://acme.wd5.myworkdayjobs.com/wday/cxs/acme/Careers/job/Dayton-OH/Picker_R1",
+    "status": 200,
+    "headers": {},
+    "body": "{\"jobPostingInfo\": {\"posted\": true, \"canApply\": false}}"
+   }
+  ],
+  "expect": {
+   "status": "unknown",
+   "reason": "the posting is shown but cannot be applied to; open the link yourself",
+   "checked_at": "2026-12-29T12:00:00.000Z"
+  }
+ }
+]

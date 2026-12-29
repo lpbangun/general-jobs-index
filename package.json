@@ -30,7 +30,15 @@
     "mcp": "tsx src/clients/mcp.ts",
     "publish:snapshot": "tsx src/publish/snapshot.ts",
     "manifest:validate": "node manifest/validate.mjs",
-    "discovery:staged": "tsx src/discovery/staged-feed-collection.ts"
+    "discovery:staged": "tsx src/discovery/staged-feed-collection.ts",
+    "router:setup": "uv venv --python 3.12 --allow-existing dist-router/venv && uv pip install --python dist-router/venv/bin/python --require-hashes -r scripts/router/requirements.txt",
+    "router:fetch": "dist-router/venv/bin/python -I scripts/router/fetch.py",
+    "router:build": "dist-router/venv/bin/python -I scripts/router/build_index.py",
+    "router:test-build": "dist-router/venv/bin/python -I scripts/router/test_build.py",
+    "router:dev": "wrangler dev --config wrangler.router.toml --port 8788",
+    "router:validate": "node scripts/router/validate.mjs",
+    "router:deploy": "node scripts/router/publish.mjs",
+    "router:smoke": "node scripts/router/smoke.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260923.1",

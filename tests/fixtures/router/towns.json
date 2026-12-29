@@ -1,0 +1,1273 @@
+{
+   "normalise": [
+      {
+         "text": "Springfield",
+         "key": "springfield"
+      },
+      {
+         "text": "SPRINGFIELD",
+         "key": "springfield"
+      },
+      {
+         "text": "  Springfield  ",
+         "key": "springfield"
+      },
+      {
+         "text": "New York",
+         "key": "new york"
+      },
+      {
+         "text": "New   York",
+         "key": "new york"
+      },
+      {
+         "text": "Winston-Salem",
+         "key": "winston salem"
+      },
+      {
+         "text": "Winston–Salem",
+         "key": "winston salem"
+      },
+      {
+         "text": "Coeur d'Alene",
+         "key": "coeur dalene"
+      },
+      {
+         "text": "O'Fallon",
+         "key": "ofallon"
+      },
+      {
+         "text": "St. John's",
+         "key": "st johns"
+      },
+      {
+         "text": "St. Louis",
+         "key": "st louis"
+      },
+      {
+         "text": "Saint Louis",
+         "key": "st louis"
+      },
+      {
+         "text": "SAINT LOUIS",
+         "key": "st louis"
+      },
+      {
+         "text": "Saint-Louis",
+         "key": "st louis"
+      },
+      {
+         "text": "Saint",
+         "key": "st"
+      },
+      {
+         "text": "Fort Worth",
+         "key": "ft worth"
+      },
+      {
+         "text": "Fort-Lauderdale",
+         "key": "ft lauderdale"
+      },
+      {
+         "text": "FORT",
+         "key": "ft"
+      },
+      {
+         "text": "Mount Vernon",
+         "key": "mt vernon"
+      },
+      {
+         "text": "Mount-Washington",
+         "key": "mt washington"
+      },
+      {
+         "text": "MOUNT",
+         "key": "mt"
+      },
+      {
+         "text": "Mountain View",
+         "key": "mountain view"
+      },
+      {
+         "text": "Saintly",
+         "key": "saintly"
+      },
+      {
+         "text": "Fortune",
+         "key": "fortune"
+      },
+      {
+         "text": "Mountainside",
+         "key": "mountainside"
+      },
+      {
+         "text": "Ft. Lauderdale",
+         "key": "ft lauderdale"
+      },
+      {
+         "text": "Ste. Genevieve",
+         "key": "ste genevieve"
+      },
+      {
+         "text": "Sainte-Anne",
+         "key": "sainte anne"
+      },
+      {
+         "text": "Los Angeles",
+         "key": "los angeles"
+      },
+      {
+         "text": "San Francisco",
+         "key": "san francisco"
+      },
+      {
+         "text": "Café",
+         "key": "cafe"
+      },
+      {
+         "text": "Café au lait",
+         "key": "cafe au lait"
+      },
+      {
+         "text": "Montréal",
+         "key": "montreal"
+      },
+      {
+         "text": "Piñata",
+         "key": "pinata"
+      },
+      {
+         "text": "São Paulo",
+         "key": "sao paulo"
+      },
+      {
+         "text": "Zürich",
+         "key": "zurich"
+      },
+      {
+         "text": "Bogotá",
+         "key": "bogota"
+      },
+      {
+         "text": "A.B.C.",
+         "key": "abc"
+      },
+      {
+         "text": "U.S.A.",
+         "key": "usa"
+      },
+      {
+         "text": "No. 1",
+         "key": "no 1"
+      },
+      {
+         "text": "Q&A",
+         "key": "q a"
+      },
+      {
+         "text": "A/B",
+         "key": "a b"
+      },
+      {
+         "text": "A+B",
+         "key": "a b"
+      },
+      {
+         "text": "(Baltimore)",
+         "key": "baltimore"
+      },
+      {
+         "text": "100% Pure",
+         "key": "100 pure"
+      },
+      {
+         "text": "2nd Street",
+         "key": "2nd street"
+      },
+      {
+         "text": "Route 66",
+         "key": "route 66"
+      },
+      {
+         "text": "A_B",
+         "key": "a b"
+      },
+      {
+         "text": "A   &   B",
+         "key": "a b"
+      },
+      {
+         "text": "  --  ",
+         "key": ""
+      },
+      {
+         "text": "...",
+         "key": ""
+      },
+      {
+         "text": "O'Hare",
+         "key": "ohare"
+      },
+      {
+         "text": "D'Angelo",
+         "key": "dangelo"
+      },
+      {
+         "text": "The Bronx",
+         "key": "the bronx"
+      },
+      {
+         "text": "the   bronx",
+         "key": "the bronx"
+      },
+      {
+         "text": "Saint-Fort Mount",
+         "key": "st ft mt"
+      },
+      {
+         "text": "Fort Mount Saint",
+         "key": "ft mt st"
+      },
+      {
+         "text": "Staten Island",
+         "key": "staten island"
+      },
+      {
+         "text": "Saint Paul",
+         "key": "st paul"
+      },
+      {
+         "text": "St. Paul",
+         "key": "st paul"
+      },
+      {
+         "text": "Saint-Jean-sur-Richelieu",
+         "key": "st jean sur richelieu"
+      },
+      {
+         "text": "constructor",
+         "key": "constructor"
+      },
+      {
+         "text": "__proto__ toString",
+         "key": "proto tostring"
+      },
+      {
+         "text": "O’Fallon",
+         "key": "ofallon"
+      },
+      {
+         "text": "Coeur d’Alene",
+         "key": "coeur dalene"
+      }
+   ],
+   "census": [
+      {
+         "state": "IL",
+         "name": "Lake in the Hills village",
+         "list": "places",
+         "keys": [
+            "lake in the hills"
+         ]
+      },
+      {
+         "state": "NJ",
+         "name": "Union CDP",
+         "list": "places",
+         "keys": [
+            "union"
+         ]
+      },
+      {
+         "state": "NJ",
+         "name": "Union Beach borough",
+         "list": "places",
+         "keys": [
+            "union beach"
+         ]
+      },
+      {
+         "state": "NJ",
+         "name": "Union City city",
+         "list": "places",
+         "keys": [
+            "union city"
+         ]
+      },
+      {
+         "state": "NC",
+         "name": "Winston-Salem city",
+         "list": "places",
+         "keys": [
+            "winston salem"
+         ]
+      },
+      {
+         "state": "ID",
+         "name": "Boise City city",
+         "list": "places",
+         "keys": [
+            "boise",
+            "boise city"
+         ]
+      },
+      {
+         "state": "TN",
+         "name": "Nashville-Davidson metropolitan government (balance)",
+         "list": "places",
+         "keys": [
+            "nashville",
+            "nashville davidson"
+         ]
+      },
+      {
+         "state": "HI",
+         "name": "Urban Honolulu CDP",
+         "list": "places",
+         "keys": [
+            "honolulu",
+            "urban honolulu"
+         ]
+      },
+      {
+         "state": "ID",
+         "name": "Coeur d'Alene city",
+         "list": "places",
+         "keys": [
+            "coeur dalene"
+         ]
+      },
+      {
+         "state": "MO",
+         "name": "St. Louis city",
+         "list": "places",
+         "keys": [
+            "st louis"
+         ]
+      },
+      {
+         "state": "NV",
+         "name": "Carson City",
+         "list": "places",
+         "keys": [
+            "carson city"
+         ]
+      },
+      {
+         "state": "CA",
+         "name": "San Buenaventura (Ventura) city",
+         "list": "places",
+         "keys": [
+            "san buenaventura",
+            "ventura"
+         ]
+      },
+      {
+         "state": "CA",
+         "name": "El Paso de Robles (Paso Robles) city",
+         "list": "places",
+         "keys": [
+            "el paso de robles",
+            "paso robles"
+         ]
+      },
+      {
+         "state": "DC",
+         "name": "Washington city",
+         "list": "places",
+         "keys": [
+            "washington",
+            "washington dc"
+         ]
+      },
+      {
+         "state": "NY",
+         "name": "New York city",
+         "list": "places",
+         "keys": [
+            "new york",
+            "new york city",
+            "nyc"
+         ]
+      },
+      {
+         "state": "MA",
+         "name": "Weymouth Town city",
+         "list": "places",
+         "keys": [
+            "weymouth",
+            "weymouth town"
+         ]
+      },
+      {
+         "state": "GA",
+         "name": "Athens-Clarke County unified government (balance)",
+         "list": "places",
+         "keys": [
+            "athens",
+            "athens clarke county"
+         ]
+      },
+      {
+         "state": "GA",
+         "name": "Augusta-Richmond County consolidated government (balance)",
+         "list": "places",
+         "keys": [
+            "augusta",
+            "augusta richmond county"
+         ]
+      },
+      {
+         "state": "GA",
+         "name": "Macon-Bibb County",
+         "list": "places",
+         "keys": [
+            "macon",
+            "macon bibb county"
+         ]
+      },
+      {
+         "state": "KY",
+         "name": "Lexington-Fayette urban county",
+         "list": "places",
+         "keys": [
+            "lexington",
+            "lexington fayette"
+         ]
+      },
+      {
+         "state": "KY",
+         "name": "Louisville city",
+         "list": "places",
+         "keys": [
+            "louisville"
+         ]
+      },
+      {
+         "state": "KY",
+         "name": "Louisville/Jefferson County metro government (balance)",
+         "list": "places",
+         "keys": [
+            "louisville",
+            "louisville jefferson county"
+         ]
+      },
+      {
+         "state": "MT",
+         "name": "Anaconda-Deer Lodge County",
+         "list": "places",
+         "keys": [
+            "anaconda",
+            "anaconda deer lodge county"
+         ]
+      },
+      {
+         "state": "MT",
+         "name": "Butte-Silver Bow (balance)",
+         "list": "places",
+         "keys": [
+            "butte",
+            "butte silver bow"
+         ]
+      },
+      {
+         "state": "TN",
+         "name": "Hartsville/Trousdale County",
+         "list": "places",
+         "keys": [
+            "hartsville",
+            "hartsville trousdale county"
+         ]
+      },
+      {
+         "state": "TN",
+         "name": "Lynchburg, Moore County metropolitan government",
+         "list": "places",
+         "keys": [
+            "lynchburg",
+            "lynchburg moore county"
+         ]
+      },
+      {
+         "state": "KS",
+         "name": "Tribune city",
+         "list": "places",
+         "keys": [
+            "tribune"
+         ]
+      },
+      {
+         "state": "AK",
+         "name": "Juneau city and borough",
+         "list": "places",
+         "keys": [
+            "juneau"
+         ]
+      },
+      {
+         "state": "AK",
+         "name": "Anchorage municipality",
+         "list": "places",
+         "keys": [
+            "anchorage"
+         ]
+      },
+      {
+         "state": "IN",
+         "name": "Indianapolis city (balance)",
+         "list": "places",
+         "keys": [
+            "indianapolis"
+         ]
+      },
+      {
+         "state": "PR",
+         "name": "Ponce zona urbana",
+         "list": "places",
+         "keys": [
+            "ponce"
+         ]
+      },
+      {
+         "state": "PR",
+         "name": "San Juan zona urbana",
+         "list": "places",
+         "keys": [
+            "san juan"
+         ]
+      },
+      {
+         "state": "IL",
+         "name": "Chicago city",
+         "list": "places",
+         "keys": [
+            "chicago"
+         ]
+      },
+      {
+         "state": "CA",
+         "name": "Los Angeles city",
+         "list": "places",
+         "keys": [
+            "los angeles"
+         ]
+      },
+      {
+         "state": "TX",
+         "name": "Austin city",
+         "list": "places",
+         "keys": [
+            "austin"
+         ]
+      },
+      {
+         "state": "TX",
+         "name": "Houston city",
+         "list": "places",
+         "keys": [
+            "houston"
+         ]
+      },
+      {
+         "state": "FL",
+         "name": "Miami city",
+         "list": "places",
+         "keys": [
+            "miami"
+         ]
+      },
+      {
+         "state": "WA",
+         "name": "Seattle city",
+         "list": "places",
+         "keys": [
+            "seattle"
+         ]
+      },
+      {
+         "state": "MA",
+         "name": "Boston city",
+         "list": "places",
+         "keys": [
+            "boston"
+         ]
+      },
+      {
+         "state": "PA",
+         "name": "Philadelphia city",
+         "list": "places",
+         "keys": [
+            "philadelphia"
+         ]
+      },
+      {
+         "state": "OH",
+         "name": "Columbus city",
+         "list": "places",
+         "keys": [
+            "columbus"
+         ]
+      },
+      {
+         "state": "CO",
+         "name": "Denver city",
+         "list": "places",
+         "keys": [
+            "denver"
+         ]
+      },
+      {
+         "state": "OR",
+         "name": "Portland city",
+         "list": "places",
+         "keys": [
+            "portland"
+         ]
+      },
+      {
+         "state": "NY",
+         "name": "Buffalo city",
+         "list": "places",
+         "keys": [
+            "buffalo"
+         ]
+      },
+      {
+         "state": "MO",
+         "name": "Kansas City city",
+         "list": "places",
+         "keys": [
+            "kansas city"
+         ]
+      },
+      {
+         "state": "MN",
+         "name": "St. Paul city",
+         "list": "places",
+         "keys": [
+            "st paul"
+         ]
+      },
+      {
+         "state": "TX",
+         "name": "Fort Worth city",
+         "list": "places",
+         "keys": [
+            "ft worth"
+         ]
+      },
+      {
+         "state": "NY",
+         "name": "Mount Vernon city",
+         "list": "places",
+         "keys": [
+            "mt vernon"
+         ]
+      },
+      {
+         "state": "MO",
+         "name": "Washington city",
+         "list": "places",
+         "keys": [
+            "washington"
+         ]
+      },
+      {
+         "state": "NJ",
+         "name": "Jersey City city",
+         "list": "places",
+         "keys": [
+            "jersey city"
+         ]
+      },
+      {
+         "state": "NC",
+         "name": "Fayetteville city",
+         "list": "places",
+         "keys": [
+            "fayetteville"
+         ]
+      },
+      {
+         "state": "AL",
+         "name": "Birmingham city",
+         "list": "places",
+         "keys": [
+            "birmingham"
+         ]
+      },
+      {
+         "state": "IA",
+         "name": "Altoona city",
+         "list": "places",
+         "keys": [
+            "altoona"
+         ]
+      },
+      {
+         "state": "NC",
+         "name": "Clayton town",
+         "list": "places",
+         "keys": [
+            "clayton"
+         ]
+      },
+      {
+         "state": "IL",
+         "name": "Romeoville village",
+         "list": "places",
+         "keys": [
+            "romeoville"
+         ]
+      },
+      {
+         "state": "WI",
+         "name": "Waunakee village",
+         "list": "places",
+         "keys": [
+            "waunakee"
+         ]
+      },
+      {
+         "state": "CA",
+         "name": "San Francisco city",
+         "list": "places",
+         "keys": [
+            "san francisco"
+         ]
+      },
+      {
+         "state": "CA",
+         "name": "San Diego city",
+         "list": "places",
+         "keys": [
+            "san diego"
+         ]
+      },
+      {
+         "state": "CA",
+         "name": "Glendale city",
+         "list": "places",
+         "keys": [
+            "glendale"
+         ]
+      },
+      {
+         "state": "IN",
+         "name": "Muncie city",
+         "list": "places",
+         "keys": [
+            "muncie"
+         ]
+      },
+      {
+         "state": "ME",
+         "name": "Portland city",
+         "list": "places",
+         "keys": [
+            "portland"
+         ]
+      },
+      {
+         "state": "MA",
+         "name": "Cambridge city",
+         "list": "places",
+         "keys": [
+            "cambridge"
+         ]
+      },
+      {
+         "state": "IL",
+         "name": "Springfield city",
+         "list": "places",
+         "keys": [
+            "springfield"
+         ]
+      },
+      {
+         "state": "NJ",
+         "name": "Union township",
+         "list": "subdivisions",
+         "keys": [
+            "union"
+         ]
+      },
+      {
+         "state": "NJ",
+         "name": "Union City city",
+         "list": "subdivisions",
+         "keys": [
+            "union city"
+         ]
+      },
+      {
+         "state": "MA",
+         "name": "Weymouth Town city",
+         "list": "subdivisions",
+         "keys": [
+            "weymouth",
+            "weymouth town"
+         ]
+      },
+      {
+         "state": "NY",
+         "name": "Bronx borough",
+         "list": "subdivisions",
+         "keys": [
+            "bronx"
+         ]
+      },
+      {
+         "state": "NY",
+         "name": "Manhattan borough",
+         "list": "subdivisions",
+         "keys": [
+            "manhattan"
+         ]
+      },
+      {
+         "state": "NY",
+         "name": "Brooklyn borough",
+         "list": "subdivisions",
+         "keys": [
+            "brooklyn"
+         ]
+      },
+      {
+         "state": "NY",
+         "name": "Queens borough",
+         "list": "subdivisions",
+         "keys": [
+            "queens"
+         ]
+      },
+      {
+         "state": "MO",
+         "name": "St. Louis city",
+         "list": "subdivisions",
+         "keys": [
+            "st louis"
+         ]
+      },
+      {
+         "state": "DC",
+         "name": "Washington city",
+         "list": "subdivisions",
+         "keys": [
+            "washington",
+            "washington dc"
+         ]
+      },
+      {
+         "state": "KS",
+         "name": "Tribune township",
+         "list": "subdivisions",
+         "keys": [
+            "tribune"
+         ]
+      },
+      {
+         "state": "NY",
+         "name": "Queensbury town",
+         "list": "subdivisions",
+         "keys": [
+            "queensbury"
+         ]
+      },
+      {
+         "state": "IL",
+         "name": "Chicago city",
+         "list": "subdivisions",
+         "keys": [
+            "chicago"
+         ]
+      },
+      {
+         "state": "NV",
+         "name": "Carson City CCD",
+         "list": "subdivisions",
+         "keys": []
+      },
+      {
+         "state": "AL",
+         "name": "Autaugaville CCD",
+         "list": "subdivisions",
+         "keys": []
+      },
+      {
+         "state": "ID",
+         "name": "Boise City CCD",
+         "list": "subdivisions",
+         "keys": []
+      },
+      {
+         "state": "AK",
+         "name": "Juneau census subarea",
+         "list": "subdivisions",
+         "keys": []
+      },
+      {
+         "state": "PR",
+         "name": "San Juan Antiguo barrio",
+         "list": "subdivisions",
+         "keys": []
+      }
+   ],
+   "lookups": [
+      {
+         "location": "Lake in the Hills, IL",
+         "state": "IL",
+         "town": "lake in the hills"
+      },
+      {
+         "location": "Union, NJ",
+         "state": "NJ",
+         "town": "union"
+      },
+      {
+         "location": "Union City, NJ",
+         "state": "NJ",
+         "town": "union city"
+      },
+      {
+         "location": "Winston-Salem, NC",
+         "state": "NC",
+         "town": "winston salem"
+      },
+      {
+         "location": "Boise, ID",
+         "state": "ID",
+         "town": "boise"
+      },
+      {
+         "location": "Nashville, TN",
+         "state": "TN",
+         "town": "nashville"
+      },
+      {
+         "location": "Honolulu, HI",
+         "state": "HI",
+         "town": "honolulu"
+      },
+      {
+         "location": "Coeur d'Alene, ID",
+         "state": "ID",
+         "town": "coeur dalene"
+      },
+      {
+         "location": "Saint Louis, MO",
+         "state": "MO",
+         "town": "st louis"
+      },
+      {
+         "location": "St. Louis, MO",
+         "state": "MO",
+         "town": "st louis"
+      },
+      {
+         "location": "Carson City, NV",
+         "state": "NV",
+         "town": "carson city"
+      },
+      {
+         "location": "Ventura, CA",
+         "state": "CA",
+         "town": "ventura"
+      },
+      {
+         "location": "The Bronx, NY",
+         "state": "NY",
+         "town": "the bronx"
+      },
+      {
+         "location": "Bronx, NY",
+         "state": "NY",
+         "town": "bronx"
+      },
+      {
+         "location": "New York, NY",
+         "state": "NY",
+         "town": "new york"
+      },
+      {
+         "location": "New York City, NY",
+         "state": "NY",
+         "town": "new york city"
+      },
+      {
+         "location": "NYC, NY",
+         "state": "NY",
+         "town": "nyc"
+      },
+      {
+         "location": "Washington, DC",
+         "state": "DC",
+         "town": "washington"
+      },
+      {
+         "location": "Washington, D.C.",
+         "state": "DC",
+         "town": "washington"
+      },
+      {
+         "location": "Boston, MA",
+         "state": "MA",
+         "town": "boston"
+      },
+      {
+         "location": "Boston-MA",
+         "state": "MA",
+         "town": "boston"
+      },
+      {
+         "location": "Boston, MA, USA",
+         "state": "MA",
+         "town": "boston"
+      },
+      {
+         "location": "Boston; Cambridge",
+         "state": "MA",
+         "town": "boston"
+      },
+      {
+         "location": "Boston / Cambridge",
+         "state": "MA",
+         "town": "boston"
+      },
+      {
+         "location": "Boston (Cambridge)",
+         "state": "MA",
+         "town": "boston"
+      },
+      {
+         "location": "Boston MA",
+         "state": "MA",
+         "town": "boston"
+      },
+      {
+         "location": "Cambridge, MA",
+         "state": "MA",
+         "town": "cambridge"
+      },
+      {
+         "location": "Chicago, IL",
+         "state": "IL",
+         "town": "chicago"
+      },
+      {
+         "location": "Chicago city, IL",
+         "state": "IL",
+         "town": "chicago city"
+      },
+      {
+         "location": "Los Angeles, CA",
+         "state": "CA",
+         "town": "los angeles"
+      },
+      {
+         "location": "San Francisco, CA",
+         "state": "CA",
+         "town": "san francisco"
+      },
+      {
+         "location": "San Buenaventura, CA",
+         "state": "CA",
+         "town": "san buenaventura"
+      },
+      {
+         "location": "Paso Robles, CA",
+         "state": "CA",
+         "town": "paso robles"
+      },
+      {
+         "location": "El Paso de Robles, CA",
+         "state": "CA",
+         "town": "el paso de robles"
+      },
+      {
+         "location": "Athens, GA",
+         "state": "GA",
+         "town": "athens"
+      },
+      {
+         "location": "Athens-Clarke County, GA",
+         "state": "GA",
+         "town": "athens clarke county"
+      },
+      {
+         "location": "Augusta, GA",
+         "state": "GA",
+         "town": "augusta"
+      },
+      {
+         "location": "Macon, GA",
+         "state": "GA",
+         "town": "macon"
+      },
+      {
+         "location": "Lexington, KY",
+         "state": "KY",
+         "town": "lexington"
+      },
+      {
+         "location": "Louisville, KY",
+         "state": "KY",
+         "town": "louisville"
+      },
+      {
+         "location": "Anaconda, MT",
+         "state": "MT",
+         "town": "anaconda"
+      },
+      {
+         "location": "Butte, MT",
+         "state": "MT",
+         "town": "butte"
+      },
+      {
+         "location": "Weymouth, MA",
+         "state": "MA",
+         "town": "weymouth"
+      },
+      {
+         "location": "Weymouth Town, MA",
+         "state": "MA",
+         "town": "weymouth town"
+      },
+      {
+         "location": "Weymouth Town city, MA",
+         "state": "MA",
+         "town": "weymouth town city"
+      },
+      {
+         "location": "Manhattan, NY",
+         "state": "NY",
+         "town": "manhattan"
+      },
+      {
+         "location": "Brooklyn, NY",
+         "state": "NY",
+         "town": "brooklyn"
+      },
+      {
+         "location": "Queens, NY",
+         "state": "NY",
+         "town": "queens"
+      },
+      {
+         "location": "Staten Island, NY",
+         "state": "NY",
+         "town": "staten island"
+      },
+      {
+         "location": "Indianapolis, IN",
+         "state": "IN",
+         "town": "indianapolis"
+      },
+      {
+         "location": "Juneau, AK",
+         "state": "AK",
+         "town": "juneau"
+      },
+      {
+         "location": "Anchorage, AK",
+         "state": "AK",
+         "town": "anchorage"
+      },
+      {
+         "location": "Ponce, PR",
+         "state": "PR",
+         "town": "ponce"
+      },
+      {
+         "location": "San Juan, PR",
+         "state": "PR",
+         "town": "san juan"
+      },
+      {
+         "location": "Austin, TX",
+         "state": "TX",
+         "town": "austin"
+      },
+      {
+         "location": "Houston, TX",
+         "state": "TX",
+         "town": "houston"
+      },
+      {
+         "location": "Miami, FL",
+         "state": "FL",
+         "town": "miami"
+      },
+      {
+         "location": "Seattle, WA",
+         "state": "WA",
+         "town": "seattle"
+      },
+      {
+         "location": "Unknownville, MA",
+         "state": "MA",
+         "town": null
+      },
+      {
+         "location": "Washington, MO",
+         "state": "MO",
+         "town": "washington"
+      },
+      {
+         "location": "New York, TX",
+         "state": "TX",
+         "town": null
+      },
+      {
+         "location": "Winston–Salem, NC",
+         "state": "NC",
+         "town": "winston salem"
+      },
+      {
+         "location": "Coeur d Alene, ID",
+         "state": "ID",
+         "town": null
+      },
+      {
+         "location": "Saint-Paul, MN",
+         "state": "MN",
+         "town": "st paul"
+      },
+      {
+         "location": "Fort Worth, TX",
+         "state": "TX",
+         "town": "ft worth"
+      },
+      {
+         "location": "Mount Vernon, NY",
+         "state": "NY",
+         "town": "mt vernon"
+      },
+      {
+         "location": "Springfield, IL",
+         "state": "IL",
+         "town": "springfield"
+      },
+      {
+         "location": "Portland, ME",
+         "state": "ME",
+         "town": "portland"
+      },
+      {
+         "location": "Kansas City, MO",
+         "state": "MO",
+         "town": "kansas city"
+      },
+      {
+         "location": "Kansas City, KS",
+         "state": "KS",
+         "town": "kansas city"
+      },
+      {
+         "location": "O’Fallon, MO",
+         "state": "MO",
+         "town": "ofallon"
+      }
+   ]
+}

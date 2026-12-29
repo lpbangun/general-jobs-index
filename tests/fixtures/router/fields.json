@@ -1,0 +1,3519 @@
+{
+  "rows": [
+    {
+      "location": "TX-New Braunfels",
+      "title": "Customer Results Specialist",
+      "is_remote": false,
+      "workplace_type": "onsite",
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX"
+        ],
+        "towns": {
+          "TX": "new braunfels"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Columbus, Ohio, United States",
+      "title": "Licensed Adult Behavioral Health Consultant – LISW / LPCC",
+      "is_remote": null,
+      "workplace_type": "onsite",
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "columbus"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Columbus, Ohio, United States",
+      "title": "Member Relations Coordinator",
+      "is_remote": null,
+      "workplace_type": "onsite",
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "columbus"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Baltimore, Maryland, United States",
+      "title": "Clinical Pharmacist",
+      "is_remote": null,
+      "workplace_type": "onsite",
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MD"
+        ],
+        "partitions": [
+          "MD"
+        ],
+        "towns": {
+          "MD": "baltimore"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Annapolis Junction, MD",
+      "title": "Options for Systems Administrators, all levels - FS Poly",
+      "is_remote": null,
+      "workplace_type": "hybrid",
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MD"
+        ],
+        "partitions": [
+          "MD"
+        ],
+        "towns": {
+          "MD": "annapolis junction"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": true,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Remote",
+      "title": "Enrollment Case Manager",
+      "is_remote": true,
+      "workplace_type": "remote",
+      "employment_type": "FULL_TIME",
+      "salary_summary": "USD 20–22 / hour",
+      "expect": {
+        "states": [],
+        "partitions": [
+          "REMOTE"
+        ],
+        "towns": {},
+        "type": "full",
+        "remote": true,
+        "hybrid": false,
+        "pay": "USD 20–22 / hour"
+      }
+    },
+    {
+      "location": "Remote - California",
+      "title": "Industrial Adhesives and Tapes Specialist  (Los Angeles area, California)",
+      "is_remote": true,
+      "workplace_type": "remote",
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "CA"
+        ],
+        "partitions": [
+          "CA",
+          "REMOTE"
+        ],
+        "towns": {
+          "CA": null
+        },
+        "type": "full",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Remote - California",
+      "title": "Traffic Safety Sales Rep - San Diego, CA",
+      "is_remote": true,
+      "workplace_type": "remote",
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "CA"
+        ],
+        "partitions": [
+          "CA",
+          "REMOTE"
+        ],
+        "towns": {
+          "CA": null
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "New York, NY, United States",
+      "title": "Account Executive",
+      "is_remote": true,
+      "workplace_type": "onsite_or_remote",
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NY"
+        ],
+        "partitions": [
+          "NY",
+          "REMOTE"
+        ],
+        "towns": {
+          "NY": "new york"
+        },
+        "type": "full",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Torrance, CA, United States",
+      "title": "Administrative Assistant",
+      "is_remote": true,
+      "workplace_type": "onsite_or_remote",
+      "employment_type": "FULL_TIME",
+      "salary_summary": "30-35 Annually",
+      "expect": {
+        "states": [
+          "CA"
+        ],
+        "partitions": [
+          "CA",
+          "REMOTE"
+        ],
+        "towns": {
+          "CA": "torrance"
+        },
+        "type": "full",
+        "remote": true,
+        "hybrid": false,
+        "pay": "30-35 Annually"
+      }
+    },
+    {
+      "location": "United States",
+      "title": "ServiceNow Scrum Master with SAFe 6.0 & Azure DevOps",
+      "is_remote": true,
+      "workplace_type": null,
+      "employment_type": "CONTRACT",
+      "salary_summary": null,
+      "expect": {
+        "states": [],
+        "partitions": [
+          "REMOTE"
+        ],
+        "towns": {},
+        "type": "contract",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Remote - Zeeland, MI",
+      "title": "Vice President of Operations",
+      "is_remote": true,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MI"
+        ],
+        "partitions": [
+          "MI",
+          "REMOTE"
+        ],
+        "towns": {
+          "MI": "zeeland"
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "VICTORVILLE, CA",
+      "title": "CLASS A RECENT GRADS WITH NO EXPERIENCE - SOLO DRYVAN TRUCK DRIVER POSITIONS- CALIFORNIA",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": "FULL_TIME",
+      "salary_summary": "$78,000 / year",
+      "expect": {
+        "states": [
+          "CA"
+        ],
+        "partitions": [
+          "CA"
+        ],
+        "towns": {
+          "CA": "victorville"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": "$78,000 / year"
+      }
+    },
+    {
+      "location": "Portland, OR",
+      "title": "Local Truck Driver- CDL A - Portland, OR",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": "FULL_TIME",
+      "salary_summary": "$78,000 / year",
+      "expect": {
+        "states": [
+          "OR"
+        ],
+        "partitions": [
+          "OR"
+        ],
+        "towns": {
+          "OR": "portland"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": "$78,000 / year"
+      }
+    },
+    {
+      "location": "NASHVILLE, TN",
+      "title": "CLASS A TRUCK DRIVER HOME DAILY",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": "FULL_TIME",
+      "salary_summary": "$1,100 – $1,300 / year",
+      "expect": {
+        "states": [
+          "TN"
+        ],
+        "partitions": [
+          "TN"
+        ],
+        "towns": {
+          "TN": "nashville"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": "$1,100 – $1,300 / year"
+      }
+    },
+    {
+      "location": "Fenton, MO",
+      "title": "Veterinary Practice Manager",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MO"
+        ],
+        "partitions": [
+          "MO"
+        ],
+        "towns": {
+          "MO": "fenton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "New York, NY",
+      "title": "Director, Client Partnerships",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NY"
+        ],
+        "partitions": [
+          "NY"
+        ],
+        "towns": {
+          "NY": "new york"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Austin, TX",
+      "title": "Commercial Sales Representative",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": "CONTRACT",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX"
+        ],
+        "towns": {
+          "TX": "austin"
+        },
+        "type": "contract",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Herndon, Virginia, United States",
+      "title": "SAP Ariba and Fieldglass Implementation and Support Consultant",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "CONTRACT",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "VA"
+        ],
+        "partitions": [
+          "VA"
+        ],
+        "towns": {
+          "VA": "herndon"
+        },
+        "type": "contract",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Tampa, FL",
+      "title": "FL - General Laborer",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "TEMPORARY",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "FL"
+        ],
+        "partitions": [
+          "FL"
+        ],
+        "towns": {
+          "FL": "tampa"
+        },
+        "type": "temporary",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Mobile, AL",
+      "title": "AL - Fiscal Clerk / Accounting Assistant",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "TEMPORARY",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "AL"
+        ],
+        "partitions": [
+          "AL"
+        ],
+        "towns": {
+          "AL": "mobile"
+        },
+        "type": "temporary",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "San Jose, CA",
+      "title": "Board Certified Behavior Analyst (BCBA) - School",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": "TEMPORARY",
+      "salary_summary": "$90 / hour",
+      "expect": {
+        "states": [
+          "CA"
+        ],
+        "partitions": [
+          "CA"
+        ],
+        "towns": {
+          "CA": "san jose"
+        },
+        "type": "temporary",
+        "remote": false,
+        "hybrid": false,
+        "pay": "$90 / hour"
+      }
+    },
+    {
+      "location": "Beverly Hills, CA",
+      "title": "Conservation Specialist, Seasonal",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "TEMPORARY",
+      "salary_summary": "USD 25",
+      "expect": {
+        "states": [
+          "CA"
+        ],
+        "partitions": [
+          "CA"
+        ],
+        "towns": {
+          "CA": "beverly hills"
+        },
+        "type": "temporary",
+        "remote": false,
+        "hybrid": false,
+        "pay": "USD 25"
+      }
+    },
+    {
+      "location": "Lehi, Utah, United States",
+      "title": "Marketing Intern — Search, Advertising, or Content Track",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "INTERN",
+      "salary_summary": "$12/hr",
+      "expect": {
+        "states": [
+          "UT"
+        ],
+        "partitions": [
+          "UT"
+        ],
+        "towns": {
+          "UT": "lehi"
+        },
+        "type": "intern",
+        "remote": false,
+        "hybrid": false,
+        "pay": "$12/hr"
+      }
+    },
+    {
+      "location": "Pittsburgh, PA",
+      "title": "Summer 2027 Legal Intern - First Year Law Student",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "INTERN",
+      "salary_summary": "USD 10,000",
+      "expect": {
+        "states": [
+          "PA"
+        ],
+        "partitions": [
+          "PA"
+        ],
+        "towns": {
+          "PA": "pittsburgh"
+        },
+        "type": "intern",
+        "remote": false,
+        "hybrid": false,
+        "pay": "USD 10,000"
+      }
+    },
+    {
+      "location": "Remote",
+      "title": "2027 Summer Legal Intern, Bolder Advocacy",
+      "is_remote": true,
+      "workplace_type": "remote",
+      "employment_type": "INTERN",
+      "salary_summary": null,
+      "expect": {
+        "states": [],
+        "partitions": [
+          "REMOTE"
+        ],
+        "towns": {},
+        "type": "intern",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Minneapolis, Minnesota, United States",
+      "title": "Field Survey Intern",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": "INTERN",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MN"
+        ],
+        "partitions": [
+          "MN"
+        ],
+        "towns": {
+          "MN": "minneapolis"
+        },
+        "type": "intern",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "JERSEY CITY, NJ",
+      "title": "Skilled Handyman",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "PART_TIME",
+      "salary_summary": "20 - 30 per hour",
+      "expect": {
+        "states": [
+          "NJ"
+        ],
+        "partitions": [
+          "NJ"
+        ],
+        "towns": {
+          "NJ": "jersey city"
+        },
+        "type": "part",
+        "remote": false,
+        "hybrid": false,
+        "pay": "20 - 30 per hour"
+      }
+    },
+    {
+      "location": "Fayetteville, NC",
+      "title": "Cook",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": "PART_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NC"
+        ],
+        "partitions": [
+          "NC"
+        ],
+        "towns": {
+          "NC": "fayetteville"
+        },
+        "type": "part",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "New Brunswick, NJ",
+      "title": "Private Duty Nurse RN or LPN in Central Jersey",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "PART_TIME",
+      "salary_summary": "40 - 48 per hour",
+      "expect": {
+        "states": [
+          "NJ"
+        ],
+        "partitions": [
+          "NJ"
+        ],
+        "towns": {
+          "NJ": "new brunswick"
+        },
+        "type": "part",
+        "remote": false,
+        "hybrid": false,
+        "pay": "40 - 48 per hour"
+      }
+    },
+    {
+      "location": "Clayton, North Carolina, United States",
+      "title": "Pediatric Multi-Disciplinary Therapy Clinic Manager / Operations Director",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": "FULL_TIME",
+      "salary_summary": "Base salary starting at $80,000, with additional performance-based bonus tied to outcomes and operational results",
+      "expect": {
+        "states": [
+          "NC"
+        ],
+        "partitions": [
+          "NC"
+        ],
+        "towns": {
+          "NC": "clayton"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": "Base salary starting at $80,000, with additional performance"
+      }
+    },
+    {
+      "location": "Muncie, Indiana, United States",
+      "title": "Ayudante de techador (Roofer Helper)",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": "Starting Pay between $15 and $17 per hour, based on experience",
+      "expect": {
+        "states": [
+          "IN"
+        ],
+        "partitions": [
+          "IN"
+        ],
+        "towns": {
+          "IN": "muncie"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": "Starting Pay between $15 and $17 per hour, based on experien"
+      }
+    },
+    {
+      "location": "Wallace, MI, United States",
+      "title": "Electrical/Panel Technician I - 1st Shift",
+      "is_remote": false,
+      "workplace_type": "onsite",
+      "employment_type": "FULL_TIME",
+      "salary_summary": "(Pay is $20.25 or more per hour depending on relevant experience)",
+      "expect": {
+        "states": [
+          "MI"
+        ],
+        "partitions": [
+          "MI"
+        ],
+        "towns": {
+          "MI": null
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": "(Pay is $20.25 or more per hour depending on relevant experi"
+      }
+    },
+    {
+      "location": "Glendale, California, United States",
+      "title": "Get Paid While You Train for a Career as a Direct Support",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": "FULL_TIME",
+      "salary_summary": "$17.80/per hour, possible conversion up to $18.04-20/per hour. Weekly pay + incentives offered.",
+      "expect": {
+        "states": [
+          "CA"
+        ],
+        "partitions": [
+          "CA"
+        ],
+        "towns": {
+          "CA": "glendale"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": "$17.80/per hour, possible conversion up to $18.04-20/per hou"
+      }
+    },
+    {
+      "location": "Altoona, Iowa, United States",
+      "title": "Library Clerk I",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": "PART_TIME",
+      "salary_summary": "$15.77 - $20.57 per hour with a starting salary of $15.77 - $17.75 per hour",
+      "expect": {
+        "states": [
+          "IA"
+        ],
+        "partitions": [
+          "IA"
+        ],
+        "towns": {
+          "IA": "altoona"
+        },
+        "type": "part",
+        "remote": false,
+        "hybrid": false,
+        "pay": "$15.77 - $20.57 per hour with a starting salary of $15.77 - "
+      }
+    },
+    {
+      "location": "Baltimore",
+      "title": "Customer Service Representative (NON REMOTE)",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [],
+        "partitions": [
+          "UNKNOWN"
+        ],
+        "towns": {},
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Albuquerque, NM",
+      "title": "Remote Pilot Operator - Full-Time",
+      "is_remote": false,
+      "workplace_type": "onsite",
+      "employment_type": "FULL_TIME",
+      "salary_summary": "From $20.36 to $20.36 per hour",
+      "expect": {
+        "states": [
+          "NM"
+        ],
+        "partitions": [
+          "NM"
+        ],
+        "towns": {
+          "NM": "albuquerque"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": "From $20.36 to $20.36 per hour"
+      }
+    },
+    {
+      "location": "San Francisco, CA",
+      "title": "Family Medicine Physician (Cow Hollow) - Sign-On Bonus Available - Remote flexibility",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "CA"
+        ],
+        "partitions": [
+          "CA",
+          "REMOTE"
+        ],
+        "towns": {
+          "CA": "san francisco"
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "San Diego, CA",
+      "title": "Nurse Practitioner for Mobile Medical Practice",
+      "is_remote": false,
+      "workplace_type": "remote",
+      "employment_type": "FULL_TIME",
+      "salary_summary": "$125,000 – $175,000 / year",
+      "expect": {
+        "states": [
+          "CA"
+        ],
+        "partitions": [
+          "CA",
+          "REMOTE"
+        ],
+        "towns": {
+          "CA": "san diego"
+        },
+        "type": "full",
+        "remote": true,
+        "hybrid": false,
+        "pay": "$125,000 – $175,000 / year"
+      }
+    },
+    {
+      "location": "Kansas City, MO",
+      "title": "Program Specialist, Disaster Services",
+      "is_remote": true,
+      "workplace_type": "hybrid",
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MO"
+        ],
+        "partitions": [
+          "MO"
+        ],
+        "towns": {
+          "MO": "kansas city"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": true,
+        "pay": ""
+      }
+    },
+    {
+      "location": "New York, NY (Hybrid)",
+      "title": "Retail & Experiential Marketing Manager",
+      "is_remote": true,
+      "workplace_type": null,
+      "employment_type": "CONTRACT",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NY"
+        ],
+        "partitions": [
+          "NY",
+          "REMOTE"
+        ],
+        "towns": {
+          "NY": "new york"
+        },
+        "type": "contract",
+        "remote": true,
+        "hybrid": true,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Birmingham, AL, United States, 35216",
+      "title": "Manufacturing Electrical Engineer Intern - Summer 2027",
+      "is_remote": false,
+      "workplace_type": "onsite",
+      "employment_type": "INTERN",
+      "salary_summary": "28.93 - 32.81 per hour",
+      "expect": {
+        "states": [
+          "AL"
+        ],
+        "partitions": [
+          "AL"
+        ],
+        "towns": {
+          "AL": "birmingham"
+        },
+        "type": "intern",
+        "remote": false,
+        "hybrid": false,
+        "pay": "28.93 - 32.81 per hour"
+      }
+    },
+    {
+      "location": "Orlando, FL, USA",
+      "title": "Internship - Civil Engineering, Airports",
+      "is_remote": false,
+      "workplace_type": "onsite",
+      "employment_type": "INTERN",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "FL"
+        ],
+        "partitions": [
+          "FL"
+        ],
+        "towns": {
+          "FL": "orlando"
+        },
+        "type": "intern",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dickinson, North Dakota, USA",
+      "title": "Project Manager Intern",
+      "is_remote": false,
+      "workplace_type": "onsite",
+      "employment_type": "INTERN",
+      "salary_summary": "30 - 35 per hour",
+      "expect": {
+        "states": [
+          "ND"
+        ],
+        "partitions": [
+          "ND"
+        ],
+        "towns": {
+          "ND": "dickinson"
+        },
+        "type": "intern",
+        "remote": false,
+        "hybrid": false,
+        "pay": "30 - 35 per hour"
+      }
+    },
+    {
+      "location": "Romeoville, IL, USA, 60446",
+      "title": "Member Servicing Support Clerk (Temporary)",
+      "is_remote": false,
+      "workplace_type": "onsite",
+      "employment_type": "TEMPORARY",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "IL"
+        ],
+        "partitions": [
+          "IL"
+        ],
+        "towns": {
+          "IL": "romeoville"
+        },
+        "type": "temporary",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "6075 County Road K, Waunakee, WI, USA",
+      "title": "Welder Fabricator",
+      "is_remote": false,
+      "workplace_type": "onsite",
+      "employment_type": "TEMPORARY",
+      "salary_summary": "25.00 - 33.00 per hour (Bi-weekly pay)",
+      "expect": {
+        "states": [
+          "WI"
+        ],
+        "partitions": [
+          "WI"
+        ],
+        "towns": {
+          "WI": "waunakee"
+        },
+        "type": "temporary",
+        "remote": false,
+        "hybrid": false,
+        "pay": "25.00 - 33.00 per hour (Bi-weekly pay)"
+      }
+    },
+    {
+      "location": "Austin, TX",
+      "title": "Short Form Editor",
+      "is_remote": false,
+      "workplace_type": "remote",
+      "employment_type": "FULL_TIME",
+      "salary_summary": "$1,000 – $1,700 / month",
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX",
+          "REMOTE"
+        ],
+        "towns": {
+          "TX": "austin"
+        },
+        "type": "full",
+        "remote": true,
+        "hybrid": false,
+        "pay": "$1,000 – $1,700 / month"
+      }
+    },
+    {
+      "location": "Dearborn, MI, US",
+      "title": "Security Intelligence Analyst",
+      "is_remote": false,
+      "workplace_type": "remote",
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MI"
+        ],
+        "partitions": [
+          "MI",
+          "REMOTE"
+        ],
+        "towns": {
+          "MI": "dearborn"
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Washington DC",
+      "title": "Contact Center Associate",
+      "is_remote": null,
+      "workplace_type": "remote",
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "DC"
+        ],
+        "partitions": [
+          "DC",
+          "REMOTE"
+        ],
+        "towns": {
+          "DC": "washington dc"
+        },
+        "type": "full",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "US-Connecticut-Remote",
+      "title": "Senior Channel Account Manager, Remote East Coast ONLY",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "CT"
+        ],
+        "partitions": [
+          "CT",
+          "REMOTE"
+        ],
+        "towns": {
+          "CT": null
+        },
+        "type": "full",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Shafter (CA), United States of America",
+      "title": "Senior Test Engineer",
+      "is_remote": false,
+      "workplace_type": "onsite",
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "CA"
+        ],
+        "partitions": [
+          "CA"
+        ],
+        "towns": {
+          "CA": "shafter"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Jersey City, NJ (HQ)",
+      "title": "Counsel, Corporate Services",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NJ"
+        ],
+        "partitions": [
+          "NJ"
+        ],
+        "towns": {
+          "NJ": "jersey city"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Cypress, TX 77433, EE. UU.",
+      "title": "Seasonal Valet Cashier | Cypress, TX",
+      "is_remote": false,
+      "workplace_type": "onsite",
+      "employment_type": "TEMPORARY",
+      "salary_summary": "19.00 per hour",
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX"
+        ],
+        "towns": {
+          "TX": null
+        },
+        "type": "temporary",
+        "remote": false,
+        "hybrid": false,
+        "pay": "19.00 per hour"
+      }
+    },
+    {
+      "location": "US-Florida-Remote",
+      "title": "Channel Account Manager, Remote East Coast ONLY",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "FL"
+        ],
+        "partitions": [
+          "FL",
+          "REMOTE"
+        ],
+        "towns": {
+          "FL": null
+        },
+        "type": "full",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Boston-MA",
+      "title": "Staff Accountant",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MA"
+        ],
+        "partitions": [
+          "MA"
+        ],
+        "towns": {
+          "MA": "boston"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Austin, TX",
+      "title": "Remote Data Analyst",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX",
+          "REMOTE"
+        ],
+        "towns": {
+          "TX": "austin"
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Boston, MA",
+      "title": "Not Remote Data Analyst",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MA"
+        ],
+        "partitions": [
+          "MA"
+        ],
+        "towns": {
+          "MA": "boston"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Chicago, IL",
+      "title": "Non-Remote Warehouse Associate",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "IL"
+        ],
+        "partitions": [
+          "IL"
+        ],
+        "towns": {
+          "IL": "chicago"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "No Remote, Denver, CO",
+      "title": "Technician",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "CO"
+        ],
+        "partitions": [
+          "CO"
+        ],
+        "towns": {
+          "CO": "denver"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Seattle, WA",
+      "title": "Remote Support Engineer",
+      "is_remote": false,
+      "workplace_type": "onsite",
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "WA"
+        ],
+        "partitions": [
+          "WA"
+        ],
+        "towns": {
+          "WA": "seattle"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Denver, CO",
+      "title": "Hybrid Analyst",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "CO"
+        ],
+        "partitions": [
+          "CO"
+        ],
+        "towns": {
+          "CO": "denver"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": true,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Denver, CO (Hybrid)",
+      "title": "Programmer",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "CO"
+        ],
+        "partitions": [
+          "CO"
+        ],
+        "towns": {
+          "CO": "denver"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": true,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Austin, TX",
+      "title": "Hybrid Technician",
+      "is_remote": null,
+      "workplace_type": "onsite",
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX"
+        ],
+        "towns": {
+          "TX": "austin"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Austin, TX",
+      "title": "Hybrid Technician",
+      "is_remote": null,
+      "workplace_type": "remote",
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX",
+          "REMOTE"
+        ],
+        "towns": {
+          "TX": "austin"
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Remote, Austin, TX",
+      "title": "Coordinator",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX",
+          "REMOTE"
+        ],
+        "towns": {
+          "TX": "austin"
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Washington, DC",
+      "title": "Policy Analyst",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "DC"
+        ],
+        "partitions": [
+          "DC"
+        ],
+        "towns": {
+          "DC": "washington"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Washington, Missouri",
+      "title": "Case Manager",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MO"
+        ],
+        "partitions": [
+          "MO"
+        ],
+        "towns": {
+          "MO": "washington"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "New York, Missouri",
+      "title": "Analyst",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MO"
+        ],
+        "partitions": [
+          "MO"
+        ],
+        "towns": {
+          "MO": "new york"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "US",
+      "title": "Warehouse Worker",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [],
+        "partitions": [
+          "UNKNOWN"
+        ],
+        "towns": {},
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "in or me",
+      "title": "General Worker",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [],
+        "partitions": [
+          "UNKNOWN"
+        ],
+        "towns": {},
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "in, Chicago, IL",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "PART_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "IL"
+        ],
+        "partitions": [
+          "IL"
+        ],
+        "towns": {
+          "IL": "chicago"
+        },
+        "type": "part",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "or, Boston, MA",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MA"
+        ],
+        "partitions": [
+          "MA"
+        ],
+        "towns": {
+          "MA": "boston"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "me, Portland, Oregon",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OR"
+        ],
+        "partitions": [
+          "OR"
+        ],
+        "towns": {
+          "OR": "portland"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "CA, TX",
+      "title": "Coordinator",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "CA",
+          "TX"
+        ],
+        "partitions": [
+          "CA",
+          "TX"
+        ],
+        "towns": {
+          "CA": null,
+          "TX": null
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "CA, MA, TX",
+      "title": "Coordinator",
+      "is_remote": true,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "CA",
+          "MA",
+          "TX"
+        ],
+        "partitions": [
+          "CA",
+          "MA",
+          "TX",
+          "REMOTE"
+        ],
+        "towns": {
+          "CA": null,
+          "MA": null,
+          "TX": null
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "AZ, CA, CO, FL, IL, MA",
+      "title": "Coordinator",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "AZ",
+          "CA",
+          "CO",
+          "FL",
+          "IL",
+          "MA"
+        ],
+        "partitions": [
+          "AZ",
+          "CA",
+          "CO",
+          "FL",
+          "IL",
+          "MA"
+        ],
+        "towns": {
+          "AZ": null,
+          "CA": null,
+          "CO": null,
+          "FL": null,
+          "IL": null,
+          "MA": null
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "AZ, CA, CO, FL, IL, MA, TX",
+      "title": "Coordinator",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "AZ",
+          "CA",
+          "CO",
+          "FL",
+          "IL",
+          "MA",
+          "TX"
+        ],
+        "partitions": [
+          "UNKNOWN"
+        ],
+        "towns": {
+          "AZ": null,
+          "CA": null,
+          "CO": null,
+          "FL": null,
+          "IL": null,
+          "MA": null,
+          "TX": null
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Remote - AZ, CA, CO, FL, IL, MA, TX",
+      "title": "Coordinator",
+      "is_remote": null,
+      "workplace_type": "remote",
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "AZ",
+          "CA",
+          "CO",
+          "FL",
+          "IL",
+          "MA",
+          "TX"
+        ],
+        "partitions": [
+          "REMOTE"
+        ],
+        "towns": {
+          "AZ": null,
+          "CA": null,
+          "CO": null,
+          "FL": null,
+          "IL": null,
+          "MA": null,
+          "TX": null
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Remote",
+      "title": "Work From Home Specialist",
+      "is_remote": true,
+      "workplace_type": null,
+      "employment_type": "CONTRACTOR",
+      "salary_summary": null,
+      "expect": {
+        "states": [],
+        "partitions": [
+          "REMOTE"
+        ],
+        "towns": {},
+        "type": "contract",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Austin, TX",
+      "title": "Contractor Coordinator",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "contractor",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX"
+        ],
+        "towns": {
+          "TX": "austin"
+        },
+        "type": "contract",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Austin, TX",
+      "title": "Gig Worker",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "VOLUNTEER",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX"
+        ],
+        "towns": {
+          "TX": "austin"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Austin, TX",
+      "title": "Part Time Clerk",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": "part_time",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX"
+        ],
+        "towns": {
+          "TX": "austin"
+        },
+        "type": "part",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Austin TX",
+      "title": "Operations Lead",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX"
+        ],
+        "towns": {
+          "TX": "austin"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Boston, MA",
+      "title": "Warehouse Associate",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": "$100,000 - $140,000 per year depending on experience and qualifications",
+      "expect": {
+        "states": [
+          "MA"
+        ],
+        "partitions": [
+          "MA"
+        ],
+        "towns": {
+          "MA": "boston"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": "$100,000 - $140,000 per year depending on experience and qua"
+      }
+    },
+    {
+      "location": "Winston-Salem, NC",
+      "title": "Furniture Assembler",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NC"
+        ],
+        "partitions": [
+          "NC"
+        ],
+        "towns": {
+          "NC": "winston salem"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Boston, MA (not remote)",
+      "title": "Technician",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MA"
+        ],
+        "partitions": [
+          "MA"
+        ],
+        "towns": {
+          "MA": "boston"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Boston, MA (non-remote)",
+      "title": "Technician",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MA"
+        ],
+        "partitions": [
+          "MA"
+        ],
+        "towns": {
+          "MA": "boston"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Denver, CO",
+      "title": "Hybrid Analyst",
+      "is_remote": null,
+      "workplace_type": "",
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "CO"
+        ],
+        "partitions": [
+          "CO"
+        ],
+        "towns": {
+          "CO": "denver"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": true,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Austin, TX",
+      "title": "Remote Specialist",
+      "is_remote": true,
+      "workplace_type": "hybrid",
+      "employment_type": "FULL_TIME",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX"
+        ],
+        "towns": {
+          "TX": "austin"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": true,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Austin, TX",
+      "title": "Support Specialist",
+      "is_remote": false,
+      "workplace_type": "onsite_or_remote",
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX",
+          "REMOTE"
+        ],
+        "towns": {
+          "TX": "austin"
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Boston, MA",
+      "title": "Warehouse Associate",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": "",
+      "expect": {
+        "states": [
+          "MA"
+        ],
+        "partitions": [
+          "MA"
+        ],
+        "towns": {
+          "MA": "boston"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Boston, MA; Seattle, WA",
+      "title": "Coordinator",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MA",
+          "WA"
+        ],
+        "partitions": [
+          "MA",
+          "WA"
+        ],
+        "towns": {
+          "MA": "boston",
+          "WA": "seattle"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Austin, TX",
+      "title": "Analyst",
+      "is_remote": true,
+      "workplace_type": "onsite",
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX"
+        ],
+        "towns": {
+          "TX": "austin"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "Remotely Operated Drone Pilot",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "Remoteless Control Technician",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Boston, MA",
+      "title": "Hybridization Analyst",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MA"
+        ],
+        "partitions": [
+          "MA"
+        ],
+        "towns": {
+          "MA": "boston"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "OHIO CITY, OK",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OK"
+        ],
+        "partitions": [
+          "OK"
+        ],
+        "towns": {
+          "OK": null
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "New York, Washington",
+      "title": "Account Manager",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NY",
+          "WA"
+        ],
+        "partitions": [
+          "NY",
+          "WA"
+        ],
+        "towns": {
+          "NY": "new york",
+          "WA": null
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Boston/MA",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [],
+        "partitions": [
+          "UNKNOWN"
+        ],
+        "towns": {},
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "District of Columbia",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "DC"
+        ],
+        "partitions": [
+          "DC"
+        ],
+        "towns": {
+          "DC": null
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": "HYBRID",
+      "employment_type": "full_time",
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "full",
+        "remote": false,
+        "hybrid": true,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Washington, D.C.",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "DC"
+        ],
+        "partitions": [
+          "DC"
+        ],
+        "towns": {
+          "DC": "washington"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Kansas City, Missouri",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MO"
+        ],
+        "partitions": [
+          "MO"
+        ],
+        "towns": {
+          "MO": "kansas city"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Michigan City, Indiana",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "IN"
+        ],
+        "partitions": [
+          "IN"
+        ],
+        "towns": {
+          "IN": "michigan city"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Ohio",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": null
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Ohio, United States",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": null
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "New York",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NY"
+        ],
+        "partitions": [
+          "NY"
+        ],
+        "towns": {
+          "NY": "new york"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "New York, New York",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NY"
+        ],
+        "partitions": [
+          "NY"
+        ],
+        "towns": {
+          "NY": "new york"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Offices in Texas",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX"
+        ],
+        "partitions": [
+          "TX"
+        ],
+        "towns": {
+          "TX": null
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Cedar Rapids, Iowa | Denver, Colorado",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "CO",
+          "IA"
+        ],
+        "partitions": [
+          "CO",
+          "IA"
+        ],
+        "towns": {
+          "CO": "denver",
+          "IA": "cedar rapids"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH|Austin, TX",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH",
+          "TX"
+        ],
+        "partitions": [
+          "OH",
+          "TX"
+        ],
+        "towns": {
+          "OH": "dayton",
+          "TX": "austin"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "San Francisco, California; New York, New York",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "CA",
+          "NY"
+        ],
+        "partitions": [
+          "CA",
+          "NY"
+        ],
+        "towns": {
+          "CA": "san francisco",
+          "NY": "new york"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "McLean, VA | New York, NY",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NY",
+          "VA"
+        ],
+        "partitions": [
+          "NY",
+          "VA"
+        ],
+        "towns": {
+          "NY": "new york",
+          "VA": "mclean"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Seattle, Washington; Austin, Texas",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "TX",
+          "WA"
+        ],
+        "partitions": [
+          "TX",
+          "WA"
+        ],
+        "towns": {
+          "TX": "austin",
+          "WA": "seattle"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton; OH",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "McLean, VA | NY",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NY",
+          "VA"
+        ],
+        "partitions": [
+          "NY",
+          "VA"
+        ],
+        "towns": {
+          "NY": null,
+          "VA": "mclean"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Atlanta GA",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "GA"
+        ],
+        "partitions": [
+          "GA"
+        ],
+        "towns": {
+          "GA": "atlanta"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "USA VA Chantilly",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "VA"
+        ],
+        "partitions": [
+          "VA"
+        ],
+        "towns": {
+          "VA": "chantilly"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Pittsburgh PA, 15212",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "PA"
+        ],
+        "partitions": [
+          "PA"
+        ],
+        "towns": {
+          "PA": "pittsburgh"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Seattle, Washington United States",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "WA"
+        ],
+        "partitions": [
+          "WA"
+        ],
+        "towns": {
+          "WA": "seattle"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "New York New York United States",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NY"
+        ],
+        "partitions": [
+          "NY"
+        ],
+        "towns": {
+          "NY": "new york"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Kansas City | MO",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MO"
+        ],
+        "partitions": [
+          "MO"
+        ],
+        "towns": {
+          "MO": "kansas city"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Saint Luke's Hospital | 4401 Wornall Rd | Kansas City | MO",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MO"
+        ],
+        "partitions": [
+          "MO"
+        ],
+        "towns": {
+          "MO": "kansas city"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Saint Luke's East | 100 NE Saint Lukes Blvd | Lees Summit | MO",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MO"
+        ],
+        "partitions": [
+          "MO"
+        ],
+        "towns": {
+          "MO": "lees summit"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Omaha, NE",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NE"
+        ],
+        "partitions": [
+          "NE"
+        ],
+        "towns": {
+          "NE": "omaha"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Omaha NE 68102",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NE"
+        ],
+        "partitions": [
+          "NE"
+        ],
+        "towns": {
+          "NE": "omaha"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Omaha, NE | Dayton, OH",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NE",
+          "OH"
+        ],
+        "partitions": [
+          "NE",
+          "OH"
+        ],
+        "towns": {
+          "NE": "omaha",
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Washington University",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [],
+        "partitions": [
+          "UNKNOWN"
+        ],
+        "towns": {},
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Hamilton Township, NJ",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "NJ"
+        ],
+        "partitions": [
+          "NJ"
+        ],
+        "towns": {
+          "NJ": "hamilton township"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Annapolis Junction, MD",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "MD"
+        ],
+        "partitions": [
+          "MD"
+        ],
+        "towns": {
+          "MD": "annapolis junction"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton 45402 OH",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "OH 45402 Dayton",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH 45402-1234",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "45402 Dayton OH",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "Clerk, not - remote",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "Clerk (non-remote) or remote",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH",
+          "REMOTE"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "Clerk, casino remote",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH",
+          "REMOTE"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "Piano remote",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH",
+          "REMOTE"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "No Remote",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "45402 45403 Dayton, OH",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "45402 OH 45403 Dayton",
+      "title": "Clerk",
+      "is_remote": null,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Cincinnati OH, Dayton 45402",
+      "title": "Clerk",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "cincinnati"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "Cashier (non‑remote)",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "Cashier (non–remote)",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "Cashier, not — remote",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": false,
+        "hybrid": false,
+        "pay": ""
+      }
+    },
+    {
+      "location": "Dayton, OH",
+      "title": "Cashier – remote",
+      "is_remote": false,
+      "workplace_type": null,
+      "employment_type": null,
+      "salary_summary": null,
+      "expect": {
+        "states": [
+          "OH"
+        ],
+        "partitions": [
+          "OH",
+          "REMOTE"
+        ],
+        "towns": {
+          "OH": "dayton"
+        },
+        "type": "not stated",
+        "remote": true,
+        "hybrid": false,
+        "pay": ""
+      }
+    }
+  ],
+  "employers": [
+    {
+      "names": [
+        " ACME  Inc ",
+        "acme inc",
+        "Acme Inc",
+        "Acme Inc"
+      ],
+      "expect": [
+        {
+          "key": "acme inc",
+          "name": "Acme Inc"
+        }
+      ]
+    },
+    {
+      "names": [
+        "Birch Clinic",
+        "BIRCH CLINIC"
+      ],
+      "expect": [
+        {
+          "key": "birch clinic",
+          "name": "BIRCH CLINIC"
+        }
+      ]
+    },
+    {
+      "names": [
+        "Cedar  Freight",
+        "Cedar Freight",
+        "Cedar Freight",
+        "Cedar Freight LLC"
+      ],
+      "expect": [
+        {
+          "key": "cedar freight",
+          "name": "Cedar Freight"
+        },
+        {
+          "key": "cedar freight llc",
+          "name": "Cedar Freight LLC"
+        }
+      ]
+    },
+    {
+      "names": [
+        "Dune & Co.",
+        "Dune and Co",
+        "Dune & Co"
+      ],
+      "expect": [
+        {
+          "key": "dune & co",
+          "name": "Dune & Co"
+        },
+        {
+          "key": "dune & co.",
+          "name": "Dune & Co."
+        },
+        {
+          "key": "dune and co",
+          "name": "Dune and Co"
+        }
+      ]
+    },
+    {
+      "names": [
+        "Élan Care",
+        "élan care",
+        "élan care"
+      ],
+      "expect": [
+        {
+          "key": "élan care",
+          "name": "élan care"
+        }
+      ]
+    },
+    {
+      "names": [
+        "O'Brien's",
+        "OBriens"
+      ],
+      "expect": [
+        {
+          "key": "o'brien's",
+          "name": "O'Brien's"
+        },
+        {
+          "key": "obriens",
+          "name": "OBriens"
+        }
+      ]
+    }
+  ]
+}
