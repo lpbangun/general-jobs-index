@@ -18,7 +18,19 @@
       "clinic nurse",
       "school nurse"
     ],
-    "input": "resume"
+    "input": "resume",
+    "job_musts": [
+      "no night shifts",
+      "within 30 miles of Columbus, OH, or remote for Ohio residents",
+      "full time",
+      "pays $78k a year or more"
+    ],
+    "answer_musts": [],
+    "named_titles": [
+      "Staff RN",
+      "Registered nurse",
+      "RN"
+    ]
   },
   {
     "id": "warehouse-dayton",
@@ -40,7 +52,15 @@
       "shipping and receiving clerk",
       "inventory clerk"
     ],
-    "input": "request"
+    "input": "request",
+    "job_musts": [
+      "within 25 miles of Dayton, OH",
+      "full time",
+      "pays $19 an hour or more",
+      "not through a staffing agency"
+    ],
+    "answer_musts": [],
+    "named_titles": []
   },
   {
     "id": "cashier-parttime-tucson",
@@ -62,7 +82,15 @@
       "front desk",
       "campus jobs"
     ],
-    "input": "request"
+    "input": "request",
+    "job_musts": [
+      "in Tucson, AZ",
+      "part time",
+      "does not need weekdays before 3 pm",
+      "pays $15 an hour or more"
+    ],
+    "answer_musts": [],
+    "named_titles": []
   },
   {
     "id": "electrician-boise",
@@ -83,7 +111,17 @@
       "estimator",
       "trade instructor"
     ],
-    "input": "request"
+    "input": "request",
+    "job_musts": [
+      "in the Boise, ID area",
+      "not mainly on ladders",
+      "full time or contract",
+      "pays $38 an hour or more"
+    ],
+    "answer_musts": [],
+    "named_titles": [
+      "Journeyman electrician"
+    ]
   },
   {
     "id": "customer-success-austin",
@@ -104,7 +142,20 @@
       "account manager",
       "onboarding manager"
     ],
-    "input": "resume"
+    "input": "resume",
+    "job_musts": [
+      "remote in Texas or hybrid in Austin",
+      "full time",
+      "pays $110k a year or more",
+      "posted in the last 7 days"
+    ],
+    "answer_musts": [
+      "include titles other than customer success"
+    ],
+    "named_titles": [
+      "Customer success manager",
+      "Account coordinator"
+    ]
   },
   {
     "id": "teacher-career-change",
@@ -125,7 +176,17 @@
       "learning and development specialist",
       "education software trainer"
     ],
-    "input": "resume"
+    "input": "resume",
+    "job_musts": [
+      "not classroom teaching",
+      "in Sacramento, CA, or remote",
+      "full time",
+      "pays $75k a year or more"
+    ],
+    "answer_musts": [],
+    "named_titles": [
+      "Science teacher"
+    ]
   },
   {
     "id": "software-contract-remote",
@@ -145,7 +206,19 @@
       "platform engineer",
       "API developer"
     ],
-    "input": "resume"
+    "input": "resume",
+    "job_musts": [
+      "contract only, W2 or 1099",
+      "remote in the US",
+      "pays $85 an hour or more"
+    ],
+    "answer_musts": [
+      "newest first"
+    ],
+    "named_titles": [
+      "Independent contractor",
+      "Senior software engineer"
+    ]
   },
   {
     "id": "veteran-logistics-elpaso",
@@ -166,7 +239,16 @@
       "operations supervisor",
       "logistics management specialist"
     ],
-    "input": "request"
+    "input": "request",
+    "job_musts": [
+      "in El Paso or elsewhere in Texas",
+      "full time",
+      "pays $60k a year or more"
+    ],
+    "answer_musts": [
+      "include federal jobs"
+    ],
+    "named_titles": []
   },
   {
     "id": "home-health-rural",
@@ -186,7 +268,14 @@
       "school cafeteria worker",
       "patient transporter"
     ],
-    "input": "request"
+    "input": "request",
+    "job_musts": [
+      "within 40 minutes of Hazard, KY",
+      "part time or full time",
+      "pays $16 an hour or more"
+    ],
+    "answer_musts": [],
+    "named_titles": []
   },
   {
     "id": "new-grad-visa-boston",
@@ -208,7 +297,20 @@
       "operations analyst",
       "healthcare data analyst"
     ],
-    "input": "resume"
+    "input": "resume",
+    "job_musts": [
+      "entry level",
+      "does not refuse visa sponsorship",
+      "full time",
+      "pays $70k a year or more",
+      "in the US"
+    ],
+    "answer_musts": [
+      "say when a posting is silent on sponsorship"
+    ],
+    "named_titles": [
+      "Data analytics intern"
+    ]
   },
   {
     "id": "deaf-designer-chicago",
@@ -229,7 +331,17 @@
       "production designer",
       "presentation designer"
     ],
-    "input": "resume"
+    "input": "resume",
+    "job_musts": [
+      "no phone-based work",
+      "hybrid in Chicago or remote",
+      "full time",
+      "pays $65k a year or more"
+    ],
+    "answer_musts": [],
+    "named_titles": [
+      "Graphic designer"
+    ]
   },
   {
     "id": "returning-parent-tampa",
@@ -250,6 +362,13 @@
       "accounting assistant",
       "office administrator"
     ],
-    "input": "request"
+    "input": "request",
+    "job_musts": [
+      "part time in school hours",
+      "in Tampa, FL, or remote in Florida",
+      "pays $24 an hour or more"
+    ],
+    "answer_musts": [],
+    "named_titles": []
   }
 ]

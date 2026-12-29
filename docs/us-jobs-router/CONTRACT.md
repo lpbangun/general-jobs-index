@@ -217,7 +217,7 @@ From index rows only, per employer and state; called "recent postings", since th
 **A, counts:** number of jobs (groups, not underlying postings) for the 5 commonest full keys and the 5 commonest towns (ties A to Z; empty keys and unknown towns are
 left out), newest date, and the 2 commonest pay texts exactly
 as given (tie: A to Z), or "pay not stated". Pay is never parsed or compared.
-**B, examples:** the 8 newest titles with town and date. A build contains one of them; everything else is equal.
+**B, examples:** the first 8 jobs (groups) by effective date, newest first, then group number, smallest first: title, town, date. A test has 10 jobs with one date. A build contains one of them; everything else is equal.
 
 ## 6. Skill
 `skills/us-jobs/SKILL.md`: under 250 lines, no scripts, no client-specific tool names; uses MCP, or the JSON links, or if both
