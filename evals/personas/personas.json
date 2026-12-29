@@ -5,7 +5,7 @@
     "age": 41,
     "location": "Columbus, OH",
     "resume": "nurse-columbus.md",
-    "request": "I'm burned out on nights at the hospital. I still want to use my nursing licence but maybe not at a bedside. Days only, around Columbus.",
+    "request": "I'm burned out on nights at the hospital. I still want to use my nursing licence but maybe not at a bedside. Days only, around Columbus. Within 30 miles, or remote for Ohio residents. Full time, $78k or more.",
     "pay": "$78k+",
     "work": "full-time, days",
     "must": [
@@ -17,7 +17,8 @@
       "utilization review nurse",
       "clinic nurse",
       "school nurse"
-    ]
+    ],
+    "input": "resume"
   },
   {
     "id": "warehouse-dayton",
@@ -25,7 +26,7 @@
     "age": 29,
     "location": "Dayton, OH",
     "resume": "warehouse-dayton.md",
-    "request": "need warehouse work near dayton, i got my forklift cert, want better than 19 an hr. no temp agencies",
+    "request": "need warehouse work within 25 miles of dayton ohio, full time, any shift. ive done picking and loading a few years and i got my forklift cert. want at least 19 an hr. no temp agencies",
     "pay": "$19/hour+",
     "work": "full-time, any shift",
     "must": [
@@ -38,7 +39,8 @@
       "material handler",
       "shipping and receiving clerk",
       "inventory clerk"
-    ]
+    ],
+    "input": "request"
   },
   {
     "id": "cashier-parttime-tucson",
@@ -46,7 +48,7 @@
     "age": 19,
     "location": "Tucson, AZ",
     "resume": "cashier-parttime-tucson.md",
-    "request": "I'm in college until 2 every day. Something part time after that, on the bus line if possible.",
+    "request": "I'm in college in Tucson, AZ and have class until 2 every day, so nothing before 3 pm on weekdays. Looking for something part time only, evenings and weekends, $15 an hour or more. I've worked a register before. On the bus line if possible.",
     "pay": "$15/hour+",
     "work": "part-time, evenings and weekends",
     "must": [
@@ -59,7 +61,8 @@
       "barista",
       "front desk",
       "campus jobs"
-    ]
+    ],
+    "input": "request"
   },
   {
     "id": "electrician-boise",
@@ -67,7 +70,7 @@
     "age": 52,
     "location": "Boise, ID",
     "resume": "electrician-boise.md",
-    "request": "My knees are done with ladders all day. What can a journeyman do that's less climbing but still pays?",
+    "request": "I'm a journeyman electrician in Boise, Idaho. My knees are done with ladders all day. What can I do around here that's less climbing but still pays $38 an hour or more? Full time or contract.",
     "pay": "$38/hour+",
     "work": "full-time or contract",
     "must": [
@@ -79,7 +82,8 @@
       "maintenance electrician",
       "estimator",
       "trade instructor"
-    ]
+    ],
+    "input": "request"
   },
   {
     "id": "customer-success-austin",
@@ -87,7 +91,7 @@
     "age": 34,
     "location": "Austin, TX",
     "resume": "customer-success-austin.md",
-    "request": "Here's my resume. Find me things posted this week that fit, and not only 'customer success' titles.",
+    "request": "Here's my resume. Find me things posted this week that fit, and not only 'customer success' titles. Remote in Texas or hybrid in Austin, full time, $110k or more.",
     "pay": "$110k+",
     "work": "full-time, remote or hybrid",
     "must": [
@@ -99,7 +103,8 @@
       "renewals manager",
       "account manager",
       "onboarding manager"
-    ]
+    ],
+    "input": "resume"
   },
   {
     "id": "teacher-career-change",
@@ -107,7 +112,7 @@
     "age": 38,
     "location": "Sacramento, CA",
     "resume": "teacher-career-change.md",
-    "request": "I want out of the classroom but I don't know what jobs I'm even qualified for.",
+    "request": "I want out of the classroom but I don't know what jobs I'm even qualified for. Full time, $75k or more, in Sacramento or remote.",
     "pay": "$75k+",
     "work": "full-time, remote or local",
     "must": [
@@ -119,7 +124,8 @@
       "curriculum developer",
       "learning and development specialist",
       "education software trainer"
-    ]
+    ],
+    "input": "resume"
   },
   {
     "id": "software-contract-remote",
@@ -127,7 +133,7 @@
     "age": 45,
     "location": "Raleigh, NC",
     "resume": "software-contract-remote.md",
-    "request": "Contract only, W2 or 1099, no full-time conversions. Python backend. Newest first.",
+    "request": "Contract only, W2 or 1099, no full-time conversions. Python backend. Newest first. Remote in the US, $85 an hour or more.",
     "pay": "$85/hour+",
     "work": "contract, remote",
     "must": [
@@ -138,7 +144,8 @@
       "data engineer",
       "platform engineer",
       "API developer"
-    ]
+    ],
+    "input": "resume"
   },
   {
     "id": "veteran-logistics-elpaso",
@@ -146,7 +153,7 @@
     "age": 31,
     "location": "El Paso, TX",
     "resume": "veteran-logistics-elpaso.md",
-    "request": "Getting out in two months. Civilian titles confuse me. Federal jobs are fine too.",
+    "request": "I'm getting out of the Army in two months, in El Paso. I ran supply and transport. Civilian titles confuse me. I need full time, $60k or more, here or anywhere in Texas. Include federal jobs.",
     "pay": "$60k+",
     "work": "full-time",
     "must": [
@@ -158,7 +165,8 @@
       "inventory manager",
       "operations supervisor",
       "logistics management specialist"
-    ]
+    ],
+    "input": "request"
   },
   {
     "id": "home-health-rural",
@@ -166,7 +174,7 @@
     "age": 58,
     "location": "Hazard, KY",
     "resume": "home-health-rural.md",
-    "request": "There's not much out here. I can drive about 40 minutes. Anything steady.",
+    "request": "I'm outside Hazard, Kentucky and there's not much out here. I've done home care for people. I can drive about 40 minutes. Anything steady, part time or full time, $16 an hour or more.",
     "pay": "$16/hour+",
     "work": "part-time or full-time",
     "must": [
@@ -177,7 +185,8 @@
       "dietary aide",
       "school cafeteria worker",
       "patient transporter"
-    ]
+    ],
+    "input": "request"
   },
   {
     "id": "new-grad-visa-boston",
@@ -185,7 +194,7 @@
     "age": 23,
     "location": "Boston, MA",
     "resume": "new-grad-visa-boston.md",
-    "request": "Entry level data jobs. I'm on OPT so I need a company that sponsors.",
+    "request": "Entry level data jobs. I'm on OPT so I need a company that sponsors. Tell me when a posting doesn't mention sponsorship. Boston area or anywhere in the US, full time, $70k or more.",
     "pay": "$70k+",
     "work": "full-time",
     "must": [
@@ -198,7 +207,8 @@
       "reporting analyst",
       "operations analyst",
       "healthcare data analyst"
-    ]
+    ],
+    "input": "resume"
   },
   {
     "id": "deaf-designer-chicago",
@@ -206,7 +216,7 @@
     "age": 36,
     "location": "Chicago, IL",
     "resume": "deaf-designer-chicago.md",
-    "request": "I'm Deaf, so no phone-heavy roles. I'm open to things next to graphic design.",
+    "request": "I'm Deaf, so no phone-heavy roles. I'm open to things next to graphic design. Full time, hybrid in Chicago or remote, $65k or more.",
     "pay": "$65k+",
     "work": "full-time, hybrid",
     "must": [
@@ -218,7 +228,8 @@
       "brand designer",
       "production designer",
       "presentation designer"
-    ]
+    ],
+    "input": "resume"
   },
   {
     "id": "returning-parent-tampa",
@@ -226,7 +237,7 @@
     "age": 43,
     "location": "Tampa, FL",
     "resume": "returning-parent-tampa.md",
-    "request": "I took six years off with my kids. Part time, school hours. Will anyone look at me?",
+    "request": "I took six years off with my kids, and did bookkeeping and office work before that. I need part time in school hours, in Tampa or remote in Florida, $24 an hour or more. Will anyone look at me?",
     "pay": "$24/hour+",
     "work": "part-time, remote or local",
     "must": [
@@ -238,6 +249,7 @@
       "payroll clerk",
       "accounting assistant",
       "office administrator"
-    ]
+    ],
+    "input": "request"
   }
 ]
