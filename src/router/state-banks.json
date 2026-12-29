@@ -1,0 +1,418 @@
+{
+ "AK": {
+  "name": "Alaska Job Center Network",
+  "url": "https://jobs.alaska.gov/",
+  "operator": "Alaska Department of Labor and Workforce Development",
+  "evidence": "https://labor.alaska.gov/landing-pages/job-seekers.html",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "AL": {
+  "name": "AlabamaWorks",
+  "url": "https://alabamaworks.workforce.alabama.gov/vosnet/jobbanks/jobsearchcriteriaquick.aspx",
+  "operator": "Alabama Department of Workforce",
+  "evidence": "https://workforce.alabama.gov/job-seekers/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "AR": {
+  "name": "Arkansas JobLink",
+  "url": "https://www.arjoblink.arkansas.gov/",
+  "operator": "Arkansas Division of Workforce Services",
+  "evidence": "https://dws.arkansas.gov/workforce-services/job-seekers/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "AZ": {
+  "name": "AZ Job Connection",
+  "url": "https://www.azjobconnection.gov/",
+  "operator": "Arizona Department of Economic Security",
+  "evidence": "https://des.az.gov/services/employment/job-seekers",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "CA": {
+  "name": "CalJOBS",
+  "url": "https://www.caljobs.ca.gov/",
+  "operator": "California Employment Development Department",
+  "evidence": "https://edd.ca.gov/en/jobs_and_training/Caljobs/",
+  "checked": "2026-12-29",
+  "status": "blocked"
+ },
+ "CO": {
+  "name": "Connecting Colorado",
+  "url": "https://myservices.connectingcolorado.gov/oneflow/rsitehome.aspx",
+  "operator": "Colorado Department of Labor and Employment",
+  "evidence": "https://cdle.colorado.gov/jobs-training/connecting-colorado",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "CT": {
+  "name": "CTHires",
+  "url": "https://www.cthires.com/vosnet/Default.aspx",
+  "operator": "Connecticut Department of Labor",
+  "evidence": "https://portal.ct.gov/dol/job-seekers",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "DC": {
+  "name": "DCNetworks",
+  "url": "https://www.dcnetworks.org/vosnet/Default.aspx",
+  "operator": "District of Columbia Department of Employment Services",
+  "evidence": "https://does.dc.gov/page/job-bank-services",
+  "checked": "2026-12-29",
+  "status": "blocked"
+ },
+ "DE": {
+  "name": "Delaware JobLink",
+  "url": "https://joblink.delaware.gov/",
+  "operator": "Delaware Department of Labor, Division of Employment and Training",
+  "evidence": "https://labor.delaware.gov/divisions/employment-training/job-seeker-services/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "FL": {
+  "name": "Employ Florida",
+  "url": "https://www.employflorida.com/vosnet/default.aspx",
+  "operator": "Florida Department of Commerce (FloridaCommerce)",
+  "evidence": "https://floridajobs.org/workforce-resources/reemployment-assistance/job-assistance/job-search-resources",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "GA": {
+  "name": "WorkSource Georgia",
+  "url": "https://www.worksourcegaportal.com/vosnet/default.aspx",
+  "operator": "Georgia Department of Labor",
+  "evidence": "https://dol.georgia.gov/individuals/job-search-assistance",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "HI": {
+  "name": "HireNet Hawaii",
+  "url": "https://www.hirenethawaii.com/vosnet/default.aspx",
+  "operator": "Hawaii Department of Labor and Industrial Relations, Workforce Development Division",
+  "evidence": "https://labor.hawaii.gov/wdd/job-seekers/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "IA": {
+  "name": "IowaWORKS",
+  "url": "https://www.iowaworks.gov/vosnet/default.aspx",
+  "operator": "Iowa Workforce Development",
+  "evidence": "https://workforce.iowa.gov/jobs",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "ID": {
+  "name": "IdahoWorks",
+  "url": "https://idahoworks.gov/job_seeker",
+  "operator": "Idaho Department of Labor",
+  "evidence": "https://idaho.gov/for-residents/find-a-job/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "IL": {
+  "name": "IllinoisJobLink.com",
+  "url": "https://illinoisjoblink.illinois.gov/",
+  "operator": "Illinois Department of Employment Security",
+  "evidence": "https://ides.illinois.gov/jobs-workforce.html",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "IN": {
+  "name": "Indiana Career Connect",
+  "url": "https://www.indianacareerconnect.com/vosnet/default.aspx",
+  "operator": "Indiana Department of Workforce Development",
+  "evidence": "https://www.in.gov/dwd/job-seekers/jobs",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "KS": {
+  "name": "KansasWorks",
+  "url": "https://www.kansasworks.com/",
+  "operator": "Kansas Department of Commerce",
+  "evidence": "https://www.kansascommerce.gov/workforce/job-seeker-services/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "KY": {
+  "name": "Kentucky Career Portal",
+  "url": "https://kyjobs.usnlx.com/jobs/",
+  "operator": "Kentucky Education and Labor Cabinet",
+  "evidence": "https://kcc.ky.gov/Pages/index.aspx",
+  "checked": "2026-12-29",
+  "status": "blocked"
+ },
+ "LA": {
+  "name": "HiRE",
+  "url": "https://www.laworks.net/",
+  "operator": "Louisiana Workforce Commission",
+  "evidence": "https://www.laworks.net/",
+  "checked": "2026-12-29",
+  "status": "agency page used; job site not confirmed"
+ },
+ "MA": {
+  "name": "MassHire JobQuest",
+  "url": "https://jobquest.mass.gov/JobQuest/LandingPage.aspx",
+  "operator": "MassHire Department of Career Services",
+  "evidence": "https://www.mass.gov/how-to/log-in-to-masshire-jobquest-with-mymassgov",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "MD": {
+  "name": "Maryland Workforce Exchange",
+  "url": "https://mwejobs.maryland.gov/vosnet/default.aspx",
+  "operator": "Maryland Department of Labor",
+  "evidence": "https://labor.maryland.gov/employment/jobseekers.shtml",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "ME": {
+  "name": "Maine JobLink",
+  "url": "https://joblink.maine.gov/",
+  "operator": "Maine Department of Labor",
+  "evidence": "https://www.maine.gov/labor/for_job_seekers/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "MI": {
+  "name": "Pure Michigan Talent Connect",
+  "url": "https://www.michigan.gov/som/job-seekers",
+  "operator": "Michigan Department of Labor and Economic Opportunity",
+  "evidence": "https://www.michigan.gov/som/job-seekers",
+  "checked": "2026-12-29",
+  "status": "agency page used; job site not confirmed"
+ },
+ "MN": {
+  "name": "CareerForce Minnesota",
+  "url": "https://careerforce.mn.gov/find-job",
+  "operator": "Minnesota Department of Employment and Economic Development",
+  "evidence": "https://mn.gov/deed/job-seekers/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "MO": {
+  "name": "MoJobs",
+  "url": "https://jobs.mo.gov/",
+  "operator": "Missouri Department of Higher Education and Workforce Development",
+  "evidence": "https://dhewd.mo.gov/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "MS": {
+  "name": "Mississippi Works",
+  "url": "https://www.mississippiworks.org/",
+  "operator": "Mississippi Department of Employment Security",
+  "evidence": "https://mdes.ms.gov/i-need-a-job/job-search/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "MT": {
+  "name": "MontanaWorks",
+  "url": "https://dli.mt.gov/job-seeker/",
+  "operator": "Montana Department of Labor and Industry",
+  "evidence": "https://dli.mt.gov/job-seeker/",
+  "checked": "2026-12-29",
+  "status": "agency page used; job site not confirmed"
+ },
+ "NC": {
+  "name": "NCWorks Online",
+  "url": "https://www.ncworks.gov/vosnet/default.aspx",
+  "operator": "North Carolina Department of Commerce",
+  "evidence": "https://www.commerce.nc.gov/jobs-training/resources-job-seekers/ncworks-career-centers",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "ND": {
+  "name": "Job Service North Dakota",
+  "url": "https://www.jobsnd.com/",
+  "operator": "Job Service North Dakota",
+  "evidence": "https://www.commerce.nd.gov/workforce/job-searchresume-resources",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "NE": {
+  "name": "NEworks",
+  "url": "https://neworks.nebraska.gov/vosnet/default.aspx",
+  "operator": "Nebraska Department of Labor",
+  "evidence": "https://dol.nebraska.gov/ReemploymentServices",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "NH": {
+  "name": "NH Works Job Match",
+  "url": "https://nhworksjobmatch.nhes.nh.gov/",
+  "operator": "New Hampshire Employment Security",
+  "evidence": "https://www.nhes.nh.gov/job-seekers/job-search",
+  "checked": "2026-12-29",
+  "status": "blocked"
+ },
+ "NJ": {
+  "name": "NJ Job Source",
+  "url": "https://jobsource.nj.gov/jz/views/jobzone/guest.jsf",
+  "operator": "New Jersey Department of Labor and Workforce Development",
+  "evidence": "https://www.nj.gov/labor/career-services/job-search/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "NM": {
+  "name": "New Mexico Workforce Connection",
+  "url": "https://www.jobs.dws.nm.gov/vosnet/default.aspx",
+  "operator": "New Mexico Department of Workforce Solutions",
+  "evidence": "https://www.dws.nm.gov/Job-Seekers",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "NV": {
+  "name": "EmployNV",
+  "url": "https://www.employnv.gov/vosnet/Default.aspx",
+  "operator": "Nevada Department of Employment, Training and Rehabilitation",
+  "evidence": "https://detr.nv.gov/Page/Employment_Security_Division",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "NY": {
+  "name": "New York State Job Bank",
+  "url": "https://myjobsny.usnlx.com/",
+  "operator": "New York State Department of Labor",
+  "evidence": "https://dol.ny.gov/find-job-0",
+  "checked": "2026-12-29",
+  "status": "blocked"
+ },
+ "OH": {
+  "name": "OhioMeansJobs",
+  "url": "https://ohiomeansjobs.ohio.gov/",
+  "operator": "Ohio Department of Job and Family Services",
+  "evidence": "https://jfs.ohio.gov/job-workforce-services/ohiomeansjobs-centers",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "OK": {
+  "name": "Employ Oklahoma",
+  "url": "https://www.employoklahoma.gov/Participants/s/",
+  "operator": "Oklahoma Employment Security Commission",
+  "evidence": "https://oklahoma.gov/workforce/job-seekers.html",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "OR": {
+  "name": "WorkSource Oregon",
+  "url": "https://worksourceoregon.org/jobsearch",
+  "operator": "Oregon Employment Department",
+  "evidence": "https://www.oregon.gov/employ/jobseekers/pages/default.aspx",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "PA": {
+  "name": "PA CareerLink",
+  "url": "https://www.pacareerlink.pa.gov/jponline/JobSeeker/SearchJobs",
+  "operator": "Pennsylvania Department of Labor & Industry",
+  "evidence": "https://www.pa.gov/agencies/dli/programs-services/workforce-development-home/pa-careerlink-",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "PR": {
+  "name": "Portal de Empleo y Reclutamiento para Facilitar la Integración Laboral (PERFIL)",
+  "url": "https://www.perfil.trabajo.pr.gov/candidate/register",
+  "operator": "Puerto Rico Department of Labor and Human Resources",
+  "evidence": "https://www.trabajo.pr.gov/perfil.asp",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "RI": {
+  "name": "EmployRI",
+  "url": "https://www.employri.org/vosnet/default.aspx",
+  "operator": "Rhode Island Department of Labor and Training",
+  "evidence": "https://www.ri.gov/employment/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "SC": {
+  "name": "SC Works Online Services",
+  "url": "https://jobs.scworks.org/vosnet/default.aspx",
+  "operator": "South Carolina Department of Employment and Workforce",
+  "evidence": "https://www.dew.sc.gov/individuals/find-job",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "SD": {
+  "name": "SouthDakotaWorks.org (SDWORKS)",
+  "url": "https://www.southdakotaworks.org/vosnet/default.aspx",
+  "operator": "South Dakota Department of Labor and Regulation",
+  "evidence": "https://dlr.sd.gov/localoffices/job_search_tools/search_online.aspx",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "TN": {
+  "name": "Jobs4TN",
+  "url": "https://jobs4tnwfs.tn.gov/",
+  "operator": "Tennessee Department of Labor and Workforce Development",
+  "evidence": "https://www.tn.gov/workforce/jobs-and-education/job-search.html",
+  "checked": "2026-12-29",
+  "status": "blocked"
+ },
+ "TX": {
+  "name": "WorkInTexas",
+  "url": "https://www.workintexas.com/vosnet/default.aspx",
+  "operator": "Texas Workforce Commission",
+  "evidence": "https://www.twc.texas.gov/services/job-search",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "UT": {
+  "name": "Utah Job Search",
+  "url": "https://jobs.utah.gov/jobseeker/",
+  "operator": "Utah Department of Workforce Services",
+  "evidence": "https://jobs.utah.gov/jobseeker/js.html",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "VA": {
+  "name": "Virginia Workforce Connection (VaWC)",
+  "url": "https://vawc.virginia.gov/vosnet/Default.aspx",
+  "operator": "Virginia Works",
+  "evidence": "https://virginiaworks.gov/im-a-job-seeker/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "VT": {
+  "name": "Vermont JobLink",
+  "url": "https://www.vermontjoblink.com/",
+  "operator": "Vermont Department of Labor",
+  "evidence": "https://labor.vermont.gov/jobs",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "WA": {
+  "name": "WorkSource Washington",
+  "url": "https://worksource.my.site.com/worksourcewa/job-search",
+  "operator": "Washington Employment Security Department",
+  "evidence": "https://esd.wa.gov/jobs-and-training/find-job/job-seekers-get-help-worksource",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "WI": {
+  "name": "Job Center of Wisconsin",
+  "url": "https://jobcenterofwisconsin.com/",
+  "operator": "Wisconsin Department of Workforce Development",
+  "evidence": "https://dwd.wisconsin.gov/det/jobseeker",
+  "checked": "2026-12-29",
+  "status": "blocked"
+ },
+ "WV": {
+  "name": "WorkForce West Virginia",
+  "url": "https://workforcewv.org/job-seeker/find-a-job/",
+  "operator": "WorkForce West Virginia",
+  "evidence": "https://workforcewv.org/job-seeker/",
+  "checked": "2026-12-29",
+  "status": 200
+ },
+ "WY": {
+  "name": "HireWYO",
+  "url": "https://hire.wyo.gov/",
+  "operator": "Wyoming Department of Workforce Services",
+  "evidence": "https://dws.wyo.gov/resources-tools/hirewyo/",
+  "checked": "2026-12-29",
+  "status": "blocked"
+ }
+}

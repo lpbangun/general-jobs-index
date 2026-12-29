@@ -19,11 +19,7 @@ Owner decisions, 2026-12-29. Design direction approved by the owner; the local b
 | 13 | Put the best opportunities first: new postings, and few applicants where a source states the number. |
 | 14 | It must be considerably better than asking an agent in plain language, over at least 20 profiles. |
 | 15 | Claude (Opus, Sonnet) and Pi (DeepSeek V4.1 Flash) build. Droid reviews independently with the Elephant-Goldfish method; work repeats until Droid's bar is met. |
-
-## Proposed to the owner; not in force
-- **Order of results.** Decision 13 asked for new and low-applicant jobs first, and later for market evidence on newness
-  against fit. The evidence is thin (DESIGN.md). Proposal: must-haves decide what is shown, stated requirements met come first,
-  then newest; applicant counts are shown but not sorted on. Until the owner agrees, decision 13 is what gets built.
+| 16 | Newest first. Asked whether meeting the stated requirements should come before newness, the owner chose newest first (2026-12-29). Must-haves still decide what is shown. |
 
 ## Licence notes
 - `kalil0321/ats-scrapers` / Stapply: code MIT; dataset CC0 except posting text, which must not be republished.

@@ -20,7 +20,7 @@ titles you would not have searched, checks which are still open, and says where 
    No fit scores.
 
 ## Which jobs come first
-This is decision 13, and it is what gets built. Must-haves decide what is shown. Then:
+Decisions 13 and 16. Must-haves decide what is shown. Then:
 1. `new`: original posting date within 48 hours. 2. `recent`: within 7 days. 3. `older`: up to 30 days. Postings whose source gives no date are not in the index; `not_covered` says so.
 Inside a group: a low applicant count first, if a source we may read states one, then newest.
 Beside each job give its date and any stated requirement the person does not clearly meet. No score.
@@ -30,8 +30,8 @@ Beside each job give its date and any stated requirement the person does not cle
 
 What the evidence says (docs/research/us-jobs-router/how-people-search.md): newer helps modestly. In an unreviewed 2026
 study of 83,643 test applications, the earlier half got about 5% more employer contact. On a tech job board, 45% of
-applications went to postings under 48 hours old (Davis and Samaniego). No study found compares newness with fit. A
-different order is proposed to the owner in DECISIONS.md; it is not part of the build.
+applications went to postings under 48 hours old (Davis and Samaniego). No study found compares newness with fit;
+the owner chose newest first.
 
 ## Where the data comes from
 | Source | Use | Measured 2026-12-29 |
