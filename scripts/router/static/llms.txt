@@ -1,0 +1,75 @@
+# US jobs router
+
+> Free search of US job postings from the last 30 days. No sign-in. Read-only.
+
+## Use it as an MCP server
+
+Address: <this site>/mcp (Streamable HTTP, no sign-in, no key).
+Tools: search_jobs, find_employers, check_jobs, search_recipes, related_titles.
+One message per request; batches are not accepted.
+
+## Use it as JSON links
+
+GET with one parameter, q: the tool's input as URL-encoded JSON. The answer is the same object the MCP tool returns.
+Every answer has next_step. Errors are {"error":{"code","message","next_step"}} with code bad_input, split_request,
+index_changed or unavailable.
+
+### Search postings (search_jobs)
+
+Decoded: /search?q={"titles":["forklift operator"],"states":["OH"],"near":{"town":"Dayton","state":"OH","miles":25},"type":"full"}
+Encoded: /search?q=%7B%22titles%22%3A%5B%22forklift%20operator%22%5D%2C%22states%22%3A%5B%22OH%22%5D%2C%22near%22%3A%7B%22town%22%3A%22Dayton%22%2C%22state%22%3A%22OH%22%2C%22miles%22%3A25%7D%2C%22type%22%3A%22full%22%7D
+
+### Who is hiring (find_employers)
+
+Decoded: /employers?q={"titles":["registered nurse"],"states":["TX"],"limit":5}
+Encoded: /employers?q=%7B%22titles%22%3A%5B%22registered%20nurse%22%5D%2C%22states%22%3A%5B%22TX%22%5D%2C%22limit%22%3A5%7D
+
+### Other names for a job (related_titles)
+
+Decoded: /titles?q={"titles":["registered nurse"]}
+Encoded: /titles?q=%7B%22titles%22%3A%5B%22registered%20nurse%22%5D%7D
+
+### Links to other job sites (search_recipes)
+
+Decoded: /recipes?q={"titles":["cashier"],"place":{"town":"Dayton","state":"OH"}}
+Encoded: /recipes?q=%7B%22titles%22%3A%5B%22cashier%22%5D%2C%22place%22%3A%7B%22town%22%3A%22Dayton%22%2C%22state%22%3A%22OH%22%7D%7D
+
+### Is a posting still open (check_jobs)
+
+Decoded: /check?q={"urls":["https://job-boards.greenhouse.io/example/jobs/1234567"]}
+Encoded: /check?q=%7B%22urls%22%3A%5B%22https%3A%2F%2Fjob-boards.greenhouse.io%2Fexample%2Fjobs%2F1234567%22%5D%7D
+
+The check example uses a made-up posting; use a url that a search returned.
+
+## Limits
+
+- 30 calls a minute from one address. The whole service has a daily limit too; when it is used up, calls fail until 00:00 UTC.
+- A request is at most 8 KB. Search: up to 6 titles and 3 places, 40 jobs a page (next_cursor for more).
+- A very large search answers split_request and says how to split it.
+- check_jobs: up to 6 links a call.
+
+## Not covered
+
+- LinkedIn, Indeed and other job sites are not searched. search_recipes only makes links to them.
+- SmartRecruiters employers, postings with no date, postings older than 30 days, and jobs outside the US are not in the index.
+- The index is a daily copy. Some listed jobs are closed: check before showing one.
+- check_jobs reads Greenhouse, Lever, Ashby, Workday and Paylocity postings. Others are unknown: open them yourself.
+- No applicant counts.
+
+## Guide for agents
+
+/skill.md says how to run a whole job search with these tools.
+
+## Privacy
+
+Queries are not logged. There are no accounts and no tracking. The calling address is used only to limit calls.
+Send job titles, places, job types and numbers of days only, nothing that identifies a person.
+
+## Data and licences
+
+- Postings: the Stapply dataset from https://github.com/kalil0321/ats-scrapers (code MIT; dataset CC0, except posting text,
+  which belongs to the employers and is not republished here).
+- Town locations: US Census Bureau 2024 gazetteer files (public domain).
+- Related titles: this service includes information from the O*NET 31.1 Database by the U.S. Department of Labor,
+  Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license (https://creativecommons.org/licenses/by/4.0/).
+  O*NET is a trademark of USDOL/ETA. The information has been modified. USDOL/ETA has not approved, endorsed or tested these modifications.

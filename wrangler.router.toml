@@ -1,0 +1,30 @@
+# The US jobs router: one Worker and the static index files built into dist-router/site.
+# Separate from wrangler.toml. No database, no routes, no logs; within the free plan.
+# ROUTER_FIXED_NOW is never set here; local tests pass it with `--var`.
+name = "us-jobs-router"
+main = "src/router/worker.ts"
+compatibility_date = "2026-09-01"
+
+[assets]
+directory = "dist-router/site"
+binding = "ASSETS"
+run_worker_first = ["/mcp", "/search", "/employers", "/recipes", "/titles", "/check"]
+
+# Pacing per posting site (contract section 4), then the limit per calling address.
+[[ratelimits]]
+name = "HOSTS"
+namespace_id = "2901"
+simple = { limit = 2, period = 10 }
+
+[[ratelimits]]
+name = "LEVER"
+namespace_id = "2902"
+simple = { limit = 1, period = 10 }
+
+[[ratelimits]]
+name = "CALLERS"
+namespace_id = "2903"
+simple = { limit = 30, period = 60 }
+
+[observability]
+enabled = false

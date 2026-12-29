@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>US jobs router</title>
+<style>
+:root { color-scheme: light dark; }
+body { font: 1rem/1.55 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1rem; }
+h1, h2, h3 { line-height: 1.25; }
+h2 { margin-top: 2rem; }
+code, pre { font: 0.875rem/1.45 ui-monospace, monospace; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid GrayText; border-radius: 4px; padding: 0.6rem; }
+a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1>US jobs router</h1>
+<p>A free search of US job postings from the last 30 days, made for AI agents. No sign-in, no accounts, nothing to pay.
+It finds postings and checks single ones. Your own agent decides what fits.</p>
+
+<h2>Add it to your agent</h2>
+<p>Add an MCP server (Streamable HTTP, no key) with this address:</p>
+<pre>&lt;this site&gt;/mcp</pre>
+<p>Replace <code>&lt;this site&gt;</code> with the address of this page. It offers five tools: <code>search_jobs</code>,
+<code>find_employers</code>, <code>check_jobs</code>, <code>search_recipes</code> and <code>related_titles</code>.</p>
+<p>An agent that can only open links can use the addresses below. <a href="/skill.md">skill.md</a> says how to run a whole
+job search, and <a href="/llms.txt">llms.txt</a> is this page as plain text.</p>
+
+<h2>JSON links</h2>
+<p>Each takes one parameter, <code>q</code>: the tool's input as URL-encoded JSON.</p>
+<h3>Search postings (search_jobs)</h3>
+<pre>/search?q={&quot;titles&quot;:[&quot;forklift operator&quot;],&quot;states&quot;:[&quot;OH&quot;],&quot;near&quot;:{&quot;town&quot;:&quot;Dayton&quot;,&quot;state&quot;:&quot;OH&quot;,&quot;miles&quot;:25},&quot;type&quot;:&quot;full&quot;}</pre>
+<p>Encoded:</p>
+<pre><a href="/search?q=%7B%22titles%22%3A%5B%22forklift%20operator%22%5D%2C%22states%22%3A%5B%22OH%22%5D%2C%22near%22%3A%7B%22town%22%3A%22Dayton%22%2C%22state%22%3A%22OH%22%2C%22miles%22%3A25%7D%2C%22type%22%3A%22full%22%7D">/search?q=%7B%22titles%22%3A%5B%22forklift%20operator%22%5D%2C%22states%22%3A%5B%22OH%22%5D%2C%22near%22%3A%7B%22town%22%3A%22Dayton%22%2C%22state%22%3A%22OH%22%2C%22miles%22%3A25%7D%2C%22type%22%3A%22full%22%7D</a></pre>
+<h3>Who is hiring (find_employers)</h3>
+<pre>/employers?q={&quot;titles&quot;:[&quot;registered nurse&quot;],&quot;states&quot;:[&quot;TX&quot;],&quot;limit&quot;:5}</pre>
+<p>Encoded:</p>
+<pre><a href="/employers?q=%7B%22titles%22%3A%5B%22registered%20nurse%22%5D%2C%22states%22%3A%5B%22TX%22%5D%2C%22limit%22%3A5%7D">/employers?q=%7B%22titles%22%3A%5B%22registered%20nurse%22%5D%2C%22states%22%3A%5B%22TX%22%5D%2C%22limit%22%3A5%7D</a></pre>
+<h3>Other names for a job (related_titles)</h3>
+<pre>/titles?q={&quot;titles&quot;:[&quot;registered nurse&quot;]}</pre>
+<p>Encoded:</p>
+<pre><a href="/titles?q=%7B%22titles%22%3A%5B%22registered%20nurse%22%5D%7D">/titles?q=%7B%22titles%22%3A%5B%22registered%20nurse%22%5D%7D</a></pre>
+<h3>Links to other job sites (search_recipes)</h3>
+<pre>/recipes?q={&quot;titles&quot;:[&quot;cashier&quot;],&quot;place&quot;:{&quot;town&quot;:&quot;Dayton&quot;,&quot;state&quot;:&quot;OH&quot;}}</pre>
+<p>Encoded:</p>
+<pre><a href="/recipes?q=%7B%22titles%22%3A%5B%22cashier%22%5D%2C%22place%22%3A%7B%22town%22%3A%22Dayton%22%2C%22state%22%3A%22OH%22%7D%7D">/recipes?q=%7B%22titles%22%3A%5B%22cashier%22%5D%2C%22place%22%3A%7B%22town%22%3A%22Dayton%22%2C%22state%22%3A%22OH%22%7D%7D</a></pre>
+<h3>Is a posting still open (check_jobs)</h3>
+<pre>/check?q={&quot;urls&quot;:[&quot;https://job-boards.greenhouse.io/example/jobs/1234567&quot;]}</pre>
+<p>Encoded:</p>
+<pre><a href="/check?q=%7B%22urls%22%3A%5B%22https%3A%2F%2Fjob-boards.greenhouse.io%2Fexample%2Fjobs%2F1234567%22%5D%7D">/check?q=%7B%22urls%22%3A%5B%22https%3A%2F%2Fjob-boards.greenhouse.io%2Fexample%2Fjobs%2F1234567%22%5D%7D</a></pre>
+<p>The check example uses a made-up posting; use a <code>url</code> that a search returned.</p>
+
+<h2>What is not covered</h2>
+<ul>
+<li>LinkedIn, Indeed and other job sites are not searched. The recipes only make links to them.</li>
+<li>SmartRecruiters employers, postings with no date, postings older than 30 days, and jobs outside the US are not in the index.</li>
+<li>The index is a daily copy, so some listed jobs are already closed. Check a job before relying on it.</li>
+<li>The check reads Greenhouse, Lever, Ashby, Workday and Paylocity postings. Open others yourself.</li>
+<li>No applicant counts.</li>
+</ul>
+<p>Limits: 30 calls a minute from one address, and a daily limit for the whole service.</p>
+
+<h2>Privacy</h2>
+<p>Queries are not logged. There are no accounts, cookies, scripts or tracking. Your address is used only to limit calls.
+The service is hosted on Cloudflare. Search with job titles and places only, never with anything that identifies a person.</p>
+
+<h2>Data and licences</h2>
+<ul>
+<li>Postings: the Stapply dataset from <a href="https://github.com/kalil0321/ats-scrapers">kalil0321/ats-scrapers</a>
+(code MIT; dataset CC0, except posting text, which belongs to the employers and is not republished here).</li>
+<li>Town locations: US Census Bureau 2024 gazetteer files (public domain).</li>
+<li>Related titles: this service includes information from the O*NET 31.1 Database by the U.S. Department of Labor,
+Employment and Training Administration (USDOL/ETA), used under the
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license. O*NET is a trademark of USDOL/ETA.
+The information has been modified. USDOL/ETA has not approved, endorsed or tested these modifications.</li>
+</ul>
+</body>
+</html>
