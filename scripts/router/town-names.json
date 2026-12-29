@@ -1,0 +1,19 @@
+{
+ "designations": ["metropolitan government", "consolidated government", "unified government", "metro government", "city and borough", "charter township", "metro township", "zona urbana", "urban county", "municipality", "corporation", "comunidad", "township", "borough", "village", "city", "town", "CDP"],
+ "subdivision_designations": ["charter township", "township", "borough", "village", "city", "town"],
+ "aliases": {
+  "CA": {"san buenaventura": ["ventura"], "el paso de robles": ["paso robles"]},
+  "GA": {"athens clarke county": ["athens"], "augusta richmond county": ["augusta"], "macon bibb county": ["macon"], "cusseta chattahoochee county": ["cusseta"], "georgetown quitman county": ["georgetown"], "webster county": ["preston"], "echols county": ["statenville"]},
+  "HI": {"urban honolulu": ["honolulu"]},
+  "ID": {"boise city": ["boise"]},
+  "KS": {"greeley county": ["tribune"]},
+  "KY": {"lexington fayette": ["lexington"], "louisville jefferson county": ["louisville"]},
+  "MT": {"anaconda deer lodge county": ["anaconda"], "butte silver bow": ["butte"]},
+  "NY": {"new york": ["new york city", "nyc"]},
+  "TN": {"nashville davidson": ["nashville"], "hartsville trousdale county": ["hartsville"], "lynchburg moore county": ["lynchburg"]},
+  "DC": {"washington": ["washington dc"]}
+ },
+ "extra_towns": {
+  "NY": {"manhattan": [40.7834, -73.9663], "brooklyn": [40.6501, -73.9496], "queens": [40.7498, -73.7976], "bronx": [40.8501, -73.8662], "the bronx": [40.8501, -73.8662], "staten island": [40.5834, -74.1496]}
+ }
+}

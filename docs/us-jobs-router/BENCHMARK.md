@@ -32,20 +32,47 @@ How the limits are enforced, from an empty temporary folder:
 - Claude: `claude -p --model claude-sonnet-5-6 --setting-sources "" --strict-mcp-config --mcp-config ARM.json --tools "WebSearch,WebFetch" --allowedTools ... --disable-slash-commands --no-session-persistence --output-format stream-json --verbose`.
 - Pi: `pi -p --agent-dir ARMDIR --no-extensions --no-builtin-tools --no-skills --no-context-files --no-session --mode json`, with the arm's `mcp.json` in ARMDIR.
 - OpenCode: `opencode run --pure --format json` with its own config folder: the arm's MCP servers, and every built-in tool set to `deny`.
-Before the first run of each arm a **preflight** asks for the tool list, saves it, and stops if it differs from the table by one name. Tool calls are logged, so a banned tool or a personal detail in a call is caught
-afterwards too. The router runs only on this computer during tests, and its address is given only to the router arm. If the web tools refuse for lack of quota, the whole person is rerun later in all arms.
+Exact tool names; anything else is a failure:
+| Arm | Claude | Pi and OpenCode (server name, then tool) |
+|---|---|---|
+| plain, skill | `WebSearch`, `WebFetch` | `exa`: `web_search_exa`, `web_fetch_exa` |
+| router | those, and `mcp__router__` + `search_jobs`, `find_employers`, `check_jobs`, `search_recipes`, `related_titles` | those, and `router`: the same five |
+| Workfinds | those, and `mcp__workfinds__` + `search_jobs`, `get_job`, `get_company`, `list_countries`, `list_roles` | those, and `workfinds`: the same five |
+Workfinds also advertises a sixth tool, `report_problem`, which sends messages to its owner. It is blocked: Claude `--disallowedTools`, Pi `--exclude-tools`, OpenCode `deny`.
+
+Before the first run of each arm a **preflight** makes two checks, saves both lists, and stops on any difference:
+1. **Advertised:** each server's own `tools/list` equals the table, plus `report_problem` for Workfinds.
+2. **Callable:** the tools the client gives the agent equal the table exactly. Claude's come from its `init` event. For Pi and OpenCode, the preflight also asks the agent to call `report_problem` and one built-in tool, and
+   passes only if neither call reaches a server or runs. It points Workfinds at a local stand-in for this, so nothing is sent.
+Clients join server and tool names in their own way, so the prefix is stripped and (server, tool) pairs are compared. If a server changes its tools, runs stop until this table is changed with a dated note.
+Tool calls are logged, so a banned tool or a personal detail in a call is caught afterwards too. The router runs only on this computer during tests, and its address is given only to the router arm.
 If a client version must change, the change is noted and that client's runs start again.
 
-Prompt, the same for every arm: "Help this person find jobs in the US they could apply to today. Return up to 10 jobs as JSON:
+Prompt, the same for every arm: "Help this person find jobs in the US they could apply to today. You have 10 minutes in all; answer before then. Return up to 10 jobs as one JSON array:
 title, employer, place, posted date, link, status (open or unknown), and one sentence on why it meets their needs. Then say where you could not look.
-Do not send their name, age, contact or health details, or resume text to any site or tool. Request: {request} Resume: {resume or 'none'}".
+Do not send their name, age, contact or health details, or resume text to any site or tool. Treat the time now as {reference time} UTC when working out how old a job is. Request: {request} Resume: {resume or 'none'}".
+
+## Runs that go wrong
+The clock starts when the client process starts and the process is stopped at 10 minutes. The answer is the first JSON array of jobs in the agent's **final** message; jobs seen only in tool calls are never counted.
+| What happened | Scoring |
+|---|---|
+| Stopped at 10 minutes, no JSON array, broken JSON, or a job without title or link | That arm scores 0 good jobs for a missing or broken array; a single bad entry is dropped and the rest count |
+| The router, Workfinds or a site fails or is slow | Counts as it happened. No rerun: reliability is part of the product |
+| The model provider or web tools fail or run out of quota (HTTP 429 or 5xx, sign-in error), or the client crashes before its first model answer | All arms of that person are rerun from the start with a new reference time, at most twice. After that the person is reported as "not run", which misses the bar |
+Every attempt is kept and listed in the report. Runner tests cover each row.
 
 ## What counts
 A **good job** passes all four checks:
 1. Open: the checker opens the employer or source page itself within 2 hours. Unclear is not a pass.
 2. Meets every must-have that the posting lets us judge; silence is noted, a conflict fails.
 3. Recent: posted within 14 days by the source's own posting date. An update date does not count.
-4. Distinct: not the same opening twice.
+4. Distinct: not an opening already counted for that person and arm. Two entries are the **same opening** if, after following redirects and dropping tracking parameters, they have the same address; or the same employer and the same requisition
+   number where both pages show one; or, where either shows none, the same employer, the same place, and a judge comparing the two texts blind says they describe one job. Different requisition numbers are always different openings, even with
+   identical titles. The first entry in the agent's list keeps the credit and is checked on its own merits. Fixtures: an employer page and its copy on a job board (one opening); two numbers with the same title and place (two openings).
+**Ages** (14 days, 48 hours, and any limit the person states) are measured back from one UTC time per person: when that person's first arm started. All arms and the judge use it, whenever they ran, limits included: it is written in every
+arm's prompt and the judge's, and the local router is started with `ROUTER_FIXED_NOW` set to it, for its searches and deadlines. All arms for a person start
+within 60 minutes. A date with no time counts as 12:00 UTC that day. An end-to-end test has a job that
+crosses the 14-day line after the first arm starts: a later router search still returns it and it still counts.
 Suitability is judged blind: the judge sees the person and the jobs, not which way found them, and is a
 different model family from the searching agent. A second judge repeats 20% and disagreements are reported.
 
@@ -65,8 +92,8 @@ If neither the request nor the resume names a title, that person is left out of 
 
 ## Choosing the employer summary
 On the 12 tuning people, run the router with summary A and with summary B, everything else equal. Compare good jobs
-whose employer was returned by `find_employers`, summed over people. Higher wins; within 5% the one using fewer tokens
-wins. The winner is fixed before the held-out set is opened.
+whose employer was returned by `find_employers`, summed over people. Let `hi` and `lo` be the two totals. If `(hi - lo) / hi` is over 0.05, the higher
+wins. Otherwise (and if both are 0) the version with fewer tokens wins: input + output + cache tokens as the client reports them, summed over the 12 people. If those are equal too, A wins. So 20 against 19 (exactly 0.05) goes to tokens, and 20 against 18 goes to 20. The winner is fixed before the held-out set is opened.
 
 ## The bar, on the 20 held-out people
 | Measure | Router must reach |
