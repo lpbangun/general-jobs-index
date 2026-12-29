@@ -51,6 +51,33 @@ What was built, end to end:
   `GET /api/v1/search` slice of this API with CC BY 4.0 attribution and never mirrors the
   published bulk exports.
 
+## US jobs router (in development, not deployed)
+
+A second, separate part of this repository: a free router that a person's own agent uses to find US jobs of every
+kind. It is a skill (`skills/us-jobs/SKILL.md`) plus a small public MCP server. The person's agent does the reasoning;
+the router only answers from static index files and checks whether a posting is still open when it is about to be shown.
+It keeps no resumes, scores nobody and pays for no model calls. It shares no data, Worker or database with the index above.
+
+- **Tools:** `search_jobs`, `find_employers`, `related_titles`, `search_recipes`, `check_jobs`, over MCP at `/mcp` and as
+  plain JSON links (`/llms.txt`). LinkedIn, Indeed and similar sites appear as search links only and are never opened.
+- **Data:** built daily, once enabled, from the open Stapply dataset, US Census gazetteers and O*NET. We publish titles,
+  employers, places, dates, pay lines and links, never posting text. A local build of 2026-12-29 holds about 1.1 million rows.
+- **Known gaps:** about 6% of rows have no known state; long office lists and foreign places are sometimes misread; no
+  SmartRecruiters jobs.
+
+```bash
+pnpm router:setup        # Python 3.12 and pinned packages, once
+pnpm router:fetch        # the only step that downloads (about 5 GB)
+pnpm router:build --out dist-router/site --ledger-out dist-router/ledger.parquet --init-ledger
+pnpm router:validate --dir dist-router/site   # checks the built files
+pnpm router:dev          # local server on port 8788
+pnpm router:test-build   # the builder's own tests, offline
+```
+
+The rules are in `docs/us-jobs-router/`: `DESIGN.md` (why), `CONTRACT.md` (exact behaviour), `BENCHMARK.md` (how it is
+judged) and `DECISIONS.md`. Nothing is published before that benchmark is met and the owner agrees.
+`.github/workflows/router-daily.yml` can only be started by hand.
+
 ## Layout
 
 ```
