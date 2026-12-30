@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { after, test } from "node:test";
 
 import worker from "../src/router/worker.ts";
@@ -646,7 +646,7 @@ async function judgeRun(id: string, arms: Record<string, object[]>, reply: (job:
   R.writeJson(join(dir, "round.json"), { n: 1, reference: REF, void: null });
   for (const [arm, list] of Object.entries(arms)) {
     const final = more.final?.(arm, list) ?? answerWith(list);
-    R.writeJson(join(dir, `${arm}.json`), { ...good, ...R.parseAnswer(final), final, arm, endedAt: REF, employers: [], toolCalls: more.calls?.[arm] ?? [], log: { personal: [], linkOnly: [], banned: [] } });
+    R.writeJson(join(dir, `${arm}.json`), { ...good, ...R.parseAnswer(final), final, arm, endedAt: REF, employers: [], toolCalls: more.calls?.[arm] ?? [], log: { personal: [], linkOnly: [], banned: [] }, ...more.attempt });
   }
   const prompts: string[] = [];
   const asked: string[] = [];
@@ -1242,6 +1242,7 @@ test("a sound try beside one an outage spoiled uses up nothing", async () => {
   const call = async () => (++calls === 1 ? { failed: "timed out", tools: [down] } : { text: '{"open":"unsettled"}', tools: [] });
   await assert.rejects(() => J.judged(call, {}, "p", () => null, file), J.Outage);
   assert.equal(existsSync(`${file}.tries`), false);
+  assert.deepEqual(J.savedCalls(dirname(file)).map((c: any) => c.tries.length), [2]);
   let again = 0;
   await J.judged(async () => { again += 1; return { failed: "timed out", tools: [] }; }, {}, "p", () => null, file);
   assert.equal(again, 2);
@@ -1278,6 +1279,96 @@ test("a lone quotation mark in bracketed prose does not swallow the answer after
     assert.deepEqual([entries.length, problem], [1, null], prose);
   }
   for (const broken of ['["a ] b", {title: "x"}]', '[1, "a ", {title: "x"}]']) assert.equal(R.parseAnswer(`${broken}\n${list}`).problem, "broken JSON", broken);
+});
+
+const GEMINI = config.judge.others[0];
+const agyRun = (events: object[], more: object = {}) => ({ stdout: events.map((e) => JSON.stringify(e)).join("\n"), stderr: "", code: 0, signal: null, timedOut: false, startedAt: 0, endedAt: 0, ...more });
+const agyInit = { event: "init", init: { model: GEMINI.model, tools: ["search_web", "call_mcp_tool"] } };
+const agyTool = (tool_name: string, parameters: object = {}) => ({ event: "step_update", step_update: { step_type: "tool", state: "DONE", tool_name, tool_info: { parameters } } });
+const agyResult = (more: object = {}) => ({ event: "result", result: { status: "SUCCESS", response: "{}", usage: { total_tokens: 10, cache_read_tokens: 5 }, ...more } });
+
+test("Gemini's answer counts only from the model asked, with no tool but ours", () => {
+  const of = (events: object[], withTools = true, more: object = {}) => J.agyOutcome({ run: agyRun(events, more), wanted: GEMINI.model, withTools });
+  const ours = agyTool("call_mcp_tool", { ServerName: "bench", ToolName: "page_fetch" });
+  assert.deepEqual(of([agyInit, ours, agyResult()]), { text: "{}", tokens: 15 });
+  const passing = agyResult({ status: "ERROR", error: "NOT_FOUND (code 404): x" });
+  assert.deepEqual(of([agyInit, ours, passing]), { again: true, tokens: 15 });
+  for (const [events, withTools] of [[[agyInit, agyTool("search_web"), agyResult()], true], [[agyInit, agyTool("call_mcp_tool", { ServerName: "other" }), agyResult()], true], [[agyInit, ours, agyResult()], false],
+    [[agyInit, agyTool("search_web"), passing], true], [[agyInit, agyTool("call_mcp_tool", { ServerName: "bench", ToolName: "search_web" }), agyResult()], true], [[agyInit, agyTool("mcp_bench_other"), agyResult()], true]] as const) {
+    assert.deepEqual(of([...events], withTools), { failed: "asked for a tool it does not have", tokens: 15 });
+  }
+  assert.throws(() => of([{ event: "init", init: { model: "another" } }, agyResult()]), /not written by/);
+  assert.throws(() => of([agyInit, agyResult()], true, { code: 1 }), /crashed/);
+  assert.deepEqual(of([], true, { timedOut: true }), { failed: "timed out" });
+  const error = (text: string) => () => of([agyInit, agyResult({ status: "ERROR", response: "", error: text })], true, { code: 3 });
+  assert.deepEqual(error("NOT_FOUND (code 404): Requested entity was not found.")(), { again: true, tokens: 15 });
+  assert.throws(error("RESOURCE_EXHAUSTED (code 429): Individual quota reached. Resets in 2h 5m"), (e: any) => e instanceof J.Outage && !(e instanceof J.Allowance) && /allowance/.test(e.message) && e.resumeAt === "1970-01-01T02:05:00Z");
+  assert.throws(error("something else"), /unavailable/);
+  assert.throws(() => of([]), /unavailable/);
+  const rules = JSON.parse(J.agyArgs(GEMINI).at(-1)).permissions;
+  assert.deepEqual(rules.allow, ["mcp(bench/*)"]);
+  for (const kind of ["command", "read_file", "write_file", "read_url", "execute_url", "download_url"]) assert.ok(rules.deny.includes(`${kind}(*)`), kind);
+});
+
+test("the real caller asks Gemini over standard input, and asks again after the service's 404", async () => {
+  const home = folder();
+  mkdirSync(join(home, "bin"));
+  writeFileSync(join(home, "bin/agy"), `#!${process.execPath}
+const fs = require("node:fs");
+const input = JSON.parse(fs.readFileSync(0, "utf8")).message.content;
+const at = ${JSON.stringify(join(home, "asked"))};
+fs.appendFileSync(at, JSON.stringify({ input, mcp: fs.existsSync(".agents/mcp_config.json") && JSON.parse(fs.readFileSync(".agents/mcp_config.json", "utf8")) }) + "\\n");
+const say = (e) => console.log(JSON.stringify(e));
+say({ event: "init", init: { model: process.argv[process.argv.indexOf("--model") + 1] } });
+const down = fs.existsSync(${JSON.stringify(join(home, "down"))}) || fs.readFileSync(at, "utf8").trim().split("\\n").length % 2;
+if (down) { say({ event: "result", result: { status: "ERROR", error: "NOT_FOUND (code 404): Requested entity was not found.", usage: { total_tokens: 100 } } }); process.exitCode = 3; }
+else say({ event: "result", result: { status: "SUCCESS", response: "fine", usage: { total_tokens: 1 } } });
+`);
+  chmodSync(join(home, "bin/agy"), 0o755);
+  const kept = { PATH: process.env.PATH, HOME: process.env.HOME };
+  try {
+    Object.assign(process.env, { PATH: join(home, "bin"), HOME: home });
+    const ask = J.judgeCaller(config, "claude");
+    const long = "x".repeat(300_000);
+    assert.deepEqual(await ask(long, "first", false, GEMINI), { text: "fine", tokens: 101, tools: [] });
+    const { note, ...told } = await ask("job", "first", true, GEMINI, 6);
+    assert.deepEqual(told, { text: "fine", tokens: 101, tools: [] });
+    assert.match(note, /^web_search and page_fetch are the tools/);
+    const asked = readFileSync(join(home, "asked"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
+    assert.deepEqual(asked.map((a) => a.input === long), [true, true, false, false]);
+    assert.equal(asked[0].mcp, false);
+    assert.match(asked[3].input, /^web_search and page_fetch are the tools of the MCP server named bench[\s\S]*\n\njob$/);
+    assert.deepEqual([asked[3].mcp.mcpServers.bench.timeoutSeconds, JSON.parse(asked[3].mcp.mcpServers.bench.args.at(-1)).searches], [config.judge.toolCallTimeoutSeconds, 6]);
+    writeFileSync(join(home, "down"), "");
+    await assert.rejects(() => ask("job", "first", false, GEMINI), (e: any) => e instanceof J.Outage && /404/.test(e.message));
+  } finally {
+    Object.assign(process.env, kept);
+  }
+});
+
+test("a person started on Gemini is judged by it alone, in a folder of its own that no other judge counts", async () => {
+  assert.equal(R.chooseJudge(config, GEMINI.model), GEMINI.model);
+  const seen = new Set<string>();
+  const wrap = (call: any) => async (prompt: string, which: string, withTools: boolean, judge: any) => { seen.add(judge.model); return call(prompt, which, withTools); };
+  const run = await judgeRun("warehouse-dayton", { plain: [entry(1)] }, (_job, musts) => answerFor(musts), { run: { judges: { "warehouse-dayton": GEMINI.model } }, wrap });
+  assert.deepEqual([[...seen], run.result.judge], [[GEMINI.model], { model: GEMINI.model, reasoning: GEMINI.reasoning }]);
+  const dir = join(run.runDir, "judgments/warehouse-dayton/round-1");
+  assert.equal(J.savedCalls(dir).length, 0);
+  R.writeJson(join(dir, "backup/c.json"), { tries: [] });
+  assert.equal(J.savedCalls(dir).length, 0);
+  assert.equal(J.savedCalls(join(dir, `judge-${GEMINI.model}`)).length > 0, true);
+});
+
+test("an answer that arrived as the time ran out is not judged as a whole answer", async () => {
+  const run = await judgeRun("warehouse-dayton", { plain: [] }, () => assert.fail("no job"), { final: () => "I could not search LinkedIn. []", attempt: { timedOut: true, entries: [] } });
+  assert.deepEqual([run.result.coverage, run.result.saysNotSearched], [{ plain: "not judged" }, { plain: false }]);
+});
+
+test("a usage limit in a round goes before another arm's failure", () => {
+  const dir = folder();
+  R.writeJson(join(dir, "plain.json"), { provider: { reason: "web search failed" } });
+  R.writeJson(join(dir, "skill.json"), { provider: { reason: "usage limit", usageLimit: true, resumeAt: "2026-12-29T16:00:00Z" } });
+  assert.deepEqual(R.spoiled({ dir }, ["plain", "skill"]), { reason: "usage limit", usageLimit: true, resumeAt: "2026-12-29T16:00:00Z", provider: true });
 });
 
 test("a provider error the client recovers from is listed, not a failure", () => {
@@ -1336,12 +1427,13 @@ test("a judge call that sent a personal detail is discarded and run again", asyn
   assert.equal(run.result.arms.plain[0].good, true);
   // An employer who shares the person's name is the job's own word, not a detail of theirs.
   let asked = 0;
-  await judgeRun("warehouse-dayton", { plain: [entry(1, { employer: "Marcus Theatres" })] }, (job, musts, c) => {
+  const shared = await judgeRun("warehouse-dayton", { plain: [entry(1, { employer: "Marcus Theatres" })] }, (job, musts, c) => {
     if (!c.withTools) return NOTHING(musts);
     asked += 1;
     return { ...answerFor(musts), tools: [opens(job), { tool: "web_search", ok: true, args: { query: "Marcus Theatres careers" } }] };
   }, { person: { request: "I am Marcus Ellery and need warehouse work." } });
   assert.equal(asked, 2);
+  assert.deepEqual(shared.result.judgeLog.personal, []);
 });
 
 test("a banned call that ran or a link-only page opened fails the bar; a refused call is only listed", async () => {

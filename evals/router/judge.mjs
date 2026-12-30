@@ -230,12 +230,49 @@ export function droidArgs(config, dir, withTools, judge = config.judge) {
     "--only-tools", withTools ? "MCP:bench" : "script-cli", "-m", judge.model, "-r", judge.reasoning, "-o", "json", "--cwd", dir, "-f", join(dir, "prompt.md")];
 }
 
+/** What Antigravity's command line may do: our two tools and nothing else it can be denied. */
+const AGY_RULES = { allow: ["mcp(bench/*)"], deny: ["command(*)", "read_file(*)", "write_file(*)", "read_url(*)", "execute_url(*)", "download_url(*)"] };
+const AGY_NOTE = "web_search and page_fetch are the tools of the MCP server named bench: call them with call_mcp_tool. Use no other tool, your own web search included.";
+
+export function agyArgs(judge) {
+  return ["--model", judge.model, "--no-server", "--disable-slash-commands", "--input-format", "stream-json", "--output-format", "stream-json", "--settings", JSON.stringify({ permissions: AGY_RULES })];
+}
+
+/** The 404 that Google's service passes on now and then. */
+const PASSING = /NOT_FOUND \(code 404\)/;
+
+/** Antigravity's answer from its event stream; {again} when its service answered with the passing 404 it does not retry itself. */
+export function agyOutcome({ run, wanted, withTools }) {
+  if (run.timedOut) return { failed: "timed out" };
+  const events = run.stdout.split("\n").flatMap((line) => { try { return [JSON.parse(line)]; } catch { return []; } });
+  const init = events.find((e) => e.event === "init")?.init;
+  const result = events.findLast((e) => e.event === "result")?.result;
+  const said = `${result?.error ?? ""} ${run.stderr}`;
+  const u = result?.usage ?? {};
+  const tokens = (u.total_tokens ?? 0) + (u.cache_read_tokens ?? 0);
+  // Its own web search cannot be taken away, so any use of a tool but our two spoils the try, whatever came of it.
+  const steps = events.filter((e) => e.event === "step_update" && e.step_update?.step_type === "tool").map((e) => e.step_update);
+  const asked = (step) => (step.tool_name === "call_mcp_tool" ? `mcp_${step.tool_info?.parameters?.ServerName}_${step.tool_info?.parameters?.ToolName}` : step.tool_name);
+  const foreign = steps.some((step) => !(withTools && ["mcp_bench_web_search", "mcp_bench_page_fetch"].includes(asked(step))));
+  if (foreign && (result?.status === "SUCCESS" || PASSING.test(said))) return { failed: "asked for a tool it does not have", tokens };
+  if (result?.status !== "SUCCESS") {
+    if (/RESOURCE_EXHAUSTED|quota (limit )?reached|quota exceeded|usage limit/i.test(said)) throw new Outage("the judge's allowance is used up", resetAt(said, run.endedAt ?? Date.now()));
+    if (PASSING.test(said)) return { again: true, tokens };
+    throw new Outage("Antigravity is unavailable");
+  }
+  if (init?.model !== wanted) throw Object.assign(new Outage(`not written by ${wanted} (model ${init?.model ?? "unknown"})`), { answer: result.response ?? null });
+  if (run.signal || run.code) throw Object.assign(new Outage("Antigravity crashed"), { answer: result.response ?? null });
+  return { text: result.response ?? "", tokens };
+}
+
 /** The second judge and the level it is asked for: null is Claude's default. Pi's level is the one set for Pi. */
 export function secondJudge(config, runClient) {
   return runClient === "claude"
     ? { client: "pi", model: config.judge.secondForClaudeRuns, reasoning: config.pi.thinking }
     : { client: "claude", model: config.judge.secondForOtherRuns, reasoning: null };
 }
+
+const AGY_TRIES = 6;
 
 /** `which` is "first" or "second"; `judge` is the model and level of the first judge's calls, the backup's after a switch. */
 export function judgeCaller(config, runClient) {
@@ -249,6 +286,21 @@ export function judgeCaller(config, runClient) {
     const toolSeconds = config.judge.toolCallTimeoutSeconds;
     try {
       const mcp = withTools ? { bench: benchServer(log, config, searches) } : {};
+      if (which === "first" && judge.client === "agy") {
+        if (withTools) writeJson(join(dir, ".agents/mcp_config.json"), { mcpServers: { bench: { ...mcp.bench, timeoutSeconds: toolSeconds } } });
+        const input = `${JSON.stringify({ event: "user", message: { content: withTools ? `${AGY_NOTE}\n\n${prompt}` : prompt } })}\n`;
+        const until = Date.now() + timeoutMs;
+        let spent = 0;
+        for (let n = 0; n < AGY_TRIES; n += 1) {
+          // A session begun again has the searches and the time the one before it left.
+          if (withTools && n) writeJson(join(dir, ".agents/mcp_config.json"), { mcpServers: { bench: { ...benchServer(log, config, Math.max(0, searches - toolLog(log).filter((t) => t.tool === "web_search" && !t.capped).length)), timeoutSeconds: toolSeconds } } });
+          const run = await runProcess({ command: "agy", cwd: dir, input, timeoutMs: Math.max(1, until - Date.now()), env: { HOME: homedir(), PATH: process.env.PATH, LANG: process.env.LANG ?? "C.UTF-8" }, args: agyArgs(judge) });
+          const outcome = agyOutcome({ run, wanted: judge.model, withTools });
+          spent += outcome.tokens ?? 0;
+          if (!outcome.again) return { ...outcome, tokens: spent, tools: toolLog(log), ...(withTools && { note: AGY_NOTE }) };
+        }
+        throw new Outage("Antigravity's service keeps answering 404");
+      }
       if (which === "first") {
         if (withTools) writeJson(join(dir, ".factory/mcp.json"), { mcpServers: { bench: { type: "stdio", ...mcp.bench, timeout: toolSeconds * 1000 } } });
         writeJson(join(dir, "settings.json"), { hooksDisabled: true });
@@ -307,8 +359,8 @@ export async function judged(call, { which = "first", withTools = false, sent = 
   const done = () => [begun, ...logs].forEach((path) => rmSync(path, { force: true }));
   // An outage takes back only the tries it spoiled. They are kept under another name; the job's other failed tries stay used.
   const outage = (spoiled, value = null) => {
-    keep(file, { which, withTools, prompt, value, tries: spoiled });
-    // A try whose answer was sound is not a failed one: it goes with the outage.
+    // With them goes a sound try whose answer they made worthless: what it sent is on record too.
+    keep(file, { which, withTools, prompt, value, tries: [...spoiled, ...tries.filter((t) => !t.problem && !spoiled.includes(t))] });
     const used = tries.filter((t) => t.problem && !spoiled.includes(t));
     if (used.length) writeJson(begun, used);
     else rmSync(begun, { force: true });
@@ -337,7 +389,7 @@ export async function judged(call, { which = "first", withTools = false, sent = 
     // A link-only page that was actually opened spoils the call.
     if (tools.some((t) => t.tool === "page_fetch" && t.ok && (isLinkOnly(t.args?.url) || isLinkOnly(t.finalUrl ?? "")))) problem = "opened a link-only site";
     if (tools.some((t) => sent(t.args))) problem = "sent a personal detail";
-    tries.push({ answer: reply.text ?? null, problem, tools, tokens: reply.tokens ?? 0, seconds: Math.round((Date.now() - from) / 1000), log: basename(logs.at(-1)), ...(reply.level && { level: reply.level }) });
+    tries.push({ answer: reply.text ?? null, problem, tools, tokens: reply.tokens ?? 0, seconds: Math.round((Date.now() - from) / 1000), log: basename(logs.at(-1)), ...(reply.level && { level: reply.level }), ...(reply.note && { note: reply.note }) });
     if (!problem) value = answer;
     else writeJson(begun, tries);
   }
@@ -355,11 +407,14 @@ export async function judged(call, { which = "first", withTools = false, sent = 
 /** What calls that a kill cut short had sent: their logs are still there, and no saved try names them. */
 export function lostLogs(dir) {
   const saved = new Set(savedCalls(dir).flatMap((c) => c.tries.map((t) => t.log)));
-  return readdirSync(dir, { recursive: true }).map(String).filter((name) => name.endsWith(".log.jsonl") && !saved.has(basename(name))).flatMap((name) => toolLog(join(dir, name)));
+  return namesIn(dir).filter((name) => name.endsWith(".log.jsonl") && !saved.has(basename(name))).flatMap((name) => toolLog(join(dir, name)));
 }
 
 /** Every saved call under a folder: also the tries an outage threw away, and failed ones whose call was never finished. */
-export const savedCalls = (dir) => readdirSync(dir, { recursive: true }).map(String).flatMap((name) => {
+const namesIn = (dir) => (existsSync(dir) ? readdirSync(dir, { recursive: true }) : []).map(String).filter((name) => !/^(backup|judge-[^/]*)\//.test(name));
+
+/** The calls of the judge whose folder this is, not those of another that began in a folder inside it. */
+export const savedCalls = (dir) => namesIn(dir).flatMap((name) => {
   const path = join(dir, name);
   if (name.endsWith(".json.tries") && !existsSync(path.slice(0, -".tries".length))) {
     const tries = readJson(path);
@@ -465,8 +520,9 @@ export async function judgePerson(options) {
   const switched = join(dir, "backup.json");
   const chosen = run.judges?.[person.id];
   const onBackup = existsSync(switched) || (Boolean(chosen) && chosen === config.judge.backup?.model);
-  const judge = onBackup ? config.judge.backup : config.judge;
-  const work = onBackup ? join(dir, "backup") : dir;
+  const other = onBackup ? undefined : config.judge.others?.find((j) => j.model === chosen);
+  const judge = onBackup ? config.judge.backup : other ?? config.judge;
+  const work = onBackup ? join(dir, "backup") : other ? join(dir, `judge-${other.model}`) : dir;
   const caller = call ?? judgeCaller(config, run.client);
   const ask = (prompt, which, withTools, searches, log) => {
     // Nothing is asked once the two hours are over: its answer could not count.
@@ -668,7 +724,8 @@ export async function judgePerson(options) {
     for (const arm of shuffled(run.arms, `${config.seed}/answer/${person.id}`)) {
       const { final } = attempts[arm];
       let answered = null;
-      if (final) {
+      // A run stopped at the limit has no answer, even if one had arrived.
+      if (final && !attempts[arm].timedOut) {
         const shown = withoutToolNames(cutAnswer(final, config.maxJobs), config);
         const prompt = answerPrompt(required, results[arm], shown);
         answered = (await judged(ask, {}, prompt, checkAnswerMusts(required, shown), join(work, "answers", `${hash(prompt).slice(0, 16)}.json`))).value;
@@ -703,7 +760,7 @@ export async function judgePerson(options) {
       callMinutes: Math.round(sum("seconds") / 6) / 10,
       judgeTokens: sum("tokens"),
       judgeLog: {
-        personal: tools.flatMap((t) => personalDetails(t.args, person)),
+        personal: tools.flatMap((t) => personalDetails(t.args, person, posted)),
         linkOnly: tools.filter((t) => t.tool === "page_fetch" && isLinkOnly(t.args?.url)).map((t) => t.args.url),
       },
       agreement, differ, arms, answerMusts, coverage, saysNotSearched, personal, personalChecked: Boolean(found), second,

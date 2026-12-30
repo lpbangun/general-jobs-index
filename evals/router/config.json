@@ -6,6 +6,7 @@
     "model": "gpt-6.1-sol",
     "reasoning": "medium",
     "backup": { "model": "kimi-k3.1-pro", "reasoning": "high" },
+    "others": [{ "client": "agy", "model": "gemini-4-neon-medium", "reasoning": "medium" }],
     "search": "https://search.parallel.ai/mcp",
     "secondForClaudeRuns": "opencode-go/deepseek-v4.1-flash",
     "secondForOtherRuns": "claude-opus-5-6",

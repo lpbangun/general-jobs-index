@@ -706,7 +706,8 @@ export function spoiled(round, arms) {
   const unlike = records.find((r) => r.mismatch);
   // Our own tools, not the provider: it takes none of the person's reruns.
   if (unlike) return { reason: `${unlike.arm}: ${unlike.mismatch}`, provider: false, mismatch: unlike.mismatch };
-  const failed = records.find((r) => r.provider);
+  // A usage limit is waited out, so it goes before any other failure of the round.
+  const failed = records.find((r) => r.provider?.usageLimit) ?? records.find((r) => r.provider);
   return failed ? { ...failed.provider, provider: true } : null;
 }
 
@@ -923,7 +924,7 @@ export function samePeople(run) {
 
 /** Only a first judge the settings name can be chosen to start. */
 export function chooseJudge(settings, name) {
-  const known = [settings.judge.model, settings.judge.backup?.model].filter(Boolean);
+  const known = [settings.judge.model, settings.judge.backup?.model, ...(settings.judge.others ?? []).map((j) => j.model)].filter(Boolean);
   if (name !== undefined && !known.includes(name)) throw new Error(`--judge takes ${known.join(" or ")}`);
   return name;
 }
