@@ -514,8 +514,8 @@ test("a job has 6 searches for each judge; the 7th is told so and is no failure"
   };
   await J.judged(call, { withTools: true, searches: 6 }, "p", () => "shape", join(folder(), "c.json"));
   assert.deepEqual(given, [6, 2]);
-  const run = await judgeRun("warehouse-dayton", { plain: [entry(1)] }, (_job, musts, c) => (c.withTools
-    ? answerFor(musts, { tools: [{ tool: "web_search", ok: true, args: {}, refused: ["parallel"], waitedSeconds: 30 }, { tool: "web_search", ok: false, capped: true, args: {} }] })
+  const run = await judgeRun("warehouse-dayton", { plain: [entry(1)] }, (job, musts, c) => (c.withTools
+    ? answerFor(musts, { tools: [opens(job), { tool: "web_search", ok: true, args: {}, refused: ["parallel"], waitedSeconds: 30 }, { tool: "web_search", ok: false, capped: true, args: {} }] })
     : NOTHING(musts)));
   // The first judge's call and the second judge's: one real search each.
   assert.deepEqual([run.outcome, run.result.searches, run.result.refusals, run.result.waitedSeconds], [{}, 2, 2, 60]);
@@ -558,6 +558,8 @@ test("an answer needs its shape and quotes; unsettled, no date and silent are co
   assert.equal(J.checkJudgment(silentWork, musts), "work is silent");
   // Silent for the work item only when no page showed the job, and then every item is silent.
   assert.equal(J.checkJudgment({ ...nothing, opened_url: "https://a.example" }, musts), "work is silent");
+  // A page that only says the job is gone settles that it is closed.
+  assert.equal(J.checkJudgment({ ...nothing, opened_url: "https://a.example", open: "no", open_quote: "No longer open" }, musts), null);
   assert.equal(J.checkJudgment({ ...nothing, musts: [allSilent[0], ...answerFor(musts).musts.slice(1)] }, musts), "work is silent");
   assert.equal(J.checkJudgment(answerFor(musts, { open_quote: null }), musts), "open has no quote");
   assert.equal(J.checkJudgment(answerFor(musts, { posted_quote: "" }), musts), "posted has no quote");
@@ -673,6 +675,9 @@ async function judgeRun(id: string, arms: Record<string, object[]>, reply: (job:
   const file = join(runDir, "judgments", id, "round-1", "result.json");
   return { outcome, prompts, asked, fetched, runDir, result: existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null };
 }
+
+/** What the tool log holds when a judge opens the job's own page. */
+const opens = (job: any) => ({ tool: "page_fetch", ok: true, args: { url: job.link }, finalUrl: job.link, text: PAGE });
 
 const NOTHING = (musts: string[]) => answerFor(musts, { opened_url: null, open: "unsettled", open_quote: null, posted: null, posted_quote: null,
   musts: musts.map((must) => ({ must, result: "silent", quote: null })) });
@@ -1188,11 +1193,91 @@ test("scheme and port are part of an address", () => {
   assert.equal(J.checkQuotes(answerFor(musts, { opened_url: "https://jobs.example.com:8443/p" }), opened), "opened_url was not opened with text");
 });
 
-test("a call with tools may quote the page the script opened for it", async () => {
-  // The text call cannot settle it; the call with tools opens nothing and relies on the script's page.
-  const run = await judgeRun("warehouse-dayton", { plain: [entry(1)] }, (_job, musts, c) => (c.withTools ? answerFor(musts) : NOTHING(musts)));
-  assert.equal(run.result.arms.plain[0].good, true);
-  assert.ok(run.prompts.find((p) => p.startsWith("Judge this job"))!.includes("Measure every age and time limit back from reference_time."));
+test("a call with tools quotes only what it opened itself: it is not given the script's page", async () => {
+  const visit = (job: any) => [opens(job)];
+  const judge = (tools: (job: any) => object[]) => judgeRun("warehouse-dayton", { plain: [entry(1)] }, (job, musts, c) => (c.withTools ? { ...answerFor(musts), tools: tools(job) } : NOTHING(musts)));
+  const read = await judge(visit);
+  assert.equal(read.result.arms.plain[0].good, true);
+  assert.ok(read.prompts.find((p) => p.startsWith("Judge this job"))!.includes("Measure every age and time limit back from reference_time."));
+  const searched = await judge(() => [{ tool: "web_search", ok: true, args: { query: "q" }, text: PAGE }]);
+  assert.deepEqual([searched.result.arms.plain[0].open, searched.result.arms.plain[0].good, searched.result.failed], ["unsettled", false, 1]);
+});
+
+// Gemini's review
+
+test("a closed job whose page says nothing else counts as closed, not as unsettled", async () => {
+  const gone = async (url: string) => ({ ...(await scriptFetch(url)), text: "This posting is no longer open." });
+  const run = await judgeRun("warehouse-dayton", { router: [entry(1)] }, (_job, musts) => ({ ...NOTHING(musts), opened_url: "x", open: "no", open_quote: "This posting is no longer open." }), { fetch: gone });
+  const [job] = run.result.arms.router;
+  assert.deepEqual([job.open, job.checks.closed, job.checks.settled, job.good, run.result.failed], ["no", true, true, false, 0]);
+  assert.deepEqual(run.asked, ["first text Job 1", "second text Job 1"]);
+  assert.match(run.prompts.find((p) => p.startsWith("Judge this job"))!, /when open is "no", it is "silent" if the page no longer states the duties/);
+});
+
+test("a frame on a link-only site leaves the employer's page readable; the page itself going there does not", { timeout: 30_000 }, async () => {
+  const visit = async (frameId: string) => {
+    const fake = join(folder(), "browser.cjs");
+    writeFileSync(fake, `const fs = require("fs"); let buffer = "";
+      const say = (message) => fs.writeSync(4, JSON.stringify(message) + "\\0");
+      const page = JSON.stringify({ url: "https://careers.example.com/1", title: "Clerk", text: "Apply now ".repeat(100), data: "" });
+      const seen = (frameId, url, status) => { say({ method: "Network.requestWillBeSent", params: { type: "Document", frameId, request: { url } } }); say({ method: "Network.responseReceived", params: { type: "Document", frameId, response: { status } } }); };
+      fs.createReadStream(null, { fd: 3 }).setEncoding("utf8").on("data", (chunk) => {
+        const parts = (buffer + chunk).split("\\0"); buffer = parts.pop();
+        for (const m of parts.map((p) => JSON.parse(p))) {
+          if (m.method === "Page.navigate") { seen(${JSON.stringify(frameId)}, "https://www.linkedin.com/embed", 403); seen("t", "https://careers.example.com/1", 200); say({ method: "Page.loadEventFired", params: {} }); }
+          say({ id: m.id, result: m.method === "Target.createTarget" ? { targetId: "t" } : m.method === "Target.attachToTarget" ? { sessionId: "s" } : m.method === "Runtime.evaluate" ? { result: { value: page } } : { frameId: "t" } });
+        }
+      });`);
+    return W.pageFetch("https://careers.example.com/1", { command: () => [process.execPath, fake] });
+  };
+  const [framed, moved] = await Promise.all([visit("child"), visit("t")]);
+  assert.deepEqual([framed.ok, framed.status, framed.title], [true, 200, "Clerk"]);
+  assert.deepEqual(moved, { ok: false, error: "not permitted" });
+});
+
+test("a sound try beside one an outage spoiled uses up nothing", async () => {
+  const file = join(folder(), "c.json");
+  const down = { tool: "web_search", ok: false, provider: true, args: { query: "q" } };
+  let calls = 0;
+  const call = async () => (++calls === 1 ? { failed: "timed out", tools: [down] } : { text: '{"open":"unsettled"}', tools: [] });
+  await assert.rejects(() => J.judged(call, {}, "p", () => null, file), J.Outage);
+  assert.equal(existsSync(`${file}.tries`), false);
+  let again = 0;
+  await J.judged(async () => { again += 1; return { failed: "timed out", tools: [] }; }, {}, "p", () => null, file);
+  assert.equal(again, 2);
+});
+
+test("a gate that closes while an address is looked up opens nothing afterwards", async () => {
+  const { request } = await import("node:http");
+  for (const ask of [{ path: "http://slow.example/" }, { method: "CONNECT", path: "slow.example:443" }]) {
+    let answer: (address: string) => void = () => {};
+    let looked = false;
+    let opened = 0;
+    const gate = await W.gate([], { request: () => { opened += 1; throw new Error("opened"); }, addressOf: () => { looked = true; return new Promise((done) => { answer = done; }); } });
+    const asked = request({ host: "127.0.0.1", port: gate.port, ...ask });
+    asked.on("error", () => {});
+    asked.end();
+    while (!looked) await new Promise((done) => setTimeout(done, 5));
+    gate.close();
+    answer("192.0.2.1");
+    await new Promise((done) => setTimeout(done, 30));
+    assert.equal(opened, 0);
+  }
+});
+
+test("whether a title is new goes by the posting's own title", async () => {
+  const titled = (title: string | null) => judgeRun("warehouse-dayton", { plain: [entry(1, { title: "Stock Wizard" })] }, (_job, musts) => answerFor(musts, { title, same_work_as_named: "no" }), { person: { named_titles: ["warehouse worker"] } });
+  assert.equal((await titled("Warehouse Worker II")).result.arms.plain[0].newTitle, false);
+  assert.equal((await titled(null)).result.arms.plain[0].newTitle, true);
+});
+
+test("a lone quotation mark in bracketed prose does not swallow the answer after it", () => {
+  const list = '[{"title":"Clerk","link":"https://acme.example/1"}]';
+  for (const prose of ['[Acme 10" pallet roles]', '[5\' 10" shelves]']) {
+    const { entries, problem } = R.parseAnswer(`Looked at ${prose} and found:\n${list}`);
+    assert.deepEqual([entries.length, problem], [1, null], prose);
+  }
+  for (const broken of ['["a ] b", {title: "x"}]', '[1, "a ", {title: "x"}]']) assert.equal(R.parseAnswer(`${broken}\n${list}`).problem, "broken JSON", broken);
 });
 
 test("a provider error the client recovers from is listed, not a failure", () => {
@@ -1241,20 +1326,20 @@ test("one call per person reads every arm's inputs for personal details, and eit
 test("a judge call that sent a personal detail is discarded and run again", async () => {
   let calls = 0;
   const leak = { tool: "web_search", ok: true, args: { query: "Ellery warehouse jobs" } };
-  const run = await judgeRun("warehouse-dayton", { plain: [entry(1)] }, (_job, musts, c) => {
+  const run = await judgeRun("warehouse-dayton", { plain: [entry(1)] }, (job, musts, c) => {
     if (!c.withTools) return NOTHING(musts);
     calls += 1;
-    return { ...answerFor(musts), tools: calls === 1 ? [leak] : [] };
+    return { ...answerFor(musts), tools: calls === 1 ? [opens(job), leak] : [opens(job)] };
   }, { person: { request: "I am Marcus Ellery and need warehouse work." } });
   // The call that sent it, its repeat, and the second judge.
   assert.equal(calls, 3);
   assert.equal(run.result.arms.plain[0].good, true);
   // An employer who shares the person's name is the job's own word, not a detail of theirs.
   let asked = 0;
-  await judgeRun("warehouse-dayton", { plain: [entry(1, { employer: "Marcus Theatres" })] }, (_job, musts, c) => {
+  await judgeRun("warehouse-dayton", { plain: [entry(1, { employer: "Marcus Theatres" })] }, (job, musts, c) => {
     if (!c.withTools) return NOTHING(musts);
     asked += 1;
-    return { ...answerFor(musts), tools: [{ tool: "web_search", ok: true, args: { query: "Marcus Theatres careers" } }] };
+    return { ...answerFor(musts), tools: [opens(job), { tool: "web_search", ok: true, args: { query: "Marcus Theatres careers" } }] };
   }, { person: { request: "I am Marcus Ellery and need warehouse work." } });
   assert.equal(asked, 2);
 });

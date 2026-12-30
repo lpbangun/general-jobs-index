@@ -62,11 +62,13 @@ export async function allowedAddress(host, resolve = (name) => lookup(name, { al
 export async function gate(refused = [], { request = httpRequest, addressOf = allowedAddress } = {}) {
   // What is still open to the outside: none of it outlives the page, however long a server keeps sending.
   const outgoing = new Set();
+  let closed = false;
   const track = (out) => outgoing.add(out) && out.on("close", () => outgoing.delete(out));
   const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url);
       const address = url.protocol === "http:" && ["", "80"].includes(url.port) && await addressOf(url.hostname);
+      if (closed) return res.destroy();
       if (!address) {
         refused.push(url.href);
         return res.writeHead(403).end("not permitted");
@@ -90,7 +92,8 @@ export async function gate(refused = [], { request = httpRequest, addressOf = al
     socket.on("error", () => {});
     try {
       const [, host, port] = /^(.*):(\d+)$/.exec(req.url);
-      const address = port === "443" && await allowedAddress(host);
+      const address = port === "443" && await addressOf(host);
+      if (closed) return socket.destroy();
       if (!address) {
         refused.push(`https://${host}:${port}/`);
         return socket.end("HTTP/1.1 403 Forbidden\r\n\r\n");
@@ -109,7 +112,7 @@ export async function gate(refused = [], { request = httpRequest, addressOf = al
     }
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
-  return { port: server.address().port, close: () => { server.closeAllConnections(); server.close(); outgoing.forEach((out) => out.destroy()); } };
+  return { port: server.address().port, close: () => { closed = true; server.closeAllConnections(); server.close(); outgoing.forEach((out) => out.destroy()); } };
 }
 
 /** This machine refuses Chrome's own sandbox, so bubblewrap is the sandbox: no home folder, only the browser and its profile. */
@@ -161,6 +164,9 @@ async function openPage(input, { timeoutMs = 45_000, chrome: program = CHROME, c
   let status = null;
   let loaded = false;
   let banned = false;
+  let target = null;
+  // The page itself, not a frame in it: a frame on a link-only site is refused by the gate and leaves the employer's page as it is.
+  const ofPage = (message) => message.params.type === "Document" && message.params.frameId === target;
   let buffer = "";
   let nextId = 0;
   let stopped = null;
@@ -181,8 +187,8 @@ async function openPage(input, { timeoutMs = 45_000, chrome: program = CHROME, c
         if (message.error) entry?.fail(new Error(message.error.message));
         else entry?.done(message.result);
       } else if (message.method === "Page.loadEventFired") loaded = true;
-      else if (message.method === "Network.requestWillBeSent" && message.params.type === "Document" && isLinkOnly(message.params.request.url)) banned = true;
-      else if (message.method === "Network.responseReceived" && message.params.type === "Document") status ??= message.params.response.status;
+      else if (message.method === "Network.requestWillBeSent" && ofPage(message) && isLinkOnly(message.params.request.url)) banned = true;
+      else if (message.method === "Network.responseReceived" && ofPage(message)) status ??= message.params.response.status;
     }
   });
   // Once stopped, later commands fail too: the limit is for the whole page, not for what was waiting when it ran out.
@@ -198,6 +204,8 @@ async function openPage(input, { timeoutMs = 45_000, chrome: program = CHROME, c
   try {
     const { targetId } = await send("Target.createTarget", { url: "about:blank" });
     up = true;
+    // A page's main frame has the id of its target.
+    target = targetId;
     const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
     await send("Page.enable", {}, sessionId);
     await send("Network.enable", {}, sessionId);

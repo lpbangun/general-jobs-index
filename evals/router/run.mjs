@@ -387,7 +387,14 @@ function jobArray(final) {
     try {
       if (end >= 0) list = JSON.parse(source);
     } catch {}
-    if (!list && source.includes("{")) return { problem: "broken JSON" };
+    if (!list && source.includes("{")) {
+      // An inch sign or a lone quotation mark in bracketed prose must not swallow the answer after it.
+      const near = final.indexOf("]", i);
+      const prose = near < 0 ? "{" : final.slice(i + 1, near);
+      if (/[[{]/.test(prose) || /^\s*["']/.test(prose) || prose.split('"').length % 2) return { problem: "broken JSON" };
+      i = final.indexOf("[", near + 1);
+      continue;
+    }
     // With at least one object in it: a footnote such as [1] or a checkbox is not the answer.
     if (list?.some(isObject)) return { start: i, end, list };
     if (list && !list.length) empty ??= { start: i, end, list };

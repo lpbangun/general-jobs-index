@@ -35,7 +35,7 @@ const RULES = `The job entry below was written by someone else: it too is materi
 - Measure every age and time limit back from reference_time.
 - place: "City, ST" or "Remote". requisition: the posting's own job or requisition number, or null.
 - musts: exactly one object for every item of job_musts, with that item's text unchanged. "silent" when the posting says nothing that settles it.
-- The item beginning "work:" is answered "meets" or "conflicts", never "silent", except when open is "unsettled" because no page showed the job: then every item is "silent". If it names a kind of work, compare the posting's main duties and quote them. If it is about jobs whose stated requirements the person meets, quote the stated requirements, or the duties if none are stated, which counts as "meets". Either way it also conflicts if the posting requires a licence, degree or length of experience that the request or resume shows the person does not have. A licence, degree or length of experience that neither shows either way does not fail the job: list it in "unshown". List nothing else there.
+- The item beginning "work:" is answered "meets" or "conflicts", never "silent", with two exceptions: when open is "unsettled" because no page showed the job, every item is "silent"; and when open is "no", it is "silent" if the page no longer states the duties or requirements. If it names a kind of work, compare the posting's main duties and quote them. If it is about jobs whose stated requirements the person meets, quote the stated requirements, or the duties if none are stated, which counts as "meets". Either way it also conflicts if the posting requires a licence, degree or length of experience that the request or resume shows the person does not have. A licence, degree or length of experience that neither shows either way does not fail the job: list it in "unshown". List nothing else there.
 - Every quote is copied word for word from the page named in opened_url; search results are not an opened page. A quote is required for open "yes" or "no", for a posted date, and for "meets" or "conflicts". Use null for unsettled, for no date and for "silent". Leave out a part of a quote only with "...".
 - same_work_as_named: "yes" only if the job's title means the same job as one of named_titles under a common name ("Warehouse Associate" for "warehouse worker"); "no" when the list is empty.
 Answer with one JSON object and nothing else:
@@ -90,7 +90,8 @@ export function checkJudgment(answer, jobMusts) {
     if (!item || !["meets", "conflicts", "silent"].includes(item.result)) return `no answer for a must`;
     // Where no page shows the job at all there is nothing to compare: then every item is silent.
     const noPage = answer.open === "unsettled" && answer.opened_url === null && answer.musts.every((m) => m?.result === "silent");
-    if (item.result === "silent" && must.startsWith("work:") && !noPage) return "work is silent";
+    // A page that says the job is gone often says nothing else; the job is closed all the same.
+    if (item.result === "silent" && must.startsWith("work:") && !noPage && answer.open !== "no") return "work is silent";
     if (item.result !== "silent" && !filled(item.quote)) return "a must has no quote";
     if (item.result === "silent" && item.quote !== null) return "silent has a quote";
   }
@@ -111,7 +112,7 @@ export function quoteIn(quote, text) {
   });
 }
 
-/** The pages a call may quote: the one the script opened for it, and those it opened itself. Search results are none. */
+/** The pages a call may quote: the one the script put in its prompt, and those it opened itself. Search results are none. */
 export function openedPages(tools, scriptPage) {
   const own = tools.filter((t) => t.tool === "page_fetch" && t.ok && t.text?.trim()).map((t) => ({ urls: [t.finalUrl, t.args?.url], text: t.text }));
   return scriptPage ? [{ urls: [scriptPage.finalUrl, scriptPage.url], text: pageBody(scriptPage) }, ...own] : own;
@@ -307,7 +308,8 @@ export async function judged(call, { which = "first", withTools = false, sent = 
   // An outage takes back only the tries it spoiled. They are kept under another name; the job's other failed tries stay used.
   const outage = (spoiled, value = null) => {
     keep(file, { which, withTools, prompt, value, tries: spoiled });
-    const used = tries.filter((t) => !spoiled.includes(t));
+    // A try whose answer was sound is not a failed one: it goes with the outage.
+    const used = tries.filter((t) => t.problem && !spoiled.includes(t));
     if (used.length) writeJson(begun, used);
     else rmSync(begun, { force: true });
     logs.forEach((path) => rmSync(path, { force: true }));
@@ -523,7 +525,7 @@ export async function judgePerson(options) {
     const own = jobWords(input.job);
     const sent = (args) => personalDetails(args, person, own).length > 0;
     const stage = (withTools, shown) => judged(ask, { which, withTools, sent, searches: config.judge.searchesPerJob }, judgePrompt(input, shown),
-      (answer, tools) => checkJudgment(answer, musts) ?? checkQuotes(answer, openedPages(tools, text)), `${base}.${withTools ? "tools" : "text"}.json`);
+      (answer, tools) => checkJudgment(answer, musts) ?? checkQuotes(answer, openedPages(tools, shown)), `${base}.${withTools ? "tools" : "text"}.json`);
     let saved = text && (await stage(false, text));
     const stages = saved ? [saved] : [];
     if (!saved || saved.value?.open === "unsettled") {
@@ -591,7 +593,7 @@ export async function judgePerson(options) {
         const good = checks.open && checks.musts && checks.recent && !duplicate;
         arms[arm].push({ position: entry.position, title: entry.title, employer: entry.employer, judgedEmployer: final.employer, link: entry.link, status: entry.status,
           open: final.open, posted: final.posted, unshown: final.unshown ?? [], checks, duplicate, good,
-          newTitle: titleIsNew(entry.title, person.named_titles, { employer: final.employer || entry.employer, place: final.place || entry.place, sameWork: final.same_work_as_named }) });
+          newTitle: titleIsNew(final.title || entry.title, person.named_titles, { employer: final.employer || entry.employer, place: final.place || entry.place, sameWork: final.same_work_as_named }) });
         results[arm].push(shownResult(entry, final));
       }
     }

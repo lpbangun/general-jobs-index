@@ -113,7 +113,7 @@ test("the skill keeps its remaining instructions", () => {
     /Useful to know:/,
     /at most 3 jobs a page and `held_back` names the rest\. Raise `max_per_employer`/,
     /up to about 15 candidates that could meet every must-have, newest first/,
-    /Fewer good ones beat a padded list\. If they asked for a certain format, use it/,
+    /Fewer good ones beat a padded list\. If they asked for a certain format, use it, with its own word for a job you could not check \(such as "unknown"\)/,
     /\*\*Title, employer, place\*\*, linked to the posting/,
     /one sentence on why it meets their needs/,
     /anything stated they may not meet, or that the posting is silent on/,
