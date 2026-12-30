@@ -48,7 +48,7 @@ const need = (path) => {
 
 const meta = JSON.parse(read(need("meta.json")));
 assert.match(meta.build_id, /^\d{8}T\d{6}-[0-9a-f]{12}$/, "meta.json build_id");
-for (const field of ["built_at", "source_snapshot_at", "ledger_began"]) {
+for (const field of ["built_at", "source_snapshot_at", "ledger_began", "earlier_since"]) {
   assert.ok(!Number.isNaN(Date.parse(meta[field])), `meta.json ${field}`);
 }
 assert.ok(["a", "b"].includes(meta.summary), "meta.json summary");
@@ -75,6 +75,7 @@ function records(path) {
   });
 }
 const isText = (value) => typeof value === "string";
+const isCount = (value) => Number.isInteger(value) && value >= 0;
 
 // Employers first: the column files are checked against them.
 const employers = [];
@@ -138,9 +139,10 @@ for (const place of PARTITIONS) {
     const list = records(jobs);
     assert.equal(list.length, Math.min(200, n - chunk * 200), `${jobs} rows`);
     for (const record of list) {
-      const [title, name, location, posted, pay, from, url, postings, also] = record;
-      assert.ok(record.length === 9 && [title, name, location, posted, pay, from, url].every(isText) && url !== "" &&
-        Number.isInteger(postings) && postings >= 1 && Array.isArray(also) && also.length === Math.min(3, postings - 1) && also.every(isText),
+      const [title, name, location, posted, pay, from, url, postings, also, earlier, towns, states, ...seen] = record;
+      assert.ok(record.length === 15 && [title, name, location, posted, pay, from, url].every(isText) && url !== "" &&
+        Number.isInteger(postings) && postings >= 1 && Array.isArray(also) && also.length === Math.min(3, postings - 1) && also.every(isText) &&
+        (earlier === null || isCount(earlier)) && isCount(towns) && isCount(states) && seen.every((value) => [0, 1, 2].includes(value)),
         `${jobs} has a bad record`);
     }
     // A title the input rules accept, to search for below.

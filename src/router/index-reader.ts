@@ -18,6 +18,7 @@ export interface Meta {
   build_id: string;
   built_at: string;
   source_snapshot_at: string;
+  earlier_since: string;
   rows: number;
   partitions: Record<Place, number>;
   /** `built_at` minus 30 days, in milliseconds: minute 0 of the index. */
@@ -73,7 +74,7 @@ export async function loadMeta(ctx: Context): Promise<Meta> {
   const built = Date.parse(raw?.built_at ?? "");
   if (
     !raw || typeof raw.build_id !== "string" || !/^\d{8}T\d{6}-[0-9a-f]{12}$/.test(raw.build_id) || Number.isNaN(built) ||
-    Number.isNaN(Date.parse(raw.source_snapshot_at)) || !isCount(raw.rows) || !raw.partitions ||
+    Number.isNaN(Date.parse(raw.source_snapshot_at)) || Number.isNaN(Date.parse(raw.earlier_since)) || !isCount(raw.rows) || !raw.partitions ||
     !PARTITIONS.every((place) => isCount(raw.partitions[place]) && raw.partitions[place] <= raw.rows)
   ) {
     throw unavailable("meta.json");

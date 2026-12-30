@@ -201,7 +201,7 @@ export function githubRelease(repo, gh) {
     },
     async createRelease() {
       await gh(["release", "create", RELEASE, ...inRepo, "--title", RELEASE, "--latest=false",
-        "--notes", "Ledger of posting URL hashes and dates, and the last deployed build. Written by the daily run."]);
+        "--notes", "Ledger of posting URL hashes, dates and hashed posting keys, and the last deployed build. Written by the daily run."]);
     },
     async download(name, path) {
       await gh(["release", "download", RELEASE, ...inRepo, "--pattern", name, "--output", path, "--clobber"]);

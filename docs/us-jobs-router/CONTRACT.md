@@ -18,12 +18,36 @@ and type form one group. The builder writes one row per group and partition: its
 `postings` (how many) and in `also` the links of the next min(3, remaining) postings, newest effective date first, then smallest URL. Each group has a build-wide number, the same in every partition, so
 the Worker can drop a job found in both `CA` and `REMOTE`. All counts and pages are of groups, called jobs below.
 
-**Ledger** (Parquet: `url_hash` text, SHA-256 of the source URL's exact UTF-8 bytes in lower-case hex, nothing normalised; `first_seen`, `first_posted`, `last_seen` UTC timestamps to the second; `first_posted_date_only` boolean; one row per hash, sorted by it, kept outside the published files). Each successful build
-updates `last_seen` for every row present (rows repeating a URL are one posting: the one fetched last, with the earliest `posted_at` any of them states going into the ledger); entries with `last_seen` over 180 days old are dropped. The row's
+**Ledger** (Parquet: `url_hash` text, SHA-256 of the source URL's exact UTF-8 bytes in lower-case hex, nothing normalised; `first_seen`, `first_posted`, `last_seen` UTC timestamps to the second; `first_posted_date_only` boolean; `posting_key` text or null, see "Posting facts"; one row per hash, sorted by it, kept outside the published files). Each successful build
+updates `last_seen` for every row present (rows repeating a URL are one posting: the one fetched last, a tie going by the source's own fields and never by the posting text, with the earliest `posted_at` any of them states going into the ledger); entries with `last_seen` over 180 days old are dropped. The row's
 **effective date** is the earlier of `posted_at` and `first_posted`; it alone drives filtering, sorting and what is shown
 as `posted`. `date_only` comes from whichever value was chosen; if both name the same day and one has a time, the one with the time is used and kept in the ledger. If `posted_at` is more than 7 days after it, the row is flagged `redated`. Rows whose effective date is
-over 30 days old are left out. A new URL for a similar opening is a new posting; we make no repost claim about it.
-History begins at the first build and `meta.json` gives that date.
+over 30 days old are left out. A new URL for a similar opening is a new posting; that an
+earlier one existed is only ever said as "Posting facts" below allows. History begins at the first build and `meta.json` gives that date.
+
+**Posting facts.** Three plain facts per job, to help a person judge whether a posting is a real opening. They are never a mark or a verdict, and never hide, filter, count or
+order jobs. A value we do not have is said to be missing, never turned into a good or bad one.
+1. *Earlier postings* (`earlier_postings`): how many **earlier posting URLs for the same title, employer and place are gone**. `posting_key` = the first 16 hex digits of the SHA-256 of title, company and location, each
+   lower-cased, trimmed and with runs of ASCII white space (space, tab, line feed, vertical tab, form feed, carriage return) joined to one space, separated by line feeds; null if any of the three is empty. Employment type is not part of it. The ledger keeps the key of the URL's newest row. An earlier URL counts for the job's shown
+   URL if all of these hold: same key; first seen before it; gone, meaning not in this build's source and last seen over 36 hours ago, so one missed daily collection is not a disappearance; and `first_posted` on an earlier **day**. The last rule keeps out a posting that only
+   moved to a new address, which keeps its date; a URL with no known date never counts. Postings still listed are several openings, or copies, at the same time: they are in `postings` and `also` and never count here, even if one is older.
+   `earlier_since` = the later of the time keys began (ledger file metadata `keys_began`) and 180 days before the build, since older entries are dropped. The value is **null, "cannot tell"**, if there is no key; if the location is `not stated` below (the same place cannot be shown); or if the count is 0 and the
+   shown URL was first seen at or before `earlier_since`, because what came before it was never watched. Otherwise a 0 means only "none seen since `earlier_since`". A first build therefore has null everywhere.
+   A ledger without `posting_key` still loads: keys are null, `keys_began` is that build's time, and each URL gets its key when next present. URLs already gone have none and are never counted.
+2. *Listed places* (`listed_in`): in how many different towns and states this employer has this title (lower-cased, otherwise exact) among the jobs of this build. States: the partitions holding such a job, without `REMOTE`, `UNKNOWN` and inferred ones. Towns: every known town those
+   jobs' locations name, several in one state included (`Columbus, OH; Dayton, OH` is two; so is `Conyers / Covington, GA`), one town once whichever of its names is used (same state and coordinates; `The X` is `X`). Inside one section each comma, slash or bracket part is looked at; in a section naming several states a town goes with the
+   next state named (`Orlando, FL, Plantation, FL, Memphis, TN`; in `Kansas City, MO` the first part is the town). `New York` beside another town of its section is the state or the borough's city, not one more town. Both are **minimums** ("at least"): a job whose town is not known adds none, and an unusual way of listing places can hide a town. The exception is a county written like a town (`Thousand Oaks, Ventura, CA`), which is counted if a town has that name; an empty employer gives 0 and 0. It is a fact, not an accusation: chains do hire for one title in many towns.
+3. *Details* (`details`): whether the posting gives `pay`, `location` and `duties`, each `stated`, `not stated` or `not checked`. **`not checked` means we could not tell** and never becomes `not stated`. They are those of the job's shown URL. The posting text (`description`) is read during the build only for this and is
+   never written to the index or ledger. Pay is only looked for, never read as a number or compared.
+   | | `stated` | `not stated` | otherwise `not checked`, such as |
+   |---|---|---|---|
+   | pay | `salary_summary` is filled or `salary_min` is above 0; or the text matches the pay pattern in `fields.py`: an amount of dollars per hour, one of five digits or more (or with `k`) per year, one within 40 characters after a word for pay, or `Pay: 15.50 hourly`. The common ways to write a bonus, shift differential, meal, uniform or tuition amount are taken out first | the text has 200 characters or more and nothing of a deliberately broad list (`PAY_MENTIONED` in `fields.py`): no word of the pay family (pay, wage, salary, compensation, commission, bonus, rate, earn, stipend, tips, incentive, hourly and so on), no currency sign or word, no number shaped like money (`20.50`, `50,000`, `50k`, `800 a week`, `1500 weekly`), and no word that the rest is attached; **and** the source fills one of the two pay fields for at least 5% of 20 or more rows of that job system, so a separate pay field would have been seen | "competitive pay", "sign-on bonus", "65% of billings"; a job system whose pay field the source does not collect; no text |
+   | location | the location text names a state, or a town that gives the state; or the job is remote | the text is there but only says no place (the word list under Partitions, such as `US` or `Multiple Locations`) | empty; a place we do not know, such as `Store 114` |
+   | duties | the text has a duties heading or phrase, from the fixed lists in `fields.py` (such as "Responsibilities", "Job Summary", "you will provide"); in small letters a heading counts only on a line of its own or before a colon, since legal texts say "the essential functions of the job" | the text is there but blank, or every word of it is also in the title, employer or location | any other text; no text |
+
+   **These are text patterns, not a reading of the posting.** `not stated` is kept narrow, so that a wrong one is hard to reach; most postings that leave something out are therefore `not checked`. `stated` can be wrong, mostly when an amount is a bonus or a benefit.
+   *Measured 2026-12-30 by reading real postings: pay `stated` from the text, 100 at random, none wrong; 1 of 100 in the version before; 2 of 100 among those only the present, wider pattern finds (a monthly bonus, a "$0.00"). So expect about one in a hundred; pay `not stated`, 100 at random, none wrong; duties `not stated`, all 118 distinct rows, none wrong.*
+   So `pay` can be `stated` while the job's pay text is null: the posting gives pay, the index does not have it. *Measured 2026-12-29: 99% of US rows have posting text.*
 
 **Partitions:** 50 states, `DC`, `PR`, `REMOTE`, `UNKNOWN`. In order: state code or name in the location; else a town
 name that belongs to one state in at least 90% of 20+ other rows; else, when a workplace is named (some word other than `us`, `usa`, `united`, `states`, `of`, `america`, `remote`, `hybrid`, `onsite`, and the words of "no place given": `any`, `anywhere`, `nationwide`, `only`, `location`, `locations`, `multiple`, `various`, `other`, `unknown`, `none`, `not`, `specified`, `to`, `be`, `determined`, `tbd`, `na`, `n`, `a`),
@@ -31,7 +55,7 @@ the employer's only state (95% of 20+ rows; flagged `state_inferred`); else `UNK
 each. Rows naming more go in `REMOTE` if remote, else `UNKNOWN`. Remote rows go in `REMOTE` and any named state; they never get the employer's inferred state.
 *Measured: 85,756 rows (7.5%) are `UNKNOWN`.* Searches report how many `UNKNOWN` rows exist.
 
-**Field rules.** Values are compared in lower case; anything not listed counts as not stated. No other field or model is used.
+**Field rules.** Values are compared in lower case; anything not listed counts as not stated. No other field or model is used, except `description` and `salary_min` for the posting facts above.
 | Index field | From | Rule |
 |---|---|---|
 | type | `employment_type` | `FULL_TIME` full, `PART_TIME` part, `CONTRACT` or `CONTRACTOR` contract, `TEMPORARY` temporary, `INTERN` intern; else not stated |
@@ -73,12 +97,13 @@ by code point. Words and towns are matched on **both**, so a searched word that 
 - `w/<P>/<0-15>.bin`, bucket `h(word)%16`: `u32 k, u32 hash[k]` sorted, `u32 check[k], u32 offset[k+1], u32 rows[]` ascending. Complete, never
   cut. Words with the same `h` are kept as
   neighbouring entries in order of `g`, and the reader checks each of them; only two words sharing both `h` and `g` fail the build.
-- `r/<P>/<n>.bin`, 200 rows each: `u32 m, u32 offset[m+1]`, then JSON `[title, employer, place, posted, pay, source, url, postings, also]`.
+- `r/<P>/<n>.bin`, 200 rows each: `u32 m, u32 offset[m+1]`, then JSON `[title, employer, place, posted, pay, source, url, postings, also, earlier, towns, states, pay seen, location seen, duties seen]`;
+  `earlier` is a count or null, and the last three are 0 not checked, 1 stated, 2 not stated. No file or request is added for the posting facts, and a search reads them only for the jobs it returns.
 - `e/<n>.bin`, 100 employers each by build-wide employer number, same framing: JSON `{name, jobs_link, partitions: {<P>: [rows, summary]}}`.
 - `a/<0-63>.json`, one JSON object, keys written as plain unescaped text, bucket `h(key)%64`, key = the title's normalised words in order joined by spaces: up to 12 related titles. Rule, over O*NET 31.1 occupation names and
   alternate titles: take every occupation listing a title with that key; pool their other titles; drop those whose word set contains all words of the
   key (a search already finds them) and those with no match in this build; order by matches in this build, all US, most first, then A to Z; keep one per word set, then 12.
-- `meta.json`: `{build_id (UTC time `YYYYMMDDTHHMMSS`, a hyphen, and the first 12 hex digits of the SHA-256 over all other published files' paths and hashes in path order), built_at, source_snapshot_at (newest fetched_at), ledger_began, rows (total), partitions: {<P>: rows}, summary: a|b, sources[]}`.
+- `meta.json`: `{build_id (UTC time `YYYYMMDDTHHMMSS`, a hyphen, and the first 12 hex digits of the SHA-256 over all other published files' paths and hashes in path order), built_at, source_snapshot_at (newest fetched_at), ledger_began, earlier_since, rows (total), partitions: {<P>: rows}, summary: a|b, sources[]}`.
 **Title key,** used for row order and summary A. Lower-case the title and split it at any of `, ( | / :`, at en and em dashes, and at a hyphen that has a space on either side (`Part-Time Cashier` stays whole). The **first part** is the first piece that has a word after normalising; with none, the key is empty. Key = its last word; full key = its
 words in order. `Warehouse Associate - Nights` gives `associate`, `warehouse associate`; `(Remote) Data Analyst` has first part `remote) data analyst`, so `analyst`, `remote data analyst`; `Part-Time Cashier` gives `cashier`, `part time cashier`. `words.json` pins at least ten such cases.
 **Numbers.** Employers are numbered from 0 in code-point order of employer key; groups from 0 in code-point order of (title, employer, location text, type), all lower-cased. Partitions have one fixed order everywhere: state codes A to Z including DC and PR, then
@@ -94,7 +119,7 @@ ending `ss`; then `and of the for in at` are ignored. Builder and Worker share o
 daily schedule and the Cloudflare token are added by the owner at launch. Commands: `pnpm router:fetch`, `router:build`, `router:validate`,
 `router:deploy`, `router:smoke`. Steps, stopping at the first failure:
 1. List the files of the GitHub release `router-ledger`. If GitHub answers that the release does not exist: only a run started by hand with `--init-ledger` goes on, creates it (`createRelease`) and treats the list as
-   empty; any other run stops. Any other listing failure stops every run. Download the newest `ledger-<build id>.parquet` (URL hashes and dates only) and `deployed.json` (`{build_id, rows}`).
+   empty; any other run stops. Any other listing failure stops every run. Download the newest `ledger-<build id>.parquet` (URL hashes, dates and hashed posting keys only) and `deployed.json` (`{build_id, rows}`).
    A listed file that fails to download stops the run. **No ledger listed:** stop, unless the run was started by hand with `--init-ledger`, which begins an empty one. **Ledger but no `deployed.json`:** nothing
    has ever been deployed successfully, so the run goes on without the row comparison. That covers a first deploy that failed and is run again.
 2. `pnpm router:fetch` into an empty `dist-router/input/`: Stapply's file is always downloaded anew; the gazetteers and O*NET, pinned by address and SHA-256 in `fetch.py`, may come from the
@@ -229,7 +254,7 @@ Other employers' own sites showing a Greenhouse job id are `unknown` in this ver
 From index rows only, per employer and state; called "recent postings", since they are not live-checked.
 **A, counts:** number of jobs (groups, not underlying postings) for the 5 commonest full keys and the 5 commonest towns (ties A to Z; empty keys and unknown towns are
 left out), newest date, and the 2 commonest pay texts exactly
-as given (tie: A to Z), or "pay not stated". Pay is never parsed or compared.
+as given (tie: A to Z), or "no pay in our index", because the posting itself may give it. Pay is never parsed or compared.
 **B, examples:** the first 8 jobs (groups) by effective date, newest first, then group number, smallest first: title, town, date. A test has 10 jobs with one date. A build contains one of them; everything else is equal.
 
 ## 6. Skill
@@ -242,12 +267,16 @@ skill puts jobs with a stated count under 25 first in their age group, newest fi
 treated as low or high.
 ChatGPT comes later; the MCP already stays read-only and sign-in free for it.
 
+Posting facts are shown as short facts, only when they say something: an earlier posting that is gone, with the date we began watching; a title listed in many places; details that are `not stated`. The skill never calls a job fake, never says "not reposted", says "could not tell" for null and
+`not checked` if asked, and lets the live posting, once read, replace `details`. They do not change which jobs are shown or their order.
+
 ## 7. Done when
 - Tests run offline on a small fixture index and cover: both word-splitters, every flag, paging to the end with no gap or repeat when the cap is 40 and no employer exceeds it, exactly the stated skips when the cap is 3,
   
   each error code, inputs at and just over every limit, every live-check row above, two Lever links in one call, one employer holding most matches, rows with no
   type, a date-only value days ahead, an undated known row, a job that passes the `days` limit between two requests, a deadline that passes while cached, a passed deadline on
-  a live page, a date-only job built at 08:00 (searchable that day, ledger says 12:00, and still found 14 days later at 10:00 with `days: 14` in a build made that later day), a job present for 200 days then re-dated, an unchanged snapshot rebuilt for 4 days, a re-dated job, an updated old Greenhouse job, and refused addresses.
+  a live page, a date-only job built at 08:00 (searchable that day, ledger says 12:00, and still found 14 days later at 10:00 with `days: 14` in a build made that later day), a job present for 200 days then re-dated, an unchanged snapshot rebuilt for 4 days, a re-dated job, an updated old Greenhouse job, and refused addresses;
+  for the posting facts: a new URL after a gap, a new URL while the old one is still listed, a posting that only moved address, one missed collection, a ledger without keys, no history yet, history older than 180 days, one title in many towns and in several states, and each detail stated, not stated and not checked.
 - `pnpm lint`, `typecheck`, `test`, `eval` pass; the full build meets section 1's limits within 15 minutes.
 - CPU, in local workerd with the real index: every search after a Worker's first stays under 10 ms, and a Worker's first search is made as cheap as the warm-up below allows. *Measured 2026-12-29, 33 kinds of search: later calls 0 to 4 ms (8 of 990 over 10 ms); first calls 5 to 11 ms at the median for ordinary
   searches and 11 to 17 ms for the heaviest; 33% of first calls over 10 ms without a warm-up and 18% with one.* Cloudflare's free plan allows 10 ms a request, tolerates a Worker that "infrequently" goes over, and stops one that does so consistently. It gives no numbers, so local CPU is a guide only: first and later calls are measured again on
@@ -285,8 +314,12 @@ type Place = string // a partition name
 interface Common { next_step: string; index_built_at: string; source_snapshot_at: string; stale_warning?: string }
 interface Job { title: string; employer: string; place: string; posted: string; date_only: boolean; redated: boolean; state_inferred: boolean
   remote: boolean; hybrid: boolean; type: 'full'|'part'|'contract'|'temporary'|'intern'|'not stated'; pay: string | null
-  source: string; url: string; postings: number; also: string[] }        // posted: YYYY-MM-DD, or with THH:MMZ when a time is known
-interface SearchResult extends Common { jobs: Job[]; next_cursor: string | null
+  source: string; url: string; postings: number; also: string[]          // posted: YYYY-MM-DD, or with THH:MMZ when a time is known
+  earlier_postings: number | null                                        // earlier URLs now gone; null: cannot tell; 0: none seen since earlier_postings_since
+  listed_in: { towns: number; states: number }                           // at least; same employer and title
+  details: { pay: Detail; location: Detail; duties: Detail } }
+type Detail = 'stated' | 'not stated' | 'not checked'                    // not checked: we could not tell
+interface SearchResult extends Common { jobs: Job[]; next_cursor: string | null; earlier_postings_since: string  // YYYY-MM-DD
   counts: { matches: number; by_title: { title: string; matches: number }[]; type_not_stated: number; town_unknown: number; state_unknown_in_index: number }
   held_back: { employer: string; count: number }[]
   filters_not_applied: { filter: string; reason: string }[]              // e.g. near, for REMOTE

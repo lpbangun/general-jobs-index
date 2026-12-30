@@ -62,7 +62,7 @@ async function pages(input: object, ctx: Context): Promise<SearchResult[]> {
   return all;
 }
 
-interface Row { title: string; employer: number; group: number; minute: number; place?: number; flags?: number }
+interface Row { title: string; employer: number; group: number; minute: number; place?: number; flags?: number; facts?: unknown[] }
 interface Town { key: string; lat: number; lon: number }
 
 /** Writes a small index in memory. A job's url is `<partition>-<row number>`. */
@@ -96,7 +96,7 @@ function writeIndex(partitions: Record<string, Row[]>, towns: Record<string, Tow
     }
     for (let at = 0; at < rows.length; at += 200) {
       const records = rows.slice(at, at + 200).map((r, i) =>
-        Buffer.from(JSON.stringify([r.title, `Employer ${r.employer}`, "", "2026-12-20", "", "test", `${place}-${at + i}`, 1, []])));
+        Buffer.from(JSON.stringify([r.title, `Employer ${r.employer}`, "", "2026-12-20", "", "test", `${place}-${at + i}`, 1, [], ...(r.facts ?? [null, 0, 0, 0, 0, 0])])));
       const offsets = [0];
       for (const record of records) offsets.push(offsets.at(-1)! + record.length);
       files.set(`r/${place}/${at / 200}.bin`, bufferOf(Buffer.concat([column([records.length, ...offsets], Uint32Array), ...records])));
@@ -105,7 +105,7 @@ function writeIndex(partitions: Record<string, Row[]>, towns: Record<string, Tow
   const counts = Object.fromEntries(PARTITIONS.map((p) => [p, partitions[p]?.length ?? 0]));
   files.set("meta.json", textBuffer(JSON.stringify({
     build_id: `20261229T080000-${tail}`, built_at: "2026-12-29T08:00:00Z", source_snapshot_at: "2026-12-29T06:30:00Z",
-    ledger_began: "2026-12-01T08:00:00Z", rows: Object.values(counts).reduce((a, b) => a + b, 0), partitions: counts, summary: "a", sources: [],
+    ledger_began: "2026-12-01T08:00:00Z", earlier_since: "2026-12-03T08:00:00Z", rows: Object.values(counts).reduce((a, b) => a + b, 0), partitions: counts, summary: "a", sources: [],
   })));
   return files;
 }
@@ -233,7 +233,7 @@ test("overlapping titles are each counted, and together once", async () => {
   assert.deepEqual(result.counts, {
     matches: 8,
     by_title: [{ title: "Nurses", matches: 8 }, { title: "registered nurse", matches: 4 }, { title: "nurse registered", matches: 4 }],
-    type_not_stated: 0, town_unknown: 0, state_unknown_in_index: 5,
+    type_not_stated: 0, town_unknown: 0, state_unknown_in_index: 7,
   });
   assert.deepEqual(names(result), [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `nurse-${i}`));
   assert.equal(result.next_cursor, null);
@@ -246,7 +246,7 @@ test("overlapping titles are each counted, and together once", async () => {
     "LinkedIn, Indeed and other sites were not searched; see search_recipes",
     "SmartRecruiters employers and postings with no date are not in the index",
   ]);
-  assert.match(result.not_covered.join("\n"), /add REMOTE to states[^]*5 jobs [^]*add UNKNOWN to states/);
+  assert.match(result.not_covered.join("\n"), /add REMOTE to states[^]*7 jobs [^]*add UNKNOWN to states/);
   // meta.json, the columns, one or two word files, one row file; nothing twice
   const buckets = new Set(["nurse", "registered"].map((word) => hash(word) % 16)).size;
   assert.deepEqual(ctx.reads, { meta: 1, index: 1 + buckets, rows: 1 });
@@ -385,8 +385,40 @@ test("a job in several partitions is one job", async () => {
     date_only: false, redated: false, state_inferred: false, remote: true, hybrid: false, type: "full", pay: "$70,000 - $85,000 a year",
     source: "career_site", url: "https://jobs.example.com/groups-1", postings: 6,
     also: ["groups-2", "groups-3", "groups-4"].map((name) => `https://jobs.example.com/${name}`),
+    earlier_postings: 0, listed_in: { towns: 2, states: 2 }, details: { pay: "stated", location: "stated", duties: "not checked" },
   });
   assert.equal(result.jobs[1]!.pay, null);
+});
+
+test("a job says how many earlier postings are gone, where else its title is listed, and which details it states", async () => {
+  const input = { titles: ["pastry chef", "dishwasher", "oven technician", "bread baker"], states: ["UT", "NV", "UNKNOWN"], days: 30, max_per_employer: 40 };
+  const result = await search(input, fixture());
+  assert.equal(result.earlier_postings_since, "2026-12-01");
+  const facts = result.jobs.map((job) => [job.url.replace("https://jobs.example.com/facts-", ""), job.earlier_postings, job.postings,
+    `${job.listed_in.towns}/${job.listed_in.states}`, ...Object.values(job.details)]);
+  // newest first, whatever the facts say
+  assert.deepEqual(facts, [
+    ["unknown", 0, 1, "4/2", "not checked", "not checked", "not checked"],
+    ["nowhere", null, 1, "4/2", "not checked", "not stated", "not checked"],
+    ["baker-5", 0, 1, "4/2", "not checked", "stated", "not checked"],
+    ["baker-4", 0, 1, "4/2", "not checked", "stated", "not checked"],
+    ["baker-3", 0, 1, "4/2", "not checked", "stated", "not checked"],
+    ["baker-2", 0, 1, "4/2", "not checked", "stated", "not checked"],
+    ["baker-1", 0, 1, "4/2", "not checked", "stated", "stated"],
+    ["again", 1, 1, "1/1", "not stated", "stated", "stated"],
+    ["twin-1", 0, 2, "1/1", "stated", "stated", "not checked"],
+    ["start", null, 1, "1/1", "not checked", "stated", "not stated"],
+  ]);
+  assert.deepEqual(Object.keys(result.jobs[0]!.details), ["pay", "location", "duties"]);
+});
+
+test("a row whose posting facts are damaged is refused, not guessed", async () => {
+  const answer = (facts: unknown[]) =>
+    search({ titles: ["cook"], states: ["CA"] }, memory(writeIndex({ CA: [{ title: "cook", employer: 0, group: 0, minute: 43_000, facts }] })));
+  assert.equal((await answer([3, 1, 1, 0, 1, 2])).jobs[0]!.earlier_postings, 3);
+  for (const facts of [[], [-1, 1, 1, 0, 1, 2], ["1", 1, 1, 0, 1, 2], [1, null, 1, 0, 1, 2], [1, 1, 1, 0, 1], [1, 1, 1, 0, 1, 3], [1, 1, 1, 0, 1, "constructor"]]) {
+    await assert.rejects(answer(facts), refusal("unavailable"), JSON.stringify(facts));
+  }
 });
 
 test("words sharing the first hash are told apart by the second", async () => {

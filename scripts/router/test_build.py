@@ -82,7 +82,8 @@ class Index:
     def rows(self, partition):
         count = self.meta["partitions"][partition]
         rows = [r for n in range((count + 199) // 200) for r in self.framed(f"r/{partition}/{n}.bin")]
-        names = ("title", "employer", "place", "posted", "pay", "source", "url", "postings", "also")
+        names = ("title", "employer", "place", "posted", "pay", "source", "url", "postings", "also",
+                 "earlier", "towns", "states", "pay_seen", "location_seen", "duties_seen")
         columns = self.columns(partition)
         return [
             {**dict(zip(names, row)), "minute": columns["minute"][i], "flags": columns["flags"][i],
@@ -285,10 +286,12 @@ class Fixture(BuildCase):
         self.assertEqual(list(meta["partitions"]), fields.PARTITIONS)
         self.assertEqual(len(meta["partitions"]), 54)
         self.assertEqual({p: n for p, n in meta["partitions"].items() if n},
-                         {"CA": 16, "FL": 16, "ID": 1, "MO": 3, "NY": 5, "OH": 62, "REMOTE": 10, "TX": 227, "UNKNOWN": 5})
-        self.assertEqual(meta["rows"], 345)
+                         {"CA": 16, "FL": 16, "ID": 1, "MO": 3, "NV": 3, "NY": 5, "OH": 62, "REMOTE": 10, "TX": 227, "UNKNOWN": 7,
+                          "UT": 5})
+        self.assertEqual(meta["rows"], 355)
         self.assertEqual((meta["built_at"], meta["source_snapshot_at"], meta["ledger_began"], meta["summary"]),
                          ("2026-12-29T08:00:00Z", "2026-12-29T06:30:00Z", "2026-12-01T08:00:00Z", "a"))
+        self.assertEqual(meta["earlier_since"], "2026-12-01T08:00:00Z")
         others = {p: d for p, d in files_of(FIXTURES / "index").items() if p != "meta.json"}
         text = "".join(f"{p} {hashlib.sha256(others[p]).hexdigest()}\n" for p in sorted(others))
         self.assertEqual(meta["build_id"], "20261229T080000-" + hashlib.sha256(text.encode()).hexdigest()[:12])
@@ -340,8 +343,8 @@ class Fixture(BuildCase):
                 kind = fields.TYPES[r["flags"] & 7]
                 key = (r["title"].lower(), " ".join(r["employer"].lower().split()), r["place"].lower(), kind)
                 self.assertEqual(groups.setdefault(r["group"], key), key)
-        self.assertEqual(sorted(groups), list(range(339)))
-        self.assertEqual([groups[n] for n in range(339)], sorted(groups.values()))
+        self.assertEqual(sorted(groups), list(range(349)))
+        self.assertEqual([groups[n] for n in range(349)], sorted(groups.values()))
 
     def test_row_order_and_files(self):
         self.assertEqual([len(self.index.framed(f"r/TX/{n}.bin")) for n in (0, 1)], [200, 27])
@@ -392,7 +395,7 @@ class Fixture(BuildCase):
             "name": "Acme Widgets", "jobs_link": "https://job-boards.greenhouse.io/acmewidgets",
             "partitions": {
                 "OH": [3, "Recent postings: 3 machinist. Towns: 1 cincinnati, 1 cleveland, 1 columbus. Newest: 2026-12-25. Pay: $25 - $32 per hour"],
-                "TX": [2, "Recent postings: 2 machinist. Towns: 1 austin, 1 dallas. Newest: 2026-12-26. pay not stated"],
+                "TX": [2, "Recent postings: 2 machinist. Towns: 1 austin, 1 dallas. Newest: 2026-12-26. no pay in our index"],
             },
         })
         self.assertEqual(list(employers["Examplemart"]["partitions"]), ["OH", "UNKNOWN"])
@@ -600,9 +603,9 @@ class Ledger(BuildCase):
     def update(self, old, now, seen):
         """seen: {hash: (earliest, date only)}"""
         con = duckdb.connect()
-        con.execute("create table source(url_hash varchar, earliest bigint, earliest_date_only boolean)")
+        con.execute("create table source(url_hash varchar, earliest bigint, earliest_date_only boolean, posting_key varchar)")
         for name, (earliest, earliest_date_only) in seen.items():
-            con.execute("insert into source values (?, ?, ?)", [name, earliest, earliest_date_only])
+            con.execute("insert into source values (?, ?, ?, null)", [name, earliest, earliest_date_only])
         ledgers.update(con, old, now)
         return con.sql("select * from ledger order by url_hash").to_arrow_table()
 
@@ -613,12 +616,12 @@ class Ledger(BuildCase):
             self.assertEqual("a" in table.column("url_hash").to_pylist(), day <= 180)
         table = self.update(table, start + 201 * DAY, {"b": (start + 200 * DAY, False)})
         self.assertEqual(table.to_pylist(), [{"url_hash": "b", "first_seen": start, "first_posted": start - DAY,
-                                              "last_seen": start + 201 * DAY, "first_posted_date_only": False}])
+                                              "last_seen": start + 201 * DAY, "first_posted_date_only": False, "posting_key": None}])
 
     def test_file_format(self):
         self.build([job(2), job(1), job(3, posted=None)])
         table = pq.read_table(self.new_ledger)
-        self.assertEqual(table.schema.names, ["url_hash", "first_seen", "first_posted", "last_seen", "first_posted_date_only"])
+        self.assertEqual(table.schema.names, ["url_hash", "first_seen", "first_posted", "last_seen", "first_posted_date_only", "posting_key"])
         hashes = table.column("url_hash").to_pylist()
         self.assertEqual(hashes, sorted(hashlib.sha256(f"https://jobs.example.com/{n}".encode()).hexdigest() for n in (1, 2, 3)))
 
@@ -630,6 +633,248 @@ class Ledger(BuildCase):
         make_fixture.write_input(SOURCE, self.folder / "input")
         with self.assertRaisesRegex(ValueError, "not a router ledger"):
             self.build([job(1)], ledger=self.folder / "input/all.parquet")
+
+
+LONG = "Our kitchen opens at five and closes at two. Uniforms and meals are free. " * 3  # 225 characters, no pay, no duties
+
+
+class PostingFacts(BuildCase):
+    """Contract section 1, "Posting facts"."""
+
+    def later(self, days, rows):
+        """Another build, `days` after the fixture's, on the ledger of the one before."""
+        return self.build(rows, ledger=self.new_ledger, now=NOW + round(days * DAY))
+
+    def earlier(self, index, partition="OH"):
+        return {r["url"].rsplit("/", 1)[1]: r["earlier"] for r in index.rows(partition)}
+
+    def test_fixture(self):
+        index = Index(FIXTURES / "index")
+        facts = {r["url"].rsplit("/", 1)[1]: (r["earlier"], r["towns"], r["states"], r["pay_seen"], r["location_seen"], r["duties_seen"])
+                 for p in ("UT", "NV", "UNKNOWN") for r in index.rows(p) if r["employer"] == "Factual Foods"}
+        self.assertEqual(facts, {
+            "facts-again": (1, 1, 1, 2, 1, 1), "facts-twin-1": (0, 1, 1, 1, 1, 0), "facts-start": (None, 1, 1, 0, 1, 2),
+            "facts-baker-1": (0, 4, 2, 0, 1, 1), "facts-baker-2": (0, 4, 2, 0, 1, 0), "facts-baker-3": (0, 4, 2, 0, 1, 0),
+            "facts-baker-4": (0, 4, 2, 0, 1, 0), "facts-baker-5": (0, 4, 2, 0, 1, 0),
+            "facts-nowhere": (None, 4, 2, 0, 2, 0), "facts-unknown": (0, 4, 2, 0, 0, 0),
+        })
+
+    def test_no_history_yet(self):
+        index = self.build([job(1), job(2, title="Baker")])
+        self.assertEqual(self.earlier(index), {"1": None, "2": None})
+        self.assertEqual(index.meta["earlier_since"], "2026-12-29T08:00:00Z")
+        index = self.later(1, [job(1), job(3, title="Cook", posted="2026-12-30T07:00:00Z")])
+        # 1 was there when watching began; 3 came later and nothing was seen before it
+        self.assertEqual(self.earlier(index), {"1": None, "3": 0})
+        self.assertEqual(index.meta["earlier_since"], "2026-12-29T08:00:00Z")
+
+    def test_new_url_after_a_gap(self):
+        self.build([job(1)])
+        self.later(3, [job(9, title="Baker")])
+        again = job(2, title=" CASHIER ", company="testmart", location="Dayton,  OH", posted="2027-01-03T07:00:00Z", employment_type="PART_TIME")
+        self.assertEqual(self.earlier(self.later(5, [again])), {"2": 1})
+        third = job(3, posted="2027-01-08T07:00:00Z")
+        self.assertEqual(self.earlier(self.later(10, [third])), {"3": 2})
+
+    def test_other_title_employer_or_place_is_another_posting(self):
+        self.build([job(1)])
+        new = {"posted": "2027-01-02T07:00:00Z"}
+        index = self.later(5, [job(2, title="Head Cashier", **new), job(3, company="Other", **new), job(4, location="Columbus, OH", **new)])
+        self.assertEqual(self.earlier(index), {"2": 0, "3": 0, "4": 0})
+
+    def test_openings_listed_at_the_same_time_are_not_earlier_ones(self):
+        self.build([job(1)])
+        both = [job(1), job(2, posted="2026-12-31T07:00:00Z")]
+        [row] = self.later(3, both).rows("OH")
+        self.assertEqual((row["url"][-1], row["postings"], row["earlier"]), ("2", 2, 0))
+        # once the older one is gone it counts; the newer one going leaves the older with nothing before it
+        self.assertEqual(self.earlier(self.later(6, both[1:])), {"2": 1})
+        self.build([job(1)])
+        self.later(3, both)
+        self.assertEqual(self.earlier(self.later(6, both[:1])), {"1": None})
+
+    def test_one_missed_collection_is_not_a_disappearance(self):
+        self.build([job(1)])
+        new = job(2, posted="2026-12-30T07:00:00Z")
+        self.assertEqual(self.earlier(self.later(1.5, [new])), {"2": 0})  # exactly 36 hours
+        self.assertEqual(self.earlier(self.later(1.6, [new])), {"2": 1})
+        [row] = self.later(2, [job(1), new]).rows("OH")
+        self.assertEqual(row["earlier"], 0)
+
+    def test_a_posting_that_only_moved_address_keeps_its_date(self):
+        self.build([job(1), job(3, title="Baker", posted=None)])
+        index = self.later(5, [job(2), job(4, title="Baker", posted="2027-01-02T07:00:00Z")])
+        self.assertEqual(self.earlier(index), {"2": 0, "4": 0})  # the same day; and an earlier one without a date
+
+    def test_no_place_or_employer_cannot_be_compared(self):
+        self.build([job(1, location="Multiple Locations"), job(2, company=""), job(3, location="Plant 9")])
+        new = {"posted": "2027-01-02T07:00:00Z"}
+        index = self.later(5, [job(4, location="Multiple Locations", **new), job(5, company="", **new), job(6, location="Plant 9", **new)])
+        self.assertEqual(self.earlier(index, "UNKNOWN"), {"4": None, "6": 1})
+        self.assertEqual(self.earlier(index), {"5": None})
+        self.assertEqual([(r["towns"], r["states"]) for r in index.rows("OH")], [(0, 0)])
+
+    def test_a_ledger_from_before_keys(self):
+        self.build([job(1), job(2, title="Baker")])
+        table = pq.read_table(self.new_ledger).drop_columns(["posting_key"])
+        old = self.folder / "old-format.parquet"
+        pq.write_table(table.replace_schema_metadata({"ledger_began": str(NOW)}), old)
+        index = self.build([job(2, title="Baker"), job(3, posted="2026-12-31T07:00:00Z")], ledger=old, now=NOW + 3 * DAY)
+        # 1 had gone before keys were kept, so nothing is claimed about 3
+        self.assertEqual(self.earlier(index), {"2": None, "3": None})
+        self.assertEqual((index.meta["ledger_began"], index.meta["earlier_since"]), ("2026-12-29T08:00:00Z", "2027-01-01T08:00:00Z"))
+        index = self.later(8, [job(3, posted="2026-12-31T07:00:00Z"), job(4, title="Baker", posted="2027-01-05T07:00:00Z")])
+        self.assertEqual(self.earlier(index), {"3": None, "4": 1})
+        self.assertEqual(index.meta["earlier_since"], "2027-01-01T08:00:00Z")
+
+    def test_history_reaches_back_180_days_at_most(self):
+        self.build([job(1), job(2, title="Baker")])
+        self.later(100, [job(2, title="Baker"), job(9, title="Cook", posted="2027-04-01T07:00:00Z")])
+        index = self.later(200, [job(3, posted="2027-07-16T07:00:00Z")])
+        self.assertEqual(index.meta["earlier_since"], "2027-01-18T08:00:00Z")
+        self.assertEqual(self.earlier(index), {"3": 0})  # 1 was dropped 180 days after it was last seen
+
+    def test_places_of_one_title(self):
+        places = ["Dayton, OH", "Columbus, OH", "Boise, ID; Austin, TX", "Remote", "Dayton, Ohio", "OH"]
+        rows = [job(n, location=place) for n, place in enumerate(places)]
+        rows += [job(10, title="Baker"), job(11, company="Other"), job(12, title="cashier", location="Houston, TX", employment_type="PART_TIME")]
+        index = self.build(rows)
+        found = {r["url"].rsplit("/", 1)[1]: (r["towns"], r["states"]) for p in ("OH", "ID", "TX", "REMOTE") for r in index.rows(p)}
+        # Dayton, Columbus, Boise, Austin and Houston, in OH, ID and TX
+        self.assertEqual(found, {**{str(n): (5, 3) for n in (0, 1, 2, 3, 4, 5, 12)}, "10": (1, 1), "11": (1, 1)})
+
+    def test_a_town_of_two_names_counts_once_and_a_guessed_state_not_at_all(self):
+        rows = [job(n, location=place, company="Twice") for n, place in enumerate(["Ventura, CA", "San Buenaventura, CA"])]
+        rows += [job(100 + n, title=f"Clerk {n}", location="OH") for n in range(20)] + [job(200, location="Store 5")]
+        index = self.build(rows)
+        self.assertEqual({(r["towns"], r["states"]) for r in index.rows("CA")}, {(1, 1)})
+        [guessed] = [r for r in index.rows("OH") if r["title"] == "Cashier"]
+        self.assertEqual((guessed["flags"] & 128, guessed["towns"], guessed["states"], guessed["location_seen"]), (128, 0, 0, 0))
+
+    def test_every_town_a_posting_names_counts(self):
+        wanted = {
+            "Columbus, OH; Dayton, OH": (2, 1), "Dayton / Kettering, OH": (2, 1), "Dayton, OH, Columbus, OH, Austin, TX": (3, 2),
+            "Austin, TX, Dayton, OH": (2, 2), "Dayton, OH; Dayton, Ohio": (1, 1), "The Bronx, Bronx, NY": (1, 1), "Brooklyn, New York, NY": (1, 1),
+            "New York, NY; Brooklyn, NY": (2, 1), "Winston-Salem, NC": (1, 1), "Dayton, OH | Boise, ID": (2, 2), "Ohio": (0, 1),
+            # towns that hold the name of a state
+            "Kansas City, MO, St. Louis, MO, Dallas, TX": (3, 2), "Washington, MO, St. Louis, MO, Dallas, TX": (3, 2),
+        }
+        index = self.build([job(n, title=f"Cashier {n}", location=place) for n, place in enumerate(wanted)])
+        found = {r["place"]: (r["towns"], r["states"]) for p in ("OH", "TX", "NY", "NC", "ID", "MO") for r in index.rows(p)}
+        self.assertEqual(found, wanted)
+        # the one town that near and the summaries use is still the first
+        self.assertEqual(fields.find_town("Columbus, OH; Dayton, OH", TOWNS["OH"], "OH"), "columbus")
+
+    def test_posting_key_joins_white_space_as_the_contract_says(self):
+        def key(text):
+            return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+        plain = key("cashier\ntest mart\ndayton, oh")
+        spaced = {"title": "\x0b Cashier\t", "company": "Test\x0b\x0c \r\nMart", "location": " Dayton,  OH\n"}
+        self.build([job(1, company="Test Mart"), job(2, **spaced), job(3, title="\x0b"), job(4, location=" \t")])
+        self.assertEqual([self.entry(f"https://jobs.example.com/{n}")["posting_key"] for n in (1, 2, 3, 4)], [plain, plain, None, None])
+        self.assertEqual(make_fixture.posting_key("Cashier", "Test Mart", "Dayton, OH"), plain)
+        self.assertEqual(make_fixture.posting_key(*spaced.values()), plain)
+        self.assertIsNone(make_fixture.posting_key("\x0b", "Test Mart", "Dayton, OH"))
+
+    def details(self, texts, **more):
+        """What is seen in each text; 1 posting in 20 of the job system has a pay field, which is just enough."""
+        rows = [job(n, title=f"Baker {n}", description=text) for n, text in enumerate(texts)]
+        rows += [job(100 + n, title=f"Other {n}") for n in range(18 * len(texts))]
+        rows += [job(5000 + n, title=f"Paid {n}", salary_summary="$20 an hour") for n in range(len(texts))]
+        found = {r["title"]: r for r in self.build(rows).rows("OH")}
+        return [found[f"Baker {n}"] for n in range(len(texts))]
+
+    def test_pay_stated_not_stated_not_checked(self):
+        wanted = [
+            ("Pays $18.50 per hour.", 1), ("$18-$21/hr", 1), ("From $52,000 a year", 1), ("$90k - $110k annually", 1),
+            ("Pay Range: $15.16 - $22.00", 1), ("The base salary range for this role is $188,000 to $275,000.", 1),
+            (LONG, 2),
+            ("Pay: 15.50 hourly.", 1), ("Salary: 50,000 a year.", 1), ("Salary: 50,000 US dollars a year.", 1), ("Salary: USD 50,000 per year.", 1),
+            ("$20 hourly", 1), ("$1,000,000 per year", 1), ("$5k a year", 1), ("14.90 USD to 16.13 USD per hour", 1), ("USD 20.08/hour", 1),
+            *((LONG + perk, 0) for perk in (
+                "Pay plus a $2.00 an hour travel bonus", "Night shift differential: $5.00 per hour", "$10,000 annual benefit allocation",
+                "Your eligible pay, plus 50 cents on every $1", "Tuition reimbursement up to $12,000 per year", "Great pay! Sign-on bonus up to $5,000")),
+            ("Pay rate: $21.40 per hour\nBonus eligible: No", 1),
+            ("$20.00 per hour + $2 shift differential", 1), ("Pay $19.72 - $24.79 per hour (+ Shift Differential)", 1),
+            (LONG + "$5,000 sign-on bonus", 0), (LONG + "Up to $1,600 a year for gym costs", 0), (LONG + "Between 14.90 USD and 16.13 USD", 0),
+            *((LONG + hint, 0) for hint in (
+                "Competitive hourly wage", "Starting at $XX per hour", "Compensation: 65% of billed services", "a base of \u00a332,957", "20 dollars",
+                "USD20", "50,000 annually", "60k", "800 a week", "Salary\n52,000", "52,000 starting salary", "55 cents a mile", "Salary band: 01B")),
+            # a line break between the word and the amount; earn and earnings; but not the hours, a bonus, meals or tuition
+            ("Salary:\n$50,000 - $60,000", 1), ("Earn up to $1,200 a week", 1), ("Weekly earnings\nof $900", 1),
+            *((LONG + perk, 0) for perk in ("Pay type: 40 hour week", "Tuition benefit: $10,000 per year", "Competitive pay. Free $15 meals daily.",
+                                            "Pay in full, $200 uniform allowance")),
+            # any word of pay, any currency and any number like money is enough not to call pay missing
+            *((LONG + hint, 0) for hint in (
+                "Commission: 65% of billings.", "Sign-on bonus offered.", "Competitive pay, 401(k)", "Competitive salary", "Tips", "Paid weekly", "Unpaid",
+                "Earn more with us", "A stipend", "Incentives", "Rates vary", "Overtime", "20 \u20ac", "20.50", "50,000", "50000", "Sueldo", "Grade 7",
+                "Compensaci\u00f3n", "See the attached file", "Top drivers make 1500 weekly.", "Time and a half after 40 hours.")),
+            (LONG + "Learn to operate 2 ovens in corporate kitchens, 40 hours. Since 1998.", 2),
+            (LONG + "24.25 per hour", 0), (LONG + "Pay rate: depends on experience", 0), ("We bake bread.", 0), ("", 0), (None, 0),
+        ]
+        rows = self.details([text for text, _ in wanted])
+        self.assertEqual([(text, r["pay_seen"]) for (text, _), r in zip(wanted, rows)], wanted)
+        self.assertEqual({r["pay"] for r in rows}, {""})
+
+    def test_the_text_must_be_long_enough_to_say_pay_is_missing(self):
+        letters = "x" * 199
+        self.assertEqual([r["pay_seen"] for r in self.details([letters, letters + "x"])], [0, 2])
+
+    def test_pay_is_not_called_missing_where_the_source_has_no_pay_field(self):
+        rows = [job(n, title=f"Baker {n}", description=LONG, ats_type="nofield") for n in range(30)]
+        # 1 in 20 with a pay field, but only 19 rows; and 1 in 21
+        rows += [job(100 + n, title=f"Cook {n}", description=LONG, ats_type="small", salary_min="0" if n else "15") for n in range(19)]
+        rows += [job(200 + n, title=f"Clerk {n}", description=LONG, ats_type="rare", salary_min=None if n else "15") for n in range(21)]
+        seen = {(r["source"], r["pay_seen"]) for r in self.build(rows).rows("OH")}
+        self.assertEqual(seen, {("nofield", 0), ("small", 0), ("small", 1), ("rare", 0), ("rare", 1)})
+
+    def test_duties_stated_not_stated_not_checked(self):
+        wanted = [
+            ("Responsibilities: mix dough", 1), ("ESSENTIAL FUNCTIONS\nMix dough", 1), ("Job Summary Mixes dough", 1),
+            ("What you\u2019ll do: mix dough", 1), ("You will prepare dough", 1), ("The baker is responsible for the ovens", 1),
+            ("responsibilities: bake bread.", 1), ("duties: bake", 1), ("- key responsibilities\nbake", 1), ("job summary: bakes", 1),
+            ("Packing orders/Labeling products", 0), ("Mix dough.", 0), ("Stock shelves", 0), ("Teaching students", 0), ("Morning shift", 0), ("\u70e4\u9762\u5305", 0), ("see JD", 0),
+            ("Description Not Found", 0), ("[[listingLayout]]", 0), ("Now Hiring!", 0), ("a", 0),
+            ("**Baker**", 2), ("BAKER - Testmart, Dayton, OH", 2), (" \n", 2),
+            ("Click here to view the full job description", 0), (LONG, 0), ("", 2), (None, 0),
+            (LONG + "able to perform the essential functions of the job, with or without accommodation", 0), (LONG + "no family responsibilities test", 0),
+        ]
+        rows = self.details([text for text, _ in wanted])
+        self.assertEqual([(text, r["duties_seen"]) for (text, _), r in zip(wanted, rows)], wanted)
+
+    def test_the_text_never_decides_which_row_of_a_url_is_used(self):
+        """Rows fetched at the same time: only `details` may change with the text, or with what is looked for in it."""
+        pays, silent = "Pays $20 per hour. Responsibilities: bake", "Baker"
+        def built(first, second, **patterns):
+            rows = [job(1, posted="2026-12-20T10:00:00Z", description=first), job(1, posted="2027-03-01T10:00:00Z", description=second),
+                    job(2, title="Baker", location="Austin, TX", description=first), job(2, title="Baker", description=second), job(3, title="Cook")]
+            with mock.patch.multiple(fields, STATED=1, **patterns):
+                index = self.build(rows)
+            found = {(p, r["url"], r["title"], r["posted"], r["group"], r["postings"]) for p in ("OH", "TX") for r in index.rows(p) if index.meta["partitions"].get(p)}
+            files = {path: data for path, data in files_of(index.folder).items() if path[:2] != "r/" and path != "meta.json"}
+            return found, files, self.new_ledger.read_bytes()
+        wanted = built(pays, silent)
+        self.assertEqual({row[1][-1] for row in wanted[0]}, {"1", "2", "3"})
+        self.assertEqual(built(silent, pays), wanted)
+        for pattern in ("(?s).*", "zzzz"):
+            self.assertEqual(built(pays, silent, PAY_STATED=pattern, PAY_MENTIONED=pattern, DUTIES_HEADING=pattern, DUTIES_PHRASE=pattern), wanted)
+
+    def test_rows_alike_but_for_the_text_build_the_same_in_any_order(self):
+        rows = [job(1, description=text, salary_min=pay) for text in ("Responsibilities: bake", "Bread", None) for pay in ("0", "15", None)]
+        self.assertEqual(files_of(self.build(rows).folder), files_of(self.build(rows[::-1]).folder))
+
+    def test_location_stated_not_stated_not_checked(self):
+        wanted = {"Dayton, OH": 1, "Ohio": 1, "Remote": 1, "US": 2, "Multiple Locations": 2, "Plant 9": 0, "": 0,
+                  "TX, OK, KS, NE, SD, ND, MN": 1}
+        index = self.build([job(n, location=place) for n, place in enumerate(wanted)])
+        self.assertEqual({r["place"]: r["location_seen"] for p in ("OH", "REMOTE", "UNKNOWN") for r in index.rows(p)}, wanted)
+
+    def test_posting_text_is_not_published(self):
+        index = self.build([job(1, description="Responsibilities: guard the zanzibar door")])
+        for path, data in files_of(index.folder).items():
+            self.assertNotIn(b"zanzibar", data, path)
+        self.assertNotIn(b"zanzibar", self.new_ledger.read_bytes())
 
 
 class Summaries(BuildCase):
@@ -680,7 +925,7 @@ class Failures(BuildCase):
 
     def test_limits(self):
         with mock.patch.object(build_index, "MAX_FILES", 994):
-            self.refuse("995 files, the limit is 994")
+            self.refuse("997 files, the limit is 994")
         with mock.patch.object(build_index, "MAX_FILE_BYTES", 10_000):
             self.refuse(r"r/TX/0.bin has \d+ bytes, the limit is 10000")
         self.assertEqual((build_index.MAX_FILES, build_index.MAX_FILE_BYTES), (18_000, 5_242_880))
@@ -710,7 +955,7 @@ class Failures(BuildCase):
                     [job(1, title="005785587500", location="Fresno, CA"), job(2, title="00cf5995fc00", location="Dallas, TX")])
 
     def test_source_checks(self):
-        self.refuse("only 348 usable US rows, expected at least 1000", min_rows=1000)
+        self.refuse("only 359 usable US rows, expected at least 1000", min_rows=1000)
         with mock.patch.object(make_fixture, "SCHEMA", make_fixture.SCHEMA.remove(4)):
             self.refuse("no column is_remote")
 
@@ -745,7 +990,7 @@ class Failures(BuildCase):
         said = io.StringIO()
         with contextlib.redirect_stderr(said):
             self.assertEqual(build_index.main(command), 1)
-        self.assertRegex(said.getvalue(), "build failed: the source file has only 348")
+        self.assertRegex(said.getvalue(), "build failed: the source file has only 359")
         self.assertFalse((work / "index").exists())
         with mock.patch.object(build_index, "MIN_SOURCE_ROWS", 1), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(build_index.main(command), 0)

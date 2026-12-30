@@ -35,7 +35,7 @@ function madeUpFile(path: string): ArrayBuffer {
   if (kind === "meta.json") {
     const partitions = Object.fromEntries(PARTITIONS.map((place) => [place, place === STATE ? ROWS.length : 0]));
     return join(encoder.encode(JSON.stringify({
-      build_id: "20260131T000000-000000000000", built_at: BUILT, source_snapshot_at: BUILT, rows: ROWS.length, partitions,
+      build_id: "20260131T000000-000000000000", built_at: BUILT, source_snapshot_at: BUILT, earlier_since: BUILT, rows: ROWS.length, partitions,
     })));
   }
   if (kind === "c") {
@@ -52,7 +52,7 @@ function madeUpFile(path: string): ArrayBuffer {
     const lists = words.map((word) => ROWS.flatMap((row, i) => (wordsOf(row.title).includes(word) ? [i] : [])));
     return join(u32(words.length, ...words.map(hash), ...words.map(checkHash), ...starts(lists), ...lists.flat()));
   }
-  const records = ROWS.map((row) => encoder.encode(JSON.stringify([row.title, "Warm Bakery", "Warmtown", "2026-01-30", "", "", "", 1, []])));
+  const records = ROWS.map((row) => encoder.encode(JSON.stringify([row.title, "Warm Bakery", "Warmtown", "2026-01-30", "", "", "", 1, [], null, 1, 1, 0, 1, 2])));
   return join(u32(records.length, ...starts(records)), ...records);
 }
 

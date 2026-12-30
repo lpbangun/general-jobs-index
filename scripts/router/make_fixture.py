@@ -1,6 +1,7 @@
 """Builds the small committed index, tests/fixtures/router/index, from tests/fixtures/router/source.json. No network."""
 import hashlib
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -43,14 +44,19 @@ def write_input(source, folder, rows=None):
     (folder / "input.json").write_text(json.dumps({"files": files}))
 
 
+def posting_key(title, company, location):
+    texts = [" ".join(re.split(r"[ \t\n\v\f\r]+", text)).strip(" ").lower() for text in (title, company, location)]
+    return hashlib.sha256("\n".join(texts).encode()).hexdigest()[:16] if all(texts) else None
+
+
 def write_ledger(source, path):
     entries = sorted(
         (hashlib.sha256(e["url"].encode()).hexdigest(), seconds(e["first_seen"]), seconds(e["first_posted"]),
-         seconds(e["last_seen"]), e["date_only"])
+         seconds(e["last_seen"]), e["date_only"], posting_key(*e["of"]) if "of" in e else None)
         for e in source["ledger"]
     )
     table = pa.table([list(column) for column in zip(*entries)], schema=ledgers.SECONDS)
-    ledgers.write(path, table, seconds(source["ledger_began"]))
+    ledgers.write(path, table, seconds(source["ledger_began"]), seconds(source["ledger_began"]))
 
 
 def build_fixture(source, work, rows=None, **options):

@@ -169,6 +169,29 @@ def find_town(location, known, state=None, town_state=None):
     return next((town for s in ordered if (town := town_in_section(s, known, state))), None)
 
 
+def towns_named(location, known, state, town_state=None):
+    """Every town of `state` that a location names. In a section naming several states, each town goes with the next state."""
+    towns = set()
+    for section, states in read_sections(location, town_state):
+        parts = PARTS.split(section)
+        chunks = [parts] if len(states) < 2 else [[]]
+        if len(states) >= 2:
+            for part, after in zip(parts, [*parts[1:], ""]):
+                chunks[-1].append(part)
+                # in "Kansas City, MO" the first part is the town, though it holds the name of a state
+                own_town = part_key(part) in known and not codes_in(part) and state in states_in(after)
+                if states_in(part) and not own_town:
+                    chunks.append([])
+            chunks = [chunk for chunk in chunks if chunk and state in states_in(chunk[-1])]
+        elif states and state not in states:
+            continue
+        for chunk in chunks:
+            named = {town for part in chunk if (town := town_in_section(part, known, state))}
+            # beside another town, New York is the state, or the city a borough is in
+            towns |= {town for town in named if BY_NAME.get(town) != state} or named & {"new york"}
+    return towns or {find_town(location, known, state, town_state)} - {None}
+
+
 def town_in_section(section, known, state):
     parts = PARTS.split(section)
     levels = [parts, [q for p in parts for q in p.split("-")]]
@@ -309,6 +332,79 @@ def is_hybrid(workplace_type, location, title):
 
 def pay_text(salary_summary):
     return (salary_summary or "")[:60]
+
+
+# What a posting's text is searched for (contract section 1, "Posting facts"). DuckDB reads these: no look-around.
+# STATED finds an amount that reads as pay. MENTIONED is broad on purpose: only a text without any of it is said to state no pay.
+FIGURE = r"\d[\d.,]*\s?k?"
+UP_TO = rf"(\s?(-|\x{{2013}}|\x{{2014}}|to|and|through)\s?(usd\s?)?\$?\s?{FIGURE})?\+?\s*((usd|us dollars|dollars)\s*)?"
+AN_HOUR = r"([/(]\s?|per |an )?\s?(hour|hr|hourly)\b"
+A_YEAR = r"([/(]\s?|per |an? )?\s?(year|yr|annum|annually|annual|yearly)\b"
+# smaller yearly amounts are nearly always a benefit: "$5,250 a year for tuition"
+LARGE = r"(\d{2,3},\d{3}|\d{1,3}(,\d{3}){2,}|\d{5,}|\d{1,4}(\.\d+)?\s?k)(\.\d\d?)?"
+PAY_WORD = r"\b(salary|salaries|pays?|wages?|compensation|hourly|rates?|earn|earnings)\b"
+PAY_STATED = "(?i)" + "|".join([
+    rf"(\$|\busd)\s?{FIGURE}{UP_TO}{AN_HOUR}",
+    rf"\b{FIGURE}\s?(usd|us dollars|dollars)\s?{AN_HOUR}",
+    rf"(\$|\busd)\s?{LARGE}{UP_TO}{A_YEAR}",
+    rf"\b{LARGE}\s?(usd|us dollars|dollars)\s?{A_YEAR}",
+    rf"{PAY_WORD}[^$]{{0,40}}(\$|\busd)\s?\d",
+    # without a dollar sign: "40 hour week" is no pay
+    rf"{PAY_WORD}[^$\n]{{0,25}}\b(\d{{2,3}}|\d{{1,3}}\.\d\d){UP_TO}(([/(]\s?|per |an )\s?(hour|hr)|hourly)\b",
+    rf"{PAY_WORD}[^$\n]{{0,25}}\b{LARGE}{UP_TO}{A_YEAR}",
+])
+# Amounts that are a perk and not the pay, taken out before a second look: "$2 an hour travel bonus", "Night shift differential: $5".
+PERK = r"(bonus|differential|premium|allowance|allocation|reimbursement|assistance|match|meal|uniform)"
+A_TIME = r"( ?(/ ?|per |an? )?(hour|hr|hourly|year|yr|annually|annual|month|week|shift)\b)?"
+PERK_AMOUNT = (
+    rf"(?i)\$\s?{FIGURE}{A_TIME}( (additional|annual|benefits?|commuter|education|evening|gym|hiring|housing|monthly|night|referral|relocation|retention"
+    rf"|shift|sign[- ]?on|travel|tuition|weekend|wellness)){{0,4}} {PERK}s?\b"
+    rf"|\b(tuition|{PERK}s?)(:| |of |up to |is |assistance|reimbursement|support|benefits?){{1,8}}\$\s?{FIGURE}{A_TIME}|\b(every|each) \$1\b"
+)
+PAY_MENTIONED = "(?i)" + "|".join([
+    r"\p{Sc}|\b(usd|dollars?|cents?|cpm|euros?|pounds?)\b|\busd|\dusd",
+    r"paid|salar|compensa|remunera|commission|bonus|stipend|incentiv|hourly|reimburs|allowance|differential|negotiable|commensurate|competitive|sueldo|por hora",
+    r"\b(pay|wage|earn|overtime|gratuit|honorari|tipped|per diem|piece ?rate)|\b(rates?|tips?|premiums?|income|money|cash|fees?|doe|ote|gs-?\d+|grade)\b",
+    r"\b(per|an|each|every) (hour|hr)\b|/ ?(hour|hr)\b|\b(annually|annual|yearly|per annum)\b",
+    # numbers shaped like money: 20.50, 50,000, 50000, 50k, 800 a week
+    r"\d[.,]\d|\d{5}|\d ?k\b|\d ?(/|per|an?|each|every) ?(hour|hr|day|week|wk|month|year|yr|shift|visit|mile|session)",
+    r"\d ?(weekly|bi-?weekly|monthly|daily|nightly)\b|\btime[- ]and[- ](a|one)[- ]?half\b|\bdouble[- ]time\b",
+    # the rest of the posting is somewhere else
+    r"\battach(ed|ment)\b|original posting|full (job )?(details|description)",
+])
+
+HEADED = r"(duties|responsibilit(y|ies)|accountabilities|functions|tasks)"
+DUTIES_HEADING = (
+    r"\b(Essential|Primary|Key|Principal|Core|Main|Major|Job|ESSENTIAL|PRIMARY|KEY|PRINCIPAL|CORE|MAIN|MAJOR|JOB) (Job |JOB )?"
+    r"(Functions?|FUNCTIONS?|Accountabilities|ACCOUNTABILITIES|Tasks|TASKS)\b"
+    r"|\b(Duties|DUTIES|Responsibilities|RESPONSIBILITIES|Responsibility|RESPONSIBILITY)\b"
+    r"|\b(Job|Position|Role|JOB|POSITION|ROLE) (Summary|SUMMARY|Overview|OVERVIEW)\b"
+    # in small letters only as a heading: legal texts say "the essential functions of the job"
+    rf"|(?i:\b{HEADED}\s?:|(^|\n)[^\n\pL\pN]{{0,8}}([\pL&/,]+ ){{0,4}}{HEADED}[ *]*(\n|$)"
+    r"|\b(job|position|role) (summary|overview)\s?(:|\n|$))"
+)
+DUTIES_PHRASE = (
+    r"(?i)\b(what you.{0,3}(ll| will)( be)? do(ing)?|(responsibilities|duties)( may| will)? include|(is|be|you are|you.re) responsible for"
+    r"|in this (role|position|job),? you|you.{0,3}(ll| will) (help|work|lead|own|support|manage|provide|assist|perform|develop|design|build"
+    r"|drive|deliver|prepare|operate|create|coordinate|maintain|ensure|oversee|collaborate|partner))\b"
+)
+NOT_CHECKED, STATED, NOT_STATED = 0, 1, 2
+
+
+def duties_seen(has_phrase, short_text, *known):
+    """`short_text` is the posting's whole text when it is short, else None; `known` its title, employer and place."""
+    if has_phrase:
+        return STATED
+    if short_text is None:
+        return NOT_CHECKED
+    said, repeated = (set(re.findall(r"\w+", text.lower())) for text in (short_text, " ".join(known)))
+    return NOT_STATED if said <= repeated else NOT_CHECKED
+
+
+def location_seen(location, names_state, remote):
+    if names_state or remote:
+        return STATED
+    return NOT_STATED if location.strip() and not names_workplace(location) else NOT_CHECKED
 
 
 def employer_key(company):

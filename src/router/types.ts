@@ -3,8 +3,12 @@ export type Place = string // a partition name
 export interface Common { next_step: string; index_built_at: string; source_snapshot_at: string; stale_warning?: string }
 export interface Job { title: string; employer: string; place: string; posted: string; date_only: boolean; redated: boolean; state_inferred: boolean
   remote: boolean; hybrid: boolean; type: 'full'|'part'|'contract'|'temporary'|'intern'|'not stated'; pay: string | null
-  source: string; url: string; postings: number; also: string[] }        // posted: YYYY-MM-DD, or with THH:MMZ when a time is known
-export interface SearchResult extends Common { jobs: Job[]; next_cursor: string | null
+  source: string; url: string; postings: number; also: string[]          // posted: YYYY-MM-DD, or with THH:MMZ when a time is known
+  earlier_postings: number | null                                        // earlier URLs now gone; null: cannot tell; 0: none seen since earlier_postings_since
+  listed_in: { towns: number; states: number }                           // at least; same employer and title
+  details: { pay: Detail; location: Detail; duties: Detail } }
+export type Detail = 'stated' | 'not stated' | 'not checked'             // not checked: we could not tell
+export interface SearchResult extends Common { jobs: Job[]; next_cursor: string | null; earlier_postings_since: string  // YYYY-MM-DD
   counts: { matches: number; by_title: { title: string; matches: number }[]; type_not_stated: number; town_unknown: number; state_unknown_in_index: number }
   held_back: { employer: string; count: number }[]
   filters_not_applied: { filter: string; reason: string }[]              // e.g. near, for REMOTE

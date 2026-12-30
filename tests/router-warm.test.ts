@@ -55,6 +55,7 @@ test("the warm-up search finds its made-up jobs, so it goes all the way through"
   const answer = JSON.parse(await tinySearch()) as SearchResult;
   assert.deepEqual(answer.jobs.map((job) => [job.title, job.type]), [["Warm Baker", "full"], ["Warm Baker Helper", "full"]]);
   assert.equal(answer.counts.matches, 2, "the manager is excluded");
+  assert.deepEqual(answer.jobs[0]!.details, { pay: "not checked", location: "stated", duties: "not stated" });
   assert.equal(answer.next_cursor, null);
 });
 

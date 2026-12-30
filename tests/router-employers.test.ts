@@ -45,7 +45,7 @@ test("an employer hiring in two states has a pair for each, with that state's re
     {
       name: "Acme Widgets", state: "TX", matching_jobs: 2, newest_match: "2026-12-26T08:00Z", rows_in_state: 2,
       jobs_link: "https://job-boards.greenhouse.io/acmewidgets",
-      summary: "Recent postings: 2 machinist. Towns: 1 austin, 1 dallas. Newest: 2026-12-26. pay not stated",
+      summary: "Recent postings: 2 machinist. Towns: 1 austin, 1 dallas. Newest: 2026-12-26. no pay in our index",
     },
   ]);
   assert.deepEqual(ctx.reads, { meta: 1, index: 4, rows: 1 });

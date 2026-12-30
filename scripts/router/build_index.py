@@ -15,6 +15,7 @@ import time
 import zipfile
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves the script's folder out
@@ -31,12 +32,15 @@ ROOT = Path(__file__).resolve().parents[2]
 DAY = 86400
 WINDOW = 30 * DAY
 REDATED_AFTER = 7 * DAY
+WHOLE_TEXT = 200  # characters; a shorter text may be only part of a posting
 WORD_BUCKETS, TITLE_BUCKETS = 16, 64
 ROWS_PER_FILE, EMPLOYERS_PER_FILE = 200, 100
 MAX_FILES, MAX_FILE_BYTES = 18_000, 5 * 1024 * 1024
 MIN_SOURCE_ROWS = 300_000  # the real file has over a million US rows
 COLUMNS = ["url", "title", "company", "location", "is_remote", "workplace_type", "employment_type", "salary_summary",
-           "posted_at", "fetched_at", "ats_type", "country_iso"]
+           "posted_at", "fetched_at", "ats_type", "country_iso", "description", "salary_min"]
+TEXT = ["description", "salary_min"]  # read for the posting facts only: must never decide which row, date or count is used
+KEYED = ["title", "company", "location"]  # what makes two postings the same job in the same place
 REMOTE_FLAG, HYBRID_FLAG, DATE_ONLY_FLAG, REDATED_FLAG, INFERRED_FLAG = 8, 16, 32, 64, 128
 
 
@@ -72,8 +76,18 @@ def quoted(path):
     return "'" + str(path).replace("'", "''") + "'"
 
 
+def joined(column):
+    return f"lower(trim(regexp_replace(coalesce({column}, ''), '[\\s\\x0b]+', ' ', 'g')))"
+
+
+def states_pay(column):
+    pattern, perk = quoted(fields.PAY_STATED), quoted(fields.PERK_AMOUNT)
+    return f"(regexp_matches({column}, {pattern}) and regexp_matches(regexp_replace({column}, {perk}, '', 'g'), {pattern}))"
+
+
 def load_source(con, parquet, now, min_rows):
-    """Creates `source`: one row per URL, `posted` in whole seconds or null, `date_only`, and the same two for the earliest date stated. Returns the newest fetched_at."""
+    """Creates `source`: one row per URL, `posted` in whole seconds or null, `date_only`, the same two for the earliest date stated,
+    the posting key, and what the posting's text states. Returns the newest fetched_at."""
     missing = [c for c in COLUMNS if c not in pq.read_schema(parquet).names]
     if missing:
         raise BuildError(f"the source file has no column {', '.join(missing)}")
@@ -85,7 +99,18 @@ def load_source(con, parquet, now, min_rows):
           from read_parquet({quoted(parquet)})
           where country_iso = 'US' and ats_type <> 'smartrecruiters' and url <> ''),
         read as (
-          select * exclude (posted_at, country_iso),
+          select * exclude (posted_at, country_iso, description), posted_at as posted_source,
+                 coalesce(trim(salary_summary), '') <> '' or coalesce(try_cast(salary_min as double), 0) > 0 as pay_field,
+                 -- the text is only searched if the date allows publishing: it is most of the file
+                 left(posted_at, 10) >= '{day(now - WINDOW - 2 * DAY)}' as recent,
+                 case when pay_field or recent and {states_pay('description')} then {fields.STATED}
+                      when recent and length(description) >= {WHOLE_TEXT} and not regexp_matches(description, {quoted(fields.PAY_MENTIONED)})
+                        then {fields.NOT_STATED}
+                      else {fields.NOT_CHECKED} end as pay_seen,
+                 coalesce(recent and (regexp_matches(description, {quoted(fields.DUTIES_HEADING)})
+                                      or regexp_matches(description, {quoted(fields.DUTIES_PHRASE)})), false) as duties_phrase,
+                 case when recent and length(description) <= {WHOLE_TEXT} then description end as short_text,
+                 case when recent then md5(description) end as text_hash,
                  case when regexp_matches(posted_at, '^\\d{{4}}-\\d\\d-\\d\\d') then posted_at end as posted_text,
                  regexp_full_match(substr(posted_text, 11), '([T ]00:00(:00(\\.0+)?)?\\s*(Z|UTC|[+-]\\d\\d(:?\\d\\d)?)?)?\\s*') as date_only,
                  case when date_only then epoch_us(try_cast(left(posted_text, 10) as timestamp)) // 1000000 + {DAY // 2}
@@ -98,11 +123,16 @@ def load_source(con, parquet, now, min_rows):
                        else least(stated, {now}) end)::bigint as posted
           from read)
         -- the row fetched last is the posting; the ledger gets the earliest date any of its rows states
-        select *, sha256(url) as url_hash,
+        select * exclude (salary_min, text_hash, posted_source), sha256(url) as url_hash,
+               case when {' and '.join(f"{joined(c)} <> ''" for c in KEYED)}
+                 then left(sha256({" || chr(10) || ".join(map(joined, KEYED))}), 16) end as posting_key,
                first_value(posted) over every_row as earliest, first_value(date_only) over every_row as earliest_date_only
         from dated
         window every_row as (partition by url order by posted is null, posted // {DAY}, date_only, posted)
-        qualify row_number() over (partition by url order by try_cast(fetched_at as timestamptz) desc nulls last, dated::varchar) = 1
+        qualify row_number() over (partition by url order by try_cast(fetched_at as timestamptz) desc nulls last,
+                                   {', '.join(c for c in COLUMNS if c not in TEXT and c not in ('posted_at', 'country_iso'))}, posted_source,
+                                   -- rows alike in all else: which one it is shows in the posting facts only
+                                   salary_min, text_hash) = 1
         """
     )
     [(rows, newest)] = con.execute(
@@ -138,7 +168,8 @@ def clear_winners(votes, share, at_least=20):
 
 
 def place_postings(locations, employers, remotes, towns):
-    """For each posting its partitions and whether its state is only inferred from the employer; and {town: its state}."""
+    """For each posting its partitions, whether its state is only inferred from the employer, and whether its location gives one;
+    and {town: its state}."""
     named = {text: fields.states_in(text) for text in set(locations)}
     single = Counter((text, employer) for text, employer in zip(locations, employers) if len(named[text]) == 1)
     town_votes, employer_votes = defaultdict(Counter), defaultdict(Counter)
@@ -158,14 +189,15 @@ def place_postings(locations, employers, remotes, towns):
             town = fields.find_town(text, town_state)
             guessed[text] = (town_state[town],) if town else ()
             workplace[text] = fields.names_workplace(text)
-    placed, inferred = [], []
+    placed, inferred, names_state = [], [], []
     for text, employer, remote in zip(locations, employers, remotes):
         states = named[text] or guessed[text]
         # a remote row already has a partition, and an inferred state is not one it names
         guess = not states and not remote and workplace[text] and employer in employer_state
         placed.append(fields.partitions((employer_state[employer],) if guess else states, remote))
         inferred.append(guess)
-    return placed, inferred, town_state
+        names_state.append(bool(states))
+    return placed, inferred, names_state, town_state
 
 
 def ranks(values):
@@ -242,7 +274,7 @@ def summary_counts(rows):
         parts.append("Towns: " + ", ".join(f"{n} {text}" for text, n in towns))
     parts.append("Newest: " + day(max(r["effective"] for r in rows)))
     pay = most_common((r["pay"] for r in rows if r["pay"]), 2)
-    parts.append("Pay: " + " | ".join(text for text, _ in pay) if pay else "pay not stated")
+    parts.append("Pay: " + " | ".join(text for text, _ in pay) if pay else "no pay in our index")
     return ". ".join(parts)
 
 
@@ -273,7 +305,11 @@ def write_index(site, posts, towns, listed_titles, summary, now):
         spellings[number].append(company)
     names = [fields.shown_name(s) for s in spellings]
 
-    placed, inferred, town_state = place_postings(locations, keys, remotes, towns)
+    placed, inferred, names_state, town_state = place_postings(locations, keys, remotes, towns)
+    location_seen = [fields.location_seen(*r) for r in zip(locations, names_state, remotes)]
+    duties_seen = [fields.duties_seen(*r) for r in zip(posts["duties_phrase"], posts["short_text"], titles, posts["company"], locations)]
+    # with no place named, an earlier posting cannot be shown to be of the same one
+    earlier = [None if seen == fields.NOT_STATED else n for n, seen in zip(posts["earlier"], location_seen)]
     flags = (
         types + REMOTE_FLAG * np.array(remotes, dtype=np.int64) + HYBRID_FLAG * np.array(hybrids, dtype=np.int64)
         + DATE_ONLY_FLAG * np.array(posts["date_only"], dtype=np.int64)
@@ -329,8 +365,24 @@ def write_index(site, posts, towns, listed_titles, summary, now):
     employer_rows = [{} for _ in employer_keys]
     minute = (np.minimum(effective, now) - (now - WINDOW)) // 60
     partition_rows, towns_known = {}, 0
+    shown = post[starts]
+    rows_of = [np.flatnonzero(partition[starts] == number) for number in range(len(fields.PARTITIONS))]
+    towns_of = {
+        name: {text: fields.find_town(text, towns[name], name, town_state) for text in {locations[i] for i in shown[mine].tolist()}}
+        for name, mine in zip(fields.PARTITIONS, rows_of) if name in towns
+    }
+    # where each employer has each title: states, and towns told apart by their coordinates
+    named_towns = lru_cache(maxsize=None)(lambda text, name: fields.towns_named(text, towns.get(name, {}), name, town_state))
+    listed_states, listed_towns = defaultdict(set), defaultdict(set)
+    for name, mine in zip(fields.PARTITIONS, rows_of):
+        for i in shown[mine].tolist() if name in fields.STATES else ():
+            job = (int(employer[i]), int(title[i]))
+            if not inferred[i]:
+                listed_states[job].add(name)
+            listed_towns[job].update((name, *towns[name].get(town.removeprefix("the "), towns[name][town]))
+                                     for town in named_towns(locations[i], name))
     for number, name in enumerate(fields.PARTITIONS):
-        mine = np.flatnonzero(partition[starts] == number)
+        mine = rows_of[number]
         first = post[starts[mine]]
         mine = mine[np.lexsort((first, -effective[first], key_rank[title[first]]))]
         first = post[starts[mine]]
@@ -338,8 +390,8 @@ def write_index(site, posts, towns, listed_titles, summary, now):
         known = towns.get(name, {})
         town_keys = sorted(known)
         position = {key: i + 1 for i, key in enumerate(town_keys)}
-        found = {text: fields.find_town(text, known, name, town_state) if known else None for text in {locations[i] for i in first.tolist()}}
-        row_towns = [found[locations[i]] for i in first.tolist()]
+        found = towns_of.get(name, {})
+        row_towns = [found.get(locations[i]) for i in first.tolist()]
         towns_known += sum(t is not None for t in row_towns)
         town_hashes = [fields.fnv(key) for key in town_keys]
         town_checks = [fields.check_hash(key) for key in town_keys]
@@ -365,7 +417,11 @@ def write_index(site, posts, towns, listed_titles, summary, now):
             when = iso(min(int(effective[i]), now))
             also = [urls[k] for k in post[at + 1 : at + min(size, 4)].tolist()]
             posted = day(int(effective[i])) if posts["date_only"][i] else when[:16] + "Z"
-            records.append(to_json([titles[i], names[employer[i]], locations[i], posted, pays[i], sources[i], urls[i], size, also]))
+            job = (int(employer[i]), int(title[i])) if employer_keys[employer[i]] else None  # no name is not one employer
+            records.append(to_json([
+                titles[i], names[employer[i]], locations[i], posted, pays[i], sources[i], urls[i], size, also, earlier[i],
+                len(listed_towns.get(job, ())), len(listed_states.get(job, ())), posts["pay_seen"][i], location_seen[i], duties_seen[i],
+            ]))
             by_employer[int(employer[i])].append(
                 {"title": titles[i], "full_key": title_keys[title[i]][1], "town": town, "pay": pays[i],
                  "effective": int(effective[i]), "group": int(group[i])}
@@ -419,11 +475,13 @@ def build(input_dir, out, ledger_out, ledger=None, init_ledger=False, summary="a
     if missing := [n for n in needed if not (input_dir / n).is_file()]:
         raise BuildError(f"{input_dir} lacks {', '.join(missing)}")
     if ledger is not None and Path(ledger).is_file():
-        old, began = ledgers.read(ledger)
+        old, began, keys_began = ledgers.read(ledger)
     elif init_ledger:
-        old, began = ledgers.empty(), now
+        old, began, keys_began = ledgers.empty(), now, None
     else:
         raise BuildError("no ledger found; only a first build may start one, with --init-ledger")
+    keys_began = now if keys_began is None else keys_began
+    earlier_since = max(keys_began, now - ledgers.KEEP_DAYS * DAY)
     before = json.loads(Path(baseline).read_text())["rows"] if baseline else None
 
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -435,14 +493,19 @@ def build(input_dir, out, ledger_out, ledger=None, init_ledger=False, summary="a
         source_rows, snapshot = load_source(con, input_dir / "all.parquet", now, min_rows or MIN_SOURCE_ROWS)
         ledgers.update(con, old, now)
         del old
-        ledgers.write(new_ledger, con.sql("select * from ledger order by url_hash").to_arrow_table(), began)
+        ledgers.count_earlier(con, earlier_since, now)
+        ledgers.write(new_ledger, con.sql("select * from ledger order by url_hash").to_arrow_table(), began, keys_began)
         table = con.sql(
             f"""
+            with collects_pay as (
+              select ats_type from source group by 1 having count(*) >= 20 and count(*) filter (where pay_field) * 20 >= count(*))
             select s.url, coalesce(s.title, '') as title, coalesce(s.company, '') as company, coalesce(s.location, '') as location,
                    s.is_remote, s.workplace_type, s.employment_type, s.salary_summary, s.ats_type,
                    l.first_posted as effective, l.first_posted_date_only as date_only,
-                   s.posted - l.first_posted > {REDATED_AFTER} as redated
-            from source s join ledger l using (url_hash)
+                   s.posted - l.first_posted > {REDATED_AFTER} as redated, e.earlier, s.duties_phrase, s.short_text,
+                   case when s.pay_seen = {fields.NOT_STATED} and s.ats_type not in (from collects_pay) then {fields.NOT_CHECKED}
+                        else s.pay_seen end as pay_seen
+            from source s join ledger l using (url_hash) join earlier e using (url_hash)
             where s.posted is not null and l.first_posted >= {now - WINDOW}
             order by s.url
             """
@@ -468,6 +531,7 @@ def build(input_dir, out, ledger_out, ledger=None, init_ledger=False, summary="a
         build_id = f"{datetime.fromtimestamp(now, timezone.utc):%Y%m%dT%H%M%S}-{site.digest()[:12]}"
         meta = {
             "build_id": build_id, "built_at": iso(now), "source_snapshot_at": iso(snapshot), "ledger_began": iso(began),
+            "earlier_since": iso(earlier_since),
             "rows": rows, "partitions": partition_rows, "summary": summary,
             "sources": [{"name": f["name"], "url": f["url"]} for f in inputs["files"]],
         }

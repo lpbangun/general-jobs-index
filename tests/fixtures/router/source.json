@@ -21,7 +21,8 @@
   "one_date": "FL, Tampa: 10 jobs of Tenfold Hotels, all dated 2026-12-22 without a time, for the examples summary (first 8 by group number).",
   "exclude": "CA, for exclude_title_words: 'Senior Software Engineer', 'Software Engineer', 'Software Engineering Manager', 'Software Engineers' (plural), 'Lead Software Engineer'.",
   "text": "NY and MO: accents and an emoji in titles, a pay text over 60 characters (cut to 60), The Bronx, Saint Louis and St. Louis (one town), and an all-symbol title (no words, empty title key).",
-  "hash_pair_together": "NY: 'costarring' (Costarring Singer) and 'liquid' (Liquid Handler, Liquid Waste Driver) in one partition, so its word file has two neighbouring entries with the same first hash."
+  "hash_pair_together": "NY: 'costarring' (Costarring Singer) and 'liquid' (Liquid Handler, Liquid Waste Driver) in one partition, so its word file has two neighbouring entries with the same first hash.",
+  "facts": "UT, NV and UNKNOWN, all of Factual Foods, for the posting facts. 'Pastry Chef' (again): an earlier URL, posted 2026-12-02 and last seen 2026-12-10, is gone: 1. 'Dishwasher': two URLs still listed: one job, 2 postings, no earlier one. 'Oven Technician' (start): already there when keys began (2026-12-01T08:00Z), so null. 'Bread Baker': Provo, Ogden, Lehi and Reno are 4 towns in 2 states; 'Multiple Locations, NV' adds no town, 'Multiple Locations' and 'Plant 9' add nothing."
  },
  "distances": {
   "dayton": {"dayton": 0, "kettering": 6.67, "springfield": 23.7, "cincinnati": 47.44, "columbus": 65.86, "cleveland": 176.5},
@@ -378,11 +379,27 @@
   {"block": "text", "url": "https://jobs.example.com/symbols", "title": "***", "company": "Gateway Imaginary Transit", "location": "St. Louis, MO", "posted_at": "2026-12-20T04:00:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME"},
   {"block": "hash_pair_together", "url": "https://jobs.example.com/twinhash-1", "title": "Costarring Singer", "company": "Twinhash Works 1", "location": "Brooklyn, NY", "posted_at": "2026-12-19T08:00:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME"},
   {"block": "hash_pair_together", "url": "https://jobs.example.com/twinhash-2", "title": "Liquid Handler", "company": "Twinhash Works 2", "location": "The Bronx, NY", "posted_at": "2026-12-19T07:00:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME"},
-  {"block": "hash_pair_together", "url": "https://jobs.example.com/twinhash-3", "title": "Liquid Waste Driver", "company": "Twinhash Works 3", "location": "The Bronx, NY", "posted_at": "2026-12-19T06:00:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME"}
+  {"block": "hash_pair_together", "url": "https://jobs.example.com/twinhash-3", "title": "Liquid Waste Driver", "company": "Twinhash Works 3", "location": "The Bronx, NY", "posted_at": "2026-12-19T06:00:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME"},
+  {"block": "facts", "url": "https://jobs.example.com/facts-again", "title": "Pastry Chef", "company": "Factual Foods", "location": "Provo, UT", "posted_at": "2026-12-20T10:15:00+00:00", "ats_type": "workday", "employment_type": "FULL_TIME", "description": "Factual Foods bakes bread for shops and schools across the valley. Responsibilities: mix dough, run the ovens, pack the morning orders and keep the bakery clean. We work early and finish early. Weekends off, a warm kitchen and a friendly crew. Apply on our site."},
+  {"block": "facts", "url": "https://jobs.example.com/facts-twin-1", "title": "Dishwasher", "company": "Factual Foods", "location": "Ogden, UT", "posted_at": "2026-12-18T10:15:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME", "description": "Pay: $17.50 per hour, paid weekly."},
+  {"block": "facts", "url": "https://jobs.example.com/facts-twin-2", "title": "Dishwasher", "company": "Factual Foods", "location": "Ogden, UT", "posted_at": "2026-12-10T10:15:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME"},
+  {"block": "facts", "url": "https://jobs.example.com/facts-start", "title": "Oven Technician", "company": "Factual Foods", "location": "Reno, NV", "posted_at": "2026-12-01T07:15:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME", "description": "Oven Technician"},
+  {"block": "facts", "url": "https://jobs.example.com/facts-baker-1", "title": "Bread Baker", "company": "Factual Foods", "location": "Provo, UT", "posted_at": "2026-12-21T10:15:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME", "description": "Factual Foods bakes bread for shops and schools across the valley. Responsibilities: mix dough, run the ovens, pack the morning orders and keep the bakery clean. We work early and finish early. Weekends off, a warm kitchen and a friendly crew. Apply on our site. $500 bonus after 90 days."},
+  {"block": "facts", "url": "https://jobs.example.com/facts-baker-2", "title": "Bread Baker", "company": "Factual Foods", "location": "Ogden, UT", "posted_at": "2026-12-21T11:15:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME"},
+  {"block": "facts", "url": "https://jobs.example.com/facts-baker-3", "title": "Bread Baker", "company": "Factual Foods", "location": "Lehi, UT", "posted_at": "2026-12-21T12:15:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME"},
+  {"block": "facts", "url": "https://jobs.example.com/facts-baker-4", "title": "Bread Baker", "company": "Factual Foods", "location": "Reno, NV", "posted_at": "2026-12-21T13:15:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME"},
+  {"block": "facts", "url": "https://jobs.example.com/facts-baker-5", "title": "Bread Baker", "company": "Factual Foods", "location": "Multiple Locations, NV", "posted_at": "2026-12-21T14:15:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME"},
+  {"block": "facts", "url": "https://jobs.example.com/facts-nowhere", "title": "Bread Baker", "company": "Factual Foods", "location": "Multiple Locations", "posted_at": "2026-12-21T15:15:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME"},
+  {"block": "facts", "url": "https://jobs.example.com/facts-unknown", "title": "Bread Baker", "company": "Factual Foods", "location": "Plant 9", "posted_at": "2026-12-21T16:15:00+00:00", "ats_type": "career_site", "employment_type": "FULL_TIME"}
  ],
  "ledger": [
   {"url": "https://jobs.example.com/flags-redated", "first_seen": "2026-12-05T10:00:00Z", "first_posted": "2026-12-05T09:30:00Z", "last_seen": "2026-12-28T08:00:00Z", "date_only": false},
-  {"url": "https://jobs.example.com/gone", "first_seen": "2026-12-01T10:00:00Z", "first_posted": "2026-12-01T09:00:00Z", "last_seen": "2026-12-10T08:00:00Z", "date_only": false}
+  {"url": "https://jobs.example.com/gone", "first_seen": "2026-12-01T10:00:00Z", "first_posted": "2026-12-01T09:00:00Z", "last_seen": "2026-12-10T08:00:00Z", "date_only": false},
+  {"url": "https://jobs.example.com/facts-again-old", "first_seen": "2026-12-03T08:00:00Z", "first_posted": "2026-12-02T10:00:00Z", "last_seen": "2026-12-10T08:00:00Z", "date_only": false, "of": ["pastry chef", "Factual Foods", "Provo, UT"]},
+  {"url": "https://jobs.example.com/facts-again", "first_seen": "2026-12-21T08:00:00Z", "first_posted": "2026-12-20T10:15:00Z", "last_seen": "2026-12-28T08:00:00Z", "date_only": false, "of": ["Pastry Chef", "Factual Foods", "Provo, UT"]},
+  {"url": "https://jobs.example.com/facts-twin-1", "first_seen": "2026-12-19T08:00:00Z", "first_posted": "2026-12-18T10:15:00Z", "last_seen": "2026-12-28T08:00:00Z", "date_only": false, "of": ["Dishwasher", "Factual Foods", "Ogden, UT"]},
+  {"url": "https://jobs.example.com/facts-twin-2", "first_seen": "2026-12-11T08:00:00Z", "first_posted": "2026-12-10T10:15:00Z", "last_seen": "2026-12-28T08:00:00Z", "date_only": false, "of": ["Dishwasher", "Factual Foods", "Ogden, UT"]},
+  {"url": "https://jobs.example.com/facts-start", "first_seen": "2026-12-01T08:00:00Z", "first_posted": "2026-12-01T07:15:00Z", "last_seen": "2026-12-28T08:00:00Z", "date_only": false, "of": ["Oven Technician", "Factual Foods", "Reno, NV"]}
  ],
  "census": {
  "places": [
@@ -487,7 +504,10 @@
   "WA\t5363000\t02411856\tSeattle city\t25\tA\t217560076\t150405720\t84.\t58.072\t47.619335\t-122.351538",
   "WI\t5584350\t01584374\tWaunakee village\t47\tA\t19164178\t7400\t7.399\t0.003\t43.182861\t-89.445293",
   "PR\t7263820\t02414913\tPonce zona urbana\t62\tS\t73430366\t23865145\t28.352\t9.214\t17.999711\t-66.62368",
-  "PR\t7276770\t02414943\tSan Juan zona urbana\t62\tS\t103113162\t17707984\t39.812\t6.837\t18.404559\t-66.063746"
+  "PR\t7276770\t02414943\tSan Juan zona urbana\t62\tS\t103113162\t17707984\t39.812\t6.837\t18.404559\t-66.063746",
+  "NV\t3260600\t02410923\tReno city\t25\tA\t282280412\t7338575\t108.989\t2.833\t39.549097\t-119.849907",
+  "UT\t4955980\t02411305\tOgden city\t25\tA\t71304895\t8202\t27.531\t0.003\t41.228391\t-111.968147",
+  "UT\t4962470\t02411499\tProvo city\t25\tA\t108473950\t6475115\t41.882\t2.5\t40.245312\t-111.645057"
  ],
  "subdivisions": [
   "USPS\tGEOID\tANSICODE\tNAME\tFUNCSTAT\tALAND\tAWATER\tALAND_SQMI\tAWATER_SQMI\tINTPTLAT\tINTPTLONG",

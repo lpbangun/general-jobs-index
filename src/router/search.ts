@@ -6,7 +6,7 @@ import {
   type Columns, type Context, type Framed, type Meta, type WordFile,
 } from "./index-reader";
 import { milesBetween, normaliseTown } from "./towns";
-import { RouterError, type Job, type JobType, type Place, type SearchResult } from "./types";
+import { RouterError, type Detail, type Job, type JobType, type Place, type SearchResult } from "./types";
 import { checkHash, hash, wordsOf } from "./words";
 
 const MAX_INDEX_READS = 29;
@@ -357,13 +357,17 @@ function readCursor(text: string, meta: Meta): Cursor {
 }
 
 const isText = (value: unknown): value is string => typeof value === "string";
+const isCount = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= 0;
+const DETAILS: readonly Detail[] = ["not checked", "stated", "not stated"];
 
 function toJob(record: unknown, flags: number, path: string): Job {
   if (!Array.isArray(record)) throw unavailable(path);
-  const [title, employer, place, posted, pay, source, url, postings, also] = record as unknown[];
+  const [title, employer, place, posted, pay, source, url, postings, also, earlier, towns, states, ...seen] = record as unknown[];
+  const [pay_seen, location, duties] = seen.map((value) => (isCount(value) ? DETAILS[value] : undefined));
   if (
     !isText(title) || !isText(employer) || !isText(place) || !isText(posted) || !isText(source) || !isText(url) ||
-    !(pay === null || isText(pay)) || typeof postings !== "number" || !Array.isArray(also) || !also.every(isText)
+    !(pay === null || isText(pay)) || typeof postings !== "number" || !Array.isArray(also) || !also.every(isText) ||
+    !(earlier === null || isCount(earlier)) || !isCount(towns) || !isCount(states) || !pay_seen || !location || !duties
   ) {
     throw unavailable(path);
   }
@@ -377,6 +381,9 @@ function toJob(record: unknown, flags: number, path: string): Job {
     type: TYPES[flags & 7] ?? "not stated",
     pay: pay || null,
     source, url, postings, also,
+    earlier_postings: earlier,
+    listed_in: { towns, states },
+    details: { pay: pay_seen, location, duties },
   };
 }
 
@@ -485,6 +492,7 @@ export async function searchJobs(input: SearchInput, ctx: Context): Promise<Sear
   return {
     jobs: page.jobs,
     next_cursor: left > 0 ? `${meta.build_id}.${cutoff}.${page.position}` : null,
+    earlier_postings_since: meta.earlier_since.slice(0, 10),
     counts: {
       matches: matches.total,
       by_title: input.titles.map((title, t) => ({ title, matches: matches.byTitle[t]! })),

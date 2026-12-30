@@ -56,7 +56,7 @@ test("the skill keeps each checking, date and answer instruction", () => {
     /re-dated by the employer/,
     /confirmed open or not/,
     /the closing date whenever one is stated, with a warning if it is within 3 days/,
-    /pay not stated/,
+    /the posting gives no pay amount/,
     /`not_covered`, `filters_not_applied` and `stale_warning`/,
     /`search_recipes`.*marked as not checked/s,
   ]) assert.match(answer, rule);
@@ -82,10 +82,27 @@ test("the skill keeps each planning and search instruction", () => {
     /`split_request`, split as it says/,
     /`counts\.town_unknown` says how many/,
     /kept and marked `not stated`\. Check the posting instead of dropping them/,
+    /If they set no number of days, use jobs older than 14 days only to bring the list up to 5, never to pad a list that already has 5/,
+    /If they set one, longer than 14 days included, use that window in full and nothing older/,
     /Never past a limit they set themselves/,
     /`next_cursor`/,
     /use `find_employers` with the best titles/,
   ]) assert.match(search, rule);
+});
+
+test("the skill shows the posting facts plainly, without a verdict or a claim we cannot make", () => {
+  for (const rule of [
+    /never hide a job, never change the order, and never prove a posting is real or fake/,
+    /`null` means the router cannot tell\. `0` means only none seen since `earlier_postings_since`; never call that "not reposted"/,
+    /`not checked` means the router could not tell\. It is not `not stated`/,
+    /What you read in the live posting replaces these/,
+    /in a few plain words and with no verdict/,
+    /With neither, if you read the posting to the end: "the posting gives no pay amount"\. If you did not, go by `details\.pay`:/,
+    /`stated`: "the posting seems to state pay, but I could not read the amount"\. `not stated`: "the posting gives no pay amount"\. `not checked`: "pay not checked"/,
+    /Say "not stated" of `location` and `duties` only where `details` or a posting you read to the end shows it/,
+  ]) assert.match(skill, rule);
+  // a posting may speak of pay without an amount
+  assert.doesNotMatch(skill, /pay not stated/);
 });
 
 test("the skill orders jobs by age group, newest first, with a stated low applicant count first in its group", () => {

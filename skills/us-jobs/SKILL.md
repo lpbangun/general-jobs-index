@@ -52,8 +52,14 @@ Useful to know:
 - `near` leaves out jobs with no recognised town; `counts.town_unknown` says how many. If that is large or results are few, search the state without `near` and judge the places yourself. Near a state line, search the neighbouring state too.
 - Many postings do not state a type. They are kept and marked `not stated`. Check the posting instead of dropping them.
 - Each employer shows at most 3 jobs a page and `held_back` names the rest. Raise `max_per_employer` when one employer matters.
-- **Too few?** In this order: shorter titles, more neighbouring titles, a wider area, more days (up to 30). Never past a limit they set themselves: "this week" stays 7 days, "within 20 miles" stays 20. Say which you did.
+- **Too few?** In this order: shorter titles, more neighbouring titles, a wider area, and only then more days (up to 30). If they set no number of days, use jobs older than 14 days only to bring the list up to 5, never to pad a list that already has 5. If they set one, longer than 14 days included, use that window in full and nothing older. Never past a limit they set themselves: "this week" stays 7 days, "within 20 miles" stays 20. Say which you did.
 - **Too many or off target?** Better titles, excluded words, a smaller area. Then read further pages with `next_cursor`.
+
+Each job also carries three plain facts. They never hide a job, never change the order, and never prove a posting is real or fake:
+
+- `earlier_postings`: how many earlier postings of the same title, employer and place are gone. `null` means the router cannot tell. `0` means only none seen since `earlier_postings_since`; never call that "not reposted".
+- `listed_in`: at least how many towns and states the employer lists this title in now. Chains really do hire like this.
+- `details`: whether the posting states `pay`, `location` and `duties`, found by looking for certain words, so `stated` can now and then be wrong. `not checked` means the router could not tell. It is not `not stated`. What you read in the live posting replaces these.
 
 Then use `find_employers` with the best titles to see who is hiring for this work there. An employer's own careers page (`jobs_link`) often has openings the index does not.
 
@@ -85,7 +91,9 @@ Give up to 10 jobs, or the number asked for. Fewer good ones beat a padded list.
 - **Title, employer, place**, linked to the posting
 - when it was first posted, "re-dated by the employer" if `redated`, and whether it was confirmed open or not
 - the closing date whenever one is stated, with a warning if it is within 3 days
-- pay as stated, or "pay not stated"
+- pay as given in the posting you read or in the result's `pay`. With neither, if you read the posting to the end: "the posting gives no pay amount". If you did not, go by `details.pay`:
+  `stated`: "the posting seems to state pay, but I could not read the amount". `not stated`: "the posting gives no pay amount". `not checked`: "pay not checked"
+- the posting facts that say something, in a few plain words and with no verdict: "2 earlier postings of this job are gone (watching since 2026-12-30)", "also listed in 14 towns in 3 states", "duties not stated". Say "not stated" of `location` and `duties` only where `details` or a posting you read to the end shows it. Leave out the rest
 - one sentence on why it meets their needs, tied to what they told you
 - anything stated they may not meet, or that the posting is silent on
 

@@ -56,6 +56,17 @@ The check example uses a made-up posting; use a url that a search returned.
 - check_jobs reads Greenhouse, Lever, Ashby, Workday and Paylocity postings. Others are unknown: open them yourself.
 - No applicant counts.
 
+## Facts about each posting
+
+Every job from search_jobs has three. They are facts, not verdicts, and do not change the order or what is shown.
+
+- earlier_postings: earlier postings of the same title, employer and place that are gone. null: we cannot tell. 0: none seen since
+  earlier_postings_since, the day we began watching, which does not mean the job was never posted before.
+- listed_in: at least how many towns and states the employer lists this title in now. Chains often do this.
+- details: whether the posting states pay, location and duties. "not checked" means we could not tell, not that it is missing.
+  Pay can be "stated" while the job's pay is null: the posting gives pay, and we do not have the amount.
+  These come from looking for certain words, so "stated" can now and then be wrong.
+
 ## Guide for agents
 
 /skill.md says how to run a whole job search with these tools.
