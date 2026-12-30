@@ -98,9 +98,9 @@ export function checkJudgment(answer, jobMusts) {
   return null;
 }
 
-const squash = (text) => String(text).normalize("NFKC").toLowerCase().replace(/[\u2018\u2019\u201a\u201b\u2032\u201c\u201d\u201e\u201f\u00ab\u00bb\u2039\u203a"`\u00b4]/g, "'").replace(/[\s\u200b\ufeff]+/g, "");
+const squash = (text) => String(text).normalize("NFKC").toLowerCase().replace(/[\u2018\u2019\u201a\u201b\u2032\u201c\u201d\u201e\u201f\u00ab\u00bb\u2039\u203a"`\u00b4]/g, "'").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/[\s\u200b\ufeff]+/g, "");
 
-/** Without regard to case, spacing or kind of quotation mark; a quote with "..." is looked for piece by piece, in order and apart. */
+/** Without regard to case, spacing or kind of quotation mark, hyphen or dash; a quote with "..." is looked for piece by piece, in order and apart. */
 export function quoteIn(quote, text) {
   const pieces = String(quote).split(/\.{3}|\u2026/).map(squash).filter(Boolean);
   const page = squash(text);
@@ -114,8 +114,20 @@ export function quoteIn(quote, text) {
 
 /** The pages a call may quote: the one the script put in its prompt, and those it opened itself. Search results are none. */
 export function openedPages(tools, scriptPage) {
-  const own = tools.filter((t) => t.tool === "page_fetch" && t.ok && t.text?.trim()).map((t) => ({ urls: [t.finalUrl, t.args?.url], text: t.text }));
-  return scriptPage ? [{ urls: [scriptPage.finalUrl, scriptPage.url], text: pageBody(scriptPage) }, ...own] : own;
+  // A page given in parts is one reading: the parts that were asked for, put together. The first names its address.
+  const readings = new Map();
+  for (const t of tools.filter((t) => t.tool === "page_fetch" && t.ok && typeof t.text === "string")) {
+    const key = t.load ?? t;
+    if (!readings.has(key)) readings.set(key, { urls: [t.finalUrl, t.args?.url], total: t.parts ?? 1, parts: [] });
+    readings.get(key).parts[(t.part ?? 1) - 1] = t.text;
+    if (t.whole !== undefined) readings.get(key).whole = t.whole;
+  }
+  // `text` is what the judge was shown, which alone a quote may come from; `whole` is all the page says.
+  const own = [...readings.values()].map(({ urls, total, parts, whole }) => {
+    const missing = Array.from({ length: total }, (_, at) => at + 1).filter((part) => parts[part - 1] === undefined);
+    return { urls, text: parts.join(""), whole: whole ?? parts.join(""), ...(missing.length && { unread: { missing, total } }) };
+  }).filter((page) => page.text.trim());
+  return scriptPage ? [{ urls: [scriptPage.finalUrl, scriptPage.url], text: pageBody(scriptPage), whole: pageBody(scriptPage) }, ...own] : own;
 }
 
 export function checkQuotes(answer, pages) {
@@ -128,15 +140,32 @@ export function checkQuotes(answer, pages) {
   return quotes.every((quote) => named.some((page) => quoteIn(quote, page.text))) ? null : "a quote is not on the page";
 }
 
-/** The text an accepted judgment rests on: what its own call opened at that address, else the script's page too. */
+const UNREAD = "not every part of a page was read";
+
+/**
+ * A page given in parts is answered from only when every part was asked for: a later one may hold another requirement or
+ * a closing date. An answer that rests on no page says that none shows the job, so then this holds for every page opened.
+ * A reading with a part left out is excused only by a whole one of the same words, the script's own in the prompt included.
+ */
+export function checkWhole(answer, pages) {
+  const addresses = (page) => page.urls.filter(Boolean).map(normalizeUrl);
+  const relied = answer.opened_url === null ? pages : pages.filter((page) => addresses(page).includes(normalizeUrl(answer.opened_url)));
+  const read = new Set(pages.filter((page) => !page.unread).map((page) => page.whole));
+  const missed = relied.filter((page) => !read.has(page.whole))
+    .map(({ urls, unread: { missing, total } }) => `part${missing.length > 1 ? "s" : ""} ${missing.join(", ")} of ${total} of ${urls[1] ?? urls[0]}`);
+  return missed.length ? `${UNREAD}; not asked for: ${[...new Set(missed)].join("; ")}` : null;
+}
+
+/** The text an accepted judgment rests on: what its own call opened at that address, else the script's page too; all of each page. */
 export function evidenceOf(saved, scriptPage) {
   const judgment = saved.value;
   if (!judgment?.opened_url) return null;
-  const at = (pages) => pages.filter((page) => page.urls.some((url) => url && normalizeUrl(url) === normalizeUrl(judgment.opened_url))).map((page) => page.text);
+  const at = (pages) => pages.filter((page) => page.urls.some((url) => url && normalizeUrl(url) === normalizeUrl(judgment.opened_url)));
   const own = at(openedPages(saved.tries.at(-1).tools, null));
   const quotes = [judgment.open_quote, judgment.posted_quote, ...judgment.musts.map((m) => m.quote)].filter(filled);
-  if (own.length && quotes.every((quote) => own.some((text) => quoteIn(quote, text)))) return own.join("\n");
-  return [...own, ...at(scriptPage ? openedPages([], scriptPage) : [])].join("\n") || null;
+  const all = (pages) => pages.map((page) => page.whole).join("\n") || null;
+  if (own.length && quotes.every((quote) => own.some((page) => quoteIn(quote, page.text)))) return all(own);
+  return all([...own, ...at(scriptPage ? openedPages([], scriptPage) : [])]);
 }
 
 const jobWords = (job) => `${job.title ?? ""}\n${job.employer ?? ""}\n${job.place ?? ""}\n${addressWords(job.link)}`;
@@ -213,7 +242,7 @@ export function droidOutcome({ run, wanted, session: lookup, first = false }) {
   return { text: data.result ?? "", tokens: (u.input_tokens ?? 0) + (u.output_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0) };
 }
 
-const benchServer = (log, config, searches) => ({ command: process.execPath, args: [join(HERE, "web-proxy.mjs"), "stdio", log, JSON.stringify({ ...searchSettings(config), searches, chrome: CHROME })] });
+const benchServer = (log, config, searches, answerBytes) => ({ command: process.execPath, args: [join(HERE, "web-proxy.mjs"), "stdio", log, JSON.stringify({ ...searchSettings(config), searches, chrome: CHROME, answerBytes })] });
 
 /** The thinking levels Pi wrote into its own session files, and nothing we asked for. */
 function piLevels(agent) {
@@ -232,11 +261,15 @@ export function droidArgs(config, dir, withTools, judge = config.judge) {
 
 /** What Antigravity's command line may do: our two tools and nothing else it can be denied. */
 const AGY_RULES = { allow: ["mcp(bench/*)"], deny: ["command(*)", "read_file(*)", "write_file(*)", "read_url(*)", "execute_url(*)", "download_url(*)"] };
+/** Antigravity 1.6.5 shows its model a tool's answer of up to 10240 bytes; a longer one it saves to a file the model may not read. */
+const AGY_ANSWER_BYTES = 10_240;
 const AGY_NOTE = "web_search and page_fetch are the tools of the MCP server named bench: call them with call_mcp_tool. Use no other tool, your own web search included.";
 
 export function agyArgs(judge) {
   return ["--model", judge.model, "--no-server", "--disable-slash-commands", "--input-format", "stream-json", "--output-format", "stream-json", "--settings", JSON.stringify({ permissions: AGY_RULES })];
 }
+
+const noSuchTool = (names) => `asked for a tool it does not have: ${[...new Set(names)].join(", ").slice(0, 200)}`;
 
 /** The 404 that Google's service passes on now and then. */
 const PASSING = /NOT_FOUND \(code 404\)/;
@@ -253,8 +286,8 @@ export function agyOutcome({ run, wanted, withTools }) {
   // Its own web search cannot be taken away, so any use of a tool but our two spoils the try, whatever came of it.
   const steps = events.filter((e) => e.event === "step_update" && e.step_update?.step_type === "tool").map((e) => e.step_update);
   const asked = (step) => (step.tool_name === "call_mcp_tool" ? `mcp_${step.tool_info?.parameters?.ServerName}_${step.tool_info?.parameters?.ToolName}` : step.tool_name);
-  const foreign = steps.some((step) => !(withTools && ["mcp_bench_web_search", "mcp_bench_page_fetch"].includes(asked(step))));
-  if (foreign && (result?.status === "SUCCESS" || PASSING.test(said))) return { failed: "asked for a tool it does not have", tokens };
+  const foreign = steps.map(asked).filter((name) => !(withTools && ["mcp_bench_web_search", "mcp_bench_page_fetch"].includes(name)));
+  if (foreign.length && (result?.status === "SUCCESS" || PASSING.test(said))) return { failed: noSuchTool(foreign), tokens };
   if (result?.status !== "SUCCESS") {
     if (/RESOURCE_EXHAUSTED|quota (limit )?reached|quota exceeded|usage limit/i.test(said)) throw new Outage("the judge's allowance is used up", resetAt(said, run.endedAt ?? Date.now()));
     if (PASSING.test(said)) return { again: true, tokens };
@@ -285,7 +318,8 @@ export function judgeCaller(config, runClient) {
     // A search may wait out a limit, far longer than the clients' own limit for one tool call.
     const toolSeconds = config.judge.toolCallTimeoutSeconds;
     try {
-      const mcp = withTools ? { bench: benchServer(log, config, searches) } : {};
+      const answerBytes = which === "first" && judge.client === "agy" ? AGY_ANSWER_BYTES : undefined;
+      const mcp = withTools ? { bench: benchServer(log, config, searches, answerBytes) } : {};
       if (which === "first" && judge.client === "agy") {
         if (withTools) writeJson(join(dir, ".agents/mcp_config.json"), { mcpServers: { bench: { ...mcp.bench, timeoutSeconds: toolSeconds } } });
         const input = `${JSON.stringify({ event: "user", message: { content: withTools ? `${AGY_NOTE}\n\n${prompt}` : prompt } })}\n`;
@@ -293,7 +327,7 @@ export function judgeCaller(config, runClient) {
         let spent = 0;
         for (let n = 0; n < AGY_TRIES; n += 1) {
           // A session begun again has the searches and the time the one before it left.
-          if (withTools && n) writeJson(join(dir, ".agents/mcp_config.json"), { mcpServers: { bench: { ...benchServer(log, config, Math.max(0, searches - toolLog(log).filter((t) => t.tool === "web_search" && !t.capped).length)), timeoutSeconds: toolSeconds } } });
+          if (withTools && n) writeJson(join(dir, ".agents/mcp_config.json"), { mcpServers: { bench: { ...benchServer(log, config, Math.max(0, searches - toolLog(log).filter((t) => t.tool === "web_search" && !t.capped).length), answerBytes), timeoutSeconds: toolSeconds } } });
           const run = await runProcess({ command: "agy", cwd: dir, input, timeoutMs: Math.max(1, until - Date.now()), env: { HOME: homedir(), PATH: process.env.PATH, LANG: process.env.LANG ?? "C.UTF-8" }, args: agyArgs(judge) });
           const outcome = agyOutcome({ run, wanted: judge.model, withTools });
           spent += outcome.tokens ?? 0;
@@ -326,7 +360,8 @@ export function judgeCaller(config, runClient) {
       }
       if (run.signal || run.code) throw Object.assign(new Outage("the second judge crashed"), { answer: parsed.final });
       // As for the first judge: a call for a tool it was not given spoils the try, even if an answer follows.
-      if (parsed.toolCalls.some((c) => !allowed.includes(c.pair))) return { failed: "asked for a tool it does not have", tools: toolLog(log) };
+      const foreign = parsed.toolCalls.map((c) => c.pair).filter((pair) => !allowed.includes(pair));
+      if (foreign.length) return { failed: noSuchTool(foreign), tools: toolLog(log) };
       const levels = client === "pi" ? piLevels(join(dir, "agent")) : [];
       if (client === "pi" && (!levels.length || levels.some((level) => level !== config.pi.thinking))) {
         throw new Outage(`Pi did not record the second judge at ${config.pi.thinking} (recorded: ${levels.join(", ") || "nothing"})`);
@@ -372,10 +407,13 @@ export async function judged(call, { which = "first", withTools = false, sent = 
     const from = Date.now();
     // The limit is for the job, so a second try has what the first left.
     const used = tries.flatMap((t) => t.tools).filter((t) => t.tool === "web_search" && !t.capped).length;
+    // Whatever the last try was refused for, it is told every part it left out; its parts are gone with its session.
+    const left = tries.length ? checkWhole({ opened_url: null }, openedPages(tries.at(-1).tools, null)) : null;
+    const told = left ? `An earlier answer to this job was refused, and in its call ${left}. Before you answer from a page, or say that no page shows the job, open it again and ask for each of its parts in turn.` : null;
     let reply;
     try {
       logs.push(`${file}.${from}-${n}.log.jsonl`);
-      reply = await call(prompt, which, withTools, searches === undefined ? undefined : Math.max(0, searches - used), logs.at(-1));
+      reply = await call(told ? `${prompt}\n\n${told}` : prompt, which, withTools, searches === undefined ? undefined : Math.max(0, searches - used), logs.at(-1));
     } catch (error) {
       if (error instanceof Outage) {
         const stopped = { answer: error.answer ?? null, problem: error.message, tools: error.tools ?? [], tokens: 0, seconds: Math.round((Date.now() - from) / 1000), log: basename(logs.at(-1)) };
@@ -389,7 +427,7 @@ export async function judged(call, { which = "first", withTools = false, sent = 
     // A link-only page that was actually opened spoils the call.
     if (tools.some((t) => t.tool === "page_fetch" && t.ok && (isLinkOnly(t.args?.url) || isLinkOnly(t.finalUrl ?? "")))) problem = "opened a link-only site";
     if (tools.some((t) => sent(t.args))) problem = "sent a personal detail";
-    tries.push({ answer: reply.text ?? null, problem, tools, tokens: reply.tokens ?? 0, seconds: Math.round((Date.now() - from) / 1000), log: basename(logs.at(-1)), ...(reply.level && { level: reply.level }), ...(reply.note && { note: reply.note }) });
+    tries.push({ answer: reply.text ?? null, problem, tools, tokens: reply.tokens ?? 0, seconds: Math.round((Date.now() - from) / 1000), log: basename(logs.at(-1)), ...(reply.level && { level: reply.level }), ...(reply.note && { note: reply.note }), ...(told && { told }) });
     if (!problem) value = answer;
     else writeJson(begun, tries);
   }
@@ -581,7 +619,7 @@ export async function judgePerson(options) {
     const own = jobWords(input.job);
     const sent = (args) => personalDetails(args, person, own).length > 0;
     const stage = (withTools, shown) => judged(ask, { which, withTools, sent, searches: config.judge.searchesPerJob }, judgePrompt(input, shown),
-      (answer, tools) => checkJudgment(answer, musts) ?? checkQuotes(answer, openedPages(tools, shown)), `${base}.${withTools ? "tools" : "text"}.json`);
+      (answer, tools) => checkJudgment(answer, musts) ?? checkQuotes(answer, openedPages(tools, shown)) ?? checkWhole(answer, openedPages(tools, shown)), `${base}.${withTools ? "tools" : "text"}.json`);
     let saved = text && (await stage(false, text));
     const stages = saved ? [saved] : [];
     if (!saved || saved.value?.open === "unsettled") {

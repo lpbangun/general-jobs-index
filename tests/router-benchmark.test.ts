@@ -592,6 +592,159 @@ test("opened_url and every quote must come from a page this call opened with tex
   assert.equal(J.checkQuotes(answer, script), null);
 });
 
+test("a hyphen or a dash of another kind does not fail a true quote", () => {
+  const page = "Electrician for design\u2011assist/design\u2010build work \u2013 nights \u2014 $40\u2212$45 \u2012 \u2015 end";
+  assert.ok(J.quoteIn("design-assist/design\u2011build work - nights - $40-$45 - - end", page));
+  assert.ok(J.quoteIn("design\u2011assist", "design-assist"));
+  assert.ok(!J.quoteIn("design assist", page));
+});
+
+test("a long tool answer is given in parts, without another page load or search, and every part asked for counts as opened", async () => {
+  const line = (i: number) => `Duty ${i}: maintain \u201cequipment\u201d \u20ac \ud83d\ude00 and report faults.\n`;
+  const text = Array.from({ length: 700 }, (_, i) => line(i)).join("");
+  let loads = 0;
+  let searched = 0;
+  const deps: any = { answerBytes: 10_240, left: 1, webSearch: async () => { searched += 1; return { text, service: "parallel" }; },
+    pageFetch: async () => { loads += 1; return { ok: true, finalUrl: "https://jobs.example.com/p", status: 200, title: "Job", text, data: "" }; } };
+  const calls: any[] = [];
+  const ask = async (name: string, args: object) => {
+    const done = await W.judgeCall(name, args, deps);
+    calls.push({ tool: name, args, ...done.log });
+    return done;
+  };
+  const whole = async (first: any) => {
+    const pieces = [first.text];
+    for (let next; (next = /url "(more:[^"]+)"/.exec(pieces.at(-1)));) pieces.push((await ask("page_fetch", { url: next[1] })).text);
+    for (const piece of pieces) assert.ok(Buffer.byteLength(piece) <= 10_240, String(Buffer.byteLength(piece)));
+    return pieces.map((piece) => piece.replace(/\n\n\[Part \d+ of \d+\.[^\]]*\]$/, ""));
+  };
+  const first = await ask("page_fetch", { url: "https://jobs.example.com/asked" });
+  const total = calls[0].parts;
+  assert.match(first.text, /Read every part before you answer from this page or say what it does not say\.\]$/);
+  assert.ok(total > 2);
+  // Only the first part is opened yet, and no part is skipped to.
+  const atUrl = (quote: string) => J.checkQuotes({ opened_url: "https://jobs.example.com/asked", open_quote: quote, musts: [] }, J.openedPages(calls));
+  assert.equal(atUrl("Duty 0: maintain"), null);
+  assert.equal(atUrl("Duty 699: maintain"), "a quote is not on the page");
+  assert.equal((await ask("page_fetch", { url: "more:1/3" })).text, "no such part");
+  assert.equal((await ask("page_fetch", { url: "more:2/1" })).text, "no such part");
+  const parts = await whole(first);
+  assert.equal(parts.join(""), W.pageText(await deps.pageFetch()));
+  assert.deepEqual([parts.length, loads], [total, 2]);
+  // Put together they are the page's words, a quote across a cut included.
+  const pages = J.openedPages(calls);
+  assert.equal(pages.length, 1);
+  assert.equal(pages[0].text, W.pageBody(await deps.pageFetch()));
+  const cut = parts[0].length;
+  assert.equal(atUrl(W.pageText(await deps.pageFetch()).slice(cut - 30, cut + 30)), null);
+  assert.equal(atUrl("Duty 699: maintain"), null);
+  // Asked again, a part is given again and counted once.
+  await ask("page_fetch", { url: "more:1/2" });
+  assert.equal(J.openedPages(calls)[0].text, pages[0].text);
+
+  // A search's answer comes the same way, costs one search, and is no opened page.
+  const from = calls.length;
+  const found = await ask("web_search", { query: "q" });
+  assert.equal((await whole(found)).join(""), text);
+  assert.deepEqual([searched, deps.left], [1, 0]);
+  assert.ok(calls.slice(from).every((c) => c.text === undefined));
+  assert.equal(J.openedPages(calls.slice(from)).length, 0);
+
+  // Other judges get the page in one answer.
+  const plain = await W.judgeCall("page_fetch", { url: "u" }, { pageFetch: deps.pageFetch });
+  assert.equal(plain.text, W.pageText(await deps.pageFetch()));
+  assert.equal(plain.log.part, undefined);
+  assert.equal(W.splitBytes("\ud83d\ude00\ud83d\ude00", 5).join("|"), "\ud83d\ude00|\ud83d\ude00");
+});
+
+const longPage = async () => {
+  const text = `${"Electrician duties and tools.\n".repeat(900)}Requisition 7731, applications closed.`;
+  const deps: any = { answerBytes: 10_240, pageFetch: async () => ({ ok: true, finalUrl: "https://jobs.example.com/p", status: 200, title: "Job", text, data: "" }) };
+  const fetched = async (url: string) => ({ tool: "page_fetch", args: { url }, ...(await W.judgeCall("page_fetch", { url }, deps)).log });
+  const first: any = await fetched("https://jobs.example.com/asked");
+  const rest = [];
+  for (let part = 2; part <= first.parts; part += 1) rest.push(await fetched(`more:1/${part}`));
+  return { text, first, rest };
+};
+
+test("an answer from a page with a part left out is refused, a wholly positive one too", async () => {
+  const { first, rest } = await longPage();
+  const some = J.openedPages([first]);
+  const all = J.openedPages([first, ...rest]);
+  const positive = { opened_url: "https://jobs.example.com/asked", open: "yes" };
+  const total = rest.length + 1;
+  assert.ok(total > 2);
+  const left = Array.from({ length: total - 1 }, (_, i) => i + 2).join(", ");
+  assert.equal(J.checkWhole(positive, some), `not every part of a page was read; not asked for: parts ${left} of ${total} of https://jobs.example.com/asked`);
+  assert.match(J.checkWhole(positive, J.openedPages([first, ...rest.slice(0, -1)])), new RegExp(`: part ${total} of ${total}`));
+  // A part missing in the middle is not made up for by the ones after it.
+  assert.match(J.checkWhole(positive, J.openedPages([first, ...rest.slice(1)])), new RegExp(`: part 2 of ${total}`));
+  // Another reading of the address with other words excuses nothing; one with the same words does.
+  const loading = { tool: "page_fetch", ok: true, args: { url: positive.opened_url }, finalUrl: first.finalUrl, text: "Loading..." };
+  assert.match(J.checkWhole(positive, J.openedPages([loading, first])), /^not every part/);
+  assert.equal(J.checkWhole(positive, J.openedPages([{ ...loading, text: first.whole }, first])), null);
+  // Every page and part left out is named.
+  const second = { ...first, load: "other", args: { url: "https://jobs.example.com/b" }, finalUrl: "https://jobs.example.com/b", whole: "b" };
+  assert.match(J.checkWhole({ opened_url: null }, J.openedPages([first, second])), /of https:\/\/jobs\.example\.com\/asked; parts .* of https:\/\/jobs\.example\.com\/b$/);
+  assert.equal(J.checkWhole(positive, all), null);
+  // With no page named the answer says that none shows the job: every page opened must be whole.
+  assert.match(J.checkWhole({ opened_url: null, open: "unsettled" }, some), /^not every part/);
+  assert.equal(J.checkWhole({ opened_url: null, open: "unsettled" }, all), null);
+  // A page it does not rely on need not be read to the end.
+  const other = { tool: "page_fetch", ok: true, args: { url: "https://jobs.example.com/q" }, finalUrl: "https://jobs.example.com/q", text: "Apply" };
+  assert.equal(J.checkWhole({ opened_url: "https://jobs.example.com/q" }, J.openedPages([first, other])), null);
+  // The script's page at that address, given whole in the prompt, is reading it all.
+  const script = { ok: true, url: "https://jobs.example.com/asked", finalUrl: "https://jobs.example.com/p", title: "Job", text: first.whole.slice("Job\n\n".length), data: "" };
+  assert.equal(J.checkWhole(positive, J.openedPages([first], script)), null);
+  // A whole reading of an earlier run has no count of parts.
+  assert.equal(J.checkWhole({ opened_url: "https://jobs.example.com/q" }, J.openedPages([other])), null);
+});
+
+test("the second try is told which part was left out, and a resume keeps that", async () => {
+  const { first, rest } = await longPage();
+  const answer = { opened_url: "https://jobs.example.com/asked" };
+  const check = (a: any, tools: any[]) => J.checkWhole(a, J.openedPages(tools));
+  const prompts: string[] = [];
+  const call = async (prompt: string) => { prompts.push(prompt); return { text: JSON.stringify(answer), tools: prompts.length === 1 ? [first] : [first, ...rest] }; };
+  const saved = await J.judged(call, { withTools: true }, "p", check, join(folder(), "call.json"));
+  assert.equal(prompts[0], "p");
+  assert.match(prompts[1], new RegExp(`^p\\n\\nAn earlier answer to this job was refused, and in its call not every part of a page was read; not asked for: parts 2, .* of ${rest.length + 1} of `));
+  assert.deepEqual([saved.value, saved.prompt, saved.tries.length, saved.tries[0].told, saved.tries[1].told !== undefined], [answer, "p", 2, undefined, true]);
+  // Stopped between the two tries, the resumed one is told the same.
+  const file = join(folder(), "call.json");
+  writeJsonFile(`${file}.tries`, [saved.tries[0]]);
+  await J.judged(call, { withTools: true }, "p", check, file);
+  assert.equal(prompts[2], prompts[1]);
+  // So is a try that failed for another reason.
+  prompts.length = 0;
+  const garbled = async (prompt: string) => { prompts.push(prompt); return { text: prompts.length === 1 ? "no" : JSON.stringify(answer), tools: prompts.length === 1 ? [first] : [first, ...rest] }; };
+  await J.judged(garbled, { withTools: true }, "p", (a: any, tools: any[]) => (a ? check(a, tools) : "no JSON object"), join(folder(), "call.json"));
+  assert.match(prompts[1]!, /not asked for: parts 2, /);
+});
+
+test("the comparison gets all of a page's words, and quotes only the parts that were shown", async () => {
+  const { text, first, rest } = await longPage();
+  const whole = `Job\n\n${text}`;
+  assert.deepEqual([first.whole, rest.some((r: any) => r.whole !== undefined)], [whole, false]);
+  const value = { opened_url: "https://jobs.example.com/asked", open_quote: "Electrician duties", musts: [] };
+  const evidence = (tools: any[], v: object = value) => J.evidenceOf({ value: v, tries: [{ tools }] }, null);
+  assert.equal(evidence([first]), whole);
+  assert.equal(evidence([first, ...rest]), whole);
+  assert.equal(evidence([first], { ...value, open_quote: "not there" }), whole);
+  assert.equal(J.checkQuotes({ ...value, open_quote: "Requisition 7731" }, J.openedPages([first])), "a quote is not on the page");
+});
+
+test("the judge's web server takes the longest answer from its settings", () => {
+  const said = (settings: object) => {
+    const call = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "page_fetch", arguments: { url: "more:9/1" } } });
+    const run = spawnSync(process.execPath, [join(R.REPO, "evals/router/web-proxy.mjs"), "stdio", join(folder(), "log.jsonl"), JSON.stringify(settings)], { input: `${call}\n`, encoding: "utf8", timeout: 30_000 });
+    return JSON.parse(run.stdout).result.content[0].text;
+  };
+  assert.equal(said({ answerBytes: 10_240 }), "no such part");
+  // Without it the address is only one that may not be opened.
+  assert.equal(said({}), "not permitted");
+});
+
 test("a bad call runs once more, then the job is unsettled; the answer is saved and not asked again", async () => {
   const file = join(folder(), "call.json");
   let calls = 0;
@@ -636,7 +789,7 @@ test("the pool has no arm, one item for each address, and a fifth goes to the se
 
 const PAGE = "Apply now. Posted 2026-12-27. words. same duties";
 const scriptFetch = async (url: string) => ({ ok: true, finalUrl: url, status: 200, title: "t", text: PAGE, data: "" });
-const jobOf = (prompt: string) => JSON.parse(prompt.slice(prompt.indexOf("Input:\n") + 7).split("\n\nPage address:")[0]).job;
+const jobOf = (prompt: string) => JSON.parse(prompt.slice(prompt.indexOf("Input:\n") + 7).split(/\n\n(?=Page address:|An earlier answer)/)[0]!).job;
 
 /** A saved run of one person with the given entries, and a judge that answers from the job's title. */
 async function judgeRun(id: string, arms: Record<string, object[]>, reply: (job: any, musts: string[], call: { which: string; withTools: boolean }) => any, more: any = {}) {
@@ -681,6 +834,19 @@ const opens = (job: any) => ({ tool: "page_fetch", ok: true, args: { url: job.li
 
 const NOTHING = (musts: string[]) => answerFor(musts, { opened_url: null, open: "unsettled", open_quote: null, posted: null, posted_quote: null,
   musts: musts.map((must) => ({ must, result: "silent", quote: null })) });
+
+test("a judged job whose page was read in part is tried again and then left unsettled", async () => {
+  const part = (job: any) => ({ ...opens(job), load: "1-1", part: 1, parts: 2, whole: `${PAGE} and more` });
+  const run = await judgeRun("warehouse-dayton", { plain: [entry(1)] }, (job, musts) => answerFor(musts, { tools: [part(job)] }),
+    { fetch: async () => ({ ok: false, error: "blocked" }) });
+  const jobs = run.prompts.filter((p) => p.startsWith("Judge this job"));
+  assert.ok(jobs.some((p) => /An earlier answer to this job was refused, and in its call not every part of a page was read; not asked for: part 2 of 2 of https:\/\/jobs\.example\.com\/1\./.test(p)));
+  assert.equal(run.result.arms.plain[0].open, "unsettled");
+  const whole = await judgeRun("warehouse-dayton", { plain: [entry(1)] }, (job, musts) => answerFor(musts, { tools: [part(job), { ...part(job), args: { url: "more:1/2" }, part: 2, text: " and more", whole: undefined }] }),
+    { fetch: async () => ({ ok: false, error: "blocked" }) });
+  assert.equal(whole.result.arms.plain[0].open, "yes");
+  assert.ok(!whole.prompts.some((p) => p.includes("was refused")));
+});
 
 test("page first: the saved text is judged without tools, and both judges read it", async () => {
   const run = await judgeRun("warehouse-dayton", { plain: [entry(1)] }, (_job, musts) => answerFor(musts));
@@ -1295,8 +1461,10 @@ test("Gemini's answer counts only from the model asked, with no tool but ours", 
   assert.deepEqual(of([agyInit, ours, passing]), { again: true, tokens: 15 });
   for (const [events, withTools] of [[[agyInit, agyTool("search_web"), agyResult()], true], [[agyInit, agyTool("call_mcp_tool", { ServerName: "other" }), agyResult()], true], [[agyInit, ours, agyResult()], false],
     [[agyInit, agyTool("search_web"), passing], true], [[agyInit, agyTool("call_mcp_tool", { ServerName: "bench", ToolName: "search_web" }), agyResult()], true], [[agyInit, agyTool("mcp_bench_other"), agyResult()], true]] as const) {
-    assert.deepEqual(of([...events], withTools), { failed: "asked for a tool it does not have", tokens: 15 });
+    assert.match(of([...events], withTools).failed, /^asked for a tool it does not have: /);
   }
+  // The name of the tool that spoiled the try is saved with it.
+  assert.deepEqual(of([agyInit, ours, agyTool("read_file"), agyTool("call_mcp_tool", { ServerName: "other", ToolName: "x" }), agyTool("read_file"), agyResult()]), { failed: "asked for a tool it does not have: read_file, mcp_other_x", tokens: 15 });
   assert.throws(() => of([{ event: "init", init: { model: "another" } }, agyResult()]), /not written by/);
   assert.throws(() => of([agyInit, agyResult()], true, { code: 1 }), /crashed/);
   assert.deepEqual(of([], true, { timedOut: true }), { failed: "timed out" });
@@ -1339,6 +1507,8 @@ else say({ event: "result", result: { status: "SUCCESS", response: "fine", usage
     assert.equal(asked[0].mcp, false);
     assert.match(asked[3].input, /^web_search and page_fetch are the tools of the MCP server named bench[\s\S]*\n\njob$/);
     assert.deepEqual([asked[3].mcp.mcpServers.bench.timeoutSeconds, JSON.parse(asked[3].mcp.mcpServers.bench.args.at(-1)).searches], [config.judge.toolCallTimeoutSeconds, 6]);
+    // Also the session begun again after a 404 is told how long an answer may be.
+    assert.deepEqual(asked.slice(2).map((a) => JSON.parse(a.mcp.mcpServers.bench.args.at(-1)).answerBytes), [10_240, 10_240]);
     writeFileSync(join(home, "down"), "");
     await assert.rejects(() => ask("job", "first", false, GEMINI), (e: any) => e instanceof J.Outage && /404/.test(e.message));
   } finally {
@@ -1819,7 +1989,7 @@ test("every DeepSeek call the settings can build asks for max effort", async () 
       const asks = [{ type: "tool_execution_start", toolCallId: "1", toolName: name, args: {} }, { type: "tool_execution_end", toolCallId: "1", toolName: name, isError: true, result: { content: [{ type: "text", text: `Tool ${name} not found` }] } }];
       writeFileSync(join(stand, ".local/bin/pi"), saved.replace("cat <<'END'\n", () => `cat <<'END'\n${jsonLines(...asks)}\n`));
       const got = await J.judgeCaller(config, "claude")("p", "second", withTools);
-      assert.equal(got.failed, fails ? "asked for a tool it does not have" : undefined, name);
+      assert.equal(got.failed, fails ? `asked for a tool it does not have: builtin/${name}` : undefined, name);
     }
     writeFileSync(join(stand, ".local/bin/pi"), saved);
     // Without this Pi writes no session, and there is nothing to read the level from.

@@ -467,13 +467,72 @@ export const pageText = (page) => (page.ok ? `Address: ${page.finalUrl}\nHTTP st
 
 export const NO_MORE_SEARCHES = "no more searches for this job: answer from the pages you have";
 
+/** Pieces of at most `max` bytes of UTF-8, which put together are the text again; no character is cut. */
+export function splitBytes(text, max) {
+  const pieces = [];
+  let from = 0, at = 0, size = 0;
+  for (const char of text) {
+    const bytes = Buffer.byteLength(char);
+    if (size + bytes > max && at > from) {
+      pieces.push(text.slice(from, at));
+      [from, size] = [at, 0];
+    }
+    at += char.length;
+    size += bytes;
+  }
+  pieces.push(text.slice(from));
+  return pieces;
+}
+
+const MORE = /^more:(\d+)\/(\d+)$/;
+/** Room for the line under a part that says how to ask for the next one. */
+const NOTE_BYTES = 240;
+
+/** Part `at` (from 1) of a long answer as the judge is given it, with its share of the words of a page. */
+function partOf(deps, id, at) {
+  const long = deps.parts.get(id);
+  const total = long.pieces.length;
+  const note = at < total ? `The rest is not shown yet: call page_fetch with url "more:${id}/${at + 1}". It loads nothing new and costs no search.${long.log ? " Read every part before you answer from this page or say what it does not say." : ""}` : "This is the end.";
+  long.served = Math.max(long.served, at);
+  const from = long.pieces.slice(0, at - 1).join("").length;
+  // The lines above a page's own words (address and status) are not part of what a quote may be taken from.
+  const text = long.log && long.pieces[at - 1].slice(Math.max(0, long.head - from));
+  return { text: `${long.pieces[at - 1]}\n\n[Part ${at} of ${total}. ${note}]`, log: { ...(long.log ?? { ok: true }), part: at, parts: total, ...(long.log && { load: long.load, text, ...(at === 1 && !long.kept && { whole: long.whole }) }) } };
+}
+
+/**
+ * `deps.answerBytes`, when set, is the longest answer the judge's client passes on to its model: a longer one is given
+ * in parts, kept here, so that asking for the next one loads no page and makes no search.
+ */
+function inParts(deps, done) {
+  if (!deps.answerBytes || Buffer.byteLength(done.text) <= deps.answerBytes) return done;
+  deps.parts ??= new Map();
+  const id = deps.parts.size + 1;
+  const { text: body, ...log } = done.log;
+  deps.parts.set(id, { pieces: splitBytes(done.text, deps.answerBytes - NOTE_BYTES), served: 0, load: `${process.pid}-${id}`,
+    ...(body !== undefined && { log, head: done.text.length - body.length, whole: body }) });
+  // The first part's record also keeps all the page's words, once and apart from what the judge was shown.
+  const first = partOf(deps, id, 1);
+  deps.parts.get(id).kept = true;
+  // A search's own record stays on the call that made it.
+  return { ...done, text: first.text, log: body === undefined ? { ...done.log, part: 1, parts: first.log.parts } : first.log };
+}
+
 /** `deps.left`, when set, is how many searches this job still has; reaching it is no failure. */
 export async function judgeCall(name, args, deps = { webSearch, pageFetch }) {
+  const more = name === "page_fetch" && deps.answerBytes && MORE.exec(String(args.url));
+  if (more) {
+    const [id, at] = [Number(more[1]), Number(more[2])];
+    const long = deps.parts?.get(id);
+    // In order, so that the text opened has no gap.
+    if (!long || at < 1 || at > long.pieces.length || at > long.served + 1) return { text: "no such part", isError: true, log: { ok: false } };
+    return partOf(deps, id, at);
+  }
   if (name === "web_search") {
     if (deps.left !== undefined && (deps.left -= 1) < 0) return { text: NO_MORE_SEARCHES, log: { ok: false, capped: true } };
     try {
       const { text, ...how } = await deps.webSearch(String(args.query));
-      return { text, log: { ok: true, ...how } };
+      return inParts(deps, { text, log: { ok: true, ...how } });
     } catch (error) {
       const { service, refused, refusals, waitedSeconds } = error;
       return { text: "web search failed", isError: true, log: { ok: false, provider: error instanceof ProviderError, error: error.message, service, refused, refusals, waitedSeconds } };
@@ -481,7 +540,7 @@ export async function judgeCall(name, args, deps = { webSearch, pageFetch }) {
   }
   if (name !== "page_fetch") return { text: "no such tool", isError: true, log: { ok: false } };
   const page = await deps.pageFetch(String(args.url));
-  return { text: pageText(page), isError: !page.ok, log: { ok: page.ok, finalUrl: page.finalUrl, status: page.status, error: page.error, ...(page.broken && { provider: true }), ...(page.ok && { text: pageBody(page) }) } };
+  return inParts(deps, { text: pageText(page), isError: !page.ok, log: { ok: page.ok, finalUrl: page.finalUrl, status: page.status, error: page.error, ...(page.broken && { provider: true }), ...(page.ok && { text: pageBody(page) }) } });
 }
 
 /** One tool call with its log: the input is written down before anything is sent, the outcome after. */
@@ -495,8 +554,8 @@ export async function loggedCall(logFile, n, name, args, deps) {
 
 function serveStdio(logFile, given) {
   // The client may start this with another HOME, so where the browser is comes from the caller.
-  const { searches, chrome, ...settings } = given ? JSON.parse(given) : searchSettings(config);
-  const deps = { webSearch: (query) => webSearch(query, settings), pageFetch: (url) => pageFetch(url, { chrome }), left: searches };
+  const { searches, chrome, answerBytes, ...settings } = given ? JSON.parse(given) : searchSettings(config);
+  const deps = { webSearch: (query) => webSearch(query, settings), pageFetch: (url) => pageFetch(url, { chrome }), left: searches, answerBytes };
   const write = (message) => process.stdout.write(`${JSON.stringify(message)}\n`);
   createInterface({ input: process.stdin }).on("line", async (line) => {
     let message;
