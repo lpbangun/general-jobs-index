@@ -362,17 +362,20 @@ const DETAILS: readonly Detail[] = ["not checked", "stated", "not stated"];
 
 function toJob(record: unknown, flags: number, path: string): Job {
   if (!Array.isArray(record)) throw unavailable(path);
-  const [title, employer, place, posted, pay, source, url, postings, also, earlier, towns, states, ...seen] = record as unknown[];
-  const [pay_seen, location, duties] = seen.map((value) => (isCount(value) ? DETAILS[value] : undefined));
+  const [title, employer, place, date, pay, source, url, postings, also, earlier, towns, states, ...rest] = record as unknown[];
+  const own = rest[3]; // 0: `date` is the employer's; else the date the employer gives, or null
+  const [pay_seen, location, duties] = rest.slice(0, 3).map((value) => (isCount(value) ? DETAILS[value] : undefined));
   if (
-    !isText(title) || !isText(employer) || !isText(place) || !isText(posted) || !isText(source) || !isText(url) ||
+    !isText(title) || !isText(employer) || !isText(place) || !isText(date) || !(own === 0 || own === null || isText(own)) || !isText(source) || !isText(url) ||
     !(pay === null || isText(pay)) || typeof postings !== "number" || !Array.isArray(also) || !also.every(isText) ||
     !(earlier === null || isCount(earlier)) || !isCount(towns) || !isCount(states) || !pay_seen || !location || !duties
   ) {
     throw unavailable(path);
   }
   return {
-    title, employer, place, posted,
+    title, employer, place, date,
+    date_basis: own === 0 ? "posted" : "first_seen",
+    posted: own === 0 ? date : own,
     date_only: (flags & DATE_ONLY) !== 0,
     redated: (flags & REDATED) !== 0,
     state_inferred: (flags & INFERRED) !== 0,
@@ -438,7 +441,7 @@ async function readPage(ctx: Context, matches: Matches, from: number, input: Sea
 export function notCovered(meta: Meta, filters: Filters, townUnknown: number): string[] {
   const sentences = [
     "LinkedIn, Indeed and other sites were not searched; see search_recipes",
-    "SmartRecruiters employers and postings with no date are not in the index",
+    "SmartRecruiters employers, and postings with no date that we cannot show to be new, are not in the index",
   ];
   const unknown = meta.partitions.UNKNOWN!;
   if (!filters.states.includes("REMOTE")) sentences.push("Remote jobs that name no searched state were not searched; add REMOTE to states");

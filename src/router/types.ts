@@ -1,9 +1,12 @@
 // Answer shapes (contract section 9) and the outside things the router is handed.
 export type Place = string // a partition name
 export interface Common { next_step: string; index_built_at: string; source_snapshot_at: string; stale_warning?: string }
-export interface Job { title: string; employer: string; place: string; posted: string; date_only: boolean; redated: boolean; state_inferred: boolean
+export interface Job { title: string; employer: string; place: string
+  date: string; date_basis: 'posted'|'first_seen'; date_only: boolean    // what days and order go by: YYYY-MM-DD if date_only, else with THH:MMZ
+  posted: string | null; redated: boolean; state_inferred: boolean       // posted: the employer's own date, null: it gives none. date_basis posted: same as date;
+                                                                         // first_seen: date is when the open dataset first held the posting
   remote: boolean; hybrid: boolean; type: 'full'|'part'|'contract'|'temporary'|'intern'|'not stated'; pay: string | null
-  source: string; url: string; postings: number; also: string[]          // posted: YYYY-MM-DD, or with THH:MMZ when a time is known
+  source: string; url: string; postings: number; also: string[]
   earlier_postings: number | null                                        // earlier URLs now gone; null: cannot tell; 0: none seen since earlier_postings_since
   listed_in: { towns: number; states: number }                           // at least; same employer and title
   details: { pay: Detail; location: Detail; duties: Detail } }

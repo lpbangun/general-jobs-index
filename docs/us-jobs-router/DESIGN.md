@@ -21,7 +21,7 @@ titles you would not have searched, checks which are still open, and says where 
 
 ## Which jobs come first
 Decisions 13 and 16. Must-haves decide what is shown. Then:
-1. `new`: original posting date within 48 hours. 2. `recent`: within 7 days. 3. `older`: up to 30 days. Postings whose source gives no date are not in the index; `not_covered` says so.
+1. `new`: original posting date within 48 hours. 2. `recent`: within 7 days. 3. `older`: up to 30 days. Postings whose source gives no date count from the day they were first seen, and only if the source was already being read; `not_covered` says so.
 Inside a group: a low applicant count first, if a source we may read states one, then newest.
 Beside each job give its date and any stated requirement the person does not clearly meet. No score.
 - Applicant counts are never estimated; most sources state none. The person can see LinkedIn's by opening the link.

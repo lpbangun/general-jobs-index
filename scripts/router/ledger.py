@@ -1,4 +1,4 @@
-"""The ledger: when each posting URL was first and last seen, the earliest date it ever claimed, and a hash of its title,
+"""The ledger: when each posting URL was first seen (by a build, or earlier by the source) and last seen, the earliest date it ever claimed, and a hash of its title,
 employer and place (contract section 1).
 
 One row per URL hash. The build works in whole seconds since 1970; the file holds UTC timestamps.
@@ -49,16 +49,16 @@ def write(path, table, began, keys_began):
 
 
 def update(con, old, now):
-    """Merge the table `source(url_hash, earliest, earliest_date_only, posting_key)`, one row per hash, into `old`.
+    """Merge the table `source(url_hash, earliest, earliest_date_only, posting_key, source_first_seen)`, one row per hash, into `old`.
 
-    Creates the table `ledger`, sorted by hash. Its first_posted is each posting's effective date.
+    Creates the table `ledger`, sorted by hash. Its first_posted is the earliest date the posting ever claimed, or null.
     """
     con.register("old_ledger", old)
     con.execute(
         f"""
         create or replace temp table ledger as
         with both_sides as (
-          select coalesce(o.url_hash, s.url_hash) as url_hash, o.first_seen, o.last_seen,
+          select coalesce(o.url_hash, s.url_hash) as url_hash, least(o.first_seen, s.source_first_seen) as first_seen, o.last_seen,
                  s.url_hash is not null as present,
                  case when s.url_hash is null then o.posting_key else s.posting_key end as posting_key,
                  o.first_posted as old, o.first_posted_date_only as old_date_only, s.earliest as new, s.earliest_date_only as new_date_only,
@@ -93,7 +93,7 @@ def count_earlier(con, since, now):
           from listed n join ledger o using (posting_key)
           where o.last_seen < {now - GONE_AFTER} and o.first_seen < n.first_seen and o.first_posted // {DAY} < n.first_posted // {DAY}
           group by 1)
-        select l.url_hash, case when gone > 0 then gone when l.posting_key is not null and l.first_seen > {since} then 0 end as earlier
+        select l.url_hash, case when gone > 0 then gone when l.posting_key is not null and l.first_posted is not null and l.first_seen > {since} then 0 end as earlier
         from listed l left join counts using (url_hash)
         """
     )

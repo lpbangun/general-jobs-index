@@ -47,7 +47,8 @@ test("the skill keeps each checking, date and answer instruction", () => {
     /`text` stops at 3,000 characters\..*open the posting before you show the job, and read the rest for must-haves and a closing date/,
     /A closing date without a time lasts until noon UTC the next day/,
     /A closing time without a time zone gets 12 hours added and is then read as UTC/,
-    /Use the earliest posting date you have: the search result's `posted`, the check's `posted`, or the one on a page you opened/,
+    /Use the earliest date you have: the search result's `date`, the check's `posted`, or the one on a page you opened/,
+    /Never call a first-seen date a posting date/,
     /Drop the job if that makes it older than they asked/,
     /An update date is not a posting date/,
     /show the first date and say it was re-dated/,
@@ -55,6 +56,7 @@ test("the skill keeps each checking, date and answer instruction", () => {
   for (const rule of [
     /re-dated by the employer/,
     /confirmed open or not/,
+    /"first seen on <date>, the posting gives no date" if `posted` is null and no page you read gives one/,
     /the closing date whenever one is stated, with a warning if it is within 3 days/,
     /the posting gives no pay amount/,
     /`not_covered`, `filters_not_applied` and `stale_warning`/,
@@ -107,7 +109,7 @@ test("the skill shows the posting facts plainly, without a verdict or a claim we
 
 test("the skill orders jobs by age group, newest first, with a stated low applicant count first in its group", () => {
   const order = skill.slice(skill.indexOf("## Step 5"), skill.indexOf("## Step 6"));
-  assert.match(order, /1\. \*\*New:\*\* posted in the last 48 hours\. 2\. \*\*Recent:\*\* within 7 days\. 3\. \*\*Older\.\*\*/);
+  assert.match(order, /1\. \*\*New:\*\* the date from step 4 is in the last 48 hours\. 2\. \*\*Recent:\*\* within 7 days\. 3\. \*\*Older\.\*\*/);
   assert.match(order, /Newest first inside each group\. If a page you opened states an applicant count under 25, that job goes first in its group\./);
   assert.match(order, /Never guess a count, and treat a missing one as neither good nor bad/);
 });

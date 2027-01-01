@@ -96,7 +96,7 @@ function writeIndex(partitions: Record<string, Row[]>, towns: Record<string, Tow
     }
     for (let at = 0; at < rows.length; at += 200) {
       const records = rows.slice(at, at + 200).map((r, i) =>
-        Buffer.from(JSON.stringify([r.title, `Employer ${r.employer}`, "", "2026-12-20", "", "test", `${place}-${at + i}`, 1, [], ...(r.facts ?? [null, 0, 0, 0, 0, 0])])));
+        Buffer.from(JSON.stringify([r.title, `Employer ${r.employer}`, "", "2026-12-20", "", "test", `${place}-${at + i}`, 1, [], ...(r.facts ?? [null, 0, 0, 0, 0, 0, 0])])));
       const offsets = [0];
       for (const record of records) offsets.push(offsets.at(-1)! + record.length);
       files.set(`r/${place}/${at / 200}.bin`, bufferOf(Buffer.concat([column([records.length, ...offsets], Uint32Array), ...records])));
@@ -244,8 +244,10 @@ test("overlapping titles are each counted, and together once", async () => {
   assert.equal("stale_warning" in result, false);
   assert.deepEqual(result.not_covered.slice(0, 2), [
     "LinkedIn, Indeed and other sites were not searched; see search_recipes",
-    "SmartRecruiters employers and postings with no date are not in the index",
+    "SmartRecruiters employers, and postings with no date that we cannot show to be new, are not in the index",
   ]);
+  const contract = readFileSync(new URL("../docs/us-jobs-router/CONTRACT.md", import.meta.url), "utf8");
+  assert.ok(contract.includes(`\`not_covered\` always contains: ${result.not_covered.slice(0, 2).map((text) => `"${text}"`).join(", ")}.`));
   assert.match(result.not_covered.join("\n"), /add REMOTE to states[^]*7 jobs [^]*add UNKNOWN to states/);
   // meta.json, the columns, one or two word files, one row file; nothing twice
   const buckets = new Set(["nurse", "registered"].map((word) => hash(word) % 16)).size;
@@ -288,8 +290,22 @@ test("a re-dated job keeps its first date", async () => {
   const { jobs } = await search({ titles: ["lab technician"], states: ["OH"], days: 30 }, fixture());
   const job = jobs.at(-1)!;
   assert.equal(job.url, "https://jobs.example.com/flags-redated");
-  assert.equal(job.posted, "2026-12-05T09:30Z");
+  assert.deepEqual([job.date, job.date_basis, job.posted], ["2026-12-05T09:30Z", "posted", "2026-12-05T09:30Z"]);
   assert.equal(job.redated, true);
+});
+
+test("each date says whether it is the employer's or when the posting was first seen", async () => {
+  const input = { titles: ["ranch"], states: ["WY"], max_per_employer: 40 };
+  const { jobs } = await search({ ...input, days: 30 }, fixture());
+  assert.deepEqual(jobs.map((job) => [job.title, job.date, job.date_basis, job.posted, job.date_only, job.redated]), [
+    ["Ranch Hand", "2026-12-27T15:20Z", "first_seen", null, false, false],
+    ["Ranch Driver", "2026-12-22", "posted", "2026-12-22", true, false],
+    ["Ranch Mechanic", "2026-12-18T21:15Z", "first_seen", "2026-12-20", false, false],
+    ["Ranch Cook", "2026-12-12T06:30Z", "first_seen", "2026-12-28T09:00Z", false, true],
+  ]);
+  // the re-dated cook is not new, and the undated hand is
+  assert.deepEqual(names(await search({ ...input, days: 2 }, fixture())), ["seen-undated"]);
+  assert.deepEqual(names(await search({ ...input, days: 14 }, fixture())), ["seen-undated", "seen-same-day", "seen-two-days-before"]);
 });
 
 test("paging to the end has no gap and no repeat", async () => {
@@ -381,7 +397,8 @@ test("a job in several partitions is one job", async () => {
   assert.equal(result.counts.matches, 3);
   assert.deepEqual(result.counts.by_title, [{ title: "data analyst", matches: 3 }]);
   assert.deepEqual(result.jobs[0], {
-    title: "Data Analyst", employer: "Numbers Up", place: "Cincinnati, OH; Austin, TX - Remote", posted: "2026-12-28T01:30Z",
+    title: "Data Analyst", employer: "Numbers Up", place: "Cincinnati, OH; Austin, TX - Remote", date: "2026-12-28T01:30Z",
+    date_basis: "posted", posted: "2026-12-28T01:30Z",
     date_only: false, redated: false, state_inferred: false, remote: true, hybrid: false, type: "full", pay: "$70,000 - $85,000 a year",
     source: "career_site", url: "https://jobs.example.com/groups-1", postings: 6,
     also: ["groups-2", "groups-3", "groups-4"].map((name) => `https://jobs.example.com/${name}`),
@@ -415,8 +432,9 @@ test("a job says how many earlier postings are gone, where else its title is lis
 test("a row whose posting facts are damaged is refused, not guessed", async () => {
   const answer = (facts: unknown[]) =>
     search({ titles: ["cook"], states: ["CA"] }, memory(writeIndex({ CA: [{ title: "cook", employer: 0, group: 0, minute: 43_000, facts }] })));
-  assert.equal((await answer([3, 1, 1, 0, 1, 2])).jobs[0]!.earlier_postings, 3);
-  for (const facts of [[], [-1, 1, 1, 0, 1, 2], ["1", 1, 1, 0, 1, 2], [1, null, 1, 0, 1, 2], [1, 1, 1, 0, 1], [1, 1, 1, 0, 1, 3], [1, 1, 1, 0, 1, "constructor"]]) {
+  assert.equal((await answer([3, 1, 1, 0, 1, 2, 0])).jobs[0]!.earlier_postings, 3);
+  for (const facts of [[], [-1, 1, 1, 0, 1, 2, 0], ["1", 1, 1, 0, 1, 2, 0], [1, null, 1, 0, 1, 2, 0], [1, 1, 1, 0, 1], [1, 1, 1, 0, 1, 3, 0], [1, 1, 1, 0, 1, "constructor", 0],
+    [1, 1, 1, 0, 1, 2], [1, 1, 1, 0, 1, 2, 1]]) {
     await assert.rejects(answer(facts), refusal("unavailable"), JSON.stringify(facts));
   }
 });

@@ -295,7 +295,7 @@ export function loadResults(runDir) {
   return { run, people, status, faults, tuning: [...tuning] };
 }
 
-/** The index's first posting date of each of these addresses that it lists: links are compared as for "Distinct". */
+/** The employer's own first posting date, as the index has it, of each of these addresses that it lists: links are compared as for "Distinct". */
 export function indexDates(dir, links) {
   const wanted = new Set(links.map(normalizeUrl));
   const needles = [...new Set(links.flatMap((link) => (URL.canParse(link) ? [new URL(link)] : [])).map((u) => (u.pathname.length > 1 ? u.pathname : u.search || u.host)))];
@@ -310,8 +310,12 @@ export function indexDates(dir, links) {
     for (let i = 0; i < count; i += 1) {
       const text = file.toString("utf8", offset(i), offset(i + 1));
       if (!near(text)) continue;
-      const [, , , posted, , , url, , also = []] = JSON.parse(text);
-      // A row carries the newest date of its postings, so it is never too early for the others it names.
+      const row = JSON.parse(text);
+      const [, , , date, , , url, , also = []] = row;
+      // The 16th field: 0 says `date` is the employer's, else it is the employer's own date or null. Older indexes have no such field.
+      const posted = row[15] ? row[15] : row[15] === null ? null : date;
+      if (posted === null) continue;
+      // The row gives the date of the posting it shows; for the others it names, that is the nearest we have.
       for (const link of [url, ...also].map(normalizeUrl)) {
         if (wanted.has(link) && !(dates.get(link) <= posted)) dates.set(link, posted);
       }
@@ -320,7 +324,7 @@ export function indexDates(dir, links) {
   return dates;
 }
 
-/** Shown jobs that the index first saw on an earlier day than the judge's date. For information: no score uses it. */
+/** Shown jobs whose employer gave the index an earlier day than the judge's date. For information: no score uses it. */
 export function redatedJobs(runDir, people) {
   // The two summaries' indexes have the same rows, so either serves.
   const dir = ["index", "index-a"].map((name) => join(runDir, name)).find((path) => existsSync(join(path, "r"))) ?? join(runDir, "index");
@@ -406,7 +410,7 @@ export function renderReport({ run, people, status, faults = [], redated = null,
   out.push("## Posting dates the employer may have moved", "", "For information only; no score uses this. Jobs first posted over 30 days before the index was built are not in it.", "");
   if (!redated) out.push("Not looked up: no index was read for this report.", "");
   else {
-    out.push(...table(["Arm", "Shown jobs our index first saw on an earlier day"], run.arms.map((arm) => [arm, redated.filter((job) => job.arm === arm).length])));
+    out.push(...table(["Arm", "Shown jobs with an earlier employer date in our index"], run.arms.map((arm) => [arm, redated.filter((job) => job.arm === arm).length])));
     if (!run.heldOut) for (const job of redated) out.push(`- ${job.id}, ${job.arm}: ${job.link} (index ${job.first}, judge ${job.judged})`);
     out.push("");
   }

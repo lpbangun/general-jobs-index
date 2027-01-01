@@ -83,7 +83,7 @@ class Index:
         count = self.meta["partitions"][partition]
         rows = [r for n in range((count + 199) // 200) for r in self.framed(f"r/{partition}/{n}.bin")]
         names = ("title", "employer", "place", "posted", "pay", "source", "url", "postings", "also",
-                 "earlier", "towns", "states", "pay_seen", "location_seen", "duties_seen")
+                 "earlier", "towns", "states", "pay_seen", "location_seen", "duties_seen", "own_date")
         columns = self.columns(partition)
         return [
             {**dict(zip(names, row)), "minute": columns["minute"][i], "flags": columns["flags"][i],
@@ -287,8 +287,8 @@ class Fixture(BuildCase):
         self.assertEqual(len(meta["partitions"]), 54)
         self.assertEqual({p: n for p, n in meta["partitions"].items() if n},
                          {"CA": 16, "FL": 16, "ID": 1, "MO": 3, "NV": 3, "NY": 5, "OH": 62, "REMOTE": 10, "TX": 227, "UNKNOWN": 7,
-                          "UT": 5})
-        self.assertEqual(meta["rows"], 355)
+                          "UT": 5, "WY": 4})
+        self.assertEqual(meta["rows"], 359)
         self.assertEqual((meta["built_at"], meta["source_snapshot_at"], meta["ledger_began"], meta["summary"]),
                          ("2026-12-29T08:00:00Z", "2026-12-29T06:30:00Z", "2026-12-01T08:00:00Z", "a"))
         self.assertEqual(meta["earlier_since"], "2026-12-01T08:00:00Z")
@@ -318,6 +318,13 @@ class Fixture(BuildCase):
             "guide-14d-1m": (23039, "2026-12-15T07:59Z"), "guide-13d-23h59": (23041, "2026-12-15T08:01Z"),
         })
 
+    def test_first_seen(self):
+        rows = self.by_slug("WY", "seen-")
+        self.assertEqual({slug: (r["posted"], r["own_date"], r["flags"]) for slug, r in rows.items()}, {
+            "seen-undated": ("2026-12-27T15:20Z", None, 1), "seen-redated": ("2026-12-12T06:30Z", "2026-12-28T09:00Z", 1 + 64),
+            "seen-two-days-before": ("2026-12-18T21:15Z", "2026-12-20", 1), "seen-same-day": ("2026-12-22", 0, 1 + 32),
+        })
+
     def test_groups(self):
         first, second = [], []
         for partition in ("OH", "TX", "REMOTE"):
@@ -343,8 +350,8 @@ class Fixture(BuildCase):
                 kind = fields.TYPES[r["flags"] & 7]
                 key = (r["title"].lower(), " ".join(r["employer"].lower().split()), r["place"].lower(), kind)
                 self.assertEqual(groups.setdefault(r["group"], key), key)
-        self.assertEqual(sorted(groups), list(range(349)))
-        self.assertEqual([groups[n] for n in range(349)], sorted(groups.values()))
+        self.assertEqual(sorted(groups), list(range(353)))
+        self.assertEqual([groups[n] for n in range(353)], sorted(groups.values()))
 
     def test_row_order_and_files(self):
         self.assertEqual([len(self.index.framed(f"r/TX/{n}.bin")) for n in (0, 1)], [200, 27])
@@ -599,13 +606,108 @@ class Dates(BuildCase):
         self.assertEqual((entry["first_seen"].day, entry["last_seen"].day), (29, 1))
 
 
+class FirstSeen(BuildCase):
+    """Contract section 1, "First seen", "Effective date" and "Undated postings"."""
+
+    OLD = {"title": "Old Clerk", "posted": "2026-10-01T09:00:00Z"}  # too old to publish
+
+    def dates(self, rows, **options):
+        return {r["url"].rsplit("/", 1)[1]: (r["posted"], r["own_date"], r["flags"]) for r in self.build(rows, **options).rows("OH")}
+
+    def first_seen(self, number=1):
+        return self.entry(f"https://jobs.example.com/{number}")["first_seen"].strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def test_the_time_in_the_uuid(self):
+        for uuid, seen in {
+            "01a28b23-9659-75a7-a6ee-1e760a8b11f6": "2026-12-18T21:51:35Z",  # a real one: 0x01a28b239659 ms
+            "01A28B23965975A7A6EE1E760A8B11F6": "2026-12-18T21:51:35Z",
+            "01a28b23-9659-45a7-a6ee-1e760a8b11f6": None,  # version 4
+            "01941f29-7818-75a7-a6ee-1e760a8b11f6": None,  # 2024-12-31T23:59:59Z
+            "01a2c0d0-37e8-75a7-a6ee-1e760a8b11f6": None,  # a second after the build
+            "01a28b23-9659-75a7": None, "not a uuid": None, "": None, None: None,
+        }.items():
+            with self.subTest(uuid):
+                self.build([job(1, uuid=uuid)])
+                self.assertEqual(self.first_seen(), seen or "2026-12-29T08:00:00Z")
+
+    def test_the_earliest_of_ledger_build_and_source(self):
+        self.build([job(1, seen="2026-12-20T12:00:00Z"), job(2, title="Cook")])
+        self.assertEqual((self.first_seen(1), self.first_seen(2)), ("2026-12-20T12:00:00Z", "2026-12-29T08:00:00Z"))
+        rows = [job(1, seen="2026-12-25T12:00:00Z"), job(2, title="Cook", seen="2026-12-21T12:00:00Z")]
+        self.build(rows, ledger=self.new_ledger, now=NOW + DAY)
+        self.assertEqual((self.first_seen(1), self.first_seen(2)), ("2026-12-20T12:00:00Z", "2026-12-21T12:00:00Z"))
+        twice = [job(1, seen="2026-12-25T12:00:00Z"), job(1, seen="2026-12-23T12:00:00Z", fetched_at="2026-12-28T06:30:00Z")]
+        self.build(twice)
+        self.assertEqual(self.first_seen(), "2026-12-23T12:00:00Z")
+
+    def test_the_earlier_of_the_date_and_first_seen(self):
+        for posted, seen, wanted in (
+            ("2026-12-20T10:00:00Z", "2026-12-20T12:00:00Z", ("2026-12-20T10:00Z", 0, 0)),
+            ("2026-12-20T10:00:00Z", "2026-12-19T12:00:00Z", ("2026-12-19T12:00Z", "2026-12-20T10:00Z", 0)),
+            ("2026-12-27T10:00:00Z", "2026-12-20T10:00:00Z", ("2026-12-20T10:00Z", "2026-12-27T10:00Z", 0)),
+            ("2026-12-27T10:00:00Z", "2026-12-20T09:59:59Z", ("2026-12-20T09:59Z", "2026-12-27T10:00Z", 64)),
+            # a date without a time: noon only stands in for it
+            ("2026-12-20", "2026-12-20T00:00:00Z", ("2026-12-20", 0, 32)), ("2026-12-20", "2026-12-19T23:59:59Z", ("2026-12-19T23:59Z", "2026-12-20", 0)),
+        ):
+            with self.subTest((posted, seen)):
+                self.assertEqual(self.dates([job(1, posted=posted, seen=seen)]), {"1": wanted})
+
+    def test_a_job_first_seen_over_30_days_ago_stays_out_whatever_its_date(self):
+        rows = [job(1, posted="2026-12-28T10:00:00Z", seen="2026-11-29T07:59:59Z"), job(2, title="Cook", posted="2026-12-28T10:00:00Z", seen="2026-11-29T08:00:00Z")]
+        self.assertEqual(self.dates(rows), {"2": ("2026-11-29T08:00Z", "2026-12-28T10:00Z", 64)})
+
+    def test_undated_jobs_need_a_source_read_for_over_seven_days(self):
+        undated = job(1, posted=None, seen="2026-12-27T10:00:00Z")
+        known = {**self.OLD, "seen": "2026-12-20T09:59:59Z"}
+        other = job(3, title="Cook", company="Other")
+        shown = ("2026-12-27T10:00Z", None, 0)
+        for row, published in (
+            (job(2, **known), True), (job(2, **known, company=" TESTMART "), True),
+            (job(2, **known, company="\u00a0testmart\u2003"), True),  # any white space, as for the employer key
+            (job(2, **{**known, "seen": "2026-12-20T10:00:00Z"}), False),  # exactly 7 days
+            (job(2, **{**known, "posted": None}), True),  # the other row needs no date either
+            (job(2, **known, company="Testmart Two"), False), (job(2, **known, ats_type="workday"), False),
+        ):
+            with self.subTest(row):
+                self.assertEqual(self.dates([undated, row, other]).get("1"), shown if published else None)
+        nameless = [job(1, posted=None, company="", seen="2026-12-27T10:00:00Z"), job(2, **known, company=""), other]
+        self.assertNotIn("1", self.dates(nameless))
+
+    def test_an_undated_job_keeps_its_first_day_and_then_ages_out(self):
+        rows = [job(1, posted=None, seen="2026-12-27T10:00:00Z"), job(2, **self.OLD, seen="2026-10-01T10:00:00Z"), job(3, title="Cook", posted="2027-01-10")]
+        self.build([rows[0], rows[1], job(4, title="Baker")])
+        self.assertEqual(self.dates(rows, ledger=self.new_ledger, now=seconds("2027-01-26T10:00:00Z"))["1"], ("2026-12-27T10:00Z", None, 0))
+        self.assertNotIn("1", self.dates(rows, ledger=self.new_ledger, now=seconds("2027-01-26T10:00:01Z")))
+
+    def test_an_undated_job_that_gets_a_date_or_loses_it(self):
+        old = job(2, **self.OLD, seen="2026-10-01T10:00:00Z")
+        undated, dated = job(1, posted=None, seen="2026-12-20T10:00:00Z"), job(1, posted="2026-12-28T10:00:00Z", seen="2026-12-20T10:00:00Z")
+        self.build([undated, old, job(3, title="Cook")])
+        self.assertEqual(self.dates([dated, old], ledger=self.new_ledger), {"1": ("2026-12-20T10:00Z", "2026-12-28T10:00Z", 64)})
+        # the date it once gave is still the employer's
+        self.build([job(1, posted="2026-12-19T10:00:00Z", seen="2026-12-20T10:00:00Z"), old])
+        self.assertEqual(self.dates([undated, old], ledger=self.new_ledger), {"1": ("2026-12-19T10:00Z", 0, 0)})
+
+    def test_facts_of_an_undated_job(self):
+        self.build([job(1, seen="2026-12-20T12:00:00Z")])
+        rows = [job(2, posted=None, seen="2027-01-02T07:00:00Z", description="Pays $20 per hour. Responsibilities: bake"), job(3, **self.OLD, seen="2026-10-01T10:00:00Z")]
+        old = self.new_ledger
+        [row] = self.build(rows, ledger=old, now=NOW + 5 * DAY).rows("OH")
+        for unusable in ("", "soon", "0000-00-00", "2025-13-40", "2027-03-01"):
+            rows[0]["posted_at"] = unusable
+            [same] = self.build(rows, ledger=old, now=NOW + 5 * DAY).rows("OH")
+            self.assertEqual(same, row, unusable)
+        # job 1 is gone, but without a date it cannot be told whether 2 is the same posting at a new address
+        self.assertEqual((row["earlier"], row["pay_seen"], row["duties_seen"]), (None, 1, 1))
+
+
 class Ledger(BuildCase):
     def update(self, old, now, seen):
         """seen: {hash: (earliest, date only)}"""
         con = duckdb.connect()
-        con.execute("create table source(url_hash varchar, earliest bigint, earliest_date_only boolean, posting_key varchar)")
+        con.execute("create table source(url_hash varchar, earliest bigint, earliest_date_only boolean, posting_key varchar, source_first_seen bigint)")
         for name, (earliest, earliest_date_only) in seen.items():
-            con.execute("insert into source values (?, ?, ?, null)", [name, earliest, earliest_date_only])
+            con.execute("insert into source values (?, ?, ?, null, null)", [name, earliest, earliest_date_only])
         ledgers.update(con, old, now)
         return con.sql("select * from ledger order by url_hash").to_arrow_table()
 
@@ -924,8 +1026,8 @@ class Failures(BuildCase):
         return path
 
     def test_limits(self):
-        with mock.patch.object(build_index, "MAX_FILES", 994):
-            self.refuse("997 files, the limit is 994")
+        with mock.patch.object(build_index, "MAX_FILES", 995):
+            self.refuse("998 files, the limit is 995")
         with mock.patch.object(build_index, "MAX_FILE_BYTES", 10_000):
             self.refuse(r"r/TX/0.bin has \d+ bytes, the limit is 10000")
         self.assertEqual((build_index.MAX_FILES, build_index.MAX_FILE_BYTES), (18_000, 5_242_880))
@@ -955,7 +1057,7 @@ class Failures(BuildCase):
                     [job(1, title="005785587500", location="Fresno, CA"), job(2, title="00cf5995fc00", location="Dallas, TX")])
 
     def test_source_checks(self):
-        self.refuse("only 359 usable US rows, expected at least 1000", min_rows=1000)
+        self.refuse("only 366 usable US rows, expected at least 1000", min_rows=1000)
         with mock.patch.object(make_fixture, "SCHEMA", make_fixture.SCHEMA.remove(4)):
             self.refuse("no column is_remote")
 
@@ -990,7 +1092,7 @@ class Failures(BuildCase):
         said = io.StringIO()
         with contextlib.redirect_stderr(said):
             self.assertEqual(build_index.main(command), 1)
-        self.assertRegex(said.getvalue(), "build failed: the source file has only 359")
+        self.assertRegex(said.getvalue(), "build failed: the source file has only 366")
         self.assertFalse((work / "index").exists())
         with mock.patch.object(build_index, "MIN_SOURCE_ROWS", 1), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(build_index.main(command), 0)

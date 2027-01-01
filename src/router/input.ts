@@ -102,7 +102,7 @@ const NEAR = object(
 );
 const TYPE: TextSchema = { type: "string", enum: ["full", "part", "contract", "temporary", "intern"] };
 const days = (standard: number): NumberSchema => ({
-  type: "integer", minimum: 1, maximum: 30, default: standard, description: "Only jobs posted in the last this many days.",
+  type: "integer", minimum: 1, maximum: 30, default: standard, description: "Only jobs new in the last this many days, by each job's date: the employer's, or when the posting was first seen if that is earlier or no date is given.",
 });
 
 const annotations = (openWorldHint: boolean): Tool["annotations"] => ({

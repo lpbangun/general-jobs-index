@@ -25,14 +25,21 @@ def seconds(text):
     return int(datetime.fromisoformat(text).timestamp())
 
 
+def uuid7(text):
+    """A version 7 UUID of this time, as the dataset gives each posting when it first holds it."""
+    digits = f"{seconds(text) * 1000:012x}7000" + "8" + "0" * 15
+    return "-".join(digits[a:b] for a, b in ((0, 8), (8, 12), (12, 16), (16, 20), (20, 32)))
+
+
 def read_source():
     return json.loads((FIXTURES / "source.json").read_text(encoding="utf-8"))
 
 
 def write_input(source, folder, rows=None):
-    """Writes what router:fetch would leave in `folder`; `rows` replaces the source's own rows."""
+    """Writes what router:fetch would leave in `folder`; `rows` replaces the source's own rows. `seen` is written as the uuid."""
     folder.mkdir()
     rows = [{**source["defaults"], **row} for row in (source["rows"] if rows is None else rows)]
+    rows = [{"uuid": uuid7(row["seen"]) if "seen" in row else None, **row} for row in rows]
     columns = {name: [row.get(name) for row in rows] for name in SCHEMA.names}
     pq.write_table(pa.table(columns, schema=SCHEMA), folder / "all.parquet")
     for name, lines in (("places", source["census"]["places"]), ("cousub", source["census"]["subdivisions"])):

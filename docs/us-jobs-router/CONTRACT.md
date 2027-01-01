@@ -11,7 +11,7 @@ Numbers marked *measured* come from a full prototype on 1,135,858 real rows (202
 more than 24 hours after the build, and set any other **timed** value still ahead to the build time. A date-only value keeps its noon
 in the ledger; only the published `minute` is capped at the build time, so today's date-only jobs are searchable at once and later builds use noon; (3) update the ledger from **all** these rows, whatever their age;
 (4) work out effective dates; (5) publish only those from the last 30 days. A row with no date still updates `last_seen`, keeps any
-`first_posted` already recorded, sets `first_seen` if new, and is not published. Town coordinates: US Census 2024 gazetteer files for places and for county subdivisions (public domain).
+`first_posted` already recorded, sets `first_seen` if new, and is published only as "Undated postings" below allows. Town coordinates: US Census 2024 gazetteer files for places and for county subdivisions (public domain).
 
 **Groups.** The ledger works per posting URL. For display, postings with the same lower-cased title, employer, location text
 and type form one group. The builder writes one row per group and partition: its newest posting (tie: smallest URL), with
@@ -19,10 +19,12 @@ and type form one group. The builder writes one row per group and partition: its
 the Worker can drop a job found in both `CA` and `REMOTE`. All counts and pages are of groups, called jobs below.
 
 **Ledger** (Parquet: `url_hash` text, SHA-256 of the source URL's exact UTF-8 bytes in lower-case hex, nothing normalised; `first_seen`, `first_posted`, `last_seen` UTC timestamps to the second; `first_posted_date_only` boolean; `posting_key` text or null, see "Posting facts"; one row per hash, sorted by it, kept outside the published files). Each successful build
-updates `last_seen` for every row present (rows repeating a URL are one posting: the one fetched last, a tie going by the source's own fields and never by the posting text, with the earliest `posted_at` any of them states going into the ledger); entries with `last_seen` over 180 days old are dropped. The row's
-**effective date** is the earlier of `posted_at` and `first_posted`; it alone drives filtering, sorting and what is shown
-as `posted`. `date_only` comes from whichever value was chosen; if both name the same day and one has a time, the one with the time is used and kept in the ledger. If `posted_at` is more than 7 days after it, the row is flagged `redated`. Rows whose effective date is
-over 30 days old are left out. A new URL for a similar opening is a new posting; that an
+updates `last_seen` for every row present (rows repeating a URL are one posting: the one fetched last, a tie going by the source's own fields and never by the posting text, with the earliest `posted_at` any of them states going into the ledger); entries with `last_seen` over 180 days old are dropped. 
+**First seen.** The source's `uuid` is a version 7 UUID: its first 48 bits are the time, in milliseconds, at which the posting first entered Stapply's dataset. *Measured 2026-12-31: on every row, and the same for 99.99% of URLs two days apart.* `first_seen` is the earliest of the old ledger's value, this build's time and
+that time on any row of the URL (whole seconds). A `uuid` that is not version 7, or gives a time before 2025 or after the build, is ignored. `first_posted` is the earliest date the posting ever claimed, a day with and the same day without a time counting as the one with the time.
+**Effective date.** The earlier of `first_posted` and `first_seen`; it alone drives filtering and sorting, and is shown as `date`. Where `first_posted` has no time and names the UTC day of `first_seen`, it stands, since its noon is only a stand-in. `date_basis` is `posted` if the effective date is `first_posted`, else `first_seen`, also when
+the two are less than 7 days apart; `posted` always is `first_posted`, or null, and never a first-seen time. `date_only` belongs to `date`. If `posted_at` is more than 7 days after the effective date, the row is flagged `redated`. Rows whose effective date is over 30 days old are left out.
+**Undated postings** (no usable `posted_at` now) are published by the same rule, but only if another row of the same employer key and `ats_type` in this source file, of any age, has a `first_seen` more than 7 days before this row's. Otherwise, and with an empty employer, they are left out: when Stapply adds a whole new source, its old jobs must not look new. A new URL for a similar opening is a new posting; that an
 earlier one existed is only ever said as "Posting facts" below allows. History begins at the first build and `meta.json` gives that date.
 
 **Posting facts.** Three plain facts per job, to help a person judge whether a posting is a real opening. They are never a mark or a verdict, and never hide, filter, count or
@@ -31,7 +33,7 @@ order jobs. A value we do not have is said to be missing, never turned into a go
    lower-cased, trimmed and with runs of ASCII white space (space, tab, line feed, vertical tab, form feed, carriage return) joined to one space, separated by line feeds; null if any of the three is empty. Employment type is not part of it. The ledger keeps the key of the URL's newest row. An earlier URL counts for the job's shown
    URL if all of these hold: same key; first seen before it; gone, meaning not in this build's source and last seen over 36 hours ago, so one missed daily collection is not a disappearance; and `first_posted` on an earlier **day**. The last rule keeps out a posting that only
    moved to a new address, which keeps its date; a URL with no known date never counts. Postings still listed are several openings, or copies, at the same time: they are in `postings` and `also` and never count here, even if one is older.
-   `earlier_since` = the later of the time keys began (ledger file metadata `keys_began`) and 180 days before the build, since older entries are dropped. The value is **null, "cannot tell"**, if there is no key; if the location is `not stated` below (the same place cannot be shown); or if the count is 0 and the
+   `earlier_since` = the later of the time keys began (ledger file metadata `keys_began`) and 180 days before the build, since older entries are dropped. The value is **null, "cannot tell"**, if there is no key; if the location is `not stated` below (the same place cannot be shown); if the shown URL never had a date; or if the count is 0 and the
    shown URL was first seen at or before `earlier_since`, because what came before it was never watched. Otherwise a 0 means only "none seen since `earlier_since`". A first build therefore has null everywhere.
    A ledger without `posting_key` still loads: keys are null, `keys_began` is that build's time, and each URL gets its key when next present. URLs already gone have none and are never counted.
 2. *Listed places* (`listed_in`): in how many different towns and states this employer has this title (lower-cased, otherwise exact) among the jobs of this build. States: the partitions holding such a job, without `REMOTE`, `UNKNOWN` and inferred ones. Towns: every known town those
@@ -97,8 +99,8 @@ by code point. Words and towns are matched on **both**, so a searched word that 
 - `w/<P>/<0-15>.bin`, bucket `h(word)%16`: `u32 k, u32 hash[k]` sorted, `u32 check[k], u32 offset[k+1], u32 rows[]` ascending. Complete, never
   cut. Words with the same `h` are kept as
   neighbouring entries in order of `g`, and the reader checks each of them; only two words sharing both `h` and `g` fail the build.
-- `r/<P>/<n>.bin`, 200 rows each: `u32 m, u32 offset[m+1]`, then JSON `[title, employer, place, posted, pay, source, url, postings, also, earlier, towns, states, pay seen, location seen, duties seen]`;
-  `earlier` is a count or null, and the last three are 0 not checked, 1 stated, 2 not stated. No file or request is added for the posting facts, and a search reads them only for the jobs it returns.
+- `r/<P>/<n>.bin`, 200 rows each: `u32 m, u32 offset[m+1]`, then JSON `[title, employer, place, date, pay, source, url, postings, also, earlier, towns, states, pay seen, location seen, duties seen, own date]`;
+  `date` is the effective date; `own date` is 0 if that is the employer's, else the date the employer gives (`first_posted`) or null. `earlier` is a count or null, and the three before the last are 0 not checked, 1 stated, 2 not stated. No file or request is added for the posting facts, and a search reads them only for the jobs it returns.
 - `e/<n>.bin`, 100 employers each by build-wide employer number, same framing: JSON `{name, jobs_link, partitions: {<P>: [rows, summary]}}`.
 - `a/<0-63>.json`, one JSON object, keys written as plain unescaped text, bucket `h(key)%64`, key = the title's normalised words in order joined by spaces: up to 12 related titles. Rule, over O*NET 31.1 occupation names and
   alternate titles: take every occupation listing a title with that key; pool their other titles; drop those whose word set contains all words of the
@@ -243,7 +245,7 @@ address is used only as the limiter key. Tests use a fake limiter for concurrent
 403, 429, 5xx, timeouts, challenges or odd bodies, is `unknown` with a plain reason, never `closed`.
 JobPosting data is read only from ordinary script elements of the page; inside SVG or MathML it is not, which gives `unknown`. Script elements are found by reading the page's tags, comments, declarations and raw-text elements in order, as the HTML standard's tokenizer does (a DOCTYPE ends at its first `>`, even inside quotes), with only `template`, `svg` and `math` tracked as surroundings. Building the page's tree is outside version 1: only Ashby's and Paylocity's own pages are read this way, so a tag that a browser would drop or move because of where it stands (inside a `frameset`, `select` or `table`, or in broken nesting) may be read differently, and so may a script type written with named character references other than the common ones in the code. A live date of exactly midnight UTC, or midnight without a zone, is date-only as in section 1; midnight
 in any other zone is a real time and is converted to UTC.
-**Dates that disagree:** the skill shows the earlier of the indexed date and the live `posted`, and sorts and filters by it. If that makes the job older than
+**Dates that disagree:** the skill shows the earlier of the indexed `date` and the live `posted`, and sorts and filters by it. If that makes the job older than
 the person asked for, it is left out. A live date later than the indexed one changes nothing.
 **A passed deadline wins over an open page:** if `closes` is in the past, status is `closed`, reason `deadline passed`. A date without a time ends at
 23:59 UTC-12 that day; a time without a zone is read as UTC-12. An unreadable date is ignored, and so is any year before 2000 (`0001-01-01` and `1970-01-01` are blanks that some systems write, not deadlines). The skill then has the agent
@@ -274,7 +276,7 @@ Posting facts are shown as short facts, only when they say something: an earlier
 - Tests run offline on a small fixture index and cover: both word-splitters, every flag, paging to the end with no gap or repeat when the cap is 40 and no employer exceeds it, exactly the stated skips when the cap is 3,
   
   each error code, inputs at and just over every limit, every live-check row above, two Lever links in one call, one employer holding most matches, rows with no
-  type, a date-only value days ahead, an undated known row, a job that passes the `days` limit between two requests, a deadline that passes while cached, a passed deadline on
+  type, a date-only value days ahead, an undated known row, an undated row of an employer read for over 7 days and of a new one, a posting first seen before its date, a job that passes the `days` limit between two requests, a deadline that passes while cached, a passed deadline on
   a live page, a date-only job built at 08:00 (searchable that day, ledger says 12:00, and still found 14 days later at 10:00 with `days: 14` in a build made that later day), a job present for 200 days then re-dated, an unchanged snapshot rebuilt for 4 days, a re-dated job, an updated old Greenhouse job, and refused addresses;
   for the posting facts: a new URL after a gap, a new URL while the old one is still listed, a posting that only moved address, one missed collection, a ledger without keys, no history yet, history older than 180 days, one title in many towns and in several states, and each detail stated, not stated and not checked.
 - `pnpm lint`, `typecheck`, `test`, `eval` pass; the full build meets section 1's limits within 15 minutes.
@@ -312,9 +314,12 @@ the same schema objects that `tools/list` returns. `package.json` scripts: `rout
 ```ts
 type Place = string // a partition name
 interface Common { next_step: string; index_built_at: string; source_snapshot_at: string; stale_warning?: string }
-interface Job { title: string; employer: string; place: string; posted: string; date_only: boolean; redated: boolean; state_inferred: boolean
+interface Job { title: string; employer: string; place: string
+  date: string; date_basis: 'posted'|'first_seen'; date_only: boolean    // what days and order go by: YYYY-MM-DD if date_only, else with THH:MMZ
+  posted: string | null; redated: boolean; state_inferred: boolean       // posted: the employer's own date, null: it gives none. date_basis posted: same as date;
+                                                                         // first_seen: date is when the open dataset first held the posting
   remote: boolean; hybrid: boolean; type: 'full'|'part'|'contract'|'temporary'|'intern'|'not stated'; pay: string | null
-  source: string; url: string; postings: number; also: string[]          // posted: YYYY-MM-DD, or with THH:MMZ when a time is known
+  source: string; url: string; postings: number; also: string[]
   earlier_postings: number | null                                        // earlier URLs now gone; null: cannot tell; 0: none seen since earlier_postings_since
   listed_in: { towns: number; states: number }                           // at least; same employer and title
   details: { pay: Detail; location: Detail; duties: Detail } }
@@ -335,5 +340,5 @@ interface TitlesResult extends Common { titles: { title: string; related: string
 partitions. `matches` counts jobs matching any title. `by_title` has one entry per input title in input order, each counted on its own, so a job matching "nurse" and
 "registered nurse" adds one to both and one to `matches`. `type_not_stated` is the part of `matches` with no type (0 when strict or when no `type` is asked). `town_unknown` counts jobs
 passing every other filter but having no known town, only when `near` is used. `state_unknown_in_index` is the size of `UNKNOWN`.
-`not_covered` always contains: "LinkedIn, Indeed and other sites were not searched; see search_recipes", "SmartRecruiters employers and postings with no date are not in the index".
+`not_covered` always contains: "LinkedIn, Indeed and other sites were not searched; see search_recipes", "SmartRecruiters employers, and postings with no date that we cannot show to be new, are not in the index".
 Fixtures give exact expected answers for overlapping titles, a missing town, and a valid town with no jobs of its own.

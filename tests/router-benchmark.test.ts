@@ -2419,9 +2419,11 @@ test("a preflight without an init event or a tool list reports it instead of cra
 test("the report lists by arm the shown jobs that our index first saw on an earlier day, and changes no score", async () => {
   const run = await judgeRun("warehouse-dayton", { plain: [entry(1), entry(2), entry(3)], router: [entry(2)] }, (_job, musts) => answerFor(musts));
   const posted = run.result.arms.plain[0].posted.slice(0, 10);
-  // An index of one row file: job 1 first seen long before, job 2 as another address of an older row, job 3 on the judge's day.
-  const rows = [["t", "e", "l", "2026-12-01", null, 1, entry(1).link, 1, []], ["t", "e", "l", "2026-12-02T08:00Z", null, 1, "https://jobs.example.com/other", 2, [`${entry(2).link}?utm_source=x`]],
-    ["t", "e", "l", posted, null, 1, entry(3).link, 1, []]].map((row) => Buffer.from(JSON.stringify(row)));
+  // An index of one row file: job 1 first seen long before, job 2 as another address of an older row, job 3 on the judge's day
+  // though we first saw it earlier: the 16th field is the employer's own date, and that is the one compared.
+  const rows = [["t", "e", "l", "2026-11-30T08:00Z", null, 1, entry(1).link, 1, [], null, 1, 1, 0, 1, 0, "2026-12-01"], ["t", "e", "l", "2026-12-02T08:00Z", null, 1, "https://jobs.example.com/other", 2, [`${entry(2).link}?utm_source=x`], null, 1, 1, 0, 1, 0, 0],
+    ["t", "e", "l", "2026-12-03T08:00Z", null, 1, entry(3).link, 1, [], null, 1, 1, 0, 1, 0, posted],
+    ["t", "e", "l", "2026-12-03T08:00Z", null, 1, entry(3).link, 1, [], null, 1, 1, 0, 1, 0, null]].map((row) => Buffer.from(JSON.stringify(row)));
   const head = Buffer.alloc(8 + 4 * rows.length);
   head.writeUInt32LE(rows.length, 0);
   rows.reduce((at, row, i) => (head.writeUInt32LE(at + row.length, 8 + 4 * i), at + row.length), 0);

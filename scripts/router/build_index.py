@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves the
 
 import duckdb
 import numpy as np
+import pyarrow as pa
 import pyarrow.parquet as pq
 
 import fields
@@ -32,14 +33,17 @@ ROOT = Path(__file__).resolve().parents[2]
 DAY = 86400
 WINDOW = 30 * DAY
 REDATED_AFTER = 7 * DAY
+KNOWN_BEFORE = 7 * DAY  # how long a source of an employer must have been read before its undated jobs count as new
+DATASET_BEGAN = 1_735_689_600  # 2025-01-01, before the dataset's first posting
 WHOLE_TEXT = 200  # characters; a shorter text may be only part of a posting
 WORD_BUCKETS, TITLE_BUCKETS = 16, 64
 ROWS_PER_FILE, EMPLOYERS_PER_FILE = 200, 100
 MAX_FILES, MAX_FILE_BYTES = 18_000, 5 * 1024 * 1024
 MIN_SOURCE_ROWS = 300_000  # the real file has over a million US rows
 COLUMNS = ["url", "title", "company", "location", "is_remote", "workplace_type", "employment_type", "salary_summary",
-           "posted_at", "fetched_at", "ats_type", "country_iso", "description", "salary_min"]
+           "posted_at", "fetched_at", "ats_type", "country_iso", "description", "salary_min", "uuid"]
 TEXT = ["description", "salary_min"]  # read for the posting facts only: must never decide which row, date or count is used
+NOT_IN_TIES = [*TEXT, "posted_at", "country_iso", "uuid"]
 KEYED = ["title", "company", "location"]  # what makes two postings the same job in the same place
 REMOTE_FLAG, HYBRID_FLAG, DATE_ONLY_FLAG, REDATED_FLAG, INFERRED_FLAG = 8, 16, 32, 64, 128
 
@@ -85,9 +89,16 @@ def states_pay(column):
     return f"(regexp_matches({column}, {pattern}) and regexp_matches(regexp_replace({column}, {perk}, '', 'g'), {pattern}))"
 
 
+def uuid_time(column, now):
+    """The time in a version 7 UUID, in whole seconds: when the dataset first held the posting. Null if it cannot be that."""
+    hex_digits = f"replace({column}, '-', '')"
+    seconds = f"try_cast('0x' || left({hex_digits}, 12) as bigint) // 1000"
+    return f"case when regexp_full_match({hex_digits}, '(?i)[0-9a-f]{{12}}7[0-9a-f]{{19}}') and {seconds} between {DATASET_BEGAN} and {now} then {seconds} end"
+
+
 def load_source(con, parquet, now, min_rows):
     """Creates `source`: one row per URL, `posted` in whole seconds or null, `date_only`, the same two for the earliest date stated,
-    the posting key, and what the posting's text states. Returns the newest fetched_at."""
+    `source_first_seen` (when the dataset first held it, or null), the posting key, and what the posting's text states. Returns the newest fetched_at."""
     missing = [c for c in COLUMNS if c not in pq.read_schema(parquet).names]
     if missing:
         raise BuildError(f"the source file has no column {', '.join(missing)}")
@@ -99,10 +110,14 @@ def load_source(con, parquet, now, min_rows):
           from read_parquet({quoted(parquet)})
           where country_iso = 'US' and ats_type <> 'smartrecruiters' and url <> ''),
         read as (
-          select * exclude (posted_at, country_iso, description), posted_at as posted_source,
+          select * exclude (posted_at, country_iso, description, uuid), posted_at as posted_source, {uuid_time('uuid', now)} as row_first_seen,
                  coalesce(trim(salary_summary), '') <> '' or coalesce(try_cast(salary_min as double), 0) > 0 as pay_field,
-                 -- the text is only searched if the date allows publishing: it is most of the file
-                 left(posted_at, 10) >= '{day(now - WINDOW - 2 * DAY)}' as recent,
+                 case when regexp_matches(posted_at, '^\\d{{4}}-\\d\\d-\\d\\d') then posted_at end as posted_text,
+                 regexp_full_match(substr(posted_text, 11), '([T ]00:00(:00(\\.0+)?)?\\s*(Z|UTC|[+-]\\d\\d(:?\\d\\d)?)?)?\\s*') as date_only,
+                 case when date_only then epoch_us(try_cast(left(posted_text, 10) as timestamp)) // 1000000 + {DAY // 2}
+                      else epoch_us(try_cast(posted_text as timestamptz)) // 1000000 end as stated,
+                 -- the text is only searched if the dates allow publishing: it is most of the file. No usable date allows it
+                 coalesce(stated >= {now - WINDOW - 2 * DAY}, true) and coalesce(row_first_seen >= {now - WINDOW}, true) as recent,
                  case when pay_field or recent and {states_pay('description')} then {fields.STATED}
                       when recent and length(description) >= {WHOLE_TEXT} and not regexp_matches(description, {quoted(fields.PAY_MENTIONED)})
                         then {fields.NOT_STATED}
@@ -110,11 +125,7 @@ def load_source(con, parquet, now, min_rows):
                  coalesce(recent and (regexp_matches(description, {quoted(fields.DUTIES_HEADING)})
                                       or regexp_matches(description, {quoted(fields.DUTIES_PHRASE)})), false) as duties_phrase,
                  case when recent and length(description) <= {WHOLE_TEXT} then description end as short_text,
-                 case when recent then md5(description) end as text_hash,
-                 case when regexp_matches(posted_at, '^\\d{{4}}-\\d\\d-\\d\\d') then posted_at end as posted_text,
-                 regexp_full_match(substr(posted_text, 11), '([T ]00:00(:00(\\.0+)?)?\\s*(Z|UTC|[+-]\\d\\d(:?\\d\\d)?)?)?\\s*') as date_only,
-                 case when date_only then epoch_us(try_cast(left(posted_text, 10) as timestamp)) // 1000000 + {DAY // 2}
-                      else epoch_us(try_cast(posted_text as timestamptz)) // 1000000 end as stated
+                 case when recent then md5(description) end as text_hash
           from chosen),
         dated as (
           select * exclude (posted_text, stated),
@@ -123,14 +134,15 @@ def load_source(con, parquet, now, min_rows):
                        else least(stated, {now}) end)::bigint as posted
           from read)
         -- the row fetched last is the posting; the ledger gets the earliest date any of its rows states
-        select * exclude (salary_min, text_hash, posted_source), sha256(url) as url_hash,
+        select * exclude (salary_min, text_hash, posted_source, row_first_seen), sha256(url) as url_hash,
                case when {' and '.join(f"{joined(c)} <> ''" for c in KEYED)}
                  then left(sha256({" || chr(10) || ".join(map(joined, KEYED))}), 16) end as posting_key,
+               min(row_first_seen) over (partition by url) as source_first_seen,
                first_value(posted) over every_row as earliest, first_value(date_only) over every_row as earliest_date_only
         from dated
         window every_row as (partition by url order by posted is null, posted // {DAY}, date_only, posted)
         qualify row_number() over (partition by url order by try_cast(fetched_at as timestamptz) desc nulls last,
-                                   {', '.join(c for c in COLUMNS if c not in TEXT and c not in ('posted_at', 'country_iso'))}, posted_source,
+                                   {', '.join(c for c in COLUMNS if c not in NOT_IN_TIES)}, posted_source,
                                    -- rows alike in all else: which one it is shows in the posting facts only
                                    salary_min, text_hash) = 1
         """
@@ -416,11 +428,14 @@ def write_index(site, posts, towns, listed_titles, summary, now):
         for i, at, size, town in zip(first.tolist(), starts[mine].tolist(), postings[mine].tolist(), row_towns):
             when = iso(min(int(effective[i]), now))
             also = [urls[k] for k in post[at + 1 : at + min(size, 4)].tolist()]
-            posted = day(int(effective[i])) if posts["date_only"][i] else when[:16] + "Z"
+            date = day(int(effective[i])) if posts["date_only"][i] else when[:16] + "Z"
+            stated = posts["first_posted"][i]
+            own_date = (0 if posts["on_posted"][i] else None if stated is None
+                        else day(stated) if posts["first_posted_date_only"][i] else iso(stated)[:16] + "Z")
             job = (int(employer[i]), int(title[i])) if employer_keys[employer[i]] else None  # no name is not one employer
             records.append(to_json([
-                titles[i], names[employer[i]], locations[i], posted, pays[i], sources[i], urls[i], size, also, earlier[i],
-                len(listed_towns.get(job, ())), len(listed_states.get(job, ())), posts["pay_seen"][i], location_seen[i], duties_seen[i],
+                titles[i], names[employer[i]], locations[i], date, pays[i], sources[i], urls[i], size, also, earlier[i],
+                len(listed_towns.get(job, ())), len(listed_states.get(job, ())), posts["pay_seen"][i], location_seen[i], duties_seen[i], own_date,
             ]))
             by_employer[int(employer[i])].append(
                 {"title": titles[i], "full_key": title_keys[title[i]][1], "town": town, "pay": pays[i],
@@ -495,18 +510,33 @@ def build(input_dir, out, ledger_out, ledger=None, init_ledger=False, summary="a
         del old
         ledgers.count_earlier(con, earlier_since, now)
         ledgers.write(new_ledger, con.sql("select * from ledger order by url_hash").to_arrow_table(), began, keys_began)
+        companies = [c for (c,) in con.execute("select distinct company from source where company is not null").fetchall()]
+        con.register("employers", pa.table({"company": companies, "employer": [fields.employer_key(c) for c in companies]},
+                                           schema=pa.schema([("company", pa.string()), ("employer", pa.string())])))
         table = con.sql(
             f"""
             with collects_pay as (
-              select ats_type from source group by 1 having count(*) >= 20 and count(*) filter (where pay_field) * 20 >= count(*))
+              select ats_type from source group by 1 having count(*) >= 20 and count(*) filter (where pay_field) * 20 >= count(*)),
+            boards as (
+              select ats_type, employer, min(first_seen) as began
+              from source join ledger using (url_hash) join employers using (company) where employer <> '' group by all),
+            dated as (
+              select *,
+                     -- a date without a time is kept as noon, so it stands if the posting was first seen that day
+                     coalesce(first_seen >= first_posted or first_posted_date_only and first_seen // {DAY} = first_posted // {DAY}, false) as on_posted,
+                     case when on_posted then first_posted else first_seen end as effective
+              from ledger)
             select s.url, coalesce(s.title, '') as title, coalesce(s.company, '') as company, coalesce(s.location, '') as location,
                    s.is_remote, s.workplace_type, s.employment_type, s.salary_summary, s.ats_type,
-                   l.first_posted as effective, l.first_posted_date_only as date_only,
-                   s.posted - l.first_posted > {REDATED_AFTER} as redated, e.earlier, s.duties_phrase, s.short_text,
+                   l.effective, l.on_posted, l.on_posted and l.first_posted_date_only as date_only,
+                   l.first_posted, l.first_posted_date_only, coalesce(s.posted - l.effective > {REDATED_AFTER}, false) as redated, e.earlier, s.duties_phrase, s.short_text,
                    case when s.pay_seen = {fields.NOT_STATED} and s.ats_type not in (from collects_pay) then {fields.NOT_CHECKED}
                         else s.pay_seen end as pay_seen
-            from source s join ledger l using (url_hash) join earlier e using (url_hash)
-            where s.posted is not null and l.first_posted >= {now - WINDOW}
+            from source s join dated l using (url_hash) join earlier e using (url_hash)
+            left join employers c on c.company = s.company
+            left join boards b on b.ats_type = s.ats_type and b.employer = c.employer
+            -- without a date, only from a source that was read long before: else an old job of a new source would look new
+            where l.effective >= {now - WINDOW} and (s.posted is not null or b.began < l.first_seen - {KNOWN_BEFORE})
             order by s.url
             """
         ).to_arrow_table()

@@ -51,10 +51,16 @@ The check example uses a made-up posting; use a url that a search returned.
 ## Not covered
 
 - LinkedIn, Indeed and other job sites are not searched. search_recipes only makes links to them.
-- SmartRecruiters employers, postings with no date, postings older than 30 days, and jobs outside the US are not in the index.
+- SmartRecruiters employers, postings with no date that we cannot show to be new, postings older than 30 days, and jobs outside the US are not in the index.
 - The index is a daily copy. Some listed jobs are closed: check before showing one.
 - check_jobs reads Greenhouse, Lever, Ashby, Workday and Paylocity postings. Others are unknown: open them yourself.
 - No applicant counts.
+
+## Dates
+
+- date: what days and the order go by. date_basis says what it rests on.
+  "posted": the employer's date. "first_seen": when the open dataset first held the posting, because the employer gives no date or a later one.
+- posted: the employer's own date, or null if it gives none. redated: its date is now over 7 days later than date.
 
 ## Facts about each posting
 

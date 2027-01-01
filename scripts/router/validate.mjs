@@ -75,6 +75,7 @@ function records(path) {
   });
 }
 const isText = (value) => typeof value === "string";
+const DATE = /^\d{4}-\d\d-\d\d(T\d\d:\d\dZ)?$/;
 const isCount = (value) => Number.isInteger(value) && value >= 0;
 
 // Employers first: the column files are checked against them.
@@ -139,8 +140,9 @@ for (const place of PARTITIONS) {
     const list = records(jobs);
     assert.equal(list.length, Math.min(200, n - chunk * 200), `${jobs} rows`);
     for (const record of list) {
-      const [title, name, location, posted, pay, from, url, postings, also, earlier, towns, states, ...seen] = record;
-      assert.ok(record.length === 15 && [title, name, location, posted, pay, from, url].every(isText) && url !== "" &&
+      const [title, name, location, date, pay, from, url, postings, also, earlier, towns, states, ...rest] = record;
+      const [seen, own] = [rest.slice(0, 3), rest[3]];
+      assert.ok(record.length === 16 && DATE.test(date) && (own === 0 || own === null || DATE.test(own)) && [title, name, location, pay, from, url].every(isText) && url !== "" &&
         Number.isInteger(postings) && postings >= 1 && Array.isArray(also) && also.length === Math.min(3, postings - 1) && also.every(isText) &&
         (earlier === null || isCount(earlier)) && isCount(towns) && isCount(states) && seen.every((value) => [0, 1, 2].includes(value)),
         `${jobs} has a bad record`);
